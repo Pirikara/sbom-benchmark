@@ -1,0 +1,2275 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "dpkg-installed",
+      "ecosystem": "deb",
+      "lifecycle": "installed",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "metrics": [
+        "coordinate_recall"
+      ],
+      "closed_world": false,
+      "coverage": "dpkg records with installed status ii; configuration-only or removed records excluded.",
+      "evidence": [
+        "evidence/dpkg.tsv"
+      ],
+      "packages": [
+        {
+          "id": "p-89ca4d63de99394d",
+          "name": "adduser",
+          "version": "3.134"
+        },
+        {
+          "id": "p-58020ef958663aed",
+          "name": "apt",
+          "version": "2.6.1"
+        },
+        {
+          "id": "p-5b3f5d7c2d305ec1",
+          "name": "autoconf",
+          "version": "2.71-3"
+        },
+        {
+          "id": "p-5257f31800ddd178",
+          "name": "base-files",
+          "version": "12.4+deb12u10"
+        },
+        {
+          "id": "p-41a6b668197da7fd",
+          "name": "base-passwd",
+          "version": "3.6.1"
+        },
+        {
+          "id": "p-2c9f14fc62043ade",
+          "name": "bash",
+          "version": "5.2.15-2+b7"
+        },
+        {
+          "id": "p-ac799134d011b211",
+          "name": "bc",
+          "version": "1.07.1-3+b1"
+        },
+        {
+          "id": "p-aeb8d6f52a8649e7",
+          "name": "binutils",
+          "version": "2.40-2"
+        },
+        {
+          "id": "p-9550c18daf344af1",
+          "name": "binutils-common",
+          "version": "2.40-2"
+        },
+        {
+          "id": "p-c5fd8a252afa07a0",
+          "name": "binutils-x86-64-linux-gnu",
+          "version": "2.40-2"
+        },
+        {
+          "id": "p-1cc52973c7449959",
+          "name": "bsdutils",
+          "version": "1:2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-a6fa4b6b6929af6f",
+          "name": "build-essential",
+          "version": "12.9"
+        },
+        {
+          "id": "p-e8f36362cfeb82ed",
+          "name": "bzip2",
+          "version": "1.0.8-5+b1"
+        },
+        {
+          "id": "p-d63e8150b19d14a3",
+          "name": "ca-certificates",
+          "version": "20230311"
+        },
+        {
+          "id": "p-a7bd9ec932bd80fa",
+          "name": "cmake",
+          "version": "3.25.1-1"
+        },
+        {
+          "id": "p-c5f533d019de7c57",
+          "name": "cmake-data",
+          "version": "3.25.1-1"
+        },
+        {
+          "id": "p-51ea569b4ba17210",
+          "name": "coreutils",
+          "version": "9.1-1"
+        },
+        {
+          "id": "p-46ca525f812c7c55",
+          "name": "cpp",
+          "version": "4:12.2.0-3"
+        },
+        {
+          "id": "p-be41107058070183",
+          "name": "cpp-11",
+          "version": "11.3.0-12"
+        },
+        {
+          "id": "p-91d0454dcef3b28e",
+          "name": "cpp-12",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-052f9236fa13ed32",
+          "name": "curl",
+          "version": "7.88.1-10+deb12u12"
+        },
+        {
+          "id": "p-05ed0be359309bf9",
+          "name": "dash",
+          "version": "0.5.12-2"
+        },
+        {
+          "id": "p-97fdc32a8599ad94",
+          "name": "debconf",
+          "version": "1.5.82"
+        },
+        {
+          "id": "p-5b3dd8570427c243",
+          "name": "debian-archive-keyring",
+          "version": "2023.3+deb12u1"
+        },
+        {
+          "id": "p-cdc4fc166c3228ea",
+          "name": "debianutils",
+          "version": "5.7-0.5~deb12u1"
+        },
+        {
+          "id": "p-bdb6371d782e71c2",
+          "name": "diffutils",
+          "version": "1:3.8-4"
+        },
+        {
+          "id": "p-9d6f20c85310a697",
+          "name": "dpkg",
+          "version": "1.21.22"
+        },
+        {
+          "id": "p-39e0f732d4e10ac0",
+          "name": "dpkg-dev",
+          "version": "1.21.22"
+        },
+        {
+          "id": "p-f041a210ebb5896b",
+          "name": "e2fsprogs",
+          "version": "1.47.0-2"
+        },
+        {
+          "id": "p-797c21817d0e5eff",
+          "name": "findutils",
+          "version": "4.9.0-4"
+        },
+        {
+          "id": "p-b7f64930ed2c766a",
+          "name": "fontconfig",
+          "version": "2.14.1-4"
+        },
+        {
+          "id": "p-e0e9fe141c5c0bcb",
+          "name": "fontconfig-config",
+          "version": "2.14.1-4"
+        },
+        {
+          "id": "p-eeee523e86c17706",
+          "name": "fonts-dejavu-core",
+          "version": "2.37-6"
+        },
+        {
+          "id": "p-95eeeba97e696cf1",
+          "name": "g++",
+          "version": "4:12.2.0-3"
+        },
+        {
+          "id": "p-558d1afc3b3cc576",
+          "name": "g++-11",
+          "version": "11.3.0-12"
+        },
+        {
+          "id": "p-d65b5b4ba5ef85d4",
+          "name": "g++-12",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-5bf0ad1f13df2da7",
+          "name": "gcc",
+          "version": "4:12.2.0-3"
+        },
+        {
+          "id": "p-e78b0ad8efdb0634",
+          "name": "gcc-11",
+          "version": "11.3.0-12"
+        },
+        {
+          "id": "p-e40dfcc64351a65d",
+          "name": "gcc-11-base",
+          "version": "11.3.0-12"
+        },
+        {
+          "id": "p-615a1e8cf523d30e",
+          "name": "gcc-12",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-098d0dcb3572ef3e",
+          "name": "gcc-12-base",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-2c477ef30498bb76",
+          "name": "git",
+          "version": "1:2.39.5-0+deb12u2"
+        },
+        {
+          "id": "p-f170e557355e087e",
+          "name": "git-man",
+          "version": "1:2.39.5-0+deb12u2"
+        },
+        {
+          "id": "p-84d90b336549eb9c",
+          "name": "gpgv",
+          "version": "2.2.40-1.1"
+        },
+        {
+          "id": "p-567e7677be9012be",
+          "name": "grep",
+          "version": "3.8-5"
+        },
+        {
+          "id": "p-e47437c526b89230",
+          "name": "gzip",
+          "version": "1.12-1"
+        },
+        {
+          "id": "p-b810a078762b3213",
+          "name": "hostname",
+          "version": "3.23+nmu1"
+        },
+        {
+          "id": "p-bea3971b75d0d339",
+          "name": "init-system-helpers",
+          "version": "1.65.2"
+        },
+        {
+          "id": "p-201b44d9e57ab20b",
+          "name": "libacl1",
+          "version": "2.3.1-3"
+        },
+        {
+          "id": "p-6d51513d44450dd8",
+          "name": "libapt-pkg6.0",
+          "version": "2.6.1"
+        },
+        {
+          "id": "p-2504fb8591df0558",
+          "name": "libarchive13",
+          "version": "3.6.2-1+deb12u2"
+        },
+        {
+          "id": "p-82d05f2184069b02",
+          "name": "libasan6",
+          "version": "11.3.0-12"
+        },
+        {
+          "id": "p-fc42d67c9e75985c",
+          "name": "libasan8",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-8af4f1686756a7c9",
+          "name": "libatomic-ops-dev",
+          "version": "7.6.14-1"
+        },
+        {
+          "id": "p-e9e5854ba4e1c6a2",
+          "name": "libatomic1",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-9f61848ed5ea34e6",
+          "name": "libattr1",
+          "version": "1:2.5.1-4"
+        },
+        {
+          "id": "p-44e47bd567d465e3",
+          "name": "libaudit-common",
+          "version": "1:3.0.9-1"
+        },
+        {
+          "id": "p-2d2a5a2ebc8b9db7",
+          "name": "libaudit1",
+          "version": "1:3.0.9-1"
+        },
+        {
+          "id": "p-58a31c28c764e8d9",
+          "name": "libbinutils",
+          "version": "2.40-2"
+        },
+        {
+          "id": "p-61c29de15fbf55c8",
+          "name": "libblas3",
+          "version": "3.11.0-2"
+        },
+        {
+          "id": "p-cb6f9eae3786dea6",
+          "name": "libblkid-dev",
+          "version": "2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-b9174c34a0d075e8",
+          "name": "libblkid1",
+          "version": "2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-408b158a558bb615",
+          "name": "libbrotli-dev",
+          "version": "1.0.9-2+b6"
+        },
+        {
+          "id": "p-495bf56d22927622",
+          "name": "libbrotli1",
+          "version": "1.0.9-2+b6"
+        },
+        {
+          "id": "p-d88c0dce9e9c9e7d",
+          "name": "libbsd0",
+          "version": "0.11.7-2"
+        },
+        {
+          "id": "p-3932512bee3f2d24",
+          "name": "libbz2-1.0",
+          "version": "1.0.8-5+b1"
+        },
+        {
+          "id": "p-f33d4e9d5af6b60d",
+          "name": "libbz2-dev",
+          "version": "1.0.8-5+b1"
+        },
+        {
+          "id": "p-e74d65e5daf7a80a",
+          "name": "libc-bin",
+          "version": "2.36-9+deb12u10"
+        },
+        {
+          "id": "p-e166ad3ed7b48127",
+          "name": "libc-dev-bin",
+          "version": "2.36-9+deb12u10"
+        },
+        {
+          "id": "p-7b3c00a88192f6f1",
+          "name": "libc6",
+          "version": "2.36-9+deb12u10"
+        },
+        {
+          "id": "p-0a6fc1a43ebb5dbd",
+          "name": "libc6-dev",
+          "version": "2.36-9+deb12u10"
+        },
+        {
+          "id": "p-7507b30e8ce09cb3",
+          "name": "libcairo-gobject2",
+          "version": "1.16.0-7"
+        },
+        {
+          "id": "p-c7a62303f6b020ea",
+          "name": "libcairo-script-interpreter2",
+          "version": "1.16.0-7"
+        },
+        {
+          "id": "p-010d6b18e675911f",
+          "name": "libcairo2",
+          "version": "1.16.0-7"
+        },
+        {
+          "id": "p-29ff87376c2f2965",
+          "name": "libcairo2-dev",
+          "version": "1.16.0-7"
+        },
+        {
+          "id": "p-738dab47164ba511",
+          "name": "libcap-ng0",
+          "version": "0.8.3-1+b3"
+        },
+        {
+          "id": "p-8b48da020d16454f",
+          "name": "libcap2",
+          "version": "1:2.66-4"
+        },
+        {
+          "id": "p-3efc1ce45c67995c",
+          "name": "libcc1-0",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-7af2ac2045eaf049",
+          "name": "libclang-14-dev",
+          "version": "1:14.0.6-12"
+        },
+        {
+          "id": "p-ba5baa4d91ecb7dd",
+          "name": "libclang-common-14-dev",
+          "version": "1:14.0.6-12"
+        },
+        {
+          "id": "p-7e9ff1eddafe9ef1",
+          "name": "libclang-dev",
+          "version": "1:14.0-55.7~deb12u1"
+        },
+        {
+          "id": "p-585a2fa2326a0d77",
+          "name": "libclang1-14",
+          "version": "1:14.0.6-12"
+        },
+        {
+          "id": "p-81ca72f9026cd353",
+          "name": "libcom-err2",
+          "version": "1.47.0-2"
+        },
+        {
+          "id": "p-c784d179805f9425",
+          "name": "libcrypt-dev",
+          "version": "1:4.4.33-2"
+        },
+        {
+          "id": "p-ea5a945dfc0e5fa9",
+          "name": "libcrypt1",
+          "version": "1:4.4.33-2"
+        },
+        {
+          "id": "p-698677e305c7f679",
+          "name": "libctf-nobfd0",
+          "version": "2.40-2"
+        },
+        {
+          "id": "p-1c6926a302c1cc93",
+          "name": "libctf0",
+          "version": "2.40-2"
+        },
+        {
+          "id": "p-2a3fb9da0041429c",
+          "name": "libcurl3-gnutls",
+          "version": "7.88.1-10+deb12u12"
+        },
+        {
+          "id": "p-82d342d3596091f4",
+          "name": "libcurl4",
+          "version": "7.88.1-10+deb12u12"
+        },
+        {
+          "id": "p-4540087ca02369d0",
+          "name": "libcurl4-gnutls-dev",
+          "version": "7.88.1-10+deb12u12"
+        },
+        {
+          "id": "p-d8d7d198349983e7",
+          "name": "libdatrie1",
+          "version": "0.2.13-2+b1"
+        },
+        {
+          "id": "p-c3d14ed219f47949",
+          "name": "libdb5.3",
+          "version": "5.3.28+dfsg2-1"
+        },
+        {
+          "id": "p-4a9a1072f89bd862",
+          "name": "libdebconfclient0",
+          "version": "0.270"
+        },
+        {
+          "id": "p-0862b9457c243790",
+          "name": "libdeflate-dev",
+          "version": "1.14-1"
+        },
+        {
+          "id": "p-7751bb22effb176c",
+          "name": "libdeflate0",
+          "version": "1.14-1"
+        },
+        {
+          "id": "p-3ff35d08a59453fa",
+          "name": "libdpkg-perl",
+          "version": "1.21.22"
+        },
+        {
+          "id": "p-10fba53279eff6fc",
+          "name": "libedit2",
+          "version": "3.1-20221030-2"
+        },
+        {
+          "id": "p-5c3621dfb24fadbc",
+          "name": "libelf1",
+          "version": "0.188-2.1"
+        },
+        {
+          "id": "p-181609f6d2ed8b5b",
+          "name": "liberror-perl",
+          "version": "0.17029-2"
+        },
+        {
+          "id": "p-b49c6ff8b6b9a468",
+          "name": "libexpat1",
+          "version": "2.5.0-1+deb12u1"
+        },
+        {
+          "id": "p-ddca84fd78b72179",
+          "name": "libexpat1-dev",
+          "version": "2.5.0-1+deb12u1"
+        },
+        {
+          "id": "p-9292e737ef4c9d3c",
+          "name": "libext2fs2",
+          "version": "1.47.0-2"
+        },
+        {
+          "id": "p-6eb550d007661b36",
+          "name": "libffi-dev",
+          "version": "3.4.4-1"
+        },
+        {
+          "id": "p-20dc65c73e9df292",
+          "name": "libffi8",
+          "version": "3.4.4-1"
+        },
+        {
+          "id": "p-1dfa38eb969821b2",
+          "name": "libfontconfig-dev",
+          "version": "2.14.1-4"
+        },
+        {
+          "id": "p-101f0b76021bd51a",
+          "name": "libfontconfig1",
+          "version": "2.14.1-4"
+        },
+        {
+          "id": "p-c8471072fd506ce9",
+          "name": "libfreetype-dev",
+          "version": "2.12.1+dfsg-5+deb12u4"
+        },
+        {
+          "id": "p-bd5cb254f18e9bee",
+          "name": "libfreetype6",
+          "version": "2.12.1+dfsg-5+deb12u4"
+        },
+        {
+          "id": "p-0375276d3170bfe0",
+          "name": "libfribidi0",
+          "version": "1.0.8-2.1"
+        },
+        {
+          "id": "p-ff8f86acd200243d",
+          "name": "libgc1",
+          "version": "1:8.2.2-3"
+        },
+        {
+          "id": "p-78636df2618592a0",
+          "name": "libgcc-11-dev",
+          "version": "11.3.0-12"
+        },
+        {
+          "id": "p-d5c63eb78c6d5577",
+          "name": "libgcc-12-dev",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-b60e0567a0926dce",
+          "name": "libgcc-s1",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-2b5f11aa97ad33f7",
+          "name": "libgcrypt20",
+          "version": "1.10.1-3"
+        },
+        {
+          "id": "p-9ea1cb9f0ba972fa",
+          "name": "libgdbm-compat4",
+          "version": "1.23-3"
+        },
+        {
+          "id": "p-4a93f8e08fa2a2ec",
+          "name": "libgdbm6",
+          "version": "1.23-3"
+        },
+        {
+          "id": "p-10917a777ab5ed37",
+          "name": "libgfortran5",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-d425efc13ad6fd23",
+          "name": "libglib2.0-0",
+          "version": "2.74.6-2+deb12u5"
+        },
+        {
+          "id": "p-e8b8553ab3904b3c",
+          "name": "libglib2.0-bin",
+          "version": "2.74.6-2+deb12u5"
+        },
+        {
+          "id": "p-4a6243c050af6a89",
+          "name": "libglib2.0-data",
+          "version": "2.74.6-2+deb12u5"
+        },
+        {
+          "id": "p-448eee2fb9209d18",
+          "name": "libglib2.0-dev",
+          "version": "2.74.6-2+deb12u5"
+        },
+        {
+          "id": "p-683ef0fad880b165",
+          "name": "libglib2.0-dev-bin",
+          "version": "2.74.6-2+deb12u5"
+        },
+        {
+          "id": "p-d5afd82503852d76",
+          "name": "libgmp10",
+          "version": "2:6.2.1+dfsg1-1.1"
+        },
+        {
+          "id": "p-fbf7df1bf0903b5f",
+          "name": "libgnutls30",
+          "version": "3.7.9-2+deb12u4"
+        },
+        {
+          "id": "p-ca052864f53fd860",
+          "name": "libgomp1",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-d4ec519c59a1772b",
+          "name": "libgpg-error0",
+          "version": "1.46-1"
+        },
+        {
+          "id": "p-543929c8e003bc2a",
+          "name": "libgprofng0",
+          "version": "2.40-2"
+        },
+        {
+          "id": "p-0e40479011cfc079",
+          "name": "libgraphite2-3",
+          "version": "1.3.14-1"
+        },
+        {
+          "id": "p-57139e6ca0c5ddb0",
+          "name": "libgsl-dev",
+          "version": "2.7.1+dfsg-5+deb12u1"
+        },
+        {
+          "id": "p-b6797fb27ab44f3a",
+          "name": "libgsl27",
+          "version": "2.7.1+dfsg-5+deb12u1"
+        },
+        {
+          "id": "p-368d1303f584d1d4",
+          "name": "libgslcblas0",
+          "version": "2.7.1+dfsg-5+deb12u1"
+        },
+        {
+          "id": "p-19ba68335e008e31",
+          "name": "libgssapi-krb5-2",
+          "version": "1.20.1-2+deb12u2"
+        },
+        {
+          "id": "p-18f28c91d48064f4",
+          "name": "libharfbuzz0b",
+          "version": "6.0.0+dfsg-3"
+        },
+        {
+          "id": "p-fee8e73bbec7fd71",
+          "name": "libhogweed6",
+          "version": "3.8.1-2"
+        },
+        {
+          "id": "p-1e578f11dcbee11f",
+          "name": "libhts-dev",
+          "version": "1.16+ds-3"
+        },
+        {
+          "id": "p-6089d0cc54f2555a",
+          "name": "libhts3",
+          "version": "1.16+ds-3"
+        },
+        {
+          "id": "p-19a0578f3af46c11",
+          "name": "libhtscodecs2",
+          "version": "1.3.0-4"
+        },
+        {
+          "id": "p-440ca309047a1c98",
+          "name": "libice-dev",
+          "version": "2:1.0.10-1"
+        },
+        {
+          "id": "p-a27f6e87bea74297",
+          "name": "libice6",
+          "version": "2:1.0.10-1"
+        },
+        {
+          "id": "p-cd0c5b7409e2ceff",
+          "name": "libicu72",
+          "version": "72.1-3"
+        },
+        {
+          "id": "p-4649a5f5c1063e4e",
+          "name": "libidn2-0",
+          "version": "2.3.3-1+b1"
+        },
+        {
+          "id": "p-d7ac6d5e28ecc478",
+          "name": "libisl23",
+          "version": "0.25-1.1"
+        },
+        {
+          "id": "p-67f3134362d008c5",
+          "name": "libitm1",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-a56cf74b49dcd53a",
+          "name": "libjansson4",
+          "version": "2.14-2"
+        },
+        {
+          "id": "p-127699faa89b317c",
+          "name": "libjbig0",
+          "version": "2.1-6.1"
+        },
+        {
+          "id": "p-8446eeef3df0db56",
+          "name": "libjemalloc-dev",
+          "version": "5.3.0-1"
+        },
+        {
+          "id": "p-30e8fffd48cecb3d",
+          "name": "libjemalloc2",
+          "version": "5.3.0-1"
+        },
+        {
+          "id": "p-94d9edee96f7c2b5",
+          "name": "libjpeg62-turbo",
+          "version": "1:2.1.5-2"
+        },
+        {
+          "id": "p-291478fe05c452a1",
+          "name": "libjs-jquery",
+          "version": "3.6.1+dfsg+~3.5.14-1"
+        },
+        {
+          "id": "p-a603bfcbd4302b98",
+          "name": "libjs-sphinxdoc",
+          "version": "5.3.0-4"
+        },
+        {
+          "id": "p-d75b058210843ebe",
+          "name": "libjs-underscore",
+          "version": "1.13.4~dfsg+~1.11.4-3"
+        },
+        {
+          "id": "p-f740d980af4a3fbb",
+          "name": "libjsoncpp25",
+          "version": "1.9.5-4"
+        },
+        {
+          "id": "p-fee045de2d26f03e",
+          "name": "libk5crypto3",
+          "version": "1.20.1-2+deb12u2"
+        },
+        {
+          "id": "p-bae953b8aa9c9bd4",
+          "name": "libkeyutils1",
+          "version": "1.6.3-2"
+        },
+        {
+          "id": "p-b32ef83a222749b8",
+          "name": "libkrb5-3",
+          "version": "1.20.1-2+deb12u2"
+        },
+        {
+          "id": "p-17b27cdc8ee00d20",
+          "name": "libkrb5support0",
+          "version": "1.20.1-2+deb12u2"
+        },
+        {
+          "id": "p-35f8cee05104393c",
+          "name": "liblapack3",
+          "version": "3.11.0-2"
+        },
+        {
+          "id": "p-f666e94a85cb8025",
+          "name": "libldap-2.5-0",
+          "version": "2.5.13+dfsg-5"
+        },
+        {
+          "id": "p-cf5c5643a446c2c8",
+          "name": "liblerc4",
+          "version": "4.0.0+ds-2"
+        },
+        {
+          "id": "p-d601769b40accdb0",
+          "name": "libllvm14",
+          "version": "1:14.0.6-12"
+        },
+        {
+          "id": "p-edd9e2eb541e6402",
+          "name": "liblsan0",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-6d800750792332f8",
+          "name": "liblz4-1",
+          "version": "1.9.4-1"
+        },
+        {
+          "id": "p-1c2deb389207b204",
+          "name": "liblzma-dev",
+          "version": "5.4.1-1"
+        },
+        {
+          "id": "p-15ce84982b375cd6",
+          "name": "liblzma5",
+          "version": "5.4.1-1"
+        },
+        {
+          "id": "p-d6fb507f049f0f45",
+          "name": "liblzo2-2",
+          "version": "2.10-2"
+        },
+        {
+          "id": "p-962f3a4bd497ea6b",
+          "name": "libmd0",
+          "version": "1.0.4-2"
+        },
+        {
+          "id": "p-db250e7d5642f316",
+          "name": "libmount-dev",
+          "version": "2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-a2be7f293d825717",
+          "name": "libmount1",
+          "version": "2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-a783319772189c0a",
+          "name": "libmpc3",
+          "version": "1.3.1-1"
+        },
+        {
+          "id": "p-963c2c719bf639c5",
+          "name": "libmpfr6",
+          "version": "4.2.0-1"
+        },
+        {
+          "id": "p-6c60cd6354df40d5",
+          "name": "libncurses6",
+          "version": "6.4-4"
+        },
+        {
+          "id": "p-78682fcba2ae4182",
+          "name": "libncursesw6",
+          "version": "6.4-4"
+        },
+        {
+          "id": "p-9f102fca1f7f3bfa",
+          "name": "libnettle8",
+          "version": "3.8.1-2"
+        },
+        {
+          "id": "p-b3b8380186ba5088",
+          "name": "libnghttp2-14",
+          "version": "1.52.0-1+deb12u2"
+        },
+        {
+          "id": "p-846ccb87cc95d8be",
+          "name": "libnsl-dev",
+          "version": "1.3.0-2"
+        },
+        {
+          "id": "p-4cd7d6f1f8c709a3",
+          "name": "libnsl2",
+          "version": "1.3.0-2"
+        },
+        {
+          "id": "p-451b9ba643e7253e",
+          "name": "libobjc-12-dev",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-7842530b61bb43e2",
+          "name": "libobjc4",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-523e81646e9f9597",
+          "name": "libp11-kit0",
+          "version": "0.24.1-2"
+        },
+        {
+          "id": "p-7fba3fd005ad2aff",
+          "name": "libpam-modules",
+          "version": "1.5.2-6+deb12u1"
+        },
+        {
+          "id": "p-0e46375c899c2cdd",
+          "name": "libpam-modules-bin",
+          "version": "1.5.2-6+deb12u1"
+        },
+        {
+          "id": "p-0c84bf71ce110f29",
+          "name": "libpam-runtime",
+          "version": "1.5.2-6+deb12u1"
+        },
+        {
+          "id": "p-feb4b8c69cd05c6d",
+          "name": "libpam0g",
+          "version": "1.5.2-6+deb12u1"
+        },
+        {
+          "id": "p-4a4b004164ea73f8",
+          "name": "libpango-1.0-0",
+          "version": "1.50.12+ds-1"
+        },
+        {
+          "id": "p-fd939ae7de6fa76e",
+          "name": "libpangocairo-1.0-0",
+          "version": "1.50.12+ds-1"
+        },
+        {
+          "id": "p-51075de51f624e7a",
+          "name": "libpangoft2-1.0-0",
+          "version": "1.50.12+ds-1"
+        },
+        {
+          "id": "p-1bad76ed784a402d",
+          "name": "libpaper-utils",
+          "version": "1.1.29"
+        },
+        {
+          "id": "p-65479931328f5a79",
+          "name": "libpaper1",
+          "version": "1.1.29"
+        },
+        {
+          "id": "p-afb2a5371a080fdf",
+          "name": "libpcre2-16-0",
+          "version": "10.42-1"
+        },
+        {
+          "id": "p-e0ac7af1dd6f3cb3",
+          "name": "libpcre2-32-0",
+          "version": "10.42-1"
+        },
+        {
+          "id": "p-8745898f848b6b78",
+          "name": "libpcre2-8-0",
+          "version": "10.42-1"
+        },
+        {
+          "id": "p-3295fc661487d2ec",
+          "name": "libpcre2-dev",
+          "version": "10.42-1"
+        },
+        {
+          "id": "p-b732176183f97254",
+          "name": "libpcre2-posix3",
+          "version": "10.42-1"
+        },
+        {
+          "id": "p-f44c99b89cbee34f",
+          "name": "libperl5.36",
+          "version": "5.36.0-7+deb12u2"
+        },
+        {
+          "id": "p-5d355237282f221f",
+          "name": "libpixman-1-0",
+          "version": "0.42.2-1"
+        },
+        {
+          "id": "p-151693a37d959c8c",
+          "name": "libpixman-1-dev",
+          "version": "0.42.2-1"
+        },
+        {
+          "id": "p-f9dd6bcf0d834e4a",
+          "name": "libpkgconf3",
+          "version": "1.8.1-1"
+        },
+        {
+          "id": "p-675d0434e81627af",
+          "name": "libpng-dev",
+          "version": "1.6.39-2"
+        },
+        {
+          "id": "p-813eea984e2ff1ab",
+          "name": "libpng16-16",
+          "version": "1.6.39-2"
+        },
+        {
+          "id": "p-c7b7455339d8c817",
+          "name": "libproc2-0",
+          "version": "2:4.0.2-3"
+        },
+        {
+          "id": "p-186b803b8ac5b1df",
+          "name": "libpsl5",
+          "version": "0.21.2-1"
+        },
+        {
+          "id": "p-a9c738eb13ea120b",
+          "name": "libpthread-stubs0-dev",
+          "version": "0.4-1"
+        },
+        {
+          "id": "p-d2bab89c7bba13c9",
+          "name": "libpython3-dev",
+          "version": "3.11.2-1+b1"
+        },
+        {
+          "id": "p-5369208b8a56b1b9",
+          "name": "libpython3-stdlib",
+          "version": "3.11.2-1+b1"
+        },
+        {
+          "id": "p-141b42990fc65bba",
+          "name": "libpython3.11",
+          "version": "3.11.2-6+deb12u5"
+        },
+        {
+          "id": "p-052acbdaedda2469",
+          "name": "libpython3.11-dev",
+          "version": "3.11.2-6+deb12u5"
+        },
+        {
+          "id": "p-72668bf8c6e6cac7",
+          "name": "libpython3.11-minimal",
+          "version": "3.11.2-6+deb12u5"
+        },
+        {
+          "id": "p-2b5f5079be352826",
+          "name": "libpython3.11-stdlib",
+          "version": "3.11.2-6+deb12u5"
+        },
+        {
+          "id": "p-68b2d58009487bd2",
+          "name": "libquadmath0",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-477a57fa91f88c35",
+          "name": "libreadline8",
+          "version": "8.2-1.3"
+        },
+        {
+          "id": "p-295583168a0f69a5",
+          "name": "librhash0",
+          "version": "1.4.3-3"
+        },
+        {
+          "id": "p-b74593666ed752d9",
+          "name": "librtmp1",
+          "version": "2.4+20151223.gitfa8646d.1-2+b2"
+        },
+        {
+          "id": "p-ea3b307f02f28f79",
+          "name": "libsasl2-2",
+          "version": "2.1.28+dfsg-10"
+        },
+        {
+          "id": "p-66108c67a61bc445",
+          "name": "libsasl2-modules-db",
+          "version": "2.1.28+dfsg-10"
+        },
+        {
+          "id": "p-63328746f1a6a964",
+          "name": "libseccomp2",
+          "version": "2.5.4-1+deb12u1"
+        },
+        {
+          "id": "p-f6b41d19a050ccba",
+          "name": "libselinux1",
+          "version": "3.4-1+b6"
+        },
+        {
+          "id": "p-5b8fa917d58594b2",
+          "name": "libselinux1-dev",
+          "version": "3.4-1+b6"
+        },
+        {
+          "id": "p-c121c3755a1d6b72",
+          "name": "libsemanage-common",
+          "version": "3.4-1"
+        },
+        {
+          "id": "p-726560978d15309f",
+          "name": "libsemanage2",
+          "version": "3.4-1+b5"
+        },
+        {
+          "id": "p-a62fab3a4f502d94",
+          "name": "libsensors-config",
+          "version": "1:3.6.0-7.1"
+        },
+        {
+          "id": "p-0bec26796e92ec07",
+          "name": "libsensors5",
+          "version": "1:3.6.0-7.1"
+        },
+        {
+          "id": "p-0bdf616ff87f89d7",
+          "name": "libsepol-dev",
+          "version": "3.4-2.1"
+        },
+        {
+          "id": "p-3abbd3f6baa33a26",
+          "name": "libsepol2",
+          "version": "3.4-2.1"
+        },
+        {
+          "id": "p-1641195b7c18f263",
+          "name": "libsm-dev",
+          "version": "2:1.2.3-1"
+        },
+        {
+          "id": "p-94565f2edabafddf",
+          "name": "libsm6",
+          "version": "2:1.2.3-1"
+        },
+        {
+          "id": "p-71250af1130a1939",
+          "name": "libsmartcols1",
+          "version": "2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-7ff37706617e6758",
+          "name": "libsqlite3-0",
+          "version": "3.40.1-2+deb12u1"
+        },
+        {
+          "id": "p-118f18d6fcc60a3d",
+          "name": "libss2",
+          "version": "1.47.0-2"
+        },
+        {
+          "id": "p-564fed8c8a5744a8",
+          "name": "libssh2-1",
+          "version": "1.10.0-3+b1"
+        },
+        {
+          "id": "p-de20f7317d6f4b4a",
+          "name": "libssl3",
+          "version": "3.0.15-1~deb12u1"
+        },
+        {
+          "id": "p-83ec794b00b58f14",
+          "name": "libstdc++-11-dev",
+          "version": "11.3.0-12"
+        },
+        {
+          "id": "p-b3ed1ec952099368",
+          "name": "libstdc++-12-dev",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-8efded5bba258f9a",
+          "name": "libstdc++6",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-f4201142e97650ba",
+          "name": "libsystemd0",
+          "version": "252.36-1~deb12u1"
+        },
+        {
+          "id": "p-9e9a6a739ee4d19a",
+          "name": "libtasn1-6",
+          "version": "4.19.0-2+deb12u1"
+        },
+        {
+          "id": "p-4608bbeaf1d7402d",
+          "name": "libtcl8.6",
+          "version": "8.6.13+dfsg-2"
+        },
+        {
+          "id": "p-3c427ba47294fa31",
+          "name": "libthai-data",
+          "version": "0.1.29-1"
+        },
+        {
+          "id": "p-6fb89baefa4e01d5",
+          "name": "libthai0",
+          "version": "0.1.29-1"
+        },
+        {
+          "id": "p-fe6b7dc498c5ff37",
+          "name": "libtiff6",
+          "version": "4.5.0-6+deb12u2"
+        },
+        {
+          "id": "p-bc9f77f3166563d5",
+          "name": "libtinfo6",
+          "version": "6.4-4"
+        },
+        {
+          "id": "p-76692edfc59c7b3c",
+          "name": "libtirpc-common",
+          "version": "1.3.3+ds-1"
+        },
+        {
+          "id": "p-785690833c274aba",
+          "name": "libtirpc-dev",
+          "version": "1.3.3+ds-1"
+        },
+        {
+          "id": "p-328ace9139233118",
+          "name": "libtirpc3",
+          "version": "1.3.3+ds-1"
+        },
+        {
+          "id": "p-16367ea37b9f26df",
+          "name": "libtk8.6",
+          "version": "8.6.13-2"
+        },
+        {
+          "id": "p-ed5f886706c31b5e",
+          "name": "libtsan0",
+          "version": "11.3.0-12"
+        },
+        {
+          "id": "p-70f2fcfd7276c00f",
+          "name": "libtsan2",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-b2fce9612c424b29",
+          "name": "libubsan1",
+          "version": "12.2.0-14"
+        },
+        {
+          "id": "p-8c62a9a50f58735c",
+          "name": "libudev1",
+          "version": "252.36-1~deb12u1"
+        },
+        {
+          "id": "p-57fd5c777181761d",
+          "name": "libunistring2",
+          "version": "1.0-2"
+        },
+        {
+          "id": "p-06370f1ec48d6bd0",
+          "name": "libuuid1",
+          "version": "2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-72c657ba3ea56f60",
+          "name": "libuv1",
+          "version": "1.44.2-1+deb12u1"
+        },
+        {
+          "id": "p-b90a3292abda7b87",
+          "name": "libwebp7",
+          "version": "1.2.4-0.2+deb12u1"
+        },
+        {
+          "id": "p-be9af2c5982e8c7e",
+          "name": "libx11-6",
+          "version": "2:1.8.4-2+deb12u2"
+        },
+        {
+          "id": "p-9d00940a29f977ca",
+          "name": "libx11-data",
+          "version": "2:1.8.4-2+deb12u2"
+        },
+        {
+          "id": "p-f638f46e312affdd",
+          "name": "libx11-dev",
+          "version": "2:1.8.4-2+deb12u2"
+        },
+        {
+          "id": "p-49bcce3044bbf377",
+          "name": "libxau-dev",
+          "version": "1:1.0.9-1"
+        },
+        {
+          "id": "p-24f1c3de6c0c7568",
+          "name": "libxau6",
+          "version": "1:1.0.9-1"
+        },
+        {
+          "id": "p-9260f0d2c00e19fa",
+          "name": "libxcb-render0",
+          "version": "1.15-1"
+        },
+        {
+          "id": "p-a80aab27933f266d",
+          "name": "libxcb-render0-dev",
+          "version": "1.15-1"
+        },
+        {
+          "id": "p-86378dba1c052778",
+          "name": "libxcb-shm0",
+          "version": "1.15-1"
+        },
+        {
+          "id": "p-8aec57946cfb4c00",
+          "name": "libxcb-shm0-dev",
+          "version": "1.15-1"
+        },
+        {
+          "id": "p-d76cb33fcc61c046",
+          "name": "libxcb1",
+          "version": "1.15-1"
+        },
+        {
+          "id": "p-fd8f9c1987bd6800",
+          "name": "libxcb1-dev",
+          "version": "1.15-1"
+        },
+        {
+          "id": "p-5aa267938c301c11",
+          "name": "libxdmcp-dev",
+          "version": "1:1.1.2-3"
+        },
+        {
+          "id": "p-f7c8725245e776d2",
+          "name": "libxdmcp6",
+          "version": "1:1.1.2-3"
+        },
+        {
+          "id": "p-e232a8f3305f68e4",
+          "name": "libxext-dev",
+          "version": "2:1.3.4-1+b1"
+        },
+        {
+          "id": "p-3f1dd250fa9776b8",
+          "name": "libxext6",
+          "version": "2:1.3.4-1+b1"
+        },
+        {
+          "id": "p-4f843c537ebe4341",
+          "name": "libxft2",
+          "version": "2.3.6-1"
+        },
+        {
+          "id": "p-e90f39a9f776ef27",
+          "name": "libxml2",
+          "version": "2.9.14+dfsg-1.3~deb12u1"
+        },
+        {
+          "id": "p-39d5d48c9e6106d5",
+          "name": "libxrender-dev",
+          "version": "1:0.9.10-1.1"
+        },
+        {
+          "id": "p-7b73f6c690c9fca1",
+          "name": "libxrender1",
+          "version": "1:0.9.10-1.1"
+        },
+        {
+          "id": "p-ddba012704cd17b1",
+          "name": "libxss1",
+          "version": "1:1.2.3-1"
+        },
+        {
+          "id": "p-027045151eab5466",
+          "name": "libxt6",
+          "version": "1:1.2.1-1.1"
+        },
+        {
+          "id": "p-c962f5814d06b6ce",
+          "name": "libxxhash0",
+          "version": "0.8.1-1"
+        },
+        {
+          "id": "p-352f0b43f06fd660",
+          "name": "libz3-4",
+          "version": "4.8.12-3.1"
+        },
+        {
+          "id": "p-879e3ae167325fb2",
+          "name": "libzstd-dev",
+          "version": "1.5.4+dfsg2-5"
+        },
+        {
+          "id": "p-44d896f5e1ee44e5",
+          "name": "libzstd1",
+          "version": "1.5.4+dfsg2-5"
+        },
+        {
+          "id": "p-f9eee135b2c2ef6b",
+          "name": "linux-libc-dev",
+          "version": "6.1.133-1"
+        },
+        {
+          "id": "p-f4e69f4fed047ae2",
+          "name": "login",
+          "version": "1:4.13+dfsg1-1+b1"
+        },
+        {
+          "id": "p-2ce5d8ff3439e75e",
+          "name": "logsave",
+          "version": "1.47.0-2"
+        },
+        {
+          "id": "p-3eda0ed7d5a30757",
+          "name": "m4",
+          "version": "1.4.19-3"
+        },
+        {
+          "id": "p-1e191e5ebdf0372d",
+          "name": "make",
+          "version": "4.3-4.1"
+        },
+        {
+          "id": "p-a59df56c78965e3c",
+          "name": "mawk",
+          "version": "1.3.4.20200120-3.1"
+        },
+        {
+          "id": "p-6eb1b280a3fab92d",
+          "name": "media-types",
+          "version": "10.0.0"
+        },
+        {
+          "id": "p-91b25f35ba0ffd12",
+          "name": "mount",
+          "version": "2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-a6946dc894020946",
+          "name": "ncurses-base",
+          "version": "6.4-4"
+        },
+        {
+          "id": "p-0f1826c64547b917",
+          "name": "ncurses-bin",
+          "version": "6.4-4"
+        },
+        {
+          "id": "p-3d8e8c65983d6c51",
+          "name": "openssl",
+          "version": "3.0.15-1~deb12u1"
+        },
+        {
+          "id": "p-6a8f1fecca569a6d",
+          "name": "parallel",
+          "version": "20221122+ds-2"
+        },
+        {
+          "id": "p-d80124531fa9be23",
+          "name": "passwd",
+          "version": "1:4.13+dfsg1-1+b1"
+        },
+        {
+          "id": "p-50382cf2ab27de74",
+          "name": "patch",
+          "version": "2.7.6-7"
+        },
+        {
+          "id": "p-73003f685b914257",
+          "name": "perl",
+          "version": "5.36.0-7+deb12u2"
+        },
+        {
+          "id": "p-bd0137f080c7a2f6",
+          "name": "perl-base",
+          "version": "5.36.0-7+deb12u2"
+        },
+        {
+          "id": "p-8dc158470e722d4c",
+          "name": "perl-modules-5.36",
+          "version": "5.36.0-7+deb12u2"
+        },
+        {
+          "id": "p-8dda54bb11e45d45",
+          "name": "pigz",
+          "version": "2.6-1"
+        },
+        {
+          "id": "p-74ab38a247a5c6e7",
+          "name": "pkg-config",
+          "version": "1.8.1-1"
+        },
+        {
+          "id": "p-c74f768edcc24795",
+          "name": "pkgconf",
+          "version": "1.8.1-1"
+        },
+        {
+          "id": "p-74774eda5a7d90d8",
+          "name": "pkgconf-bin",
+          "version": "1.8.1-1"
+        },
+        {
+          "id": "p-1adcdc36e5a262c0",
+          "name": "procps",
+          "version": "2:4.0.2-3"
+        },
+        {
+          "id": "p-c99d6119add93191",
+          "name": "pybind11-dev",
+          "version": "2.10.3-1"
+        },
+        {
+          "id": "p-ce5d16142f5b5ff1",
+          "name": "python3",
+          "version": "3.11.2-1+b1"
+        },
+        {
+          "id": "p-3ed8e2d9c5830a3b",
+          "name": "python3-dev",
+          "version": "3.11.2-1+b1"
+        },
+        {
+          "id": "p-8555788418c5a220",
+          "name": "python3-distutils",
+          "version": "3.11.2-3"
+        },
+        {
+          "id": "p-c3439f334a00b627",
+          "name": "python3-lib2to3",
+          "version": "3.11.2-3"
+        },
+        {
+          "id": "p-4feece2f8a8f20c1",
+          "name": "python3-minimal",
+          "version": "3.11.2-1+b1"
+        },
+        {
+          "id": "p-87adc98d59be1ca3",
+          "name": "python3-pip",
+          "version": "23.0.1+dfsg-1"
+        },
+        {
+          "id": "p-61f46655767561b5",
+          "name": "python3-pip-whl",
+          "version": "23.0.1+dfsg-1"
+        },
+        {
+          "id": "p-997761f396cf9f23",
+          "name": "python3-pkg-resources",
+          "version": "66.1.1-1+deb12u1"
+        },
+        {
+          "id": "p-cb96b9b1bb6d3f7d",
+          "name": "python3-setuptools",
+          "version": "66.1.1-1+deb12u1"
+        },
+        {
+          "id": "p-19327cc0a286ecf2",
+          "name": "python3-setuptools-whl",
+          "version": "66.1.1-1+deb12u1"
+        },
+        {
+          "id": "p-bd4df2e0f254a0ce",
+          "name": "python3-venv",
+          "version": "3.11.2-1+b1"
+        },
+        {
+          "id": "p-b0e01c9a34bbe7be",
+          "name": "python3-wheel",
+          "version": "0.38.4-2"
+        },
+        {
+          "id": "p-5635d0595f8e4957",
+          "name": "python3.11",
+          "version": "3.11.2-6+deb12u5"
+        },
+        {
+          "id": "p-f9686d72abf87a49",
+          "name": "python3.11-dev",
+          "version": "3.11.2-6+deb12u5"
+        },
+        {
+          "id": "p-ef2a9dc6ca753f69",
+          "name": "python3.11-minimal",
+          "version": "3.11.2-6+deb12u5"
+        },
+        {
+          "id": "p-05a4799a192bf3e2",
+          "name": "python3.11-venv",
+          "version": "3.11.2-6+deb12u5"
+        },
+        {
+          "id": "p-008f2a4eed5f3d3b",
+          "name": "r-base",
+          "version": "4.2.2.20221110-2"
+        },
+        {
+          "id": "p-1305932399c85d24",
+          "name": "r-base-core",
+          "version": "4.2.2.20221110-2"
+        },
+        {
+          "id": "p-7e7c103044642486",
+          "name": "r-cran-boot",
+          "version": "1.3-28.1-1"
+        },
+        {
+          "id": "p-51dcb5b2776c8cbd",
+          "name": "r-cran-class",
+          "version": "7.3-21-1"
+        },
+        {
+          "id": "p-36e4af163f34bc6e",
+          "name": "r-cran-cluster",
+          "version": "2.1.4-1"
+        },
+        {
+          "id": "p-d471eeac8043940b",
+          "name": "r-cran-codetools",
+          "version": "0.2-19-1"
+        },
+        {
+          "id": "p-dc989305427b305d",
+          "name": "r-cran-foreign",
+          "version": "0.8.84-1"
+        },
+        {
+          "id": "p-5bff043ec733dd68",
+          "name": "r-cran-kernsmooth",
+          "version": "2.23-20-1"
+        },
+        {
+          "id": "p-44d63878e0969763",
+          "name": "r-cran-lattice",
+          "version": "0.20-45-3"
+        },
+        {
+          "id": "p-8fddcb7e4b9bb27e",
+          "name": "r-cran-mass",
+          "version": "7.3-58.2-1"
+        },
+        {
+          "id": "p-f0d58d064b043985",
+          "name": "r-cran-matrix",
+          "version": "1.5-3-1"
+        },
+        {
+          "id": "p-06a594dd2dcd81c8",
+          "name": "r-cran-mgcv",
+          "version": "1.8-41-1"
+        },
+        {
+          "id": "p-b72dce6b6056821e",
+          "name": "r-cran-nlme",
+          "version": "3.1.162-1"
+        },
+        {
+          "id": "p-5fa38e92376855e0",
+          "name": "r-cran-nnet",
+          "version": "7.3-18-1"
+        },
+        {
+          "id": "p-06252ef6b6e233fb",
+          "name": "r-cran-rpart",
+          "version": "4.1.19-1"
+        },
+        {
+          "id": "p-89e5bd67fa9df57d",
+          "name": "r-cran-spatial",
+          "version": "7.3-16-1"
+        },
+        {
+          "id": "p-5365b8dbb39989a0",
+          "name": "r-cran-survival",
+          "version": "3.5-3-1"
+        },
+        {
+          "id": "p-f60b3f1f1ec394d6",
+          "name": "r-recommended",
+          "version": "4.2.2.20221110-2"
+        },
+        {
+          "id": "p-ad908f52e770973d",
+          "name": "readline-common",
+          "version": "8.2-1.3"
+        },
+        {
+          "id": "p-97201cecd57f87b4",
+          "name": "rpcsvc-proto",
+          "version": "1.4.3-1"
+        },
+        {
+          "id": "p-ce21209b34e9ceb3",
+          "name": "samtools",
+          "version": "1.16.1-1"
+        },
+        {
+          "id": "p-c6db78294b338b70",
+          "name": "sed",
+          "version": "4.9-1"
+        },
+        {
+          "id": "p-1317e1e495fc1f84",
+          "name": "sensible-utils",
+          "version": "0.0.17+nmu1"
+        },
+        {
+          "id": "p-69ec7a2e6915e012",
+          "name": "sysstat",
+          "version": "12.6.1-1"
+        },
+        {
+          "id": "p-da8d525f69450279",
+          "name": "sysvinit-utils",
+          "version": "3.06-4"
+        },
+        {
+          "id": "p-d822af8e131f4329",
+          "name": "tabix",
+          "version": "1.16+ds-3"
+        },
+        {
+          "id": "p-476ff8f5e542a5cf",
+          "name": "tar",
+          "version": "1.34+dfsg-1.2+deb12u1"
+        },
+        {
+          "id": "p-bac0beaefd44fdba",
+          "name": "time",
+          "version": "1.9-0.2"
+        },
+        {
+          "id": "p-5f043927d5c6e34b",
+          "name": "tzdata",
+          "version": "2025b-0+deb12u1"
+        },
+        {
+          "id": "p-aa1502ecd92b7a6e",
+          "name": "ucf",
+          "version": "3.0043+nmu1+deb12u1"
+        },
+        {
+          "id": "p-08e25ce90fa3906e",
+          "name": "unzip",
+          "version": "6.0-28"
+        },
+        {
+          "id": "p-063498938f1d692a",
+          "name": "usr-is-merged",
+          "version": "37~deb12u1"
+        },
+        {
+          "id": "p-a4ae24b8f69a2f1d",
+          "name": "util-linux",
+          "version": "2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-727a378d44233696",
+          "name": "util-linux-extra",
+          "version": "2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-5b2c8a111c7d68ba",
+          "name": "uuid-dev",
+          "version": "2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-ad3f431eeaed20d4",
+          "name": "wget",
+          "version": "1.21.3-1+deb12u1"
+        },
+        {
+          "id": "p-66febe82d3379f01",
+          "name": "x11-common",
+          "version": "1:7.7+23"
+        },
+        {
+          "id": "p-a525fe86c234528d",
+          "name": "x11proto-core-dev",
+          "version": "2022.1-1"
+        },
+        {
+          "id": "p-d62c00ce199ee1f8",
+          "name": "x11proto-dev",
+          "version": "2022.1-1"
+        },
+        {
+          "id": "p-ae69cc4ace67b148",
+          "name": "xdg-utils",
+          "version": "1.1.3-4.1"
+        },
+        {
+          "id": "p-e2a63a9a1d845ab4",
+          "name": "xorg-sgml-doctools",
+          "version": "1:1.11-1.1"
+        },
+        {
+          "id": "p-2bd0a3f789a897b0",
+          "name": "xtrans-dev",
+          "version": "1.4.0-1"
+        },
+        {
+          "id": "p-c1daefe82b1362b4",
+          "name": "xz-utils",
+          "version": "5.4.1-1"
+        },
+        {
+          "id": "p-3cc1acd50b97d095",
+          "name": "zip",
+          "version": "3.0-13"
+        },
+        {
+          "id": "p-a17f192263328308",
+          "name": "zlib1g",
+          "version": "1:1.2.13.dfsg-1"
+        },
+        {
+          "id": "p-b098f5b7a3dfa78d",
+          "name": "zlib1g-dev",
+          "version": "1:1.2.13.dfsg-1"
+        }
+      ]
+    },
+    {
+      "id": "python-system-installed",
+      "ecosystem": "pypi",
+      "lifecycle": "installed",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "metrics": [
+        "coordinate_recall"
+      ],
+      "closed_world": false,
+      "coverage": "Distributions visible to this interpreter through importlib.metadata. Vendored modules outside this distribution population are unscored.",
+      "evidence": [
+        "evidence/python-system.json"
+      ],
+      "packages": [
+        {
+          "id": "p-9829eab38b6840c8",
+          "name": "pip",
+          "version": "23.0.1"
+        },
+        {
+          "id": "p-ca6751c64003d213",
+          "name": "setuptools",
+          "version": "66.1.1"
+        },
+        {
+          "id": "p-8f9b268ee2c104b9",
+          "name": "wheel",
+          "version": "0.38.4"
+        }
+      ]
+    },
+    {
+      "id": "python-venv-installed",
+      "ecosystem": "pypi",
+      "lifecycle": "installed",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "metrics": [
+        "coordinate_recall"
+      ],
+      "closed_world": false,
+      "coverage": "Distributions visible to this interpreter through importlib.metadata. Vendored modules outside this distribution population are unscored.",
+      "evidence": [
+        "evidence/python-venv.json"
+      ],
+      "packages": [
+        {
+          "id": "p-7b0a79417b817db4",
+          "name": "annotated-types",
+          "version": "0.7.0"
+        },
+        {
+          "id": "p-4810139e27a13bdb",
+          "name": "certifi",
+          "version": "2025.1.31"
+        },
+        {
+          "id": "p-acf5e7cedcaf2159",
+          "name": "charset-normalizer",
+          "version": "3.4.1"
+        },
+        {
+          "id": "p-85f7dff92f9b5f8c",
+          "name": "click",
+          "version": "8.1.8"
+        },
+        {
+          "id": "p-79d1f2a9f42a91ce",
+          "name": "coloredlogs",
+          "version": "15.0.1"
+        },
+        {
+          "id": "p-9b21a3a4e306da79",
+          "name": "colormath2",
+          "version": "3.0.3"
+        },
+        {
+          "id": "p-2a666e8b9daab1af",
+          "name": "humanfriendly",
+          "version": "10.0"
+        },
+        {
+          "id": "p-87d6606ce9db1edf",
+          "name": "humanize",
+          "version": "4.12.2"
+        },
+        {
+          "id": "p-8ce214067d869b29",
+          "name": "idna",
+          "version": "3.10"
+        },
+        {
+          "id": "p-812276593201c274",
+          "name": "igraph",
+          "version": "0.11.5"
+        },
+        {
+          "id": "p-f4ed7c4213b33b29",
+          "name": "importlib-metadata",
+          "version": "8.6.1"
+        },
+        {
+          "id": "p-0cdc0edba8aea53a",
+          "name": "jinja2",
+          "version": "3.1.6"
+        },
+        {
+          "id": "p-2a98564cc3d42150",
+          "name": "kaleido",
+          "version": "0.2.1"
+        },
+        {
+          "id": "p-68e6a9c8bc4c5c97",
+          "name": "markdown",
+          "version": "3.8"
+        },
+        {
+          "id": "p-f951df5f52ccb6b7",
+          "name": "markdown-it-py",
+          "version": "3.0.0"
+        },
+        {
+          "id": "p-6317f44469acf7cb",
+          "name": "markupsafe",
+          "version": "3.0.2"
+        },
+        {
+          "id": "p-bb9ce0614ef68aa7",
+          "name": "mdurl",
+          "version": "0.1.2"
+        },
+        {
+          "id": "p-182d7b2f0b8b05d4",
+          "name": "multiqc",
+          "version": "1.22.2"
+        },
+        {
+          "id": "p-a416925053bb4d7e",
+          "name": "narwhals",
+          "version": "1.36.0"
+        },
+        {
+          "id": "p-fd77944f754f3d4f",
+          "name": "networkx",
+          "version": "3.4.2"
+        },
+        {
+          "id": "p-ef7387880018fa64",
+          "name": "numpy",
+          "version": "2.2.5"
+        },
+        {
+          "id": "p-6b18ab36938c174f",
+          "name": "packaging",
+          "version": "25.0"
+        },
+        {
+          "id": "p-83b730c4b6fded09",
+          "name": "pillow",
+          "version": "11.2.1"
+        },
+        {
+          "id": "p-9829eab38b6840c8",
+          "name": "pip",
+          "version": "23.0.1"
+        },
+        {
+          "id": "p-8b5aad49f98303fe",
+          "name": "plotly",
+          "version": "6.0.1"
+        },
+        {
+          "id": "p-2e2bdb03f0ddc0e7",
+          "name": "pyaml-env",
+          "version": "1.2.2"
+        },
+        {
+          "id": "p-44932a5889a0f9b6",
+          "name": "pycairo",
+          "version": "1.26.1"
+        },
+        {
+          "id": "p-83063c98af39df21",
+          "name": "pydantic",
+          "version": "2.11.3"
+        },
+        {
+          "id": "p-fc4bee956f734421",
+          "name": "pydantic-core",
+          "version": "2.33.1"
+        },
+        {
+          "id": "p-2cf4c1cbca1a3746",
+          "name": "pygments",
+          "version": "2.19.1"
+        },
+        {
+          "id": "p-6c5c5d166e9d3687",
+          "name": "pyyaml",
+          "version": "6.0.2"
+        },
+        {
+          "id": "p-2a38cd359332f4c2",
+          "name": "requests",
+          "version": "2.32.3"
+        },
+        {
+          "id": "p-a54501b11ae8f4b4",
+          "name": "rich",
+          "version": "14.0.0"
+        },
+        {
+          "id": "p-892c86d1a64743e7",
+          "name": "rich-click",
+          "version": "1.8.8"
+        },
+        {
+          "id": "p-ca6751c64003d213",
+          "name": "setuptools",
+          "version": "66.1.1"
+        },
+        {
+          "id": "p-65ee9d7d4d29478d",
+          "name": "spectra",
+          "version": "0.1.0"
+        },
+        {
+          "id": "p-47d206bab28a1aaa",
+          "name": "texttable",
+          "version": "1.7.0"
+        },
+        {
+          "id": "p-c65204f73b2da42b",
+          "name": "tqdm",
+          "version": "4.67.1"
+        },
+        {
+          "id": "p-79c1f5f71919af70",
+          "name": "typeguard",
+          "version": "4.4.2"
+        },
+        {
+          "id": "p-8f3f46c1f00cbac8",
+          "name": "typing-extensions",
+          "version": "4.13.2"
+        },
+        {
+          "id": "p-137ddc665af3cf24",
+          "name": "typing-inspection",
+          "version": "0.4.0"
+        },
+        {
+          "id": "p-ab1a3c4198d2db77",
+          "name": "urllib3",
+          "version": "2.4.0"
+        },
+        {
+          "id": "p-eebe2bd4da940a7a",
+          "name": "zipp",
+          "version": "3.21.0"
+        }
+      ]
+    },
+    {
+      "id": "r-installed",
+      "ecosystem": "r",
+      "lifecycle": "installed",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "metrics": [
+        "coordinate_recall"
+      ],
+      "closed_world": false,
+      "coverage": "R installed.packages default libraries. Includes base and recommended packages; base packages do not imply a CRAN identity.",
+      "evidence": [
+        "evidence/r.tsv"
+      ],
+      "packages": [
+        {
+          "id": "p-214a45678ee2d554",
+          "name": "KernSmooth",
+          "version": "2.23-20"
+        },
+        {
+          "id": "p-8fb8e7a54bf57bf6",
+          "name": "MASS",
+          "version": "7.3-58.2"
+        },
+        {
+          "id": "p-eee9ea327f8d7c48",
+          "name": "Matrix",
+          "version": "1.5-3"
+        },
+        {
+          "id": "p-5656eabc801e36b4",
+          "name": "base",
+          "version": "4.2.2"
+        },
+        {
+          "id": "p-030ae7a84f301c51",
+          "name": "boot",
+          "version": "1.3-28.1"
+        },
+        {
+          "id": "p-4bc973e271006643",
+          "name": "class",
+          "version": "7.3-21"
+        },
+        {
+          "id": "p-46b796a4af0b6262",
+          "name": "cluster",
+          "version": "2.1.4"
+        },
+        {
+          "id": "p-93aeaed4199fb603",
+          "name": "codetools",
+          "version": "0.2-19"
+        },
+        {
+          "id": "p-cc8ad79b0e8f142c",
+          "name": "compiler",
+          "version": "4.2.2"
+        },
+        {
+          "id": "p-75f407287bc07485",
+          "name": "data.table",
+          "version": "1.15.2"
+        },
+        {
+          "id": "p-11bf00fc640e9a2c",
+          "name": "datasets",
+          "version": "4.2.2"
+        },
+        {
+          "id": "p-edc040a4951a69df",
+          "name": "foreign",
+          "version": "0.8-84"
+        },
+        {
+          "id": "p-89fa7a5f7cf2cea8",
+          "name": "grDevices",
+          "version": "4.2.2"
+        },
+        {
+          "id": "p-592844d751356517",
+          "name": "graphics",
+          "version": "4.2.2"
+        },
+        {
+          "id": "p-ebc0769e8704a730",
+          "name": "grid",
+          "version": "4.2.2"
+        },
+        {
+          "id": "p-8f9c8b6ffa3c228e",
+          "name": "lattice",
+          "version": "0.20-45"
+        },
+        {
+          "id": "p-7a9f582ef4e9c3e7",
+          "name": "methods",
+          "version": "4.2.2"
+        },
+        {
+          "id": "p-cd2755bded1c5eec",
+          "name": "mgcv",
+          "version": "1.8-41"
+        },
+        {
+          "id": "p-11bb616c9b3ee22a",
+          "name": "nlme",
+          "version": "3.1-162"
+        },
+        {
+          "id": "p-53b7a03c062ae971",
+          "name": "nnet",
+          "version": "7.3-18"
+        },
+        {
+          "id": "p-0106ce3cbc9c9fef",
+          "name": "parallel",
+          "version": "4.2.2"
+        },
+        {
+          "id": "p-d14341d9798f4a16",
+          "name": "rpart",
+          "version": "4.1.19"
+        },
+        {
+          "id": "p-4ca6c938c46f9df8",
+          "name": "spatial",
+          "version": "7.3-16"
+        },
+        {
+          "id": "p-9899d72ff3f0c179",
+          "name": "splines",
+          "version": "4.2.2"
+        },
+        {
+          "id": "p-d5c0362d850bc170",
+          "name": "stats",
+          "version": "4.2.2"
+        },
+        {
+          "id": "p-ad994baadb7e70b8",
+          "name": "stats4",
+          "version": "4.2.2"
+        },
+        {
+          "id": "p-2b948d22696c3ebd",
+          "name": "survival",
+          "version": "3.5-3"
+        },
+        {
+          "id": "p-5352a123246240f6",
+          "name": "tcltk",
+          "version": "4.2.2"
+        },
+        {
+          "id": "p-e679b32f2b5e2679",
+          "name": "tools",
+          "version": "4.2.2"
+        },
+        {
+          "id": "p-3e3df337dc26c001",
+          "name": "utils",
+          "version": "4.2.2"
+        }
+      ]
+    }
+  ]
+}

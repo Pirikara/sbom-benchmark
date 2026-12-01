@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "npm-alias-lock-contract",
+  "title": "npm alias lock contract",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/package-lock.json",
+        "sha256": "76dccdee50f4ce026386f5ef541d7cc920650314914791229b7c830d92cb2956"
+      },
+      {
+        "path": "input/package.json",
+        "sha256": "0a92025f2e2e49d3e569cc9cb5690a68e9d00eb2f95d6aa8b86230ffb5d5bc33"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "32dcbb50f1763361eb91724ab487c0fb400e9d6e458760dceba465c79cb5b459"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored contract using the npm lockfile v3 packages/name and dependency declarations; not a captured npm installation. Reserved example.invalid URLs are declared locators, not downloadable artifacts.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package-lock.json",
+      "sha256": "76dccdee50f4ce026386f5ef541d7cc920650314914791229b7c830d92cb2956",
+      "method": "authored fixture metadata",
+      "claim": "Authored contract using the npm lockfile v3 packages/name and dependency declarations; not a captured npm installation. Reserved example.invalid URLs are declared locators, not downloadable artifacts."
+    },
+    {
+      "path": "input/package.json",
+      "sha256": "0a92025f2e2e49d3e569cc9cb5690a68e9d00eb2f95d6aa8b86230ffb5d5bc33",
+      "method": "authored fixture metadata",
+      "claim": "Authored contract using the npm lockfile v3 packages/name and dependency declarations; not a captured npm installation. Reserved example.invalid URLs are declared locators, not downloadable artifacts."
+    }
+  ],
+  "limitations": [
+    "Synthetic regression contract, not an independent real-world project or measured installation.",
+    "Scope excludes root projects and records outside the explicit population. No claim about arbitrary project coverage."
+  ]
+}

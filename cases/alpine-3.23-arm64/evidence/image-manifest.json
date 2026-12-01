@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.manifest.v1+json",
+  "config": {
+    "mediaType": "application/vnd.oci.image.config.v1+json",
+    "digest": "sha256:0afd8daadd431397404442538c18d53bbe815ed278047eccf79fcb929b3ab856",
+    "size": 627
+  },
+  "layers": [
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:0aeae9e5c96856ad8a51ac2a81bf4ce73766c2199992b92fd9302dd7ec7a38de",
+      "size": 4190221
+    }
+  ],
+  "annotations": {
+    "com.docker.official-images.bashbrew.arch": "arm64v8",
+    "org.opencontainers.image.base.name": "scratch",
+    "org.opencontainers.image.created": "2026-11-05T18:00:27Z",
+    "org.opencontainers.image.revision": "25ff554b9ad20357b815a70e212f43b5d366e8db",
+    "org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#25ff554b9ad20357b815a70e212f43b5d366e8db:aarch64",
+    "org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+    "org.opencontainers.image.version": "3.23.8"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "alpine-3.23-arm64",
+      "path": "cases/alpine-3.23-arm64/case.json",
+      "sha256": "240ea4622e7d4afe78af4ec5e37e17cd8238afc6c0076621c2dec1c3f763f63e"
+    },
+    {
+      "id": "composer-2.8-arm64",
+      "path": "cases/composer-2.8-arm64/case.json",
+      "sha256": "0ca0320f0c66dd37d284fcff645e9e4c539ff1fd397976a3b5cf0e56fe46dc20"
+    },
+    {
+      "id": "debian-bookworm-arm64",
+      "path": "cases/debian-bookworm-arm64/case.json",
+      "sha256": "a3c0153b0e867395ea3ed4eaf2a51774d166ed3a6e70aa587b5444dc5bd00733"
+    },
+    {
+      "id": "node-24-arm64",
+      "path": "cases/node-24-arm64/case.json",
+      "sha256": "80fa247d7ae70b4309c83fc8905be5215b988a80a3511f83e25754d5762e8e47"
+    },
+    {
+      "id": "npm-alias-lock-contract",
+      "path": "cases/npm-alias-lock-contract/case.json",
+      "sha256": "f124c329cf9a28abde181a2f6be7334627622f96baed21fb665b90260ec2daf3"
+    },
+    {
+      "id": "pggb-0.7.4-amd64",
+      "path": "cases/pggb-0.7.4-amd64/case.json",
+      "sha256": "f578344c009705e0f536280b9cd39c85f0e046ec3c89e4b08ab1aa8ab7fbedcb"
+    },
+    {
+      "id": "python-3.13-arm64",
+      "path": "cases/python-3.13-arm64/case.json",
+      "sha256": "250ccb7560973142142143191707877f663f1e7ddc2178927492f8f01146262e"
+    },
+    {
+      "id": "python-installed-metadata-contract",
+      "path": "cases/python-installed-metadata-contract/case.json",
+      "sha256": "629a82a3207065b1e43420657ffde939d33429e18e50179cd1fed35dcd232acf"
+    },
+    {
+      "id": "ruby-3.3-arm64",
+      "path": "cases/ruby-3.3-arm64/case.json",
+      "sha256": "02b91c7b20d6e33ce57b6d7177a107ec254539d4354964ca6112132e1d91e6d2"
+    }
+  ]
+}

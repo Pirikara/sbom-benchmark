@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "ruby-3.3-arm64",
+  "title": "ruby 3.3 arm64",
+  "category": "observed-image",
+  "target": {
+    "kind": "oci-image",
+    "reference": "ruby@sha256:8aaead6cf83aaf495aeb98f86dfdff3264af32b8cd46043ac3c3c121486cdfb7",
+    "platform": "linux/arm64",
+    "config_digest": "sha256:1a6383205f8c49b877ecb208042dcf6f976817568bbc17352302d1c1c050b108"
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "8787870cf25f357ea4b54e3b80447906dd1e50c96503eee54f6af463f1dfc7aa"
+  },
+  "provenance": {
+    "observed_at": "2026-12-01T18:50:39.803232+00:00",
+    "observed_reference": "ruby:3.3-slim-bookworm",
+    "index_reference": "ruby@sha256:a046772cf939ecd6def27b0d7a0239bbfcd2e8cd13bbb4d0e3748a9c2b81abf6",
+    "oracle_network": "none",
+    "oracle_image_read_only": true,
+    "oracle_memory_bytes": 536870912,
+    "oracle_cpus": 2,
+    "oracle_tooling": "package-manager/runtime APIs only; no Ravel/Syft/Trivy output"
+  },
+  "evidence": [
+    {
+      "path": "evidence/image-reference.json",
+      "sha256": "a046772cf939ecd6def27b0d7a0239bbfcd2e8cd13bbb4d0e3748a9c2b81abf6",
+      "method": "OCI registry metadata",
+      "claim": "immutable observed index or manifest, not an inventory oracle"
+    },
+    {
+      "path": "evidence/image-manifest.json",
+      "sha256": "8aaead6cf83aaf495aeb98f86dfdff3264af32b8cd46043ac3c3c121486cdfb7",
+      "method": "OCI registry metadata",
+      "claim": "platform-specific manifest and config identity"
+    },
+    {
+      "path": "evidence/dpkg.tsv",
+      "sha256": "4438c4ae7a78147897cb9bb6e6a7793b85a8b18825122aaa00f7b5233dcb7cda",
+      "method": {
+        "entrypoint": "dpkg-query",
+        "arguments": [
+          "-W",
+          "-f=${Package}\t${Version}\t${Architecture}\t${db:Status-Abbrev}\n"
+        ]
+      },
+      "claim": "independent installed inventory from the target image; no SBOM generator used"
+    },
+    {
+      "path": "evidence/gem.json",
+      "sha256": "ced5b8d858e73a23830d4fae3283ebf42f1febad4fbffc68dd5b01708ebb90e4",
+      "method": {
+        "entrypoint": "ruby",
+        "arguments": [
+          "-rrubygems",
+          "-rjson",
+          "-e",
+          "puts JSON.pretty_generate(Gem::Specification.map { |s| {name:s.name,version:s.version.to_s,platform:s.platform.to_s,default_gem:s.default_gem?} })"
+        ]
+      },
+      "claim": "independent installed inventory from the target image; no SBOM generator used"
+    }
+  ],
+  "limitations": [
+    "Known installed metadata populations only. No claim of full image inventory, source-to-binary attribution, artifact authenticity, dependency-edge completeness or registry-origin correctness.",
+    "Extra scanner records outside these populations are unscored. Precision and false-positive rates are not defined for these open populations."
+  ]
+}

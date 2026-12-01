@@ -1,0 +1,8 @@
+{
+  "name": "benchmark-app",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "display-name": "npm:@benchmark/core@1.2.3"
+  }
+}

@@ -1,0 +1,518 @@
+[
+  {
+    "name": "abbrev",
+    "version": "0.1.2",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "base64",
+    "version": "0.2.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "benchmark",
+    "version": "0.3.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "bigdecimal",
+    "version": "3.1.5",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "bundler",
+    "version": "2.5.22",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "cgi",
+    "version": "0.4.2",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "csv",
+    "version": "3.2.8",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "date",
+    "version": "3.3.4",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "debug",
+    "version": "1.9.2",
+    "platform": "ruby",
+    "default_gem": false
+  },
+  {
+    "name": "delegate",
+    "version": "0.3.1",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "did_you_mean",
+    "version": "1.6.3",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "digest",
+    "version": "3.1.1",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "drb",
+    "version": "2.2.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "english",
+    "version": "0.8.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "erb",
+    "version": "4.0.3.1",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "error_highlight",
+    "version": "0.6.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "etc",
+    "version": "1.4.3",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "fcntl",
+    "version": "1.1.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "fiddle",
+    "version": "1.1.2",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "fileutils",
+    "version": "1.7.2",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "find",
+    "version": "0.2.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "forwardable",
+    "version": "1.3.3",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "getoptlong",
+    "version": "0.2.1",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "io-console",
+    "version": "0.7.1",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "io-nonblock",
+    "version": "0.3.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "io-wait",
+    "version": "0.3.1",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "ipaddr",
+    "version": "1.2.6",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "irb",
+    "version": "1.13.1",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "json",
+    "version": "2.7.2",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "logger",
+    "version": "1.6.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "matrix",
+    "version": "0.4.2",
+    "platform": "ruby",
+    "default_gem": false
+  },
+  {
+    "name": "minitest",
+    "version": "5.20.0",
+    "platform": "ruby",
+    "default_gem": false
+  },
+  {
+    "name": "mutex_m",
+    "version": "0.2.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "net-ftp",
+    "version": "0.3.4",
+    "platform": "ruby",
+    "default_gem": false
+  },
+  {
+    "name": "net-http",
+    "version": "0.4.1",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "net-imap",
+    "version": "0.4.25",
+    "platform": "ruby",
+    "default_gem": false
+  },
+  {
+    "name": "net-pop",
+    "version": "0.1.2",
+    "platform": "ruby",
+    "default_gem": false
+  },
+  {
+    "name": "net-protocol",
+    "version": "0.2.2",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "net-smtp",
+    "version": "0.5.1",
+    "platform": "ruby",
+    "default_gem": false
+  },
+  {
+    "name": "nkf",
+    "version": "0.1.3",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "observer",
+    "version": "0.1.2",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "open-uri",
+    "version": "0.4.1",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "open3",
+    "version": "0.2.1",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "openssl",
+    "version": "3.2.4",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "optparse",
+    "version": "0.4.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "ostruct",
+    "version": "0.6.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "pathname",
+    "version": "0.3.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "power_assert",
+    "version": "2.0.3",
+    "platform": "ruby",
+    "default_gem": false
+  },
+  {
+    "name": "pp",
+    "version": "0.5.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "prettyprint",
+    "version": "0.2.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "prime",
+    "version": "0.1.2",
+    "platform": "ruby",
+    "default_gem": false
+  },
+  {
+    "name": "prism",
+    "version": "0.19.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "pstore",
+    "version": "0.2.1",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "psych",
+    "version": "5.1.2",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "racc",
+    "version": "1.7.3",
+    "platform": "ruby",
+    "default_gem": false
+  },
+  {
+    "name": "rake",
+    "version": "13.1.0",
+    "platform": "ruby",
+    "default_gem": false
+  },
+  {
+    "name": "rbs",
+    "version": "3.4.0",
+    "platform": "ruby",
+    "default_gem": false
+  },
+  {
+    "name": "rdoc",
+    "version": "6.6.3.1",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "readline",
+    "version": "0.0.4",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "reline",
+    "version": "0.5.10",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "resolv",
+    "version": "0.3.2",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "resolv-replace",
+    "version": "0.1.1",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "rexml",
+    "version": "3.4.4",
+    "platform": "ruby",
+    "default_gem": false
+  },
+  {
+    "name": "rinda",
+    "version": "0.2.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "rss",
+    "version": "0.3.1",
+    "platform": "ruby",
+    "default_gem": false
+  },
+  {
+    "name": "ruby2_keywords",
+    "version": "0.0.5",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "securerandom",
+    "version": "0.3.1",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "set",
+    "version": "1.1.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "shellwords",
+    "version": "0.2.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "singleton",
+    "version": "0.2.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "stringio",
+    "version": "3.1.1",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "strscan",
+    "version": "3.0.9",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "syntax_suggest",
+    "version": "2.0.3",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "syslog",
+    "version": "0.1.2",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "tempfile",
+    "version": "0.2.1",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "test-unit",
+    "version": "3.6.1",
+    "platform": "ruby",
+    "default_gem": false
+  },
+  {
+    "name": "time",
+    "version": "0.3.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "timeout",
+    "version": "0.4.1",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "tmpdir",
+    "version": "0.2.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "tsort",
+    "version": "0.2.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "typeprof",
+    "version": "0.21.9",
+    "platform": "ruby",
+    "default_gem": false
+  },
+  {
+    "name": "un",
+    "version": "0.3.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "uri",
+    "version": "0.13.3",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "weakref",
+    "version": "0.1.3",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "yaml",
+    "version": "0.3.0",
+    "platform": "ruby",
+    "default_gem": true
+  },
+  {
+    "name": "zlib",
+    "version": "3.1.2",
+    "platform": "ruby",
+    "default_gem": true
+  }
+]

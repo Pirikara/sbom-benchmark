@@ -1,0 +1,430 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SBOM benchmark case v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "observed-image",
+        "authored-contract"
+      ]
+    },
+    "target": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "oci-image"
+            },
+            "reference": {
+              "type": "string",
+              "pattern": "^[^\\s@]+@sha256:[0-9a-f]{64}$"
+            },
+            "platform": {
+              "enum": [
+                "linux/arm64",
+                "linux/amd64"
+              ]
+            },
+            "config_digest": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "kind",
+            "reference",
+            "platform",
+            "config_digest"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "files"
+            },
+            "directory": {
+              "type": "string",
+              "minLength": 1
+            },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "kind",
+            "directory",
+            "files"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "expectations": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "observed_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "observed_reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "index_reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "oracle_network": {
+              "const": "none"
+            },
+            "oracle_image_read_only": {
+              "const": true
+            },
+            "oracle_memory_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "oracle_cpus": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "oracle_tooling": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "observed_at",
+            "observed_reference",
+            "index_reference",
+            "oracle_network",
+            "oracle_image_read_only",
+            "oracle_memory_bytes",
+            "oracle_cpus",
+            "oracle_tooling"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "authored_by": {
+              "type": "string",
+              "minLength": 1
+            },
+            "basis": {
+              "type": "string",
+              "minLength": 1
+            },
+            "specifications": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uri"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "authored_by",
+            "basis",
+            "specifications"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "method": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "entrypoint": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "arguments": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 0
+                  }
+                },
+                "required": [
+                  "entrypoint",
+                  "arguments"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "path",
+          "sha256",
+          "method",
+          "claim"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "category",
+    "target",
+    "expectations",
+    "provenance",
+    "evidence",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "observed-image"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "target": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "oci-image"
+              },
+              "reference": {
+                "type": "string",
+                "pattern": "^[^\\s@]+@sha256:[0-9a-f]{64}$"
+              },
+              "platform": {
+                "enum": [
+                  "linux/arm64",
+                  "linux/amd64"
+                ]
+              },
+              "config_digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "kind",
+              "reference",
+              "platform",
+              "config_digest"
+            ],
+            "additionalProperties": false
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "observed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "observed_reference": {
+                "type": "string",
+                "minLength": 1
+              },
+              "index_reference": {
+                "type": "string",
+                "minLength": 1
+              },
+              "oracle_network": {
+                "const": "none"
+              },
+              "oracle_image_read_only": {
+                "const": true
+              },
+              "oracle_memory_bytes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "oracle_cpus": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "oracle_tooling": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "observed_at",
+              "observed_reference",
+              "index_reference",
+              "oracle_network",
+              "oracle_image_read_only",
+              "oracle_memory_bytes",
+              "oracle_cpus",
+              "oracle_tooling"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "target": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "files"
+              },
+              "directory": {
+                "type": "string",
+                "minLength": 1
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "kind",
+              "directory",
+              "files"
+            ],
+            "additionalProperties": false
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "authored_by": {
+                "type": "string",
+                "minLength": 1
+              },
+              "basis": {
+                "type": "string",
+                "minLength": 1
+              },
+              "specifications": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "authored_by",
+              "basis",
+              "specifications"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Case hashes refer to exact bytes on every consumer platform.
+cases/** -text
+# dpkg status abbreviations intentionally contain a trailing space.
+cases/*/evidence/* -whitespace

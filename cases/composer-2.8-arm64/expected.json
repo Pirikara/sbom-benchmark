@@ -1,0 +1,615 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "apk-installed",
+      "ecosystem": "apk",
+      "lifecycle": "installed",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "metrics": [
+        "coordinate_recall"
+      ],
+      "closed_world": false,
+      "coverage": "Packages reported by apk as installed in this image. No archive-content verification.",
+      "evidence": [
+        "evidence/apk.txt"
+      ],
+      "packages": [
+        {
+          "id": "p-7a211402ab4f5938",
+          "name": ".composer-rundeps",
+          "version": "20251024.201826"
+        },
+        {
+          "id": "p-3d9fc62227cf2b8d",
+          "name": "7zip",
+          "version": "24.09-r0"
+        },
+        {
+          "id": "p-355df9eda66ba424",
+          "name": "acl-libs",
+          "version": "2.3.2-r1"
+        },
+        {
+          "id": "p-ac1eb9af62d36890",
+          "name": "alpine-baselayout",
+          "version": "3.7.0-r0"
+        },
+        {
+          "id": "p-a1303827880c8213",
+          "name": "alpine-baselayout-data",
+          "version": "3.7.0-r0"
+        },
+        {
+          "id": "p-c62444a569c81023",
+          "name": "alpine-keys",
+          "version": "2.5-r0"
+        },
+        {
+          "id": "p-73575ede9f9bd774",
+          "name": "alpine-release",
+          "version": "3.22.2-r0"
+        },
+        {
+          "id": "p-afaedbdb2d83ba08",
+          "name": "apk-tools",
+          "version": "2.14.9-r3"
+        },
+        {
+          "id": "p-ddf96f4c91e46f12",
+          "name": "apr",
+          "version": "1.7.5-r0"
+        },
+        {
+          "id": "p-26b1bad1edb1fd66",
+          "name": "apr-util",
+          "version": "1.6.3-r1"
+        },
+        {
+          "id": "p-bd29f1a27228d850",
+          "name": "argon2-libs",
+          "version": "20190702-r5"
+        },
+        {
+          "id": "p-04019a3c5dd1d709",
+          "name": "bash",
+          "version": "5.2.37-r0"
+        },
+        {
+          "id": "p-cdccd552b9327709",
+          "name": "brotli-libs",
+          "version": "1.1.0-r2"
+        },
+        {
+          "id": "p-7f2ae0b2a9763f63",
+          "name": "busybox",
+          "version": "1.37.0-r19"
+        },
+        {
+          "id": "p-b5749ae6d50f6675",
+          "name": "busybox-binsh",
+          "version": "1.37.0-r19"
+        },
+        {
+          "id": "p-3e7e2cb25ff863b6",
+          "name": "c-ares",
+          "version": "1.34.5-r0"
+        },
+        {
+          "id": "p-87c2ec06f210a9d7",
+          "name": "ca-certificates",
+          "version": "20250911-r0"
+        },
+        {
+          "id": "p-c653049064f1024f",
+          "name": "ca-certificates-bundle",
+          "version": "20250911-r0"
+        },
+        {
+          "id": "p-fe35356e0e65d76e",
+          "name": "coreutils",
+          "version": "9.7-r1"
+        },
+        {
+          "id": "p-b4b2fc2abdba4639",
+          "name": "coreutils-env",
+          "version": "9.7-r1"
+        },
+        {
+          "id": "p-a138d02c3c8458a4",
+          "name": "coreutils-fmt",
+          "version": "9.7-r1"
+        },
+        {
+          "id": "p-2ca850a0db1a2bc2",
+          "name": "coreutils-sha512sum",
+          "version": "9.7-r1"
+        },
+        {
+          "id": "p-e122a65f97b66b69",
+          "name": "curl",
+          "version": "8.14.1-r2"
+        },
+        {
+          "id": "p-05441fb40cb35dc4",
+          "name": "gdbm",
+          "version": "1.24-r0"
+        },
+        {
+          "id": "p-c5e9a99d4b555adf",
+          "name": "git",
+          "version": "2.49.1-r0"
+        },
+        {
+          "id": "p-218bcb12159f8786",
+          "name": "git-init-template",
+          "version": "2.49.1-r0"
+        },
+        {
+          "id": "p-da55461bdbde868c",
+          "name": "gnu-libiconv-libs",
+          "version": "1.17-r2"
+        },
+        {
+          "id": "p-ecb5ccb15291a3dd",
+          "name": "libapk2",
+          "version": "2.14.9-r3"
+        },
+        {
+          "id": "p-25eb7ac8e600f75c",
+          "name": "libattr",
+          "version": "2.5.2-r2"
+        },
+        {
+          "id": "p-a2b7a7f5b4b2c69c",
+          "name": "libbz2",
+          "version": "1.0.8-r6"
+        },
+        {
+          "id": "p-ce3fc6b349fb56ab",
+          "name": "libcrypto3",
+          "version": "3.5.4-r0"
+        },
+        {
+          "id": "p-73c53d9404cf5bcf",
+          "name": "libcurl",
+          "version": "8.14.1-r2"
+        },
+        {
+          "id": "p-973884b3bc81a9f3",
+          "name": "libedit",
+          "version": "20250104.3.1-r1"
+        },
+        {
+          "id": "p-4a6ac76f7c41f540",
+          "name": "libexpat",
+          "version": "2.7.3-r0"
+        },
+        {
+          "id": "p-ec71a2ab9bc2ff0e",
+          "name": "libffi",
+          "version": "3.4.8-r0"
+        },
+        {
+          "id": "p-0d49954c964e01e0",
+          "name": "libgcc",
+          "version": "14.2.0-r6"
+        },
+        {
+          "id": "p-ea9668af002c9b8a",
+          "name": "libidn2",
+          "version": "2.3.7-r0"
+        },
+        {
+          "id": "p-94745ad9ce558f88",
+          "name": "libncursesw",
+          "version": "6.5_p20250503-r0"
+        },
+        {
+          "id": "p-ed30860febd65be6",
+          "name": "libpanelw",
+          "version": "6.5_p20250503-r0"
+        },
+        {
+          "id": "p-093b2c53a7575a1d",
+          "name": "libpsl",
+          "version": "0.21.5-r3"
+        },
+        {
+          "id": "p-1985e6cdf1172002",
+          "name": "libsasl",
+          "version": "2.1.28-r8"
+        },
+        {
+          "id": "p-48c1fff58518f630",
+          "name": "libsodium",
+          "version": "1.0.20-r0"
+        },
+        {
+          "id": "p-0fb7200164445f5e",
+          "name": "libssl3",
+          "version": "3.5.4-r0"
+        },
+        {
+          "id": "p-7340ab6fe0d88c19",
+          "name": "libstdc++",
+          "version": "14.2.0-r6"
+        },
+        {
+          "id": "p-de756aad026c9c77",
+          "name": "libunistring",
+          "version": "1.3-r0"
+        },
+        {
+          "id": "p-2ad2d8779226acec",
+          "name": "libuuid",
+          "version": "2.41-r9"
+        },
+        {
+          "id": "p-c276e60a13a82f79",
+          "name": "libxml2",
+          "version": "2.13.9-r0"
+        },
+        {
+          "id": "p-dd5b983efe77bb14",
+          "name": "libzip",
+          "version": "1.11.4-r0"
+        },
+        {
+          "id": "p-8e488884f8e34360",
+          "name": "lz4-libs",
+          "version": "1.10.0-r0"
+        },
+        {
+          "id": "p-f8feecf87042e779",
+          "name": "make",
+          "version": "4.4.1-r3"
+        },
+        {
+          "id": "p-8c1aeb644d17ae8b",
+          "name": "mercurial",
+          "version": "7.0.3-r0"
+        },
+        {
+          "id": "p-30b614385a8edeb0",
+          "name": "mercurial-pyc",
+          "version": "7.0.3-r0"
+        },
+        {
+          "id": "p-5a6cf7e44554b798",
+          "name": "mpdecimal",
+          "version": "4.0.1-r0"
+        },
+        {
+          "id": "p-1f2e96d90590917e",
+          "name": "musl",
+          "version": "1.2.5-r10"
+        },
+        {
+          "id": "p-c41ea22417616e70",
+          "name": "musl-utils",
+          "version": "1.2.5-r10"
+        },
+        {
+          "id": "p-78514e014995716f",
+          "name": "ncurses-terminfo-base",
+          "version": "6.5_p20250503-r0"
+        },
+        {
+          "id": "p-af7278da9969e86e",
+          "name": "nghttp2-libs",
+          "version": "1.65.0-r0"
+        },
+        {
+          "id": "p-2613245fcc5f070a",
+          "name": "oniguruma",
+          "version": "6.9.10-r0"
+        },
+        {
+          "id": "p-081653798ebe8fd7",
+          "name": "openssh-client-common",
+          "version": "10.0_p1-r9"
+        },
+        {
+          "id": "p-196ca83c11452f2c",
+          "name": "openssh-client-default",
+          "version": "10.0_p1-r9"
+        },
+        {
+          "id": "p-d38b7aad4666d517",
+          "name": "openssh-keygen",
+          "version": "10.0_p1-r9"
+        },
+        {
+          "id": "p-cc685f04fcc43514",
+          "name": "openssl",
+          "version": "3.5.4-r0"
+        },
+        {
+          "id": "p-0845c1152a78d7d5",
+          "name": "patch",
+          "version": "2.8-r0"
+        },
+        {
+          "id": "p-a86233a3b494b3e3",
+          "name": "pcre2",
+          "version": "10.46-r0"
+        },
+        {
+          "id": "p-c658d8911404bb1c",
+          "name": "pyc",
+          "version": "3.12.12-r0"
+        },
+        {
+          "id": "p-be80947d7d363b98",
+          "name": "python3",
+          "version": "3.12.12-r0"
+        },
+        {
+          "id": "p-908eb9e2d75a7ad4",
+          "name": "python3-pyc",
+          "version": "3.12.12-r0"
+        },
+        {
+          "id": "p-3bab822d59cd4fa4",
+          "name": "python3-pycache-pyc0",
+          "version": "3.12.12-r0"
+        },
+        {
+          "id": "p-6b99ba1cfd91b6b7",
+          "name": "readline",
+          "version": "8.2.13-r1"
+        },
+        {
+          "id": "p-452f06e8293a46ce",
+          "name": "scanelf",
+          "version": "1.3.8-r1"
+        },
+        {
+          "id": "p-56a815368b36484e",
+          "name": "serf",
+          "version": "1.3.10-r0"
+        },
+        {
+          "id": "p-c9326a695e73790e",
+          "name": "skalibs-libs",
+          "version": "2.14.4.0-r0"
+        },
+        {
+          "id": "p-698d0ba4c109cf17",
+          "name": "sqlite-libs",
+          "version": "3.49.2-r1"
+        },
+        {
+          "id": "p-9ec36fb5ae5cfd66",
+          "name": "ssl_client",
+          "version": "1.37.0-r19"
+        },
+        {
+          "id": "p-92e6fc5625ebfaa5",
+          "name": "subversion",
+          "version": "1.14.5-r0"
+        },
+        {
+          "id": "p-e547594ed389f80c",
+          "name": "subversion-libs",
+          "version": "1.14.5-r0"
+        },
+        {
+          "id": "p-3fdee479939491e6",
+          "name": "tar",
+          "version": "1.35-r3"
+        },
+        {
+          "id": "p-43e1c104c7d930bb",
+          "name": "tini",
+          "version": "0.19.0-r3"
+        },
+        {
+          "id": "p-d185781265a5cca3",
+          "name": "unzip",
+          "version": "6.0-r15"
+        },
+        {
+          "id": "p-53f8dbc9eb4b75eb",
+          "name": "utmps-libs",
+          "version": "0.1.3.1-r0"
+        },
+        {
+          "id": "p-ec68617c28dde685",
+          "name": "xz",
+          "version": "5.8.1-r0"
+        },
+        {
+          "id": "p-ad1b5171e669bfed",
+          "name": "xz-libs",
+          "version": "5.8.1-r0"
+        },
+        {
+          "id": "p-7d704bb3bfff5c74",
+          "name": "zip",
+          "version": "3.0-r13"
+        },
+        {
+          "id": "p-8f6fcb0512d5e743",
+          "name": "zlib",
+          "version": "1.3.1-r2"
+        },
+        {
+          "id": "p-fbb920c47a39e621",
+          "name": "zstd-libs",
+          "version": "1.5.7-r0"
+        }
+      ]
+    },
+    {
+      "id": "composer-installed",
+      "ecosystem": "composer",
+      "lifecycle": "installed",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "metrics": [
+        "coordinate_recall"
+      ],
+      "closed_world": false,
+      "coverage": "Composer PHAR runtime InstalledVersions records, excluding its root project and virtual provides with no pretty_version.",
+      "evidence": [
+        "evidence/composer.json"
+      ],
+      "packages": [
+        {
+          "id": "p-57e683c93c978d30",
+          "name": "composer/ca-bundle",
+          "version": "1.5.8"
+        },
+        {
+          "id": "p-cfde8726c4691ae4",
+          "name": "composer/class-map-generator",
+          "version": "1.6.2"
+        },
+        {
+          "id": "p-79cf7df349efc3f7",
+          "name": "composer/metadata-minifier",
+          "version": "1.0.0"
+        },
+        {
+          "id": "p-a76ac84204c10895",
+          "name": "composer/pcre",
+          "version": "2.3.2"
+        },
+        {
+          "id": "p-947c34b91b5aa1f7",
+          "name": "composer/semver",
+          "version": "3.4.4"
+        },
+        {
+          "id": "p-4314acbc83be7ffa",
+          "name": "composer/spdx-licenses",
+          "version": "1.5.9"
+        },
+        {
+          "id": "p-476b5c2b5684501a",
+          "name": "composer/xdebug-handler",
+          "version": "3.0.5"
+        },
+        {
+          "id": "p-5a3e2086135585bb",
+          "name": "justinrainbow/json-schema",
+          "version": "6.5.2"
+        },
+        {
+          "id": "p-6fc4dc2ed120929a",
+          "name": "marc-mabe/php-enum",
+          "version": "4.7.2"
+        },
+        {
+          "id": "p-4b850d1e05d856d4",
+          "name": "psr/container",
+          "version": "1.1.1"
+        },
+        {
+          "id": "p-7a25f312decc881d",
+          "name": "psr/log",
+          "version": "1.1.4"
+        },
+        {
+          "id": "p-e35d2aeb9c9b487f",
+          "name": "react/promise",
+          "version": "3.3.0"
+        },
+        {
+          "id": "p-023290607281aba6",
+          "name": "seld/jsonlint",
+          "version": "1.11.0"
+        },
+        {
+          "id": "p-b2c8ebe4547eb9a0",
+          "name": "seld/phar-utils",
+          "version": "1.2.1"
+        },
+        {
+          "id": "p-03c2a8a3095ae015",
+          "name": "seld/signal-handler",
+          "version": "2.0.2"
+        },
+        {
+          "id": "p-e92a2f0df8272390",
+          "name": "symfony/console",
+          "version": "5.4.47"
+        },
+        {
+          "id": "p-c76ec941823bf184",
+          "name": "symfony/deprecation-contracts",
+          "version": "2.5.4"
+        },
+        {
+          "id": "p-b28507e97bf4a815",
+          "name": "symfony/filesystem",
+          "version": "5.4.45"
+        },
+        {
+          "id": "p-f6d705f13555855c",
+          "name": "symfony/finder",
+          "version": "5.4.45"
+        },
+        {
+          "id": "p-6ac13554422f3d6f",
+          "name": "symfony/polyfill-ctype",
+          "version": "1.33.0"
+        },
+        {
+          "id": "p-fff6011df347d61c",
+          "name": "symfony/polyfill-intl-grapheme",
+          "version": "1.33.0"
+        },
+        {
+          "id": "p-c280e4f81ebf154d",
+          "name": "symfony/polyfill-intl-normalizer",
+          "version": "1.33.0"
+        },
+        {
+          "id": "p-8e3713ecc90f98a2",
+          "name": "symfony/polyfill-mbstring",
+          "version": "1.33.0"
+        },
+        {
+          "id": "p-5c44881c51db0999",
+          "name": "symfony/polyfill-php73",
+          "version": "1.33.0"
+        },
+        {
+          "id": "p-601a5c88d27ac624",
+          "name": "symfony/polyfill-php80",
+          "version": "1.33.0"
+        },
+        {
+          "id": "p-36e8d5cf4c955b71",
+          "name": "symfony/polyfill-php81",
+          "version": "1.33.0"
+        },
+        {
+          "id": "p-1385170b461e02d1",
+          "name": "symfony/process",
+          "version": "5.4.47"
+        },
+        {
+          "id": "p-9e08da849360c6a1",
+          "name": "symfony/service-contracts",
+          "version": "2.5.4"
+        },
+        {
+          "id": "p-a0008991c6924756",
+          "name": "symfony/string",
+          "version": "5.4.47"
+        }
+      ]
+    }
+  ]
+}

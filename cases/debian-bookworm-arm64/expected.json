@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "dpkg-installed",
+      "ecosystem": "deb",
+      "lifecycle": "installed",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "metrics": [
+        "coordinate_recall"
+      ],
+      "closed_world": false,
+      "coverage": "dpkg records with installed status ii; configuration-only or removed records excluded.",
+      "evidence": [
+        "evidence/dpkg.tsv"
+      ],
+      "packages": [
+        {
+          "id": "p-89ca4d63de99394d",
+          "name": "adduser",
+          "version": "3.134"
+        },
+        {
+          "id": "p-f7573f2e1a258967",
+          "name": "apt",
+          "version": "2.6.2"
+        },
+        {
+          "id": "p-8fb0d6c6f1dd9715",
+          "name": "base-files",
+          "version": "12.4+deb12u15"
+        },
+        {
+          "id": "p-41a6b668197da7fd",
+          "name": "base-passwd",
+          "version": "3.6.1"
+        },
+        {
+          "id": "p-48f72e9c16fdd95a",
+          "name": "bash",
+          "version": "5.2.15-2+b13"
+        },
+        {
+          "id": "p-1cc52973c7449959",
+          "name": "bsdutils",
+          "version": "1:2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-51ea569b4ba17210",
+          "name": "coreutils",
+          "version": "9.1-1"
+        },
+        {
+          "id": "p-05ed0be359309bf9",
+          "name": "dash",
+          "version": "0.5.12-2"
+        },
+        {
+          "id": "p-97fdc32a8599ad94",
+          "name": "debconf",
+          "version": "1.5.82"
+        },
+        {
+          "id": "p-d04b340ed205606d",
+          "name": "debian-archive-keyring",
+          "version": "2023.3+deb12u2"
+        },
+        {
+          "id": "p-cdc4fc166c3228ea",
+          "name": "debianutils",
+          "version": "5.7-0.5~deb12u1"
+        },
+        {
+          "id": "p-bdb6371d782e71c2",
+          "name": "diffutils",
+          "version": "1:3.8-4"
+        },
+        {
+          "id": "p-bf3996db04eca1ad",
+          "name": "dpkg",
+          "version": "1.21.23"
+        },
+        {
+          "id": "p-2a7e02c95a1476c3",
+          "name": "e2fsprogs",
+          "version": "1.47.0-2+b2"
+        },
+        {
+          "id": "p-797c21817d0e5eff",
+          "name": "findutils",
+          "version": "4.9.0-4"
+        },
+        {
+          "id": "p-d31b6bfe04593c8b",
+          "name": "gcc-12-base",
+          "version": "12.2.0-14+deb12u1"
+        },
+        {
+          "id": "p-e4e6f67a82ecf55b",
+          "name": "gpgv",
+          "version": "2.2.40-1.1+deb12u2"
+        },
+        {
+          "id": "p-567e7677be9012be",
+          "name": "grep",
+          "version": "3.8-5"
+        },
+        {
+          "id": "p-e47437c526b89230",
+          "name": "gzip",
+          "version": "1.12-1"
+        },
+        {
+          "id": "p-b810a078762b3213",
+          "name": "hostname",
+          "version": "3.23+nmu1"
+        },
+        {
+          "id": "p-7aab214bc9ed3fb4",
+          "name": "init-system-helpers",
+          "version": "1.65.2+deb12u1"
+        },
+        {
+          "id": "p-201b44d9e57ab20b",
+          "name": "libacl1",
+          "version": "2.3.1-3"
+        },
+        {
+          "id": "p-45205a180ddedca3",
+          "name": "libapt-pkg6.0",
+          "version": "2.6.2"
+        },
+        {
+          "id": "p-9f61848ed5ea34e6",
+          "name": "libattr1",
+          "version": "1:2.5.1-4"
+        },
+        {
+          "id": "p-44e47bd567d465e3",
+          "name": "libaudit-common",
+          "version": "1:3.0.9-1"
+        },
+        {
+          "id": "p-2d2a5a2ebc8b9db7",
+          "name": "libaudit1",
+          "version": "1:3.0.9-1"
+        },
+        {
+          "id": "p-b9174c34a0d075e8",
+          "name": "libblkid1",
+          "version": "2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-3932512bee3f2d24",
+          "name": "libbz2-1.0",
+          "version": "1.0.8-5+b1"
+        },
+        {
+          "id": "p-9832f03e6421200f",
+          "name": "libc-bin",
+          "version": "2.36-9+deb12u14"
+        },
+        {
+          "id": "p-12d82bd3fe3f8db5",
+          "name": "libc6",
+          "version": "2.36-9+deb12u14"
+        },
+        {
+          "id": "p-738dab47164ba511",
+          "name": "libcap-ng0",
+          "version": "0.8.3-1+b3"
+        },
+        {
+          "id": "p-597350e4581d710e",
+          "name": "libcap2",
+          "version": "1:2.66-4+deb12u3+b1"
+        },
+        {
+          "id": "p-739f7bebfb79d0c4",
+          "name": "libcom-err2",
+          "version": "1.47.0-2+b2"
+        },
+        {
+          "id": "p-ea5a945dfc0e5fa9",
+          "name": "libcrypt1",
+          "version": "1:4.4.33-2"
+        },
+        {
+          "id": "p-c3d14ed219f47949",
+          "name": "libdb5.3",
+          "version": "5.3.28+dfsg2-1"
+        },
+        {
+          "id": "p-4a9a1072f89bd862",
+          "name": "libdebconfclient0",
+          "version": "0.270"
+        },
+        {
+          "id": "p-02ecabeb686cdab0",
+          "name": "libext2fs2",
+          "version": "1.47.0-2+b2"
+        },
+        {
+          "id": "p-20dc65c73e9df292",
+          "name": "libffi8",
+          "version": "3.4.4-1"
+        },
+        {
+          "id": "p-07bde2dab8eb619c",
+          "name": "libgcc-s1",
+          "version": "12.2.0-14+deb12u1"
+        },
+        {
+          "id": "p-89e982178b334788",
+          "name": "libgcrypt20",
+          "version": "1.10.1-3+deb12u1"
+        },
+        {
+          "id": "p-d5afd82503852d76",
+          "name": "libgmp10",
+          "version": "2:6.2.1+dfsg1-1.1"
+        },
+        {
+          "id": "p-7da84dc34cc60d16",
+          "name": "libgnutls30",
+          "version": "3.7.9-2+deb12u7"
+        },
+        {
+          "id": "p-d4ec519c59a1772b",
+          "name": "libgpg-error0",
+          "version": "1.46-1"
+        },
+        {
+          "id": "p-fee8e73bbec7fd71",
+          "name": "libhogweed6",
+          "version": "3.8.1-2"
+        },
+        {
+          "id": "p-4649a5f5c1063e4e",
+          "name": "libidn2-0",
+          "version": "2.3.3-1+b1"
+        },
+        {
+          "id": "p-6d800750792332f8",
+          "name": "liblz4-1",
+          "version": "1.9.4-1"
+        },
+        {
+          "id": "p-40be0000b9051928",
+          "name": "liblzma5",
+          "version": "5.4.1-1+deb12u2"
+        },
+        {
+          "id": "p-962f3a4bd497ea6b",
+          "name": "libmd0",
+          "version": "1.0.4-2"
+        },
+        {
+          "id": "p-a2be7f293d825717",
+          "name": "libmount1",
+          "version": "2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-9f102fca1f7f3bfa",
+          "name": "libnettle8",
+          "version": "3.8.1-2"
+        },
+        {
+          "id": "p-523e81646e9f9597",
+          "name": "libp11-kit0",
+          "version": "0.24.1-2"
+        },
+        {
+          "id": "p-29bc2c4ce66b72c1",
+          "name": "libpam-modules",
+          "version": "1.5.2-6+deb12u2"
+        },
+        {
+          "id": "p-0b249d565f7ca2c9",
+          "name": "libpam-modules-bin",
+          "version": "1.5.2-6+deb12u2"
+        },
+        {
+          "id": "p-6a3a54185e98b96d",
+          "name": "libpam-runtime",
+          "version": "1.5.2-6+deb12u2"
+        },
+        {
+          "id": "p-a871f1b7e10bedc8",
+          "name": "libpam0g",
+          "version": "1.5.2-6+deb12u2"
+        },
+        {
+          "id": "p-d983506f2e6a3c46",
+          "name": "libpcre2-8-0",
+          "version": "10.42-1+deb12u2"
+        },
+        {
+          "id": "p-63328746f1a6a964",
+          "name": "libseccomp2",
+          "version": "2.5.4-1+deb12u1"
+        },
+        {
+          "id": "p-f6b41d19a050ccba",
+          "name": "libselinux1",
+          "version": "3.4-1+b6"
+        },
+        {
+          "id": "p-c121c3755a1d6b72",
+          "name": "libsemanage-common",
+          "version": "3.4-1"
+        },
+        {
+          "id": "p-726560978d15309f",
+          "name": "libsemanage2",
+          "version": "3.4-1+b5"
+        },
+        {
+          "id": "p-3abbd3f6baa33a26",
+          "name": "libsepol2",
+          "version": "3.4-2.1"
+        },
+        {
+          "id": "p-71250af1130a1939",
+          "name": "libsmartcols1",
+          "version": "2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-059ab98b808cff17",
+          "name": "libss2",
+          "version": "1.47.0-2+b2"
+        },
+        {
+          "id": "p-c4c1d2479dd46043",
+          "name": "libstdc++6",
+          "version": "12.2.0-14+deb12u1"
+        },
+        {
+          "id": "p-1e9990b86dc00b3e",
+          "name": "libsystemd0",
+          "version": "252.39-1~deb12u2"
+        },
+        {
+          "id": "p-9e9a6a739ee4d19a",
+          "name": "libtasn1-6",
+          "version": "4.19.0-2+deb12u1"
+        },
+        {
+          "id": "p-bc9f77f3166563d5",
+          "name": "libtinfo6",
+          "version": "6.4-4"
+        },
+        {
+          "id": "p-48491cb584a2c0d8",
+          "name": "libudev1",
+          "version": "252.39-1~deb12u2"
+        },
+        {
+          "id": "p-57fd5c777181761d",
+          "name": "libunistring2",
+          "version": "1.0-2"
+        },
+        {
+          "id": "p-06370f1ec48d6bd0",
+          "name": "libuuid1",
+          "version": "2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-c962f5814d06b6ce",
+          "name": "libxxhash0",
+          "version": "0.8.1-1"
+        },
+        {
+          "id": "p-44d896f5e1ee44e5",
+          "name": "libzstd1",
+          "version": "1.5.4+dfsg2-5"
+        },
+        {
+          "id": "p-cf135f3235da8382",
+          "name": "login",
+          "version": "1:4.13+dfsg1-1+deb12u2"
+        },
+        {
+          "id": "p-e04de2d164ee2b52",
+          "name": "logsave",
+          "version": "1.47.0-2+b2"
+        },
+        {
+          "id": "p-a59df56c78965e3c",
+          "name": "mawk",
+          "version": "1.3.4.20200120-3.1"
+        },
+        {
+          "id": "p-91b25f35ba0ffd12",
+          "name": "mount",
+          "version": "2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-a6946dc894020946",
+          "name": "ncurses-base",
+          "version": "6.4-4"
+        },
+        {
+          "id": "p-0f1826c64547b917",
+          "name": "ncurses-bin",
+          "version": "6.4-4"
+        },
+        {
+          "id": "p-be997b1689e6fd98",
+          "name": "passwd",
+          "version": "1:4.13+dfsg1-1+deb12u2"
+        },
+        {
+          "id": "p-1209a1d025f4f604",
+          "name": "perl-base",
+          "version": "5.36.0-7+deb12u4"
+        },
+        {
+          "id": "p-74bc7990f386730a",
+          "name": "sed",
+          "version": "4.9-1+deb12u1"
+        },
+        {
+          "id": "p-da8d525f69450279",
+          "name": "sysvinit-utils",
+          "version": "3.06-4"
+        },
+        {
+          "id": "p-476ff8f5e542a5cf",
+          "name": "tar",
+          "version": "1.34+dfsg-1.2+deb12u1"
+        },
+        {
+          "id": "p-6ccefe7faa5daaba",
+          "name": "tzdata",
+          "version": "2026f-0+deb12u1"
+        },
+        {
+          "id": "p-063498938f1d692a",
+          "name": "usr-is-merged",
+          "version": "37~deb12u1"
+        },
+        {
+          "id": "p-a4ae24b8f69a2f1d",
+          "name": "util-linux",
+          "version": "2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-727a378d44233696",
+          "name": "util-linux-extra",
+          "version": "2.38.1-5+deb12u3"
+        },
+        {
+          "id": "p-a17f192263328308",
+          "name": "zlib1g",
+          "version": "1:1.2.13.dfsg-1"
+        }
+      ]
+    }
+  ]
+}

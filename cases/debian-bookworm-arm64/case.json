@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "debian-bookworm-arm64",
+  "title": "debian bookworm arm64",
+  "category": "observed-image",
+  "target": {
+    "kind": "oci-image",
+    "reference": "debian@sha256:2c7d65beae867ab7d97e2dac88cd42dc17224fe1bc8e763c350bc2ce34962a1f",
+    "platform": "linux/arm64",
+    "config_digest": "sha256:c59f6dfd26567827bcebbcfcf10ee0c255d63f93153b1f27256309d2c4db8de5"
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "eebe73af47491290b5883cd424a69d60563f772b3688017b481f800530b17fa5"
+  },
+  "provenance": {
+    "observed_at": "2026-12-01T18:50:33.293017+00:00",
+    "observed_reference": "debian:bookworm-slim",
+    "index_reference": "debian@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+    "oracle_network": "none",
+    "oracle_image_read_only": true,
+    "oracle_memory_bytes": 536870912,
+    "oracle_cpus": 2,
+    "oracle_tooling": "package-manager/runtime APIs only; no Ravel/Syft/Trivy output"
+  },
+  "evidence": [
+    {
+      "path": "evidence/image-reference.json",
+      "sha256": "e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+      "method": "OCI registry metadata",
+      "claim": "immutable observed index or manifest, not an inventory oracle"
+    },
+    {
+      "path": "evidence/image-manifest.json",
+      "sha256": "2c7d65beae867ab7d97e2dac88cd42dc17224fe1bc8e763c350bc2ce34962a1f",
+      "method": "OCI registry metadata",
+      "claim": "platform-specific manifest and config identity"
+    },
+    {
+      "path": "evidence/dpkg.tsv",
+      "sha256": "9da95eeec2176e349a03fab44a8f8f2cf0413fa4920437ec3768737239a267a9",
+      "method": {
+        "entrypoint": "dpkg-query",
+        "arguments": [
+          "-W",
+          "-f=${Package}\t${Version}\t${Architecture}\t${db:Status-Abbrev}\n"
+        ]
+      },
+      "claim": "independent installed inventory from the target image; no SBOM generator used"
+    }
+  ],
+  "limitations": [
+    "Known installed metadata populations only. No claim of full image inventory, source-to-binary attribution, artifact authenticity, dependency-edge completeness or registry-origin correctness.",
+    "Extra scanner records outside these populations are unscored. Precision and false-positive rates are not defined for these open populations."
+  ]
+}

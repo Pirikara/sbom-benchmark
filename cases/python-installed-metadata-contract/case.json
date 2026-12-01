@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "python-installed-metadata-contract",
+  "title": "python installed metadata contract",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/README.txt",
+        "sha256": "be9a5d257220f6b76dd04ad8fe9b903f8d01fcc8e2812473f350b6e070ca5d42"
+      },
+      {
+        "path": "input/lib/python3.13/site-packages/benchmark_core-1.2.3.dist-info/METADATA",
+        "sha256": "6bbe3218c25766490366a696623c56c8923521190256a92f91c7a391a41ae99b"
+      },
+      {
+        "path": "input/lib/python3.13/site-packages/benchmark_leaf-2.4.0.dist-info/METADATA",
+        "sha256": "928fb0c1311b2f490e9663f4ca29bb5200411c6b862ee3533021ec31ffd03a0e"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "450ce5be1f5e1f20046504fa253fd813589130f9df71f513fe11d0d6a5406982"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored contract using Python installed-distribution metadata. Literal records define the expected coordinates; this is not an empirical installation or a complete Python environment.",
+    "specifications": [
+      "https://packaging.python.org/en/latest/specifications/recording-installed-packages/",
+      "https://packaging.python.org/en/latest/specifications/name-normalization/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/README.txt",
+      "sha256": "be9a5d257220f6b76dd04ad8fe9b903f8d01fcc8e2812473f350b6e070ca5d42",
+      "method": "authored fixture metadata",
+      "claim": "Authored contract using Python installed-distribution metadata. Literal records define the expected coordinates; this is not an empirical installation or a complete Python environment."
+    },
+    {
+      "path": "input/lib/python3.13/site-packages/benchmark_core-1.2.3.dist-info/METADATA",
+      "sha256": "6bbe3218c25766490366a696623c56c8923521190256a92f91c7a391a41ae99b",
+      "method": "authored fixture metadata",
+      "claim": "Authored contract using Python installed-distribution metadata. Literal records define the expected coordinates; this is not an empirical installation or a complete Python environment."
+    },
+    {
+      "path": "input/lib/python3.13/site-packages/benchmark_leaf-2.4.0.dist-info/METADATA",
+      "sha256": "928fb0c1311b2f490e9663f4ca29bb5200411c6b862ee3533021ec31ffd03a0e",
+      "method": "authored fixture metadata",
+      "claim": "Authored contract using Python installed-distribution metadata. Literal records define the expected coordinates; this is not an empirical installation or a complete Python environment."
+    }
+  ],
+  "limitations": [
+    "Synthetic regression contract, not an independent real-world project or measured installation.",
+    "Scope excludes root projects and records outside the explicit population. No claim about arbitrary project coverage."
+  ]
+}

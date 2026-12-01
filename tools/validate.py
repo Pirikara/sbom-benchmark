@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Validate corpus data and provenance. Never run a scanner or target program."""
+import argparse
+import datetime
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import re
+
+
+class InvalidCorpus(ValueError):
+    pass
+
+
+def require(condition, message):
+    if not condition:
+        raise InvalidCorpus(message)
+
+
+def keys(value, allowed, required=()):
+    require(isinstance(value, dict), 'expected JSON object')
+    require(set(value) <= set(allowed), 'unknown fields: '+str(sorted(set(value)-set(allowed))))
+    require(set(required) <= set(value), 'missing required fields: '+str(sorted(set(required)-set(value))))
+
+
+def digest(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def relative(root, value):
+    require(isinstance(value, str) and value and '\\' not in value, 'invalid relative path')
+    p = PurePosixPath(value)
+    require(not p.is_absolute() and '..' not in p.parts and str(p) == value and value != '.', 'unsafe path: '+value)
+    result = root.joinpath(*p.parts)
+    require(not any(x.is_symlink() for x in [result, *result.parents] if x != root.parent), 'symlink in data path: '+value)
+    require(result.resolve().is_relative_to(root.resolve()), 'path escapes data root: '+value)
+    return result
+
+
+def load(path):
+    require(path.is_file() and path.stat().st_size <= 8 * 1024**2, 'missing or oversized JSON: '+str(path))
+    def unique_pairs(pairs):
+        result = {}
+        for k, v in pairs:
+            require(k not in result, 'duplicate JSON key: '+k)
+            result[k] = v
+        return result
+    try:
+        result = json.loads(path.read_text(), object_pairs_hook=unique_pairs)
+        require(isinstance(result, dict), 'expected JSON object: '+str(path))
+        return result
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+        raise InvalidCorpus(str(error)) from error
+
+
+def file_ref(root, ref):
+    require(isinstance(ref, dict) and isinstance(ref.get('sha256'), str) and re.fullmatch(r'[0-9a-f]{64}', ref['sha256']), 'missing SHA-256')
+    path = relative(root, ref.get('path'))
+    require(path.is_file() and not path.is_symlink(), 'missing regular file: '+str(path))
+    require(digest(path) == ref['sha256'], 'hash mismatch: '+str(path))
+    return path
+
+
+def text(value):
+    return isinstance(value, str) and bool(value.strip()) and not any(ord(c) < 32 for c in value)
+
+
+def validate(root):
+    root = root.resolve()
+    catalog = load(root/'catalog.json')
+    keys(catalog, {'schema_version','cases'})
+    require(catalog.get('schema_version') == 1, 'unsupported catalog version')
+    entries = catalog.get('cases')
+    require(isinstance(entries, list) and entries, 'empty catalog')
+    ids, paths = set(), set()
+    summary = {'cases': 0, 'observed_images': 0, 'authored_contracts': 0, 'populations': 0, 'coordinate_expectations': 0}
+    for entry in entries:
+        keys(entry, {'id','path','sha256'})
+        cid = entry.get('id')
+        require(text(cid) and re.fullmatch(r'[a-z0-9]+(?:[.-][a-z0-9]+)*', cid), 'invalid case id')
+        require(cid not in ids, 'duplicate case id: '+cid)
+        ids.add(cid)
+        require(entry.get('path') == 'cases/'+cid+'/case.json', 'case id/path mismatch')
+        path = file_ref(root, entry)
+        paths.add(path)
+        case = load(path)
+        keys(case, {'schema_version','id','title','category','target','expectations','provenance','evidence','limitations'})
+        home = path.parent
+        require(case.get('schema_version') == 1 and case.get('id') == cid, 'case identity/version mismatch')
+        require(text(case.get('title')) and case.get('limitations'), 'missing title or limitations')
+        registered = {'case.json'}
+        expected_path = file_ref(home, case.get('expectations'))
+        registered.add(str(expected_path.relative_to(home)))
+        expected = load(expected_path)
+        keys(expected, {'schema_version','populations'})
+        require(expected.get('schema_version') == 1, 'unsupported expectations version')
+        refs = case.get('evidence')
+        require(isinstance(refs, list) and refs, 'missing evidence')
+        evidence_paths = set()
+        for ref in refs:
+            keys(ref, {'path','sha256','method','claim'})
+            require(isinstance(ref.get('method'), (str, dict)), 'invalid evidence method')
+            if isinstance(ref.get('method'), dict):
+                keys(ref['method'], {'entrypoint','arguments'}, {'entrypoint','arguments'})
+                require(text(ref['method']['entrypoint']) and isinstance(ref['method']['arguments'], list) and all(isinstance(a,str) for a in ref['method']['arguments']), 'invalid oracle command data')
+            ep = file_ref(home, ref)
+            name = str(ep.relative_to(home))
+            require(name not in evidence_paths, 'duplicate evidence: '+name)
+            require(ref.get('method') and text(ref.get('claim')), 'missing evidence method/claim')
+            evidence_paths.add(name)
+            registered.add(name)
+        target, provenance = case.get('target', {}), case.get('provenance', {})
+        require(isinstance(target,dict) and isinstance(provenance,dict), 'invalid target or provenance')
+        if case.get('category') == 'observed-image':
+            keys(target, {'kind','reference','platform','config_digest'})
+            keys(provenance, {'observed_at','observed_reference','index_reference','oracle_network','oracle_image_read_only','oracle_memory_bytes','oracle_cpus','oracle_tooling'})
+            require(target.get('kind') == 'oci-image', 'observed image needs OCI target')
+            require(re.fullmatch(r'[^\s@]+@sha256:[0-9a-f]{64}', target.get('reference', '')), 'mutable image reference')
+            require(re.fullmatch(r'linux/(amd64|arm64)', target.get('platform', '')), 'explicit image platform required')
+            require(re.fullmatch(r'sha256:[0-9a-f]{64}', target.get('config_digest', '')), 'image config digest required')
+            manifest = home/'evidence/image-manifest.json'
+            require('evidence/image-manifest.json' in evidence_paths, 'missing manifest evidence')
+            require('sha256:'+digest(manifest) == target['reference'].rsplit('@', 1)[1], 'image manifest digest mismatch')
+            require(load(manifest).get('config', {}).get('digest') == target['config_digest'], 'image config mismatch')
+            index = home/'evidence/image-reference.json'
+            require('evidence/image-reference.json' in evidence_paths and provenance.get('index_reference','').endswith('@sha256:'+digest(index)), 'image index digest mismatch')
+            index_data = load(index)
+            if 'manifests' in index_data:
+                require(any(m.get('digest') == target['reference'].rsplit('@',1)[1] and m.get('platform',{}).get('os','')+'/'+m.get('platform',{}).get('architecture','') == target['platform'] for m in index_data['manifests']), 'image platform/manifest mismatch')
+            else:
+                require(digest(index) == digest(manifest), 'image reference/manifest mismatch')
+            try:
+                observed = datetime.datetime.fromisoformat(provenance['observed_at'])
+                require(observed.tzinfo is not None, 'observation timestamp needs timezone')
+            except (KeyError, ValueError) as error:
+                raise InvalidCorpus('invalid observation time') from error
+            require(provenance.get('oracle_network') == 'none' and provenance.get('oracle_image_read_only') is True, 'missing observation boundary')
+            summary['observed_images'] += 1
+        else:
+            keys(target, {'kind','directory','files'})
+            keys(provenance, {'authored_by','basis','specifications'})
+            require(case.get('category') == 'authored-contract' and target.get('kind') == 'files', 'unknown case category')
+            require(text(provenance.get('authored_by')) and text(provenance.get('basis')), 'missing authored provenance')
+            directory = relative(home, target.get('directory'))
+            require(directory.is_dir(), 'missing fixture directory')
+            declared = set()
+            for ref in target.get('files', []):
+                fp = file_ref(home, ref)
+                require(fp.is_relative_to(directory), 'fixture file outside input directory')
+                require(fp not in declared, 'duplicate fixture file')
+                declared.add(fp)
+                registered.add(str(fp.relative_to(home)))
+            require(declared and declared == {f for f in directory.rglob('*') if f.is_file()}, 'fixture file inventory mismatch')
+            summary['authored_contracts'] += 1
+        populations = expected.get('populations')
+        require(isinstance(populations, list) and populations, 'missing populations')
+        population_ids = set()
+        for pop in populations:
+            keys(pop, {'id','ecosystem','lifecycle','identity_fields','comparison','closed_world','metrics','coverage','evidence','packages','dependencies','forbidden_packages'})
+            pid = pop.get('id')
+            require(text(pid) and pid not in population_ids, 'duplicate/invalid population id')
+            population_ids.add(pid)
+            require(pop.get('ecosystem') in {'apk', 'deb', 'pypi', 'npm', 'gem', 'composer', 'r'}, 'unknown ecosystem')
+            require(pop.get('lifecycle') in {'installed', 'installed-metadata', 'resolved-declaration'}, 'unknown lifecycle')
+            require(pop.get('identity_fields') == ['name', 'version'] and pop.get('comparison') == 'distinct-coordinates', 'undefined comparison')
+            require(isinstance(pop.get('closed_world'), bool) and text(pop.get('coverage')), 'missing population boundary')
+            metrics = pop.get('metrics', [])
+            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','forbidden_packages'}, 'invalid metrics')
+            require('coordinate_precision' not in metrics or pop['closed_world'], 'precision on an open population')
+            require(case['category'] != 'observed-image' or not pop['closed_world'], 'observed populations are open in schema v1')
+            require(pop.get('evidence') and set(pop['evidence']) <= evidence_paths, 'population evidence not registered')
+            packages = pop.get('packages')
+            require(isinstance(packages, list) and packages, 'empty expected packages')
+            pkg_ids, coordinates = set(), set()
+            for package in packages:
+                keys(package, {'id','name','version','declared_distribution_url'})
+                require(all(text(package.get(k)) for k in ['id','name','version']), 'invalid expected identity')
+                pair = (package['name'], package['version'])
+                require(package['id'] not in pkg_ids and pair not in coordinates, 'duplicate expected identity')
+                pkg_ids.add(package['id']); coordinates.add(pair)
+                if pop['ecosystem'] == 'pypi':
+                    require(re.sub(r'[-_.]+', '-', package['name']).lower() == package['name'], 'noncanonical PyPI name')
+                if 'declared_distribution_urls' in metrics:
+                    require(re.fullmatch(r'https://[^\s]+', package.get('declared_distribution_url','')), 'missing declared URL')
+            for edge in pop.get('dependencies', []):
+                keys(edge, {'from','to','relationship'})
+                require(edge.get('from') in pkg_ids and edge.get('to') in pkg_ids and edge.get('relationship') == 'depends_on', 'dangling dependency edge')
+            require('dependency_edges' not in metrics or 'dependencies' in pop, 'missing expected dependencies')
+            for forbidden in pop.get('forbidden_packages', []):
+                keys(forbidden, {'name','version'})
+                require(text(forbidden.get('name')) and text(forbidden.get('version')), 'invalid negative assertion')
+                require((forbidden['name'], forbidden['version']) not in coordinates, 'contradictory negative assertion')
+            require('forbidden_packages' not in metrics or pop.get('forbidden_packages'), 'missing negative assertions')
+            summary['populations'] += 1
+            summary['coordinate_expectations'] += len(packages)
+        actual = {str(f.relative_to(home)) for f in home.rglob('*') if f.is_file()}
+        require(not any(f.is_symlink() for f in home.rglob('*')), 'symlink in case data')
+        require(actual == registered, 'unregistered case files: '+str(sorted(actual ^ registered)))
+        summary['cases'] += 1
+    require(paths == set((root/'cases').glob('*/case.json')), 'unregistered case')
+    require({p.name for p in (root/'cases').iterdir()} == ids, 'unregistered case directory')
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('root', nargs='?', type=Path, default=Path(__file__).resolve().parents[1])
+    args = parser.parse_args()
+    try:
+        result = validate(args.root)
+    except InvalidCorpus as error:
+        parser.exit(1, 'Invalid corpus: '+str(error)+'\n')
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == '__main__':
+    main()

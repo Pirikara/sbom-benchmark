@@ -1,0 +1,96 @@
+# SBOM benchmark corpus
+
+Versioned inputs, scoped expectations, and evidence for testing SBOM producers.
+Consumers own scanner invocation, output adapters, scoring, and CI integration.
+This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
+
+The initial corpus contains seven immutable public container images with observed
+package-manager inventories, plus two independently authored metadata contracts.
+The contracts are regression examples; they are not additional real-world projects.
+This is a small initial corpus, not a claim of comprehensive ecosystem coverage.
+
+## What is in a case?
+
+- An immutable input: an OCI manifest digest and explicit platform, or hashed fixture files.
+- Expected package coordinates within named populations, with explicit lifecycle and scope.
+- Original package-manager or runtime observations, their commands, and SHA-256 digests.
+- The fields and metrics that can be evaluated, plus explicit limits on those claims.
+
+Start with [catalog.json](catalog.json). Each entry points to a hashed `case.json`,
+which references `expected.json` and its supporting evidence. Machine-readable
+contracts are in [schema/](schema/); their semantics are in
+[docs/data-contract.md](docs/data-contract.md).
+
+## Initial inputs
+
+| Case | Platform | Known populations |
+| --- | --- | --- |
+| Alpine 3.23 | linux/arm64 | APK installed records |
+| Debian Bookworm slim | linux/arm64 | dpkg installed records |
+| Python 3.13 slim | linux/arm64 | dpkg and Python distributions |
+| Ruby 3.3 slim | linux/arm64 | dpkg and installed/default RubyGems |
+| Node 24 Alpine | linux/arm64 | APK and npm's global installation tree |
+| Composer 2.8 | linux/arm64 | APK and Composer PHAR runtime packages |
+| Published pggb 0.7.4 image | linux/amd64 | dpkg, system/venv Python, and R libraries |
+| npm alias lock contract | hashed files | Alias identity, declared URL, one dependency edge |
+| Python installed metadata contract | hashed files | Distribution identities and a negative assertion |
+
+Image names describe the observed tags. **Use the digest and platform in the case,
+not these mutable tags.** Images remain at their upstream registries; image layers
+and third-party application source code are not vendored here.
+
+## Use from a producer repository
+
+Pin this repository to a **commit**, not its moving default branch. In your own
+repository or CI:
+
+1. Fetch that commit and verify the catalog, case, input, and evidence hashes.
+2. Select cases and populations your integration intends to evaluate.
+3. Materialize the exact input using the recorded digest/platform or fixture files.
+4. Run your producer with your documented scope and configuration.
+5. Adapt its output to this data contract and apply only supported metrics.
+6. Retain the corpus commit, case ID, producer version/configuration, and results
+   in your repository's own logs or artifacts.
+
+A consumer must distinguish preparation failure, unsupported capability, missing
+output, incomplete identity, and a coordinate mismatch. None is silently a pass.
+These are integration responsibilities: this repository does not implement them.
+
+## What does a passing result establish?
+
+The observed-image populations support **coordinate recall within each recorded
+installed population**. Extra output outside that population is unscored. They do
+not support image-wide precision or false-positive rates, and they do not prove
+complete dependency graphs, registry origin, licensing, or artifact authenticity.
+
+The authored contracts declare narrower closed populations. Only these cases
+currently permit coordinate precision and the explicitly listed edge, URL, or
+negative-assertion checks. A declared URL does not attest a completed download.
+
+Keep observed images, authored contracts, ecosystems, architectures, and lifecycle
+stages separate in reports. A single total score would obscure these boundaries.
+
+## Contribute and maintain
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for evidence requirements and case versioning.
+To check the data locally with Python 3.11 or newer:
+
+```sh
+python3 tools/validate.py
+python3 -m unittest discover -s tests -v
+```
+
+These commands validate repository data only. They do not download images, invoke
+SBOM producers, execute fixture code, or score a producer. The repository's CI does
+the same checks on pushes, pull requests, weekly schedules, and manual dispatch.
+
+The corpus is maintained by Pirikara, who also develops Ravel. Expectations must
+be justified by input metadata, specifications, or independent observations;
+Ravel's output and another producer's majority result are not sources of truth.
+All producers use the same published expectations, including when they disagree.
+
+## License
+
+Repository-authored material is available under [MIT](LICENSE). Referenced images
+and software retain their respective upstream licenses. Provenance records do not
+redistribute or relicense those images.

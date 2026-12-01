@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "alpine-3.23-arm64",
+  "title": "alpine 3.23 arm64",
+  "category": "observed-image",
+  "target": {
+    "kind": "oci-image",
+    "reference": "alpine@sha256:5dda816445facf5f7282dc7689a333278834c74265ba25db2e2eb90509e3a9dd",
+    "platform": "linux/arm64",
+    "config_digest": "sha256:0afd8daadd431397404442538c18d53bbe815ed278047eccf79fcb929b3ab856"
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "a706cc4b04faa1a07acee24f97d5fd1e983519dcba193b73a146ac27431f1392"
+  },
+  "provenance": {
+    "observed_at": "2026-12-01T18:50:30.414254+00:00",
+    "observed_reference": "alpine:3.23",
+    "index_reference": "alpine@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2",
+    "oracle_network": "none",
+    "oracle_image_read_only": true,
+    "oracle_memory_bytes": 536870912,
+    "oracle_cpus": 2,
+    "oracle_tooling": "package-manager/runtime APIs only; no Ravel/Syft/Trivy output"
+  },
+  "evidence": [
+    {
+      "path": "evidence/image-reference.json",
+      "sha256": "469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2",
+      "method": "OCI registry metadata",
+      "claim": "immutable observed index or manifest, not an inventory oracle"
+    },
+    {
+      "path": "evidence/image-manifest.json",
+      "sha256": "5dda816445facf5f7282dc7689a333278834c74265ba25db2e2eb90509e3a9dd",
+      "method": "OCI registry metadata",
+      "claim": "platform-specific manifest and config identity"
+    },
+    {
+      "path": "evidence/apk.txt",
+      "sha256": "1354d76e91f2fd7e08269d666ebbbb65f96d3a4d71334a320fb2018a57a4fbfa",
+      "method": {
+        "entrypoint": "apk",
+        "arguments": [
+          "--no-network",
+          "info",
+          "-v"
+        ]
+      },
+      "claim": "independent installed inventory from the target image; no SBOM generator used"
+    }
+  ],
+  "limitations": [
+    "Known installed metadata populations only. No claim of full image inventory, source-to-binary attribution, artifact authenticity, dependency-edge completeness or registry-origin correctness.",
+    "Extra scanner records outside these populations are unscored. Precision and false-positive rates are not defined for these open populations."
+  ]
+}

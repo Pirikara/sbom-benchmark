@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "installed-metadata-records",
+      "ecosystem": "pypi",
+      "lifecycle": "installed-metadata",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "forbidden_packages"
+      ],
+      "coverage": "Distribution METADATA records in this authored fixture. The ordinary README text is not a distribution. Names use PyPI normalization. No interpreter or package code is included.",
+      "evidence": [
+        "input/lib/python3.13/site-packages/benchmark_core-1.2.3.dist-info/METADATA",
+        "input/lib/python3.13/site-packages/benchmark_leaf-2.4.0.dist-info/METADATA",
+        "input/README.txt"
+      ],
+      "packages": [
+        {
+          "id": "core",
+          "name": "benchmark-core",
+          "version": "1.2.3"
+        },
+        {
+          "id": "leaf",
+          "name": "benchmark-leaf",
+          "version": "2.4.0"
+        }
+      ],
+      "forbidden_packages": [
+        {
+          "name": "benchmark-phantom",
+          "version": "9.9.9"
+        }
+      ]
+    }
+  ]
+}

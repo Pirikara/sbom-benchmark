@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "resolved-declarations",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_distribution_urls"
+      ],
+      "coverage": "External records in the authored lock only. Root project benchmark-app is excluded. Display-name is an installation alias, not the package identity.",
+      "evidence": [
+        "input/package-lock.json"
+      ],
+      "packages": [
+        {
+          "id": "core",
+          "name": "@benchmark/core",
+          "version": "1.2.3",
+          "declared_distribution_url": "https://registry.example.invalid/core-1.2.3.tgz"
+        },
+        {
+          "id": "leaf",
+          "name": "benchmark-leaf",
+          "version": "2.4.0",
+          "declared_distribution_url": "https://registry.example.invalid/benchmark-leaf-2.4.0.tgz"
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "core",
+          "to": "leaf",
+          "relationship": "depends_on"
+        }
+      ]
+    }
+  ]
+}

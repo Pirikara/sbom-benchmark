@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "node-24-arm64",
+  "title": "node 24 arm64",
+  "category": "observed-image",
+  "target": {
+    "kind": "oci-image",
+    "reference": "node@sha256:f44b069ce4b5d00cb4f7dff81821a4a6953e3790420040abf300139b1d317c6c",
+    "platform": "linux/arm64",
+    "config_digest": "sha256:9ca3f7b76099c042f1e655ca8936e0a1ccda68b3c74a8a36375428ef76476d4e"
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "52688149b3810760a37ec05526de8906f432cfa68f3bd2eccf2ffd15395d7b8f"
+  },
+  "provenance": {
+    "observed_at": "2026-12-01T18:50:48.647597+00:00",
+    "observed_reference": "node:24-alpine",
+    "index_reference": "node@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5",
+    "oracle_network": "none",
+    "oracle_image_read_only": true,
+    "oracle_memory_bytes": 536870912,
+    "oracle_cpus": 2,
+    "oracle_tooling": "package-manager/runtime APIs only; no Ravel/Syft/Trivy output"
+  },
+  "evidence": [
+    {
+      "path": "evidence/image-reference.json",
+      "sha256": "116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5",
+      "method": "OCI registry metadata",
+      "claim": "immutable observed index or manifest, not an inventory oracle"
+    },
+    {
+      "path": "evidence/image-manifest.json",
+      "sha256": "f44b069ce4b5d00cb4f7dff81821a4a6953e3790420040abf300139b1d317c6c",
+      "method": "OCI registry metadata",
+      "claim": "platform-specific manifest and config identity"
+    },
+    {
+      "path": "evidence/apk.txt",
+      "sha256": "44ed7a48ace5583b6d4a1761f6fce27d8186deaf70fb07f5b00b79288c427d0c",
+      "method": {
+        "entrypoint": "apk",
+        "arguments": [
+          "--no-network",
+          "info",
+          "-v"
+        ]
+      },
+      "claim": "independent installed inventory from the target image; no SBOM generator used"
+    },
+    {
+      "path": "evidence/npm.json",
+      "sha256": "f879dcb73e6b4d292e855b1b84164565efbf7a30f97aa1422978db89f1287004",
+      "method": {
+        "entrypoint": "npm",
+        "arguments": [
+          "query",
+          "--global",
+          "*",
+          "--json"
+        ]
+      },
+      "claim": "independent installed inventory from the target image; no SBOM generator used"
+    }
+  ],
+  "limitations": [
+    "Known installed metadata populations only. No claim of full image inventory, source-to-binary attribution, artifact authenticity, dependency-edge completeness or registry-origin correctness.",
+    "Extra scanner records outside these populations are unscored. Precision and false-positive rates are not defined for these open populations."
+  ]
+}

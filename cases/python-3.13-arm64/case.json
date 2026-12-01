@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "python-3.13-arm64",
+  "title": "python 3.13 arm64",
+  "category": "observed-image",
+  "target": {
+    "kind": "oci-image",
+    "reference": "python@sha256:23b1477718ab33f0a4ce93553ba085a09ac7ea65171c7f4af028a9aca223ab5d",
+    "platform": "linux/arm64",
+    "config_digest": "sha256:4be5d4ca113d1a039585fa443f597720537df7936dbd24c078a17aae840bbb1d"
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "762d32f6f4cc398750c8d8f4c4b0139bead1f000e735502a9eca6ceec07cda9b"
+  },
+  "provenance": {
+    "observed_at": "2026-12-01T18:50:36.635603+00:00",
+    "observed_reference": "python:3.13-slim",
+    "index_reference": "python@sha256:7249d5587b78209a006dc4a3b5340678f84ea729239193aa559962cd8c1fce50",
+    "oracle_network": "none",
+    "oracle_image_read_only": true,
+    "oracle_memory_bytes": 536870912,
+    "oracle_cpus": 2,
+    "oracle_tooling": "package-manager/runtime APIs only; no Ravel/Syft/Trivy output"
+  },
+  "evidence": [
+    {
+      "path": "evidence/image-reference.json",
+      "sha256": "7249d5587b78209a006dc4a3b5340678f84ea729239193aa559962cd8c1fce50",
+      "method": "OCI registry metadata",
+      "claim": "immutable observed index or manifest, not an inventory oracle"
+    },
+    {
+      "path": "evidence/image-manifest.json",
+      "sha256": "23b1477718ab33f0a4ce93553ba085a09ac7ea65171c7f4af028a9aca223ab5d",
+      "method": "OCI registry metadata",
+      "claim": "platform-specific manifest and config identity"
+    },
+    {
+      "path": "evidence/dpkg.tsv",
+      "sha256": "de6b7a784d808d966bb699d3a1fc3e64ca648dbf5985fce948de8318a308dfc0",
+      "method": {
+        "entrypoint": "dpkg-query",
+        "arguments": [
+          "-W",
+          "-f=${Package}\t${Version}\t${Architecture}\t${db:Status-Abbrev}\n"
+        ]
+      },
+      "claim": "independent installed inventory from the target image; no SBOM generator used"
+    },
+    {
+      "path": "evidence/python.json",
+      "sha256": "3b4973333e2422d5ee282dd36fc4bcc3273a69fa4573561ff6c12ceac926b3ae",
+      "method": {
+        "entrypoint": "python",
+        "arguments": [
+          "-c",
+          "import importlib.metadata as m,json; print(json.dumps([{\"name\":d.metadata[\"Name\"],\"version\":d.version} for d in m.distributions()]))"
+        ]
+      },
+      "claim": "independent installed inventory from the target image; no SBOM generator used"
+    }
+  ],
+  "limitations": [
+    "Known installed metadata populations only. No claim of full image inventory, source-to-binary attribution, artifact authenticity, dependency-edge completeness or registry-origin correctness.",
+    "Extra scanner records outside these populations are unscored. Precision and false-positive rates are not defined for these open populations."
+  ]
+}

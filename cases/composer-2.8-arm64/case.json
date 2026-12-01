@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "composer-2.8-arm64",
+  "title": "composer 2.8 arm64",
+  "category": "observed-image",
+  "target": {
+    "kind": "oci-image",
+    "reference": "composer@sha256:cc2fd435c5dd57485421bc19c3e9226c29417f8065c00dcef2b2e361090f3c2f",
+    "platform": "linux/arm64",
+    "config_digest": "sha256:b96f81949775bd3e6004fd0cf0fc55607a2da42e6b9b26002e13a4b623d4994e"
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "51198a5a905cbcfa170e93c54a785fef9de26ddbc588a2bedd457343ef888980"
+  },
+  "provenance": {
+    "observed_at": "2026-12-01T18:50:51.794572+00:00",
+    "observed_reference": "composer:2.8",
+    "index_reference": "composer@sha256:5248900ab8b5f7f880c2d62180e40960cd87f60149ec9a1abfd62ac72a02577c",
+    "oracle_network": "none",
+    "oracle_image_read_only": true,
+    "oracle_memory_bytes": 536870912,
+    "oracle_cpus": 2,
+    "oracle_tooling": "package-manager/runtime APIs only; no Ravel/Syft/Trivy output"
+  },
+  "evidence": [
+    {
+      "path": "evidence/image-reference.json",
+      "sha256": "5248900ab8b5f7f880c2d62180e40960cd87f60149ec9a1abfd62ac72a02577c",
+      "method": "OCI registry metadata",
+      "claim": "immutable observed index or manifest, not an inventory oracle"
+    },
+    {
+      "path": "evidence/image-manifest.json",
+      "sha256": "cc2fd435c5dd57485421bc19c3e9226c29417f8065c00dcef2b2e361090f3c2f",
+      "method": "OCI registry metadata",
+      "claim": "platform-specific manifest and config identity"
+    },
+    {
+      "path": "evidence/apk.txt",
+      "sha256": "e22162e38cba75572501f9806e922993ccd1c8532f599886a3ee274d8ff07a89",
+      "method": {
+        "entrypoint": "apk",
+        "arguments": [
+          "--no-network",
+          "info",
+          "-v"
+        ]
+      },
+      "claim": "independent installed inventory from the target image; no SBOM generator used"
+    },
+    {
+      "path": "evidence/composer.json",
+      "sha256": "01cc2374b2815db31917e03e7c7a0231f788fb152c714f6870947f39c6e85302",
+      "method": {
+        "entrypoint": "php",
+        "arguments": [
+          "-r",
+          "Phar::loadPhar(\"/usr/bin/composer\", \"composer.phar\"); require \"phar://composer.phar/vendor/autoload.php\"; echo json_encode(Composer\\InstalledVersions::getAllRawData(), JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES);"
+        ]
+      },
+      "claim": "independent installed inventory from the target image; no SBOM generator used"
+    }
+  ],
+  "limitations": [
+    "Known installed metadata populations only. No claim of full image inventory, source-to-binary attribution, artifact authenticity, dependency-edge completeness or registry-origin correctness.",
+    "Extra scanner records outside these populations are unscored. Precision and false-positive rates are not defined for these open populations."
+  ]
+}

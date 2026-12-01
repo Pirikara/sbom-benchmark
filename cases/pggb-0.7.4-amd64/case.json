@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "pggb-0.7.4-amd64",
+  "title": "pggb 0.7.4 amd64",
+  "category": "observed-image",
+  "target": {
+    "kind": "oci-image",
+    "reference": "ghcr.io/pangenome/pggb@sha256:b0d180158f1983ef258cf98078d2b1f26094af344de3e0046fddf74100336026",
+    "platform": "linux/amd64",
+    "config_digest": "sha256:ecb85c380308fd8a5d16413d69b76bcb87042060475a5763c0d5292abcf18871"
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "f9aaa9a16d95c4af9a1c9f5067f0f93b416007b7fce28c2e3bc5165881a5e3a5"
+  },
+  "provenance": {
+    "observed_at": "2026-12-01T18:50:54.154071+00:00",
+    "observed_reference": "ghcr.io/pangenome/pggb@sha256:b0d180158f1983ef258cf98078d2b1f26094af344de3e0046fddf74100336026",
+    "index_reference": "ghcr.io/pangenome/pggb@sha256:b0d180158f1983ef258cf98078d2b1f26094af344de3e0046fddf74100336026",
+    "oracle_network": "none",
+    "oracle_image_read_only": true,
+    "oracle_memory_bytes": 536870912,
+    "oracle_cpus": 2,
+    "oracle_tooling": "package-manager/runtime APIs only; no Ravel/Syft/Trivy output"
+  },
+  "evidence": [
+    {
+      "path": "evidence/image-reference.json",
+      "sha256": "b0d180158f1983ef258cf98078d2b1f26094af344de3e0046fddf74100336026",
+      "method": "OCI registry metadata",
+      "claim": "immutable observed index or manifest, not an inventory oracle"
+    },
+    {
+      "path": "evidence/image-manifest.json",
+      "sha256": "b0d180158f1983ef258cf98078d2b1f26094af344de3e0046fddf74100336026",
+      "method": "OCI registry metadata",
+      "claim": "platform-specific manifest and config identity"
+    },
+    {
+      "path": "evidence/dpkg.tsv",
+      "sha256": "2c0745f2c0805ed1737a4c8745361408ceda2e4cc4f9a65a42b65cee6875a35a",
+      "method": {
+        "entrypoint": "dpkg-query",
+        "arguments": [
+          "-W",
+          "-f=${Package}\t${Version}\t${Architecture}\t${db:Status-Abbrev}\n"
+        ]
+      },
+      "claim": "independent installed inventory from the target image; no SBOM generator used"
+    },
+    {
+      "path": "evidence/python-system.json",
+      "sha256": "1da0420e8464d5324eebacc3a4a17acf7758bde82545747ce4ef1452f6b05548",
+      "method": {
+        "entrypoint": "/usr/bin/python3",
+        "arguments": [
+          "-c",
+          "import importlib.metadata as m,json; print(json.dumps([{\"name\":d.metadata[\"Name\"],\"version\":d.version} for d in m.distributions()]))"
+        ]
+      },
+      "claim": "independent installed inventory from the target image; no SBOM generator used"
+    },
+    {
+      "path": "evidence/python-venv.json",
+      "sha256": "9a9806f78ba0fe57f94349fb863a0835f4401759f2fc97e208e31451b9aed0e6",
+      "method": {
+        "entrypoint": "/opt/venv/bin/python",
+        "arguments": [
+          "-c",
+          "import importlib.metadata as m,json; print(json.dumps([{\"name\":d.metadata[\"Name\"],\"version\":d.version} for d in m.distributions()]))"
+        ]
+      },
+      "claim": "independent installed inventory from the target image; no SBOM generator used"
+    },
+    {
+      "path": "evidence/r.tsv",
+      "sha256": "4474715493ea305d412a80fe528776e7c486e025f9bbadb5bb7d2a88efa9bfbf",
+      "method": {
+        "entrypoint": "Rscript",
+        "arguments": [
+          "--vanilla",
+          "-e",
+          "x <- installed.packages(); write.table(x[,c(\"Package\",\"Version\",\"LibPath\")],row.names=FALSE,col.names=FALSE,quote=FALSE,sep=\"\\t\")"
+        ]
+      },
+      "claim": "independent installed inventory from the target image; no SBOM generator used"
+    }
+  ],
+  "limitations": [
+    "Known installed metadata populations only. No claim of full image inventory, source-to-binary attribution, artifact authenticity, dependency-edge completeness or registry-origin correctness.",
+    "Extra scanner records outside these populations are unscored. Precision and false-positive rates are not defined for these open populations."
+  ]
+}

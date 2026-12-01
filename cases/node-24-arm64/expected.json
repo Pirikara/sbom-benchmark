@@ -1,0 +1,865 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "apk-installed",
+      "ecosystem": "apk",
+      "lifecycle": "installed",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "metrics": [
+        "coordinate_recall"
+      ],
+      "closed_world": false,
+      "coverage": "Packages reported by apk as installed in this image. No archive-content verification.",
+      "evidence": [
+        "evidence/apk.txt"
+      ],
+      "packages": [
+        {
+          "id": "p-ec0a38f5ed84abbe",
+          "name": "alpine-baselayout",
+          "version": "3.7.2-r1"
+        },
+        {
+          "id": "p-16ab6ebf78f6e870",
+          "name": "alpine-baselayout-data",
+          "version": "3.7.2-r1"
+        },
+        {
+          "id": "p-81e939e9a5e017ca",
+          "name": "alpine-keys",
+          "version": "2.6-r0"
+        },
+        {
+          "id": "p-989edd6067aa1336",
+          "name": "alpine-release",
+          "version": "3.24.4-r0"
+        },
+        {
+          "id": "p-561405f24b56ebd6",
+          "name": "apk-tools",
+          "version": "3.0.9-r0"
+        },
+        {
+          "id": "p-caa1072b0e960ba5",
+          "name": "busybox",
+          "version": "1.37.0-r31"
+        },
+        {
+          "id": "p-2111ee3cac7575c3",
+          "name": "busybox-binsh",
+          "version": "1.37.0-r31"
+        },
+        {
+          "id": "p-ec5020888b7d88cf",
+          "name": "ca-certificates-bundle",
+          "version": "20261020-r0"
+        },
+        {
+          "id": "p-7e0242164d165b81",
+          "name": "libapk",
+          "version": "3.0.9-r0"
+        },
+        {
+          "id": "p-f522e8fae812aac4",
+          "name": "libatomic",
+          "version": "15.2.0-r5"
+        },
+        {
+          "id": "p-1ebc5009cceb86f0",
+          "name": "libcrypto3",
+          "version": "3.5.9-r0"
+        },
+        {
+          "id": "p-028d4c9c02f2f5be",
+          "name": "libgcc",
+          "version": "15.2.0-r5"
+        },
+        {
+          "id": "p-323e1b51de08aa14",
+          "name": "libssl3",
+          "version": "3.5.9-r0"
+        },
+        {
+          "id": "p-e448fdd3b4c5b12f",
+          "name": "libstdc++",
+          "version": "15.2.0-r5"
+        },
+        {
+          "id": "p-e1d077f36d8a09f6",
+          "name": "musl",
+          "version": "1.2.6-r3"
+        },
+        {
+          "id": "p-ede8aa0de7221476",
+          "name": "musl-utils",
+          "version": "1.2.6-r3"
+        },
+        {
+          "id": "p-4542d4879fb0533d",
+          "name": "scanelf",
+          "version": "1.3.9-r1"
+        },
+        {
+          "id": "p-9998d844470f8f15",
+          "name": "ssl_client",
+          "version": "1.37.0-r31"
+        },
+        {
+          "id": "p-0647716aa1b9bef1",
+          "name": "zlib",
+          "version": "1.3.2-r1"
+        }
+      ]
+    },
+    {
+      "id": "npm-installed",
+      "ecosystem": "npm",
+      "lifecycle": "installed",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "metrics": [
+        "coordinate_recall"
+      ],
+      "closed_world": false,
+      "coverage": "Global npm installation tree as observed by npm query. Packages elsewhere, including Yarn under /opt, are outside this population.",
+      "evidence": [
+        "evidence/npm.json"
+      ],
+      "packages": [
+        {
+          "id": "p-cbde20d0954e4613",
+          "name": "@gar/promise-retry",
+          "version": "1.0.3"
+        },
+        {
+          "id": "p-f7ea002629801079",
+          "name": "@isaacs/fs-minipass",
+          "version": "4.0.1"
+        },
+        {
+          "id": "p-5d72ffb04630d4bc",
+          "name": "@isaacs/string-locale-compare",
+          "version": "1.1.0"
+        },
+        {
+          "id": "p-3de3ba961dc54172",
+          "name": "@npmcli/agent",
+          "version": "4.0.2"
+        },
+        {
+          "id": "p-d85f5d7389e1d026",
+          "name": "@npmcli/arborist",
+          "version": "9.9.1"
+        },
+        {
+          "id": "p-bcc56be5b0210ed3",
+          "name": "@npmcli/config",
+          "version": "10.12.0"
+        },
+        {
+          "id": "p-4d977f335bf05dd2",
+          "name": "@npmcli/fs",
+          "version": "5.0.0"
+        },
+        {
+          "id": "p-2e3821d63efe3079",
+          "name": "@npmcli/git",
+          "version": "7.0.2"
+        },
+        {
+          "id": "p-6b4885139cd851c1",
+          "name": "@npmcli/installed-package-contents",
+          "version": "4.0.0"
+        },
+        {
+          "id": "p-689f08ea793badb5",
+          "name": "@npmcli/map-workspaces",
+          "version": "5.0.3"
+        },
+        {
+          "id": "p-fe2a8ee3cedda311",
+          "name": "@npmcli/metavuln-calculator",
+          "version": "9.0.3"
+        },
+        {
+          "id": "p-0cdef9fcd3e5a787",
+          "name": "@npmcli/name-from-folder",
+          "version": "4.0.0"
+        },
+        {
+          "id": "p-5ab1c798c582ed4d",
+          "name": "@npmcli/node-gyp",
+          "version": "5.0.0"
+        },
+        {
+          "id": "p-89716b9022c03797",
+          "name": "@npmcli/package-json",
+          "version": "7.0.5"
+        },
+        {
+          "id": "p-e9cb07bb23217e42",
+          "name": "@npmcli/promise-spawn",
+          "version": "9.0.1"
+        },
+        {
+          "id": "p-d9a356c4a2d7ad29",
+          "name": "@npmcli/query",
+          "version": "5.0.0"
+        },
+        {
+          "id": "p-dd8f452b5024f696",
+          "name": "@npmcli/redact",
+          "version": "4.0.0"
+        },
+        {
+          "id": "p-e4bbb83ec94679c9",
+          "name": "@npmcli/run-script",
+          "version": "10.0.4"
+        },
+        {
+          "id": "p-6ee366680d91018a",
+          "name": "@sigstore/bundle",
+          "version": "4.0.0"
+        },
+        {
+          "id": "p-586db37fc538a60b",
+          "name": "@sigstore/core",
+          "version": "3.2.1"
+        },
+        {
+          "id": "p-da0fb24758ffe161",
+          "name": "@sigstore/protobuf-specs",
+          "version": "0.5.1"
+        },
+        {
+          "id": "p-937a58e0432b9db0",
+          "name": "@sigstore/sign",
+          "version": "4.1.1"
+        },
+        {
+          "id": "p-afeedff3e40c9bdc",
+          "name": "@sigstore/tuf",
+          "version": "4.0.2"
+        },
+        {
+          "id": "p-ef465d068387a5cc",
+          "name": "@sigstore/verify",
+          "version": "3.1.1"
+        },
+        {
+          "id": "p-d452d3188c06a1eb",
+          "name": "@tufjs/canonical-json",
+          "version": "2.0.0"
+        },
+        {
+          "id": "p-36988d6307695a61",
+          "name": "@tufjs/models",
+          "version": "4.1.0"
+        },
+        {
+          "id": "p-6e54ca53945f40c6",
+          "name": "abbrev",
+          "version": "4.0.0"
+        },
+        {
+          "id": "p-9c1c207b7da0ab9a",
+          "name": "agent-base",
+          "version": "7.1.4"
+        },
+        {
+          "id": "p-18e75ef79d8b7ffc",
+          "name": "aproba",
+          "version": "2.1.0"
+        },
+        {
+          "id": "p-491934bf5b35796e",
+          "name": "archy",
+          "version": "1.0.0"
+        },
+        {
+          "id": "p-04b075afd754222c",
+          "name": "balanced-match",
+          "version": "4.0.4"
+        },
+        {
+          "id": "p-ab040e878b8d17ee",
+          "name": "bin-links",
+          "version": "6.0.2"
+        },
+        {
+          "id": "p-36371ec4fd2806b3",
+          "name": "binary-extensions",
+          "version": "3.1.0"
+        },
+        {
+          "id": "p-941b00af92331e37",
+          "name": "brace-expansion",
+          "version": "5.0.9"
+        },
+        {
+          "id": "p-f55b4c612343308f",
+          "name": "cacache",
+          "version": "20.0.4"
+        },
+        {
+          "id": "p-dfc01b5e3a695e6a",
+          "name": "chalk",
+          "version": "5.6.2"
+        },
+        {
+          "id": "p-da25558e3554bee4",
+          "name": "chownr",
+          "version": "3.0.0"
+        },
+        {
+          "id": "p-c3b72dd36b8d94cf",
+          "name": "ci-info",
+          "version": "4.4.0"
+        },
+        {
+          "id": "p-f807b83080bdf251",
+          "name": "cidr-regex",
+          "version": "5.0.5"
+        },
+        {
+          "id": "p-6d2ec94bd775a959",
+          "name": "cmd-shim",
+          "version": "8.0.0"
+        },
+        {
+          "id": "p-0152612e0fdb044e",
+          "name": "common-ancestor-path",
+          "version": "2.0.0"
+        },
+        {
+          "id": "p-6d469594ec8e980b",
+          "name": "corepack",
+          "version": "0.36.0"
+        },
+        {
+          "id": "p-d5a8341662e3ddb1",
+          "name": "cssesc",
+          "version": "3.0.0"
+        },
+        {
+          "id": "p-534581962e4a203f",
+          "name": "debug",
+          "version": "4.4.3"
+        },
+        {
+          "id": "p-2cc915e3f685e1c7",
+          "name": "diff",
+          "version": "8.0.4"
+        },
+        {
+          "id": "p-8f8bf364e4cec3f8",
+          "name": "env-paths",
+          "version": "2.2.1"
+        },
+        {
+          "id": "p-0bfbe2419e95fe2a",
+          "name": "exponential-backoff",
+          "version": "3.1.3"
+        },
+        {
+          "id": "p-757488ce0ffd7b4e",
+          "name": "fastest-levenshtein",
+          "version": "1.0.16"
+        },
+        {
+          "id": "p-2c8ff84aeae186a9",
+          "name": "fdir",
+          "version": "6.5.0"
+        },
+        {
+          "id": "p-6f04cbd3d345861b",
+          "name": "fs-minipass",
+          "version": "3.0.3"
+        },
+        {
+          "id": "p-4ab2e4cf1b43f3b8",
+          "name": "glob",
+          "version": "13.0.6"
+        },
+        {
+          "id": "p-68b6ec88891a7927",
+          "name": "graceful-fs",
+          "version": "4.2.11"
+        },
+        {
+          "id": "p-85968470b8b1d6f5",
+          "name": "hosted-git-info",
+          "version": "9.0.3"
+        },
+        {
+          "id": "p-1636e1b8f5dbe069",
+          "name": "http-cache-semantics",
+          "version": "4.2.0"
+        },
+        {
+          "id": "p-049faac6fff10513",
+          "name": "http-proxy-agent",
+          "version": "7.0.2"
+        },
+        {
+          "id": "p-98e4b8993bbbf92c",
+          "name": "https-proxy-agent",
+          "version": "7.0.6"
+        },
+        {
+          "id": "p-3ab89a997bc11229",
+          "name": "iconv-lite",
+          "version": "0.7.2"
+        },
+        {
+          "id": "p-de81fc06c771a869",
+          "name": "ignore-walk",
+          "version": "8.0.0"
+        },
+        {
+          "id": "p-61aceaf9530222d0",
+          "name": "ini",
+          "version": "6.0.0"
+        },
+        {
+          "id": "p-5c3a868104f1aab8",
+          "name": "init-package-json",
+          "version": "8.2.5"
+        },
+        {
+          "id": "p-d4cd189b5ed06f37",
+          "name": "ip-address",
+          "version": "10.5.0"
+        },
+        {
+          "id": "p-f3a6a1f89905a09f",
+          "name": "is-cidr",
+          "version": "6.0.4"
+        },
+        {
+          "id": "p-2ba715382014efea",
+          "name": "isexe",
+          "version": "4.0.0"
+        },
+        {
+          "id": "p-eae76064b4786bf0",
+          "name": "json-parse-even-better-errors",
+          "version": "5.0.0"
+        },
+        {
+          "id": "p-b6c6ebc3e8bb6456",
+          "name": "json-stringify-nice",
+          "version": "1.1.4"
+        },
+        {
+          "id": "p-a5c523621011d8c1",
+          "name": "jsonparse",
+          "version": "1.3.1"
+        },
+        {
+          "id": "p-c566a48e259a6916",
+          "name": "just-diff",
+          "version": "6.0.2"
+        },
+        {
+          "id": "p-39ecdcb6fc810875",
+          "name": "just-diff-apply",
+          "version": "5.5.0"
+        },
+        {
+          "id": "p-b5200ec42a26511f",
+          "name": "libnpmaccess",
+          "version": "10.0.3"
+        },
+        {
+          "id": "p-4359b5116d20583f",
+          "name": "libnpmdiff",
+          "version": "8.1.12"
+        },
+        {
+          "id": "p-8bea4f5d493d2d22",
+          "name": "libnpmexec",
+          "version": "10.3.2"
+        },
+        {
+          "id": "p-2d73a305044b1b6b",
+          "name": "libnpmfund",
+          "version": "7.0.26"
+        },
+        {
+          "id": "p-5ff028ee44d97b50",
+          "name": "libnpmorg",
+          "version": "8.0.1"
+        },
+        {
+          "id": "p-445fa386d3749edb",
+          "name": "libnpmpack",
+          "version": "9.1.13"
+        },
+        {
+          "id": "p-3b4ec9d05722275a",
+          "name": "libnpmpublish",
+          "version": "11.2.0"
+        },
+        {
+          "id": "p-f33f95044f3418d7",
+          "name": "libnpmsearch",
+          "version": "9.0.1"
+        },
+        {
+          "id": "p-4ff5ff4e4a483e41",
+          "name": "libnpmteam",
+          "version": "8.0.2"
+        },
+        {
+          "id": "p-037fe252a71ea28c",
+          "name": "libnpmversion",
+          "version": "8.0.4"
+        },
+        {
+          "id": "p-4224609e157a7320",
+          "name": "lru-cache",
+          "version": "11.5.1"
+        },
+        {
+          "id": "p-33ddea27309b695e",
+          "name": "make-fetch-happen",
+          "version": "15.0.6"
+        },
+        {
+          "id": "p-5188b57351292fd4",
+          "name": "minimatch",
+          "version": "10.2.5"
+        },
+        {
+          "id": "p-5e98249f67deaca3",
+          "name": "minipass",
+          "version": "3.3.6"
+        },
+        {
+          "id": "p-fcb6175324f42615",
+          "name": "minipass",
+          "version": "7.1.3"
+        },
+        {
+          "id": "p-ac79d814035344db",
+          "name": "minipass-collect",
+          "version": "2.0.1"
+        },
+        {
+          "id": "p-82892ca3b17e41f5",
+          "name": "minipass-fetch",
+          "version": "5.0.2"
+        },
+        {
+          "id": "p-20394508c2051477",
+          "name": "minipass-flush",
+          "version": "1.0.6"
+        },
+        {
+          "id": "p-a4782e52018a4064",
+          "name": "minipass-pipeline",
+          "version": "1.2.4"
+        },
+        {
+          "id": "p-a216f8791f245a20",
+          "name": "minipass-sized",
+          "version": "2.0.0"
+        },
+        {
+          "id": "p-776963b947c83ae4",
+          "name": "minizlib",
+          "version": "3.1.0"
+        },
+        {
+          "id": "p-6166ad66f98f5430",
+          "name": "ms",
+          "version": "2.1.3"
+        },
+        {
+          "id": "p-80f5801bedc95225",
+          "name": "mute-stream",
+          "version": "3.0.0"
+        },
+        {
+          "id": "p-e4edb44551f3b610",
+          "name": "negotiator",
+          "version": "1.0.0"
+        },
+        {
+          "id": "p-2035b3a6342217c5",
+          "name": "node-gyp",
+          "version": "12.4.0"
+        },
+        {
+          "id": "p-a3f15ec52ba0c9ea",
+          "name": "nopt",
+          "version": "9.0.0"
+        },
+        {
+          "id": "p-638154576e8d540a",
+          "name": "npm",
+          "version": "11.19.1"
+        },
+        {
+          "id": "p-b5a296fe5878ceb8",
+          "name": "npm-audit-report",
+          "version": "7.0.0"
+        },
+        {
+          "id": "p-ec1e0c93e88df6d6",
+          "name": "npm-bundled",
+          "version": "5.0.0"
+        },
+        {
+          "id": "p-619d195960327ab6",
+          "name": "npm-install-checks",
+          "version": "8.0.0"
+        },
+        {
+          "id": "p-c93cb4807f7f6745",
+          "name": "npm-normalize-package-bin",
+          "version": "5.0.0"
+        },
+        {
+          "id": "p-25d8be8b2bce95f5",
+          "name": "npm-package-arg",
+          "version": "13.0.2"
+        },
+        {
+          "id": "p-a60ddaef86dc3ccb",
+          "name": "npm-packlist",
+          "version": "10.0.4"
+        },
+        {
+          "id": "p-f94ce0f7c72654b2",
+          "name": "npm-pick-manifest",
+          "version": "11.0.3"
+        },
+        {
+          "id": "p-84cb09ace153ff32",
+          "name": "npm-profile",
+          "version": "12.0.2"
+        },
+        {
+          "id": "p-914c16addbbd50fd",
+          "name": "npm-registry-fetch",
+          "version": "19.1.1"
+        },
+        {
+          "id": "p-19f15612fa279a0d",
+          "name": "npm-user-validate",
+          "version": "4.0.0"
+        },
+        {
+          "id": "p-6fd2b49ea3ce7fe8",
+          "name": "p-map",
+          "version": "7.0.4"
+        },
+        {
+          "id": "p-fb124993bdd86c89",
+          "name": "pacote",
+          "version": "21.5.1"
+        },
+        {
+          "id": "p-9a759ddcba18cf58",
+          "name": "parse-conflict-json",
+          "version": "5.0.1"
+        },
+        {
+          "id": "p-8b526a5d9bd2af3b",
+          "name": "path-scurry",
+          "version": "2.0.2"
+        },
+        {
+          "id": "p-9221863dfc3d1415",
+          "name": "picomatch",
+          "version": "4.0.4"
+        },
+        {
+          "id": "p-49ce5149e83133da",
+          "name": "postcss-selector-parser",
+          "version": "7.1.4"
+        },
+        {
+          "id": "p-97cd965d27a4d846",
+          "name": "proc-log",
+          "version": "6.1.0"
+        },
+        {
+          "id": "p-50ca7798b2a8244a",
+          "name": "proggy",
+          "version": "4.0.0"
+        },
+        {
+          "id": "p-d11aa1ba888d10b6",
+          "name": "promise-all-reject-late",
+          "version": "1.0.1"
+        },
+        {
+          "id": "p-5659a29505f50f8f",
+          "name": "promise-call-limit",
+          "version": "3.0.2"
+        },
+        {
+          "id": "p-ceaeac58a0c09bde",
+          "name": "promzard",
+          "version": "3.0.1"
+        },
+        {
+          "id": "p-f6439775aa0eb0e9",
+          "name": "qrcode-terminal",
+          "version": "0.12.0"
+        },
+        {
+          "id": "p-e8670dce9a078b5b",
+          "name": "read",
+          "version": "5.0.1"
+        },
+        {
+          "id": "p-56bba079b0d923ef",
+          "name": "read-cmd-shim",
+          "version": "6.0.0"
+        },
+        {
+          "id": "p-e88e9412f6f2a0d7",
+          "name": "safer-buffer",
+          "version": "2.1.2"
+        },
+        {
+          "id": "p-4edb9f6bd1562693",
+          "name": "semver",
+          "version": "7.8.5"
+        },
+        {
+          "id": "p-f2cb65c08aa78e52",
+          "name": "signal-exit",
+          "version": "4.1.0"
+        },
+        {
+          "id": "p-888b93b1994d14fd",
+          "name": "sigstore",
+          "version": "4.1.1"
+        },
+        {
+          "id": "p-28a35b31a3faafae",
+          "name": "smart-buffer",
+          "version": "4.2.0"
+        },
+        {
+          "id": "p-12535ccc1c61b6a1",
+          "name": "socks",
+          "version": "2.8.9"
+        },
+        {
+          "id": "p-e8befdf98b3ba235",
+          "name": "socks-proxy-agent",
+          "version": "8.0.5"
+        },
+        {
+          "id": "p-0d5dcb79a201a3b5",
+          "name": "spdx-exceptions",
+          "version": "2.5.0"
+        },
+        {
+          "id": "p-adb50c9b960fd81f",
+          "name": "spdx-expression-parse",
+          "version": "4.0.0"
+        },
+        {
+          "id": "p-1818dd52dd8c9812",
+          "name": "spdx-license-ids",
+          "version": "3.0.23"
+        },
+        {
+          "id": "p-1dcc4be61b7a4869",
+          "name": "ssri",
+          "version": "13.0.1"
+        },
+        {
+          "id": "p-06d6acd686941349",
+          "name": "supports-color",
+          "version": "10.2.2"
+        },
+        {
+          "id": "p-aede803049923137",
+          "name": "tar",
+          "version": "7.5.22"
+        },
+        {
+          "id": "p-3cabf79520d2de4e",
+          "name": "text-table",
+          "version": "0.2.0"
+        },
+        {
+          "id": "p-c9dde5e65b09bc63",
+          "name": "tiny-relative-date",
+          "version": "2.0.2"
+        },
+        {
+          "id": "p-8656da8554f0f326",
+          "name": "tinyglobby",
+          "version": "0.2.17"
+        },
+        {
+          "id": "p-aca019864c9a4a74",
+          "name": "treeverse",
+          "version": "3.0.0"
+        },
+        {
+          "id": "p-234dbb3fd1c709e3",
+          "name": "tuf-js",
+          "version": "4.1.0"
+        },
+        {
+          "id": "p-e0009577c96de1cd",
+          "name": "undici",
+          "version": "6.28.0"
+        },
+        {
+          "id": "p-4fec724a0c922f46",
+          "name": "util-deprecate",
+          "version": "1.0.2"
+        },
+        {
+          "id": "p-d0b5730c2225ccae",
+          "name": "validate-npm-package-name",
+          "version": "7.0.2"
+        },
+        {
+          "id": "p-7977b68b39b67cf5",
+          "name": "walk-up-path",
+          "version": "4.0.0"
+        },
+        {
+          "id": "p-1b8802f550a572b5",
+          "name": "which",
+          "version": "6.0.1"
+        },
+        {
+          "id": "p-294858443be043b1",
+          "name": "write-file-atomic",
+          "version": "7.0.1"
+        },
+        {
+          "id": "p-b88674c1b5852fa9",
+          "name": "yallist",
+          "version": "4.0.0"
+        },
+        {
+          "id": "p-9849523fa633d6bb",
+          "name": "yallist",
+          "version": "5.0.0"
+        }
+      ]
+    }
+  ]
+}
