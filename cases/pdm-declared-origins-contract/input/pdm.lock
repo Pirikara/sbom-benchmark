@@ -1,0 +1,16 @@
+[metadata]
+groups = ["default"]
+lock_version = "4.5.0"
+
+[[package]]
+name = "benchmark-vcs"
+version = "1.2.3"
+groups = ["default"]
+git = "https://code.example.invalid/team/library.git"
+revision = "0123456789abcdef0123456789abcdef01234567"
+
+[[package]]
+name = "benchmark-archive"
+version = "2.4.0"
+groups = ["default"]
+url = "https://packages.example.invalid/archive.tar.gz"

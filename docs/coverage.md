@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 45 cases are minimized first-party metadata fixtures, not 45 real projects.
+These 51 cases are minimized first-party metadata fixtures, not 51 real projects.
 The seven observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -56,6 +56,12 @@ unscored unless a population explicitly defines them.
 | pyproject | PEP 735 groups, normalized include names, and repeated includes | coordinate_recall, coordinate_precision | [pyproject-dependency-groups-contract](../cases/pyproject-dependency-groups-contract/case.json) |
 | pip | Conventional development and optional requirements filenames | coordinate_recall, coordinate_precision, forbidden_packages | [requirements-named-entrypoints-contract](../cases/requirements-named-entrypoints-contract/case.json) |
 | maven | Version ranges and unresolved properties retain versionless declarations | coordinate_recall, coordinate_precision | [maven-version-requirements-contract](../cases/maven-version-requirements-contract/case.json) |
+| pip | Git refs, source subdirectories and URL semicolons | coordinate_recall, coordinate_precision, declared_origins | [requirements-direct-origins-contract](../cases/requirements-direct-origins-contract/case.json) |
+| pyproject | Direct sources preserve URI identity and unknown versions | coordinate_recall, coordinate_precision, declared_origins | [pyproject-direct-origins-contract](../cases/pyproject-direct-origins-contract/case.json) |
+| pipenv | Explicit mirror, Git revision and archive locators | coordinate_recall, coordinate_precision, declared_origins | [pipenv-declared-origins-contract](../cases/pipenv-declared-origins-contract/case.json) |
+| poetry | Resolved Git revision and archive locator | coordinate_recall, coordinate_precision, declared_origins | [poetry-declared-origins-contract](../cases/poetry-declared-origins-contract/case.json) |
+| pdm | Direct Git and archive locators | coordinate_recall, coordinate_precision, declared_origins | [pdm-declared-origins-contract](../cases/pdm-declared-origins-contract/case.json) |
+| pdm | Locked default/optional/development records and package edges | coordinate_recall, coordinate_precision, dependency_edges | [pdm-locked-groups-contract](../cases/pdm-locked-groups-contract/case.json) |
 
 ## Deliberate gaps
 

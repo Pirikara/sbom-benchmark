@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "pipfile-spec": 6,
+    "sources": [
+      {
+        "name": "mirror",
+        "url": "https://packages.example.invalid/simple",
+        "verify_ssl": true
+      }
+    ]
+  },
+  "default": {
+    "benchmark-vcs": {
+      "git": "git+https://code.example.invalid/team/library.git",
+      "ref": "0123456789abcdef0123456789abcdef01234567"
+    },
+    "benchmark-archive": {
+      "file": "https://packages.example.invalid/archive.tar.gz"
+    },
+    "benchmark-core": {
+      "version": "==1.2.3",
+      "index": "mirror"
+    }
+  },
+  "develop": {}
+}

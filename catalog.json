@@ -152,9 +152,24 @@
       "sha256": "7ed382cb556995d059b699f79f1fc059945332297505866f76b75ebca1e6297e"
     },
     {
+      "id": "pdm-declared-origins-contract",
+      "path": "cases/pdm-declared-origins-contract/case.json",
+      "sha256": "fbe9683dcdc2406a0efc17cd366151aefa7b14272e79823f0283ebaac630caba"
+    },
+    {
+      "id": "pdm-locked-groups-contract",
+      "path": "cases/pdm-locked-groups-contract/case.json",
+      "sha256": "c3af242e54397ebabe50cb68e40647e5e116fa8dc42d13ab6fb8ad3b48e3c394"
+    },
+    {
       "id": "pggb-0.7.4-amd64",
       "path": "cases/pggb-0.7.4-amd64/case.json",
       "sha256": "f578344c009705e0f536280b9cd39c85f0e046ec3c89e4b08ab1aa8ab7fbedcb"
+    },
+    {
+      "id": "pipenv-declared-origins-contract",
+      "path": "cases/pipenv-declared-origins-contract/case.json",
+      "sha256": "846086829de0c6b72700c75bd4e2cdd6e08e54cad509015f9375ba5765aa2b48"
     },
     {
       "id": "pipenv-default-develop-contract",
@@ -177,6 +192,11 @@
       "sha256": "58798025b316ec056684968345464d5ca169fc718db6981921ede2648680d127"
     },
     {
+      "id": "poetry-declared-origins-contract",
+      "path": "cases/poetry-declared-origins-contract/case.json",
+      "sha256": "5552600fcf857e61364ce5c230b4344e5e3cac199eb6b985d105bf6e62c8d225"
+    },
+    {
       "id": "poetry-marker-forks-contract",
       "path": "cases/poetry-marker-forks-contract/case.json",
       "sha256": "fc72433546cc6b3997dde7434cc69408d50c80f7df65972db22900931610591a"
@@ -190,6 +210,11 @@
       "id": "pyproject-dependency-groups-contract",
       "path": "cases/pyproject-dependency-groups-contract/case.json",
       "sha256": "e1472754f6e63bd5e468bf0b9ff953993e836929b49b3a058c610004ef1709ef"
+    },
+    {
+      "id": "pyproject-direct-origins-contract",
+      "path": "cases/pyproject-direct-origins-contract/case.json",
+      "sha256": "2291fae027ca8c398bede0c56303681885c9026ca04f5b8b4db96a50e6aee7aa"
     },
     {
       "id": "pyproject-static-declarations-contract",
@@ -215,6 +240,11 @@
       "id": "renv-source-records-contract",
       "path": "cases/renv-source-records-contract/case.json",
       "sha256": "91bd80d575255813cf426b4cfd721e4d49b19a84f5a4bc50a5b1035d340e3aaa"
+    },
+    {
+      "id": "requirements-direct-origins-contract",
+      "path": "cases/requirements-direct-origins-contract/case.json",
+      "sha256": "7546d2a3fad333d8c8f67d5aab8ea7e44e4197cff3b0d4a22578815477c427d3"
     },
     {
       "id": "requirements-includes-constraints-contract",

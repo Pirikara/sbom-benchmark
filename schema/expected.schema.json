@@ -64,7 +64,8 @@
                 "coordinate_precision",
                 "dependency_edges",
                 "declared_distribution_urls",
-                "forbidden_packages"
+                "forbidden_packages",
+                "declared_origins"
               ]
             }
           },
@@ -107,6 +108,68 @@
                 },
                 "version_status": {
                   "const": "unknown"
+                },
+                "declared_origins": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "declared_registry",
+                          "download_url",
+                          "vcs"
+                        ]
+                      },
+                      "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^(https?|ssh|git)://"
+                      },
+                      "revision": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "subdirectory": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "url"
+                    ],
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "kind": {
+                              "const": "vcs"
+                            }
+                          }
+                        },
+                        "else": {
+                          "not": {
+                            "anyOf": [
+                              {
+                                "required": [
+                                  "revision"
+                                ]
+                              },
+                              {
+                                "required": [
+                                  "subdirectory"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "maxItems": 32
                 }
               },
               "required": [
@@ -252,6 +315,28 @@
               "required": [
                 "forbidden_packages"
               ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "metrics": {
+                  "contains": {
+                    "const": "declared_origins"
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "packages": {
+                  "items": {
+                    "required": [
+                      "declared_origins"
+                    ]
+                  }
+                }
+              }
             }
           }
         ]
