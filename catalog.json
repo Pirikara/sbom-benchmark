@@ -107,6 +107,11 @@
       "sha256": "827783b9951d8cfd5c404899a719f73ee1a1460debe679f539a643494117f909"
     },
     {
+      "id": "maven-version-requirements-contract",
+      "path": "cases/maven-version-requirements-contract/case.json",
+      "sha256": "f8f7159f4d6cf7570220bb8fd9c68f9779888c30f89f672f9aad8114c5116fd0"
+    },
+    {
       "id": "node-24-arm64",
       "path": "cases/node-24-arm64/case.json",
       "sha256": "80fa247d7ae70b4309c83fc8905be5215b988a80a3511f83e25754d5762e8e47"
@@ -182,6 +187,16 @@
       "sha256": "320083c63117b84cbdda30c01dd1f1070a15277261758b54c858dd76300e9b97"
     },
     {
+      "id": "pyproject-dependency-groups-contract",
+      "path": "cases/pyproject-dependency-groups-contract/case.json",
+      "sha256": "e1472754f6e63bd5e468bf0b9ff953993e836929b49b3a058c610004ef1709ef"
+    },
+    {
+      "id": "pyproject-static-declarations-contract",
+      "path": "cases/pyproject-static-declarations-contract/case.json",
+      "sha256": "10fbaf452c967345c7adbc1e33a9316c49eb1654e8db5931f23f7c933e7399eb"
+    },
+    {
       "id": "python-3.13-arm64",
       "path": "cases/python-3.13-arm64/case.json",
       "sha256": "250ccb7560973142142143191707877f663f1e7ddc2178927492f8f01146262e"
@@ -205,6 +220,11 @@
       "id": "requirements-includes-constraints-contract",
       "path": "cases/requirements-includes-constraints-contract/case.json",
       "sha256": "eb5def6a0bac7db261fd9bc1e483590ebfd3ca001b477e22ed4b98a9ee97011b"
+    },
+    {
+      "id": "requirements-named-entrypoints-contract",
+      "path": "cases/requirements-named-entrypoints-contract/case.json",
+      "sha256": "70453826c4cb90f6f10d81e9934e1194c25b3c483aa29a4a07e7334daae5513e"
     },
     {
       "id": "ruby-3.3-arm64",

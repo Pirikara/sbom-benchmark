@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "maven",
+      "lifecycle": "declared",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision"
+      ],
+      "coverage": "Named direct Maven dependencies in the base POM. Version ranges and externally defined properties establish requirements, not selected exact versions. Root project, dependency management entries, profile activation and transitive resolution are outside this population.",
+      "evidence": [
+        "input/pom.xml"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "org.example:minimum",
+          "version": null,
+          "version_status": "unknown"
+        },
+        {
+          "id": "p2",
+          "name": "org.example:interval",
+          "version": null,
+          "version_status": "unknown"
+        },
+        {
+          "id": "p3",
+          "name": "org.example:inherited",
+          "version": null,
+          "version_status": "unknown"
+        },
+        {
+          "id": "p4",
+          "name": "org.example:pinned",
+          "version": "1.2.3"
+        }
+      ]
+    }
+  ]
+}
