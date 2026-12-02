@@ -1,0 +1,27 @@
+{
+  "R": {
+    "Version": "4.4.0",
+    "Repositories": [
+      {
+        "Name": "BENCH",
+        "URL": "https://r.example.invalid"
+      }
+    ]
+  },
+  "Packages": {
+    "BenchCore": {
+      "Package": "BenchCore",
+      "Version": "1.2.3",
+      "Source": "Repository",
+      "Repository": "BENCH"
+    },
+    "BenchLeaf": {
+      "Package": "BenchLeaf",
+      "Version": "2.4.0",
+      "Source": "Git",
+      "RemoteType": "git",
+      "RemoteUrl": "https://git.example.invalid/BenchLeaf",
+      "RemoteSha": "0123456789abcdef0123456789abcdef01234567"
+    }
+  }
+}

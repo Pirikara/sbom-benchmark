@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "yarn-classic-two-versions-contract",
+  "title": "yarn: different ranges select different versions",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/yarn.lock",
+        "sha256": "8e8d56b13895ff57002f7ec0d714b1bb80c3b584c09a1bc40c4f39ed5df5e177"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "6543eba295339ba7ea31876985a68b1a4fe341dea5b773f9fcee0350e87f3e0b"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored yarn contract: different ranges select different versions. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://classic.yarnpkg.com/lang/en/docs/yarn-lock/",
+      "https://yarnpkg.com/advanced/lexicon"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/yarn.lock",
+      "sha256": "8e8d56b13895ff57002f7ec0d714b1bb80c3b584c09a1bc40c4f39ed5df5e177",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored yarn contract: different ranges select different versions. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

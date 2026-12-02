@@ -4,10 +4,13 @@ Versioned inputs, scoped expectations, and evidence for testing SBOM producers.
 Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
-The initial corpus contains seven immutable public container images with observed
-package-manager inventories, plus two independently authored metadata contracts.
+The corpus contains seven immutable public container images with observed
+package-manager inventories, plus 41 independently authored, minimized metadata
+contracts across 22 input families. There are 48 cases in total.
 The contracts are regression examples; they are not additional real-world projects.
-This is a small initial corpus, not a claim of comprehensive ecosystem coverage.
+No real-project source trees or copied project lockfiles are included. The
+contracts isolate individual formats and conditions; their count is not an
+empirical project sample size or a claim of comprehensive ecosystem coverage.
 
 ## What is in a case?
 
@@ -21,7 +24,7 @@ which references `expected.json` and its supporting evidence. Machine-readable
 contracts are in [schema/](schema/); their semantics are in
 [docs/data-contract.md](docs/data-contract.md).
 
-## Initial inputs
+## Observed image inputs
 
 | Case | Platform | Known populations |
 | --- | --- | --- |
@@ -32,12 +35,23 @@ contracts are in [schema/](schema/); their semantics are in
 | Node 24 Alpine | linux/arm64 | APK and npm's global installation tree |
 | Composer 2.8 | linux/arm64 | APK and Composer PHAR runtime packages |
 | Published pggb 0.7.4 image | linux/amd64 | dpkg, system/venv Python, and R libraries |
-| npm alias lock contract | hashed files | Alias identity, declared URL, one dependency edge |
-| Python installed metadata contract | hashed files | Distribution identities and a negative assertion |
 
 Image names describe the observed tags. **Use the digest and platform in the case,
 not these mutable tags.** Images remain at their upstream registries; image layers
 and third-party application source code are not vendored here.
+
+## Minimized metadata contracts
+
+The [coverage inventory](docs/coverage.md) lists every authored case and its
+assertions. Inputs cover npm, pnpm, Yarn Classic/Berry, Bun text locks, Deno
+npm/JSR, uv, Poetry, Pipenv, requirements includes, Go modules, Cargo, Composer,
+Bundler, gemspec, NuGet, SwiftPM, Maven, APK, dpkg, renv, Conda, and Python
+installed metadata. Cases include multiple versions, environment forks, alias
+identity, dev/optional records, rootfs/prefix layouts, configuration-only OS
+records, and an explicitly unknown root version.
+
+These are small first-party fixtures with fictional package names and reserved
+locators. Source expressions are metadata samples and must not be evaluated.
 
 ## Use from a producer repository
 
@@ -73,15 +87,21 @@ stages separate in reports. A single total score would obscure these boundaries.
 ## Contribute and maintain
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for evidence requirements and case versioning.
-To check the data locally with Python 3.11 or newer:
+To check the data locally with Python 3.11 or newer, install the data-validation
+dependencies in an isolated environment:
 
 ```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements-dev.txt
 python3 tools/validate.py
 python3 -m unittest discover -s tests -v
 ```
 
-These commands validate repository data only. They do not download images, invoke
-SBOM producers, execute fixture code, or score a producer. The repository's CI does
+The checks include JSON Schema, JSON/TOML/YAML/XML fixture syntax, file integrity,
+and reference consistency. These commands validate repository data only. They do
+not download images, invoke SBOM producers, execute fixture code, or score a
+producer. The repository's CI does
 the same checks on pushes, pull requests, weekly schedules, and manual dispatch.
 
 The corpus is maintained by Pirikara, who also develops Ravel. Expectations must

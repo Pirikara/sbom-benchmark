@@ -1,0 +1,30 @@
+[[package]]
+name = "benchmark-core"
+version = "1.2.3"
+description = "Authored fixture"
+optional = false
+python-versions = ">=3.11"
+groups = ["main"]
+files = []
+[package.dependencies]
+benchmark-leaf = "^2.0.0"
+[[package]]
+name = "benchmark-leaf"
+version = "2.4.0"
+description = "Authored fixture"
+optional = false
+python-versions = ">=3.11"
+groups = ["main"]
+files = []
+[[package]]
+name = "benchmark-tools"
+version = "3.1.0"
+description = "Authored fixture"
+optional = false
+python-versions = ">=3.11"
+groups = ["dev"]
+files = []
+[metadata]
+lock-version = "2.1"
+python-versions = ">=3.11"
+content-hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"

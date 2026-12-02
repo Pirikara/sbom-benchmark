@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "go-direct-indirect-contract",
+  "title": "go: direct and indirect require declarations",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/go.mod",
+        "sha256": "8ea2fe9551351b9ea30be404c991c229050088889ed46e785be431730bf4e057"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "335b50cd388ece3b9ece18a3448dd7139fdb3397adb46a23c637567e2f66b68c"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored go contract: direct and indirect require declarations. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://go.dev/ref/mod"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/go.mod",
+      "sha256": "8ea2fe9551351b9ea30be404c991c229050088889ed46e785be431730bf4e057",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored go contract: direct and indirect require declarations. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

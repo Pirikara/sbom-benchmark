@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "maven-property-version-contract",
+  "title": "maven: literal version properties in dependency declarations",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pom.xml",
+        "sha256": "81f342e9766d9f235e3a93eacd5fd3e5169f26461ef7376b377b7bad478bc63e"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "1ce7c0fc4fa0fc24748af1acebc7c4e1db8a61bce8e2a5a40296aeaaef261ff0"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored maven contract: literal version properties in dependency declarations. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://maven.apache.org/pom.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pom.xml",
+      "sha256": "81f342e9766d9f235e3a93eacd5fd3e5169f26461ef7376b377b7bad478bc63e",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored maven contract: literal version properties in dependency declarations. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

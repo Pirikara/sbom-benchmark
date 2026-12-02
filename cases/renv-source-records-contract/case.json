@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "renv-source-records-contract",
+  "title": "renv: repository and Git package records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/renv.lock",
+        "sha256": "0304414e65eb6274047e75b481df1fd03b1933665297b9c943867e9ab81c8a23"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "eb3803e5d857a834addc1be99d0b1892c8351fc4a52177754765a0eacde5cb20"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored renv contract: repository and Git package records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://rstudio.github.io/renv/articles/lockfile.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/renv.lock",
+      "sha256": "0304414e65eb6274047e75b481df1fd03b1933665297b9c943867e9ab81c8a23",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored renv contract: repository and Git package records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

@@ -1,0 +1,13 @@
+P:benchmark-core
+V:1.2.3-r0
+A:aarch64
+T:Authored metadata fixture
+L:MIT
+D:benchmark-leaf>=2.0
+
+P:benchmark-leaf
+V:2.4.0-r1
+A:aarch64
+T:Authored metadata fixture
+L:MIT
+

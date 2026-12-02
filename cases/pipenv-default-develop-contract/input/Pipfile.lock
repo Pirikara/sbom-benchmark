@@ -1,0 +1,34 @@
+{
+  "_meta": {
+    "hash": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pipfile-spec": 6,
+    "requires": {
+      "python_version": "3.11"
+    },
+    "sources": [
+      {
+        "name": "fixture",
+        "url": "https://packages.example.invalid/simple",
+        "verify_ssl": true
+      }
+    ]
+  },
+  "default": {
+    "Benchmark_Core": {
+      "version": "==1.2.3",
+      "hashes": [
+        "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+    }
+  },
+  "develop": {
+    "benchmark-tools": {
+      "version": "==3.1.0",
+      "hashes": [
+        "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+    }
+  }
+}

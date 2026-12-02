@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "npm-shrinkwrap-contract",
+  "title": "npm: shrinkwrap records carry declared distribution URLs",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/npm-shrinkwrap.json",
+        "sha256": "a06a1269c0ac243e01ab2ca5f0b42d64951231b1115ce9030bd6ad91a2cacaf4"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "8505d7de36f1916ae45682db0f082ba50b1f0605f5e0dda0523fa2f47a67c26b"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored npm contract: shrinkwrap records carry declared distribution URLs. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/npm-shrinkwrap.json",
+      "sha256": "a06a1269c0ac243e01ab2ca5f0b42d64951231b1115ce9030bd6ad91a2cacaf4",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored npm contract: shrinkwrap records carry declared distribution URLs. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

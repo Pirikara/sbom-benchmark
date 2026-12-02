@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_distribution_urls"
+      ],
+      "coverage": "Only the named non-root records in this minimized metadata contract. No installed state is implied. Root projects, unlisted toolchain directives and artifacts outside these files are outside this population.",
+      "evidence": [
+        "input/npm-shrinkwrap.json"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-core",
+          "version": "1.2.3",
+          "declared_distribution_url": "https://packages.example.invalid/benchmark-core-1.2.3.tgz"
+        }
+      ]
+    }
+  ]
+}

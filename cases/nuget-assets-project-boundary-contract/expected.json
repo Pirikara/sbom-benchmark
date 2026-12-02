@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "nuget",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision"
+      ],
+      "coverage": "Only libraries with type=package in the authored assets target. Benchmark.Local is a project reference, not a NuGet distribution. Presence of referenced DLL bytes is unscored.",
+      "evidence": [
+        "input/project.assets.json"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark.core",
+          "version": "1.2.3"
+        }
+      ]
+    }
+  ]
+}

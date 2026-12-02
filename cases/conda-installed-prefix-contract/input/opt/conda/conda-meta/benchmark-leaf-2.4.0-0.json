@@ -1,0 +1,10 @@
+{
+  "name": "benchmark-leaf",
+  "version": "2.4.0",
+  "build": "0",
+  "build_number": 0,
+  "channel": "https://conda.example.invalid/channel",
+  "subdir": "linux-aarch64",
+  "url": "https://conda.example.invalid/channel/linux-aarch64/benchmark-leaf-2.4.0-0.conda",
+  "depends": []
+}

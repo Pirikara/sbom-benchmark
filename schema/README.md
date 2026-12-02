@@ -9,4 +9,4 @@ These JSON Schemas use draft 2020-12:
 Consumers should load schemas from the same pinned corpus commit as their data.
 No schema requires a network fetch. Cross-file hashes, exact file inventories,
 unique coordinate identities, and non-dangling edge endpoints are also enforced
-by `tools/validate.py`; the JSON Schemas alone cannot establish those conditions.
+by `tools/validate.py`, alongside fixture syntax and minimized-input size limits; the JSON Schemas alone cannot establish those conditions.

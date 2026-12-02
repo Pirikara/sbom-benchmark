@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net8.0": {
+      "Benchmark.Core": {
+        "type": "Direct",
+        "requested": "[1.0.0, )",
+        "resolved": "1.2.3",
+        "contentHash": "z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg=="
+      }
+    },
+    "net9.0": {
+      "benchmark.core": {
+        "type": "Direct",
+        "requested": "[2.0.0, )",
+        "resolved": "2.4.0",
+        "contentHash": "z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg=="
+      }
+    }
+  }
+}

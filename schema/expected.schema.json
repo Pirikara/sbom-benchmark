@@ -23,14 +23,23 @@
               "npm",
               "gem",
               "composer",
-              "r"
+              "r",
+              "golang",
+              "cargo",
+              "nuget",
+              "swift",
+              "maven",
+              "conda",
+              "jsr"
             ]
           },
           "lifecycle": {
             "enum": [
               "installed",
               "installed-metadata",
-              "resolved-declaration"
+              "resolved-declaration",
+              "declared",
+              "declared-project"
             ]
           },
           "identity_fields": {
@@ -85,13 +94,19 @@
                   "minLength": 1
                 },
                 "version": {
-                  "type": "string",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "minLength": 1
                 },
                 "declared_distribution_url": {
                   "type": "string",
                   "format": "uri",
                   "pattern": "^https://"
+                },
+                "version_status": {
+                  "const": "unknown"
                 }
               },
               "required": [
@@ -99,7 +114,30 @@
                 "name",
                 "version"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "version": {
+                        "type": "null"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "version_status"
+                    ]
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "version_status"
+                      ]
+                    }
+                  }
+                }
+              ]
             },
             "minItems": 1
           },

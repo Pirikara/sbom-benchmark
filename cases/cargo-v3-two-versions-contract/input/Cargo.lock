@@ -1,0 +1,17 @@
+version = 3
+[[package]]
+name = "benchmark-core"
+version = "1.2.3"
+source = "registry+https://index.crates.io"
+checksum = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+dependencies = ["benchmark-leaf 1.0.0", "benchmark-leaf 2.4.0"]
+[[package]]
+name = "benchmark-leaf"
+version = "1.0.0"
+source = "registry+https://index.crates.io"
+checksum = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+[[package]]
+name = "benchmark-leaf"
+version = "2.4.0"
+source = "registry+https://index.crates.io"
+checksum = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"

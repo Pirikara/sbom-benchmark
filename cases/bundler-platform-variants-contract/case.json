@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "bundler-platform-variants-contract",
+  "title": "bundler: platform-specific variants share one name/version coordinate",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Gemfile.lock",
+        "sha256": "4e35c0920c77bea5388891190ba2e178933985cf44e0ebca0628ad11c1cb6932"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "c08a6d6c82bdb6cbadcf0e5533a576dd73262657a17c41c4f027c77e3ba29c78"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored bundler contract: platform-specific variants share one name/version coordinate. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://bundler.io/man/gemfile.5.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/Gemfile.lock",
+      "sha256": "4e35c0920c77bea5388891190ba2e178933985cf44e0ebca0628ad11c1cb6932",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored bundler contract: platform-specific variants share one name/version coordinate. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

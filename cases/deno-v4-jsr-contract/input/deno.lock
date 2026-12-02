@@ -1,0 +1,11 @@
+{
+  "version": "4",
+  "specifiers": {
+    "jsr:@benchmark/core@^1.0.0": "1.2.3"
+  },
+  "jsr": {
+    "@benchmark/core@1.2.3": {
+      "integrity": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

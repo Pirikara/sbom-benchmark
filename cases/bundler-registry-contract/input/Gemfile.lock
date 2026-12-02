@@ -1,0 +1,15 @@
+GEM
+  remote: https://gems.example.invalid/
+  specs:
+    benchmark-core (1.2.3)
+      benchmark-leaf (~> 2.0)
+    benchmark-leaf (2.4.0)
+
+PLATFORMS
+  ruby
+
+DEPENDENCIES
+  benchmark-core
+
+BUNDLED WITH
+   2.5.23

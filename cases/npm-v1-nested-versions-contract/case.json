@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "npm-v1-nested-versions-contract",
+  "title": "npm: nested copies retain two versions of one dependency",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package-lock.json",
+        "sha256": "575db65cca3664a8438fd9dc7118855e91d64d575517ea71fc5919f4a55bcf5e"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "a4ac3b978d4dabafe35195667ce7df69de79793c544b9944ce19a544d0a6bc23"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored npm contract: nested copies retain two versions of one dependency. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package-lock.json",
+      "sha256": "575db65cca3664a8438fd9dc7118855e91d64d575517ea71fc5919f4a55bcf5e",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored npm contract: nested copies retain two versions of one dependency. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

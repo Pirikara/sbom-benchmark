@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "apk-v2-installed-records-contract",
+  "title": "apk: two installed records and one dependency declaration",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "rootfs",
+    "files": [
+      {
+        "path": "input/etc/os-release",
+        "sha256": "a2bf2c8e3264a1c8747628af3090938e79f9413f18cd3eef482df02ae698f0f4"
+      },
+      {
+        "path": "input/lib/apk/db/installed",
+        "sha256": "206c1a0da61471852429a2046daece5cb49be4c6d07ea735acbb244049d434ab"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "d445679dbfb9b44ab6f8e3ee8045489296b3346fc945118ed9d3453e5478afbb"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored apk contract: two installed records and one dependency declaration. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://wiki.alpinelinux.org/wiki/Alpine_Package_Keeper"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/etc/os-release",
+      "sha256": "a2bf2c8e3264a1c8747628af3090938e79f9413f18cd3eef482df02ae698f0f4",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored apk contract: two installed records and one dependency declaration. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    },
+    {
+      "path": "input/lib/apk/db/installed",
+      "sha256": "206c1a0da61471852429a2046daece5cb49be4c6d07ea735acbb244049d434ab",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored apk contract: two installed records and one dependency declaration. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "deno-v4-jsr-contract",
+  "title": "deno: Deno JSR package identities have their own ecosystem",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/deno.lock",
+        "sha256": "6177372d4f850e44663b850078bea28b95a5ccecb0ebd8cbe0738e2c7e578a4f"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "5aac13f186d9072bb74b84fc58980e10aca27ee8006780f2172cc669e2b93208"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored deno contract: Deno JSR package identities have their own ecosystem. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://docs.deno.com/examples/dependency_lockfile_tutorial/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/deno.lock",
+      "sha256": "6177372d4f850e44663b850078bea28b95a5ccecb0ebd8cbe0738e2c7e578a4f",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored deno contract: Deno JSR package identities have their own ecosystem. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

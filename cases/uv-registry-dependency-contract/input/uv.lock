@@ -1,0 +1,12 @@
+version = 1
+revision = 1
+requires-python = ">=3.11"
+[[package]]
+name = "benchmark-core"
+version = "1.2.3"
+source = { registry = "https://packages.example.invalid/simple" }
+dependencies = [{ name = "benchmark-leaf" }]
+[[package]]
+name = "benchmark-leaf"
+version = "2.4.0"
+source = { registry = "https://packages.example.invalid/simple" }

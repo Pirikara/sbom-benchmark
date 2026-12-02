@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "poetry-v2-groups-contract",
+  "title": "poetry: main and dev groups both have concrete locked records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/poetry.lock",
+        "sha256": "a9d2554f2612c1bd7056881c068a96f8de13939dba4cc89c2003e54e9c6e1a25"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "022c43546b86bd40fbfe41dd88bb666480019b26db3232cbeab5cc3b921d0def"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored poetry contract: main and dev groups both have concrete locked records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://python-poetry.org/docs/basic-usage/#installing-dependencies"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/poetry.lock",
+      "sha256": "a9d2554f2612c1bd7056881c068a96f8de13939dba4cc89c2003e54e9c6e1a25",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored poetry contract: main and dev groups both have concrete locked records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

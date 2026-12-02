@@ -82,6 +82,13 @@
                 "additionalProperties": false
               },
               "minItems": 1
+            },
+            "layout": {
+              "enum": [
+                "project",
+                "rootfs",
+                "installed-prefix"
+              ]
             }
           },
           "required": [
@@ -387,6 +394,13 @@
                   "additionalProperties": false
                 },
                 "minItems": 1
+              },
+              "layout": {
+                "enum": [
+                  "project",
+                  "rootfs",
+                  "installed-prefix"
+                ]
               }
             },
             "required": [

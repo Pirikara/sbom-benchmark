@@ -6,6 +6,11 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
+import tomllib
+import xml.etree.ElementTree as ET
+
+import yaml
+from jsonschema import Draft202012Validator, FormatChecker
 
 
 class InvalidCorpus(ValueError):
@@ -68,13 +73,22 @@ def text(value):
 
 def validate(root):
     root = root.resolve()
+    schemas = {}
+    for name in ['catalog','case','expected']:
+        schema = load(Path(__file__).resolve().parents[1]/'schema'/(name+'.schema.json'))
+        Draft202012Validator.check_schema(schema)
+        schemas[name] = Draft202012Validator(schema, format_checker=FormatChecker())
+    def structure(name, value):
+        error = next(schemas[name].iter_errors(value), None)
+        require(error is None, 'schema '+name+': '+str(error.message if error else ''))
     catalog = load(root/'catalog.json')
+    structure('catalog', catalog)
     keys(catalog, {'schema_version','cases'})
     require(catalog.get('schema_version') == 1, 'unsupported catalog version')
     entries = catalog.get('cases')
     require(isinstance(entries, list) and entries, 'empty catalog')
     ids, paths = set(), set()
-    summary = {'cases': 0, 'observed_images': 0, 'authored_contracts': 0, 'populations': 0, 'coordinate_expectations': 0}
+    summary = {'cases': 0, 'observed_images': 0, 'authored_contracts': 0, 'populations': 0, 'coordinate_expectations': 0, 'unknown_version_expectations': 0}
     for entry in entries:
         keys(entry, {'id','path','sha256'})
         cid = entry.get('id')
@@ -85,6 +99,7 @@ def validate(root):
         path = file_ref(root, entry)
         paths.add(path)
         case = load(path)
+        structure('case', case)
         keys(case, {'schema_version','id','title','category','target','expectations','provenance','evidence','limitations'})
         home = path.parent
         require(case.get('schema_version') == 1 and case.get('id') == cid, 'case identity/version mismatch')
@@ -93,6 +108,7 @@ def validate(root):
         expected_path = file_ref(home, case.get('expectations'))
         registered.add(str(expected_path.relative_to(home)))
         expected = load(expected_path)
+        structure('expected', expected)
         keys(expected, {'schema_version','populations'})
         require(expected.get('schema_version') == 1, 'unsupported expectations version')
         refs = case.get('evidence')
@@ -138,17 +154,36 @@ def validate(root):
             require(provenance.get('oracle_network') == 'none' and provenance.get('oracle_image_read_only') is True, 'missing observation boundary')
             summary['observed_images'] += 1
         else:
-            keys(target, {'kind','directory','files'})
+            keys(target, {'kind','directory','files','layout'})
+            require(target.get('layout','project') in {'project','rootfs','installed-prefix'}, 'unknown fixture layout')
             keys(provenance, {'authored_by','basis','specifications'})
             require(case.get('category') == 'authored-contract' and target.get('kind') == 'files', 'unknown case category')
             require(text(provenance.get('authored_by')) and text(provenance.get('basis')), 'missing authored provenance')
             directory = relative(home, target.get('directory'))
             require(directory.is_dir(), 'missing fixture directory')
+            require(len(target.get('files', [])) <= 16, 'authored fixture has too many files; minimize it')
             declared = set()
+            input_bytes = 0
             for ref in target.get('files', []):
                 fp = file_ref(home, ref)
+                require(fp.stat().st_size <= 8192, 'authored fixture is not minimized: '+str(fp))
+                input_bytes += fp.stat().st_size
+                require(input_bytes <= 32768, 'authored fixture input exceeds 32 KiB; minimize it')
                 require(fp.is_relative_to(directory), 'fixture file outside input directory')
                 require(fp not in declared, 'duplicate fixture file')
+                if fp.suffix == '.toml' or fp.name in {'Cargo.lock','uv.lock','poetry.lock'}:
+                    try: tomllib.loads(fp.read_text())
+                    except (ValueError,UnicodeError) as error: raise InvalidCorpus('invalid TOML fixture: '+str(fp)) from error
+                elif fp.suffix == '.json' or fp.name in {'Pipfile.lock','bun.lock','deno.lock','renv.lock','Package.resolved'}:
+                    load(fp)
+                elif fp.suffix in {'.yaml','.yml'} or (fp.name == 'yarn.lock' and fp.read_text().lstrip().startswith('__metadata:')):
+                    try:
+                        docs = list(yaml.safe_load_all(fp.read_text()))
+                        require(docs and all(isinstance(d,dict) for d in docs), 'invalid YAML document type: '+str(fp))
+                    except yaml.YAMLError as error: raise InvalidCorpus('invalid YAML fixture: '+str(fp)) from error
+                elif fp.suffix == '.xml':
+                    try: ET.fromstring(fp.read_bytes())
+                    except ET.ParseError as error: raise InvalidCorpus('invalid XML fixture: '+str(fp)) from error
                 declared.add(fp)
                 registered.add(str(fp.relative_to(home)))
             require(declared and declared == {f for f in directory.rglob('*') if f.is_file()}, 'fixture file inventory mismatch')
@@ -161,8 +196,8 @@ def validate(root):
             pid = pop.get('id')
             require(text(pid) and pid not in population_ids, 'duplicate/invalid population id')
             population_ids.add(pid)
-            require(pop.get('ecosystem') in {'apk', 'deb', 'pypi', 'npm', 'gem', 'composer', 'r'}, 'unknown ecosystem')
-            require(pop.get('lifecycle') in {'installed', 'installed-metadata', 'resolved-declaration'}, 'unknown lifecycle')
+            require(pop.get('ecosystem') in {'apk', 'deb', 'pypi', 'npm', 'gem', 'composer', 'r', 'golang', 'cargo', 'nuget', 'swift', 'maven', 'conda', 'jsr'}, 'unknown ecosystem')
+            require(pop.get('lifecycle') in {'installed', 'installed-metadata', 'resolved-declaration', 'declared', 'declared-project'}, 'unknown lifecycle')
             require(pop.get('identity_fields') == ['name', 'version'] and pop.get('comparison') == 'distinct-coordinates', 'undefined comparison')
             require(isinstance(pop.get('closed_world'), bool) and text(pop.get('coverage')), 'missing population boundary')
             metrics = pop.get('metrics', [])
@@ -174,13 +209,18 @@ def validate(root):
             require(isinstance(packages, list) and packages, 'empty expected packages')
             pkg_ids, coordinates = set(), set()
             for package in packages:
-                keys(package, {'id','name','version','declared_distribution_url'})
-                require(all(text(package.get(k)) for k in ['id','name','version']), 'invalid expected identity')
+                keys(package, {'id','name','version','version_status','declared_distribution_url'})
+                require(all(text(package.get(k)) for k in ['id','name']), 'invalid expected identity')
+                require('version' in package and (text(package['version']) or (package['version'] is None and package.get('version_status') == 'unknown')), 'invalid expected version')
+                require(package.get('version_status') is None or (package['version'] is None and package['version_status'] == 'unknown'), 'contradictory version status')
+                if package['version'] is None: summary['unknown_version_expectations'] += 1
                 pair = (package['name'], package['version'])
                 require(package['id'] not in pkg_ids and pair not in coordinates, 'duplicate expected identity')
                 pkg_ids.add(package['id']); coordinates.add(pair)
                 if pop['ecosystem'] == 'pypi':
                     require(re.sub(r'[-_.]+', '-', package['name']).lower() == package['name'], 'noncanonical PyPI name')
+                if pop['ecosystem'] == 'nuget':
+                    require(package['name'].lower() == package['name'], 'noncanonical NuGet name')
                 if 'declared_distribution_urls' in metrics:
                     require(re.fullmatch(r'https://[^\s]+', package.get('declared_distribution_url','')), 'missing declared URL')
             for edge in pop.get('dependencies', []):

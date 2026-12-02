@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "deno-v4-two-npm-versions-contract",
+  "title": "deno: multiple resolved versions remain distinct",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/deno.lock",
+        "sha256": "572d9ca2e65440e4f1dbf883937e76586d514619983245aa824361d7f0f3a2aa"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "770b93b0f106c9f2b09925992013e49bb439398ff22c264528d4bebf28268702"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored deno contract: multiple resolved versions remain distinct. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://docs.deno.com/examples/dependency_lockfile_tutorial/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/deno.lock",
+      "sha256": "572d9ca2e65440e4f1dbf883937e76586d514619983245aa824361d7f0f3a2aa",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored deno contract: multiple resolved versions remain distinct. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

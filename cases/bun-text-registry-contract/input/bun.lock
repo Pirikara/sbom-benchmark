@@ -1,0 +1,29 @@
+{
+  "lockfileVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "benchmark-app",
+      "dependencies": {
+        "benchmark-core": "1.2.3"
+      }
+    }
+  },
+  "packages": {
+    "benchmark-core": [
+      "benchmark-core@1.2.3",
+      "",
+      {
+        "dependencies": {
+          "benchmark-leaf": "2.4.0"
+        }
+      },
+      "sha512-z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg=="
+    ],
+    "benchmark-leaf": [
+      "benchmark-leaf@2.4.0",
+      "",
+      {},
+      "sha512-z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg=="
+    ]
+  }
+}

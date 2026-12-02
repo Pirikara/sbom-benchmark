@@ -20,7 +20,12 @@ is not a signature, content attestation, or guarantee of future registry availab
 
 Files targets contain an exact file inventory under `target.directory`. Paths
 are case-relative POSIX paths; absolute paths, traversal, and symlinks are not
-allowed. Fixture filenames and directories are part of the input contract.
+allowed. Fixture filenames and directories are part of the input contract. Optional
+`target.layout` identifies a project directory, a rootfs, or an installed prefix;
+the consumer chooses a suitable materialization and scan mode. Authored inputs
+are capped at 16 files, 8 KiB per file and 32 KiB per case to keep contracts
+minimized rather than admitting complete project dumps. A rootfs fixture
+is a metadata subset, not an independently observed complete operating system.
 
 Use a pinned corpus commit in addition to the case ID. New inputs, platforms,
 resolution contexts, or observation times receive new case IDs. An incorrect
@@ -36,7 +41,12 @@ had no network and a read-only image filesystem; their limits are recorded.
 
 `authored-contract` means fixture authors define the expected interpretation of
 the included metadata. It is a specification/regression example, not empirical
-proof that packages were installed. Its provenance cites the input semantics.
+proof that packages were installed. Its provenance cites the input semantics. A `declared` population covers literal
+requirements without claiming installation or a complete transitive graph. A
+`resolved-declaration` population can include alternative locked environments
+without asserting which branch is active. `installed-metadata` is authored
+metadata, not a measured install. `declared-project` explicitly covers a root
+identity, which a consumer may map from document metadata or a project component.
 
 Each population specifies its ecosystem, lifecycle, evidence, and coverage.
 Python system and virtual-environment populations are distinct even when they
@@ -46,7 +56,12 @@ excluded from its external runtime-package population. R base packages do not
 imply a CRAN registry identity. npm global packages do not cover every npm-format
 package elsewhere in an image. These are boundaries, not tool-specific exclusions.
 
-Every `packages` record has a population-local ID and a known name/version.
+Every `packages` record has a population-local ID, a known name, and either an
+exact declared/observed version or `version: null` with `version_status: unknown`.
+Unknown means the input does not establish an exact version. It is not a guessed
+release or the literal upstream version string `UNKNOWN`. Producer adapters must
+map only explicitly unknown/missing versions to null. A dynamic source expression
+must not be executed merely to obtain a version.
 The initial comparison is **distinct coordinates**, not physical placements,
 installation counts, or a dependency-tree occurrence count. Evidence retains
 additional facts, such as Debian architecture and Ruby platform, that are not
@@ -55,6 +70,9 @@ scored unless a later case explicitly adds them.
 Canonical comparison rules:
 
 - PyPI names: lowercase and replace runs of `-`, `_`, or `.` with `-`.
+- NuGet IDs: lowercase; the display case is not a distinct package identity.
+- SwiftPM: use the recorded resolved package identity, mapping a serialized
+  repository locator back to that identity where necessary.
 - Composer versions: remove one leading `v` only when followed by a digit.
 - Debian versions: retain the complete epoch, upstream version, and revision.
   An output may encode the epoch separately; combine it before comparison.
@@ -82,18 +100,22 @@ Only evaluate metrics listed in a population's `metrics`.
   roots or edges outside the explicitly closed contract.
 - `declared_distribution_urls`: exact decoded URLs from expected package records.
   These are metadata declarations, not inferred defaults or download attestations.
-- `forbidden_packages`: the named coordinates in ordinary non-package text must
-  not be reported as installed distributions in that contract's scope.
+- `forbidden_packages`: listed coordinates must not be classified inside the
+  named population. Examples are ordinary README text, constraints that do not
+  introduce a dependency, and configuration-only records outside an installed
+  package population. This does not forbid a correctly distinguished record in
+  another population or lifecycle stage.
 
 Image observations are open populations in version 1. They permit recall only.
 Reporting every extra package as a false positive, or converting unscored fields
 into a universal accuracy percentage, is not supported by this corpus.
 
 Preparation failure, timeout, unreadable evidence, unsupported input, and missing
-producer output remain visible non-passing states. A correct observation with an
-unknown version would need an explicit new contract; never replace it with a
-convenient guessed version. Do not use alternative platforms or mutable tags to
-work around unavailable inputs while keeping the original case ID.
+producer output remain visible non-passing states. A source declaration with an
+unknown version is comparable only when the case explicitly records null and
+unknown status; never replace it with a convenient guessed version. Do not use
+alternative platforms or mutable tags to work around unavailable inputs while
+keeping the original case ID.
 
 ## Consumer ownership
 

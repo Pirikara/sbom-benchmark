@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "composer-installed-runtime-contract",
+  "title": "composer: Composer v2 installed.json package records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "rootfs",
+    "files": [
+      {
+        "path": "input/app/vendor/composer/installed.json",
+        "sha256": "654f5e7edca9e86e3f1c8fc5e0c2b5a5b4724fd7dea4c7f2097e1e76217ce2ff"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "fe4433eb8431fda8ffc1ab3cd5e0f9d68e8d10f5a4216149ea636a18457994a8"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored composer contract: Composer v2 installed.json package records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://getcomposer.org/doc/01-basic-usage.md#installing-with-composer-lock"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/app/vendor/composer/installed.json",
+      "sha256": "654f5e7edca9e86e3f1c8fc5e0c2b5a5b4724fd7dea4c7f2097e1e76217ce2ff",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored composer contract: Composer v2 installed.json package records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

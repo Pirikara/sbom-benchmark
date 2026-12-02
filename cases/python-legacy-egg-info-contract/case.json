@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "python-legacy-egg-info-contract",
+  "title": "python: single-file egg-info carries installed metadata",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "installed-prefix",
+    "files": [
+      {
+        "path": "input/lib/python3.11/site-packages/benchmark_core-1.2.3.egg-info",
+        "sha256": "aa1001277487e9c4d260206918e7c94215b1babfa9f5ebeb2282aa3402d4ab3f"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "f79ca5d7bb1718131dc43ad9d4869867aa075030691956b85b5a00b5c3d6a421"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored python contract: single-file egg-info carries installed metadata. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://packaging.python.org/en/latest/specifications/recording-installed-packages/",
+      "https://setuptools.pypa.io/en/latest/deprecated/python_eggs.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/lib/python3.11/site-packages/benchmark_core-1.2.3.egg-info",
+      "sha256": "aa1001277487e9c4d260206918e7c94215b1babfa9f5ebeb2282aa3402d4ab3f",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored python contract: single-file egg-info carries installed metadata. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

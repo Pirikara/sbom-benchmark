@@ -1,0 +1,18 @@
+lockfileVersion: '9.0'
+importers:
+  .:
+    dependencies:
+      benchmark-core: {specifier: 1.2.3, version: 1.2.3(benchmark-peer@2.0.0)}
+packages:
+  benchmark-core@1.2.3:
+    resolution: {integrity: "sha512-z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg=="}
+    peerDependencies: {benchmark-peer: '*'}
+  benchmark-peer@2.0.0: {resolution: {integrity: "sha512-z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg=="}}
+  benchmark-peer@3.0.0: {resolution: {integrity: "sha512-z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg=="}}
+snapshots:
+  benchmark-core@1.2.3(benchmark-peer@2.0.0):
+    dependencies: {benchmark-peer: 2.0.0}
+  benchmark-core@1.2.3(benchmark-peer@3.0.0):
+    dependencies: {benchmark-peer: 3.0.0}
+  benchmark-peer@2.0.0: {}
+  benchmark-peer@3.0.0: {}

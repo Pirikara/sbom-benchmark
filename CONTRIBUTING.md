@@ -13,8 +13,12 @@ Keep claims narrow enough that the input and evidence actually establish them.
 4. Define expected records and the exact population, identity normalization,
    lifecycle, exclusions, supported metrics, and limitations.
 5. Label manually authored contracts separately from real-world observations.
+   Reduce regression conditions to first-party fixtures with fictional names; do
+   not import a real project or its large lockfiles just to increase the count.
+   Authored inputs are limited to 16 files, 8 KiB per file and 32 KiB per case.
+   A larger regression must be reduced before submission.
 6. Register all files and hashes, and add the descriptor to the catalog.
-7. Run the offline validator and tests. Review the case against its cited input
+7. Install the pinned data-validation dependencies, then run the offline validator and tests. Review the case against its cited input
    specification or raw evidence before submission.
 
 Do not submit private repositories, host paths, credentials, proprietary archives,

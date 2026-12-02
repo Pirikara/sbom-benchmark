@@ -1,0 +1,29 @@
+{
+  "packages": [
+    {
+      "name": "benchmark/core",
+      "version": "v1.2.3",
+      "type": "library",
+      "require": {
+        "benchmark/leaf": "^2.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://packages.example.invalid/core-1.2.3.zip",
+        "reference": "0123456789abcdef0123456789abcdef01234567"
+      }
+    },
+    {
+      "name": "benchmark/leaf",
+      "version": "2.4.0",
+      "type": "library",
+      "dist": {
+        "type": "zip",
+        "url": "https://packages.example.invalid/leaf-2.4.0.zip",
+        "reference": "1123456789abcdef0123456789abcdef01234567"
+      }
+    }
+  ],
+  "dev": false,
+  "dev-package-names": []
+}
