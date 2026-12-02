@@ -84,6 +84,34 @@ class CorpusTests(unittest.TestCase):
         with self.assertRaises(corpus.InvalidCorpus):
             corpus.validate(self.root)
 
+    def test_declared_origins_are_explicit_and_scoped(self):
+        self.reset_case('pipenv-declared-origins-contract')
+        self.assertEqual(corpus.validate(self.root)['cases'], 1)
+        self.change_expected(lambda d: d['populations'][0]['packages'][0].pop('declared_origins'))
+        with self.assertRaises(corpus.InvalidCorpus):
+            corpus.validate(self.root)
+
+    def test_invalid_declared_origins_fail(self):
+        for patch in [
+            {'url':'https://user:password@code.example.invalid/library.git'},
+            {'url':'https://code.example.invalid/library.git?token=example'},
+            {'kind':'download_url','revision':'v1'},
+            {'revision':'../invalid'},
+            {'subdirectory':'../outside'},
+        ]:
+            with self.subTest(patch=patch):
+                self.reset_case('pipenv-declared-origins-contract')
+                self.change_expected(lambda d: d['populations'][0]['packages'][0]['declared_origins'][0].update(patch))
+                with self.assertRaises(corpus.InvalidCorpus):
+                    corpus.validate(self.root)
+
+    def test_duplicate_declared_origin_fails(self):
+        self.reset_case('pipenv-declared-origins-contract')
+        self.change_expected(lambda d: d['populations'][0]['packages'][0]['declared_origins'].append(
+            d['populations'][0]['packages'][0]['declared_origins'][0].copy()))
+        with self.assertRaises(corpus.InvalidCorpus):
+            corpus.validate(self.root)
+
     def test_invalid_toml_with_updated_hashes_fails(self):
         self.reset_case('uv-registry-dependency-contract')
         self.change_input('input/uv.lock', 'version = [\n')

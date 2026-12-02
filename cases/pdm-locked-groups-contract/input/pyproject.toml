@@ -1,0 +1,8 @@
+[project]
+name = "benchmark-project"
+version = "0.1.0"
+dependencies = ["benchmark-core>=1"]
+[project.optional-dependencies]
+opt = ["benchmark-leaf>=2"]
+[dependency-groups]
+dev = ["benchmark-tools>=3"]

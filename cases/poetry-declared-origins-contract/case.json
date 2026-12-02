@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "poetry-declared-origins-contract",
+  "title": "Poetry: resolved Git references and archive sources",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/poetry.lock",
+        "sha256": "4046e981e1074d79b5a37957f5b168040fd24ba23b6865c80d9143937e9e9109"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "f4ff047933f99bf2f7fda61b3b54e125b8edee264078fe9207a5d338c00687f0"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored minimized contract informed by the public Python ecosystem research inputs at the fixed revision linked below. Fictional package names, reserved locators and placeholder revisions replace the original metadata; no project source or lockfile is copied. URI delimiter variants are first-party boundary cases derived from the cited syntax. Expected coordinates and sources come from declarations and format specifications, not scanner outputs.",
+    "specifications": [
+      "https://python-poetry.org/docs/dependency-specification/",
+      "https://github.com/serenacofano/SBOM-python-ecosystem/tree/e2070973821f188cd64c5b17a24b06872f2cdc3a/projects"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/poetry.lock",
+      "sha256": "4046e981e1074d79b5a37957f5b168040fd24ba23b6865c80d9143937e9e9109",
+      "method": "authored fixture metadata",
+      "claim": "Named non-root records in this minimized authored contract. Direct source requirements do not establish a distribution version; lock-declared versions remain recorded versions. Explicit origins are metadata locators and refs, not artifact or installation attestations. Group/marker activation and all unlisted fields are unscored."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package.",
+    "Distinct coordinates alone do not validate optional/group activation, include multiplicity, version-range resolution, build dependencies, or actual artifact provenance.",
+    "Explicit URL/ref equality does not verify repository contents, downloaded bytes, ref immutability, inferred registries, or an installed origin."
+  ]
+}

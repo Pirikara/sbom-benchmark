@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "pdm-locked-groups-contract",
+  "title": "PDM: default, optional and development lock records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pdm.lock",
+        "sha256": "287e4045431bacff117d3937a4eddb82aadfda5e847c9a994c55a7e7aa7b3d68"
+      },
+      {
+        "path": "input/pyproject.toml",
+        "sha256": "53838faed8c917b40680591beed1ca73a2c2c4bf57f93f6d29504b76a754c08d"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "e7693408e17b7faac2fe8c426af3f0d5233084cd9db5ad1aaf0d84f3b64b6cb6"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored minimized contract informed by the public Python ecosystem research inputs at the fixed revision linked below. Fictional package names, reserved locators and placeholder revisions replace the original metadata; no project source or lockfile is copied. URI delimiter variants are first-party boundary cases derived from the cited syntax. Expected coordinates and sources come from declarations and format specifications, not scanner outputs.",
+    "specifications": [
+      "https://pdm-project.org/en/latest/usage/lockfile/",
+      "https://github.com/serenacofano/SBOM-python-ecosystem/tree/e2070973821f188cd64c5b17a24b06872f2cdc3a/projects"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pdm.lock",
+      "sha256": "287e4045431bacff117d3937a4eddb82aadfda5e847c9a994c55a7e7aa7b3d68",
+      "method": "authored fixture metadata",
+      "claim": "Named non-root records in this minimized authored contract. Direct source requirements do not establish a distribution version; lock-declared versions remain recorded versions. Explicit origins are metadata locators and refs, not artifact or installation attestations. Group/marker activation and all unlisted fields are unscored."
+    },
+    {
+      "path": "input/pyproject.toml",
+      "sha256": "53838faed8c917b40680591beed1ca73a2c2c4bf57f93f6d29504b76a754c08d",
+      "method": "authored fixture metadata",
+      "claim": "Named non-root records in this minimized authored contract. Direct source requirements do not establish a distribution version; lock-declared versions remain recorded versions. Explicit origins are metadata locators and refs, not artifact or installation attestations. Group/marker activation and all unlisted fields are unscored."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package.",
+    "Distinct coordinates alone do not validate optional/group activation, include multiplicity, version-range resolution, build dependencies, or actual artifact provenance.",
+    "Explicit URL/ref equality does not verify repository contents, downloaded bytes, ref immutability, inferred registries, or an installed origin."
+  ]
+}
