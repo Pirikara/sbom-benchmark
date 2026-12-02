@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "pypi",
+      "lifecycle": "declared",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "forbidden_packages"
+      ],
+      "coverage": "Named dependency declarations in the authored metadata, including optional/development declarations. A version range, unpinned requirement, Git ref, or archive filename does not establish an exact distribution version. Project and build-system identities are outside this population. No installed state or selected transitive graph is implied.",
+      "evidence": [
+        "input/pyproject.toml"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-core",
+          "version": "1.2.3"
+        },
+        {
+          "id": "p2",
+          "name": "benchmark-range",
+          "version": null,
+          "version_status": "unknown"
+        },
+        {
+          "id": "p3",
+          "name": "benchmark-vcs",
+          "version": null,
+          "version_status": "unknown"
+        },
+        {
+          "id": "p4",
+          "name": "benchmark-archive",
+          "version": null,
+          "version_status": "unknown"
+        },
+        {
+          "id": "p5",
+          "name": "benchmark-docs",
+          "version": "2.0"
+        },
+        {
+          "id": "p6",
+          "name": "benchmark-tests",
+          "version": null,
+          "version_status": "unknown"
+        }
+      ],
+      "forbidden_packages": [
+        {
+          "name": "benchmark-build-only",
+          "version": "9.9.9"
+        }
+      ]
+    }
+  ]
+}

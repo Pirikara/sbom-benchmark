@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains seven immutable public container images with observed
-package-manager inventories, plus 41 independently authored, minimized metadata
-contracts across 22 input families. There are 48 cases in total.
+package-manager inventories, plus 45 independently authored, minimized metadata
+contracts across 23 input families. There are 52 cases in total.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
 contracts isolate individual formats and conditions; their count is not an
@@ -44,7 +44,7 @@ and third-party application source code are not vendored here.
 
 The [coverage inventory](docs/coverage.md) lists every authored case and its
 assertions. Inputs cover npm, pnpm, Yarn Classic/Berry, Bun text locks, Deno
-npm/JSR, uv, Poetry, Pipenv, requirements includes, Go modules, Cargo, Composer,
+npm/JSR, uv, Poetry, Pipenv, PEP 621/735 declarations, requirements entrypoints and includes, Go modules, Cargo, Composer,
 Bundler, gemspec, NuGet, SwiftPM, Maven, APK, dpkg, renv, Conda, and Python
 installed metadata. Cases include multiple versions, environment forks, alias
 identity, dev/optional records, rootfs/prefix layouts, configuration-only OS

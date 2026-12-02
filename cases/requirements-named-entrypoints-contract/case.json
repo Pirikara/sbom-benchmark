@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "requirements-named-entrypoints-contract",
+  "title": "pip: conventional development and optional requirements entrypoints",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/constraints.txt",
+        "sha256": "78283bd637110a770e74f5c30ea45ca75efdf157285313eb7ab33463eb7f0d5a"
+      },
+      {
+        "path": "input/dev-requirements.txt",
+        "sha256": "af7c3fbb1f26bc0e25ccceccb1a14b6e457706b3c5bcde9318069c5074ed5be0"
+      },
+      {
+        "path": "input/opt-requirements.txt",
+        "sha256": "796f3f51dfc8bf4f35a5053458cfade0545309fcedea8ea03d0b8ea931289f86"
+      },
+      {
+        "path": "input/requirements.txt",
+        "sha256": "41b5693cda9e7205d27c82cd2c0d8ac688579a4b4a3374c6c893bdcd54114b11"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "92546ed3759affcb500927d5eb37e350ea9496fd08c13f09b1cd06e274affcff"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored minimized metadata contract informed by the input structures studied in SBOM Generation Tools in the Python Ecosystem (fixed research revision linked below). All names and reserved locators are fictional; no project source or research lockfile is copied. Expectations follow static declarations and the cited format specifications; prior scanner outputs are not an oracle. Entry-point discovery of *-requirements.txt is an explicit corpus convention; pip permits arbitrary filenames but does not prescribe recursive discovery.",
+    "specifications": [
+      "https://pip.pypa.io/en/stable/reference/requirements-file-format/",
+      "https://github.com/serenacofano/SBOM-python-ecosystem/tree/e2070973821f188cd64c5b17a24b06872f2cdc3a/projects"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/constraints.txt",
+      "sha256": "78283bd637110a770e74f5c30ea45ca75efdf157285313eb7ab33463eb7f0d5a",
+      "method": "authored fixture metadata",
+      "claim": "Named dependency declarations in the authored metadata, including optional/development declarations. A version range, unpinned requirement, Git ref, or archive filename does not establish an exact distribution version. Project and build-system identities are outside this population. No installed state or selected transitive graph is implied."
+    },
+    {
+      "path": "input/dev-requirements.txt",
+      "sha256": "af7c3fbb1f26bc0e25ccceccb1a14b6e457706b3c5bcde9318069c5074ed5be0",
+      "method": "authored fixture metadata",
+      "claim": "Named dependency declarations in the authored metadata, including optional/development declarations. A version range, unpinned requirement, Git ref, or archive filename does not establish an exact distribution version. Project and build-system identities are outside this population. No installed state or selected transitive graph is implied."
+    },
+    {
+      "path": "input/opt-requirements.txt",
+      "sha256": "796f3f51dfc8bf4f35a5053458cfade0545309fcedea8ea03d0b8ea931289f86",
+      "method": "authored fixture metadata",
+      "claim": "Named dependency declarations in the authored metadata, including optional/development declarations. A version range, unpinned requirement, Git ref, or archive filename does not establish an exact distribution version. Project and build-system identities are outside this population. No installed state or selected transitive graph is implied."
+    },
+    {
+      "path": "input/requirements.txt",
+      "sha256": "41b5693cda9e7205d27c82cd2c0d8ac688579a4b4a3374c6c893bdcd54114b11",
+      "method": "authored fixture metadata",
+      "claim": "Named dependency declarations in the authored metadata, including optional/development declarations. A version range, unpinned requirement, Git ref, or archive filename does not establish an exact distribution version. Project and build-system identities are outside this population. No installed state or selected transitive graph is implied."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package.",
+    "Distinct coordinates alone do not validate optional/group activation, include multiplicity, version-range resolution, build dependencies, or actual artifact provenance."
+  ]
+}

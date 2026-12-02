@@ -1,0 +1,4 @@
+[dependency-groups]
+base = ["benchmark-core==1.2.3"]
+QA_Tools = ["benchmark-tests>=2"]
+check = [{include-group = "base"}, {include-group = "qa-tools"}, {include-group = "base"}]

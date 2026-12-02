@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "pyproject-dependency-groups-contract",
+  "title": "pyproject: dependency group includes preserve declared packages",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pyproject.toml",
+        "sha256": "5c2fc2023623c7d777482902e960d799161507329e9c0fecf21f46b3b15c538f"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "92db6f66f4b318459f57dbb0e566cf18f0fde8771775a06819b7f31e627f0bb0"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored minimized metadata contract informed by the input structures studied in SBOM Generation Tools in the Python Ecosystem (fixed research revision linked below). All names and reserved locators are fictional; no project source or research lockfile is copied. Expectations follow static declarations and the cited format specifications; prior scanner outputs are not an oracle.",
+    "specifications": [
+      "https://packaging.python.org/en/latest/specifications/dependency-groups/",
+      "https://github.com/serenacofano/SBOM-python-ecosystem/tree/e2070973821f188cd64c5b17a24b06872f2cdc3a/projects"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pyproject.toml",
+      "sha256": "5c2fc2023623c7d777482902e960d799161507329e9c0fecf21f46b3b15c538f",
+      "method": "authored fixture metadata",
+      "claim": "Named dependency declarations in the authored metadata, including optional/development declarations. A version range, unpinned requirement, Git ref, or archive filename does not establish an exact distribution version. Project and build-system identities are outside this population. No installed state or selected transitive graph is implied."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package.",
+    "Distinct coordinates alone do not validate optional/group activation, include multiplicity, version-range resolution, build dependencies, or actual artifact provenance."
+  ]
+}
