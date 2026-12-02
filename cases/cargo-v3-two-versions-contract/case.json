@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "cargo-v3-two-versions-contract",
+  "title": "cargo: dependency disambiguation by package version",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Cargo.lock",
+        "sha256": "4d8710a24f1c8ad05f93aac12deb93be26e48ed57c07526f1f37b37d44899e8f"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "f06d860e88dc06ef591dcaa2a7332059379dedb2dd12f1299266d8fd9ddc206a"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored cargo contract: dependency disambiguation by package version. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/Cargo.lock",
+      "sha256": "4d8710a24f1c8ad05f93aac12deb93be26e48ed57c07526f1f37b37d44899e8f",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored cargo contract: dependency disambiguation by package version. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

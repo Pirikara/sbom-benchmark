@@ -7,14 +7,104 @@
       "sha256": "240ea4622e7d4afe78af4ec5e37e17cd8238afc6c0076621c2dec1c3f763f63e"
     },
     {
+      "id": "apk-v2-installed-records-contract",
+      "path": "cases/apk-v2-installed-records-contract/case.json",
+      "sha256": "a5de3ee441bb4ce67ab4cbbbc4142f383faf12bdbea8b9d3d1935b599c1d7245"
+    },
+    {
+      "id": "bun-text-registry-contract",
+      "path": "cases/bun-text-registry-contract/case.json",
+      "sha256": "29b6c9b2db5da559297cc4a4b0bf3ae00f79e756361a8d93688a35898bed0de7"
+    },
+    {
+      "id": "bun-text-scoped-contract",
+      "path": "cases/bun-text-scoped-contract/case.json",
+      "sha256": "f6b4aaf132a857fd040e9640d6ab3ccb694b368300547aa30b32377fa0e88b57"
+    },
+    {
+      "id": "bundler-platform-variants-contract",
+      "path": "cases/bundler-platform-variants-contract/case.json",
+      "sha256": "f30fad65c226277f723488cdba0c68750b39aeb3fdfcd6c6cb0efb2b1c83b2c4"
+    },
+    {
+      "id": "bundler-registry-contract",
+      "path": "cases/bundler-registry-contract/case.json",
+      "sha256": "ae69dfb9b69c561dcb9b2bb6634283e7009d13faa849b258308a7ba261efbce2"
+    },
+    {
+      "id": "cargo-v3-two-versions-contract",
+      "path": "cases/cargo-v3-two-versions-contract/case.json",
+      "sha256": "50d4f49693a6987e911c374ee1b44b363e14ad334e404dca84086fafce76dbfb"
+    },
+    {
+      "id": "cargo-v4-git-contract",
+      "path": "cases/cargo-v4-git-contract/case.json",
+      "sha256": "ce1f56d4a6503999dee48b09dd44a51f03c11f55d6f66cdfbd36e06155820471"
+    },
+    {
       "id": "composer-2.8-arm64",
       "path": "cases/composer-2.8-arm64/case.json",
       "sha256": "0ca0320f0c66dd37d284fcff645e9e4c539ff1fd397976a3b5cf0e56fe46dc20"
     },
     {
+      "id": "composer-installed-runtime-contract",
+      "path": "cases/composer-installed-runtime-contract/case.json",
+      "sha256": "b36780ef5bdc72dd79aa80ba50cce7d9cded9ecb4ae5959510cbdc3402c00aa7"
+    },
+    {
+      "id": "composer-lock-dev-contract",
+      "path": "cases/composer-lock-dev-contract/case.json",
+      "sha256": "3fc9c29c1716dcdd31dae290865a18f2156e800fe5c1164174b4cbfe0f948873"
+    },
+    {
+      "id": "conda-installed-prefix-contract",
+      "path": "cases/conda-installed-prefix-contract/case.json",
+      "sha256": "35339744a79785c43025cd58619a292830583cd79bec1eca1a9a58ca03d94d83"
+    },
+    {
       "id": "debian-bookworm-arm64",
       "path": "cases/debian-bookworm-arm64/case.json",
       "sha256": "a3c0153b0e867395ea3ed4eaf2a51774d166ed3a6e70aa587b5444dc5bd00733"
+    },
+    {
+      "id": "deno-v4-jsr-contract",
+      "path": "cases/deno-v4-jsr-contract/case.json",
+      "sha256": "9c124a67fab7cba0d803ca1ef58787bf4ba78b61591ef206f7a464d7a8ded20a"
+    },
+    {
+      "id": "deno-v4-npm-contract",
+      "path": "cases/deno-v4-npm-contract/case.json",
+      "sha256": "398964518da130a86dd51a0626bb77f145f74af80968b27248d2e5646f8b3e0c"
+    },
+    {
+      "id": "deno-v4-two-npm-versions-contract",
+      "path": "cases/deno-v4-two-npm-versions-contract/case.json",
+      "sha256": "1b102c341ffa8f1c03f1be8effb071f7ffcbf9eae41b95fcc82552f8cb9f7185"
+    },
+    {
+      "id": "dpkg-epoch-status-contract",
+      "path": "cases/dpkg-epoch-status-contract/case.json",
+      "sha256": "c2ed98b609e2374de4d0cf882a3528edde0e15c319c8670274c67dddf29c875c"
+    },
+    {
+      "id": "gemspec-unknown-root-version-contract",
+      "path": "cases/gemspec-unknown-root-version-contract/case.json",
+      "sha256": "cc38f77e57ab950032bd3be07038563eef204813a3613128acfb07e0346e21c0"
+    },
+    {
+      "id": "go-direct-indirect-contract",
+      "path": "cases/go-direct-indirect-contract/case.json",
+      "sha256": "7c913d10f13d0513014c66151fb22af0a1297c25a3a38af3a7c135242f09fed0"
+    },
+    {
+      "id": "go-pseudo-version-contract",
+      "path": "cases/go-pseudo-version-contract/case.json",
+      "sha256": "6693c509481a20f20abb3d16d0a14c8b35c1396dcbc5577148f99302e8347cd7"
+    },
+    {
+      "id": "maven-property-version-contract",
+      "path": "cases/maven-property-version-contract/case.json",
+      "sha256": "827783b9951d8cfd5c404899a719f73ee1a1460debe679f539a643494117f909"
     },
     {
       "id": "node-24-arm64",
@@ -27,9 +117,69 @@
       "sha256": "f124c329cf9a28abde181a2f6be7334627622f96baed21fb665b90260ec2daf3"
     },
     {
+      "id": "npm-dev-optional-records-contract",
+      "path": "cases/npm-dev-optional-records-contract/case.json",
+      "sha256": "87ec2705f67677f0b3d149802e6b2ff9f4c9b4286c2ebd5e1319de58ca3debfb"
+    },
+    {
+      "id": "npm-installed-scoped-package-contract",
+      "path": "cases/npm-installed-scoped-package-contract/case.json",
+      "sha256": "6f8c508830873b7ca3f79a83850cec052a8367e42601a7f969683a73ef203f16"
+    },
+    {
+      "id": "npm-shrinkwrap-contract",
+      "path": "cases/npm-shrinkwrap-contract/case.json",
+      "sha256": "96d15140011ecbbc4ad8cd52635d2ba81d4f7b02debe8d8fb51ad56abecdaaef"
+    },
+    {
+      "id": "npm-v1-nested-versions-contract",
+      "path": "cases/npm-v1-nested-versions-contract/case.json",
+      "sha256": "6325762e2c8b74844a06b7dc326a07bf30ad9936b8ed9b560c3ecae77023c9b1"
+    },
+    {
+      "id": "nuget-assets-project-boundary-contract",
+      "path": "cases/nuget-assets-project-boundary-contract/case.json",
+      "sha256": "a8bad9c111710e52c86e7ca7e4c4e06399266ebf768a647adf8bee041190b5b4"
+    },
+    {
+      "id": "nuget-lock-frameworks-contract",
+      "path": "cases/nuget-lock-frameworks-contract/case.json",
+      "sha256": "7ed382cb556995d059b699f79f1fc059945332297505866f76b75ebca1e6297e"
+    },
+    {
       "id": "pggb-0.7.4-amd64",
       "path": "cases/pggb-0.7.4-amd64/case.json",
       "sha256": "f578344c009705e0f536280b9cd39c85f0e046ec3c89e4b08ab1aa8ab7fbedcb"
+    },
+    {
+      "id": "pipenv-default-develop-contract",
+      "path": "cases/pipenv-default-develop-contract/case.json",
+      "sha256": "65c865867451da447994cf84159b29e92b9e571ad1b8c1e467fbaa72209adb7f"
+    },
+    {
+      "id": "pnpm-peer-contexts-contract",
+      "path": "cases/pnpm-peer-contexts-contract/case.json",
+      "sha256": "03c85226c744c3b2e17a9b89ed9164ec918dec5e8d7bda370c94df0906507b2a"
+    },
+    {
+      "id": "pnpm-v6-scoped-key-contract",
+      "path": "cases/pnpm-v6-scoped-key-contract/case.json",
+      "sha256": "e49def2ca738d3f4d1aeb913f5e5063bf260abf593626441577a015e45513104"
+    },
+    {
+      "id": "pnpm-v9-snapshots-contract",
+      "path": "cases/pnpm-v9-snapshots-contract/case.json",
+      "sha256": "58798025b316ec056684968345464d5ca169fc718db6981921ede2648680d127"
+    },
+    {
+      "id": "poetry-marker-forks-contract",
+      "path": "cases/poetry-marker-forks-contract/case.json",
+      "sha256": "fc72433546cc6b3997dde7434cc69408d50c80f7df65972db22900931610591a"
+    },
+    {
+      "id": "poetry-v2-groups-contract",
+      "path": "cases/poetry-v2-groups-contract/case.json",
+      "sha256": "320083c63117b84cbdda30c01dd1f1070a15277261758b54c858dd76300e9b97"
     },
     {
       "id": "python-3.13-arm64",
@@ -42,9 +192,54 @@
       "sha256": "629a82a3207065b1e43420657ffde939d33429e18e50179cd1fed35dcd232acf"
     },
     {
+      "id": "python-legacy-egg-info-contract",
+      "path": "cases/python-legacy-egg-info-contract/case.json",
+      "sha256": "1868e6a400c53286629fd7f2803ba68007fe90babd975c692ffd838f44edb5d6"
+    },
+    {
+      "id": "renv-source-records-contract",
+      "path": "cases/renv-source-records-contract/case.json",
+      "sha256": "91bd80d575255813cf426b4cfd721e4d49b19a84f5a4bc50a5b1035d340e3aaa"
+    },
+    {
+      "id": "requirements-includes-constraints-contract",
+      "path": "cases/requirements-includes-constraints-contract/case.json",
+      "sha256": "eb5def6a0bac7db261fd9bc1e483590ebfd3ca001b477e22ed4b98a9ee97011b"
+    },
+    {
       "id": "ruby-3.3-arm64",
       "path": "cases/ruby-3.3-arm64/case.json",
       "sha256": "02b91c7b20d6e33ce57b6d7177a107ec254539d4354964ca6112132e1d91e6d2"
+    },
+    {
+      "id": "swift-v3-pins-contract",
+      "path": "cases/swift-v3-pins-contract/case.json",
+      "sha256": "77a9584e0a7f7a9f2c86822d7c0939603f58051d231b1b92d3600ac90d1f81fc"
+    },
+    {
+      "id": "uv-environment-forks-contract",
+      "path": "cases/uv-environment-forks-contract/case.json",
+      "sha256": "211bc1710a37f97c46d0f3f5968d82f5e6a3dde7c10215a54cb93c7cdd9b7a7c"
+    },
+    {
+      "id": "uv-registry-dependency-contract",
+      "path": "cases/uv-registry-dependency-contract/case.json",
+      "sha256": "f77275fddd2168ce091aa06e269aeccc9bc3e9ecc88d29c5307555928fd26f65"
+    },
+    {
+      "id": "yarn-berry-npm-contract",
+      "path": "cases/yarn-berry-npm-contract/case.json",
+      "sha256": "c22bec99834a813b4782d8d912a4aea2bd68d5202491d8245380b278ae720269"
+    },
+    {
+      "id": "yarn-classic-selector-union-contract",
+      "path": "cases/yarn-classic-selector-union-contract/case.json",
+      "sha256": "c1071d405af79a7e0f9db070f6dcfe3ccc02129e794d25db3849a5f5f0a9d47f"
+    },
+    {
+      "id": "yarn-classic-two-versions-contract",
+      "path": "cases/yarn-classic-two-versions-contract/case.json",
+      "sha256": "652170fe1b6a20d026de6253810828b3296e18c1a2df1cbb7013c7453db8dd67"
     }
   ]
 }

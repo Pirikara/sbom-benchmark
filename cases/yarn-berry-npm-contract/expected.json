@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges"
+      ],
+      "coverage": "Only the named non-root records in this minimized metadata contract. No installed state is implied. Root projects, unlisted toolchain directives and artifacts outside these files are outside this population.",
+      "evidence": [
+        "input/yarn.lock"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "@benchmark/core",
+          "version": "1.2.3"
+        },
+        {
+          "id": "p2",
+          "name": "benchmark-leaf",
+          "version": "2.4.0"
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "p1",
+          "to": "p2",
+          "relationship": "depends_on"
+        }
+      ]
+    }
+  ]
+}

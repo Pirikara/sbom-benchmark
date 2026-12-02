@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "conda-installed-prefix-contract",
+  "title": "conda: Conda prefix records and build strings",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "rootfs",
+    "files": [
+      {
+        "path": "input/opt/conda/conda-meta/benchmark-core-1.2.3-py313_0.json",
+        "sha256": "5d934c046a87320bfd2303a96c936ea58c5f6bcab90d4c3e3a58319ae9a8c6e3"
+      },
+      {
+        "path": "input/opt/conda/conda-meta/benchmark-leaf-2.4.0-0.json",
+        "sha256": "4764b18ead527c6b16b19839d18afe1f27113e8c1928b767690ebabf8e8a7857"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "01c6d04583d4604b75133fe524c57883b276888b885a41ab1e7fd08d0469c70b"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored conda contract: Conda prefix records and build strings. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/opt/conda/conda-meta/benchmark-core-1.2.3-py313_0.json",
+      "sha256": "5d934c046a87320bfd2303a96c936ea58c5f6bcab90d4c3e3a58319ae9a8c6e3",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored conda contract: Conda prefix records and build strings. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    },
+    {
+      "path": "input/opt/conda/conda-meta/benchmark-leaf-2.4.0-0.json",
+      "sha256": "4764b18ead527c6b16b19839d18afe1f27113e8c1928b767690ebabf8e8a7857",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored conda contract: Conda prefix records and build strings. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

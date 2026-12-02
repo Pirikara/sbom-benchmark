@@ -1,0 +1,11 @@
+lockfileVersion: '6.0'
+dependencies:
+  '@benchmark/core': {specifier: ^1, version: 1.2.3}
+packages:
+  /@benchmark/core@1.2.3:
+    resolution: {integrity: "sha512-z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg=="}
+    dependencies: {benchmark-leaf: 2.4.0}
+    dev: false
+  /benchmark-leaf@2.4.0:
+    resolution: {integrity: "sha512-z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg=="}
+    dev: false

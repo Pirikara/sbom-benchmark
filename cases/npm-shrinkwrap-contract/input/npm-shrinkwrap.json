@@ -1,0 +1,15 @@
+{
+  "name": "benchmark-app",
+  "version": "0.1.0",
+  "lockfileVersion": 3,
+  "packages": {
+    "": {
+      "name": "benchmark-app",
+      "version": "0.1.0"
+    },
+    "node_modules/benchmark-core": {
+      "version": "1.2.3",
+      "resolved": "https://packages.example.invalid/benchmark-core-1.2.3.tgz"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "deno-v4-npm-contract",
+  "title": "deno: Deno v4 npm specifiers and package records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/deno.lock",
+        "sha256": "b8839a918a97ca1128f0e82b6043a250fa24deac972887a4cb062b4aba1c2f38"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "bd6cea177e4bf3ca9cd273e2e2a6e8835bb45b1da1929cf9b06857075e9789fb"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored deno contract: Deno v4 npm specifiers and package records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://docs.deno.com/examples/dependency_lockfile_tutorial/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/deno.lock",
+      "sha256": "b8839a918a97ca1128f0e82b6043a250fa24deac972887a4cb062b4aba1c2f38",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored deno contract: Deno v4 npm specifiers and package records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

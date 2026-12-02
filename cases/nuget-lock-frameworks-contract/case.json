@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "nuget-lock-frameworks-contract",
+  "title": "nuget: framework-specific selected versions",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/packages.lock.json",
+        "sha256": "4439475f42dc5a490ca67e145445f0ae780eebb39394a396b781420b29fc4e47"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "130f697a99be82111d5740776cdd0b6606bd64b8f697ba46ecb506e8835d1499"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored nuget contract: framework-specific selected versions. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files",
+      "https://learn.microsoft.com/en-us/nuget/concepts/dependency-resolution"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/packages.lock.json",
+      "sha256": "4439475f42dc5a490ca67e145445f0ae780eebb39394a396b781420b29fc4e47",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored nuget contract: framework-specific selected versions. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

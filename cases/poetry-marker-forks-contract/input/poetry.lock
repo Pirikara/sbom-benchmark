@@ -1,0 +1,22 @@
+[[package]]
+name = "benchmark-core"
+version = "1.2.3"
+description = "Authored fixture"
+optional = false
+python-versions = ">=3.11"
+groups = ["main"]
+markers = "python_version < '3.12'"
+files = []
+[[package]]
+name = "benchmark-core"
+version = "2.4.0"
+description = "Authored fixture"
+optional = false
+python-versions = ">=3.11"
+groups = ["main"]
+markers = "python_version >= '3.12'"
+files = []
+[metadata]
+lock-version = "2.1"
+python-versions = ">=3.11"
+content-hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "go-pseudo-version-contract",
+  "title": "go: pseudo-versions and toolchain directives have different roles",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/go.mod",
+        "sha256": "78f1df1b9e430eef557f6f0ca54cdeb755cab97eb6049fbb84ab0ade45b6ec0e"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "c23002ff1afaf5fc86224bf432a54672c5d415c14c1370d53d1ad70cf36be8aa"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored go contract: pseudo-versions and toolchain directives have different roles. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://go.dev/ref/mod"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/go.mod",
+      "sha256": "78f1df1b9e430eef557f6f0ca54cdeb755cab97eb6049fbb84ab0ade45b6ec0e",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored go contract: pseudo-versions and toolchain directives have different roles. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

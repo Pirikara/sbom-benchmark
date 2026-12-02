@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "pipenv-default-develop-contract",
+  "title": "pipenv: default and development lock records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Pipfile.lock",
+        "sha256": "e0bf2d236467701715151a141ef30e22d4cfb36445e9a66b7b15a69de45b3b42"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "a1ce2fd5b1a4eb438b8843090a61ad5c04ddb8df0f6c6448fa554e690b4e1476"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored pipenv contract: default and development lock records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://pipenv.pypa.io/en/latest/pipfile.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/Pipfile.lock",
+      "sha256": "e0bf2d236467701715151a141ef30e22d4cfb36445e9a66b7b15a69de45b3b42",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored pipenv contract: default and development lock records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

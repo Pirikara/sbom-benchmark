@@ -1,0 +1,19 @@
+Package: benchmark-core
+Status: install ok installed
+Architecture: all
+Version: 2:1.2.3-4
+Depends: benchmark-leaf (>= 2.0)
+Description: Authored fixture
+
+Package: benchmark-leaf
+Status: install ok installed
+Architecture: all
+Version: 2.4.0-1
+Description: Authored fixture
+
+Package: benchmark-removed
+Status: deinstall ok config-files
+Architecture: all
+Version: 9.9.9
+Description: Configuration-only fixture
+

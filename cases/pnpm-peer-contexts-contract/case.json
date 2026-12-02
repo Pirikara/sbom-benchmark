@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "pnpm-peer-contexts-contract",
+  "title": "pnpm: two peer contexts retain all distinct package coordinates",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pnpm-lock.yaml",
+        "sha256": "dfe5bead365d8e6d5d0e5ed102d7e63ef0e745aa85580037233efc94999f1b57"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "6d6acb76aeabcbda496bf637b8c3cdc9980ebf36ad91f00c60631fcc11ea64a6"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored pnpm contract: two peer contexts retain all distinct package coordinates. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://github.com/pnpm/spec/blob/master/lockfile/9.0.md",
+      "https://github.com/pnpm/pnpm/blob/main/pnpm/docs/lockfile.md"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pnpm-lock.yaml",
+      "sha256": "dfe5bead365d8e6d5d0e5ed102d7e63ef0e745aa85580037233efc94999f1b57",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored pnpm contract: two peer contexts retain all distinct package coordinates. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

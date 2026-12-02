@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "uv-registry-dependency-contract",
+  "title": "uv: registry packages and dependency references",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/uv.lock",
+        "sha256": "e24b219b8881efe4df3ac663db99e1af9e9b54e212ce8f447c9ebe7133775abb"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "0ba3952d0714cba083b9ffcadfe6ce7b349c01cd26d9f0da1a3b350e0cf12f34"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored uv contract: registry packages and dependency references. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://docs.astral.sh/uv/concepts/projects/layout/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/uv.lock",
+      "sha256": "e24b219b8881efe4df3ac663db99e1af9e9b54e212ce8f447c9ebe7133775abb",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored uv contract: registry packages and dependency references. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

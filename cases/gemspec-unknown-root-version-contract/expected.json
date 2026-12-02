@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "gem",
+      "lifecycle": "declared-project",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision"
+      ],
+      "coverage": "The literal root-project name is known; the unresolved Ruby expression does not establish an exact version. A producer may represent this root in document metadata or as a project component. No evaluation of Ruby code is permitted by this contract.",
+      "evidence": [
+        "input/benchmark.gemspec"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-app",
+          "version": null,
+          "version_status": "unknown"
+        }
+      ]
+    }
+  ]
+}

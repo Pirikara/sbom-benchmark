@@ -1,0 +1,3 @@
+# Data validation only; no SBOM producers or target project dependencies.
+jsonschema==4.25.1
+PyYAML==6.0.3

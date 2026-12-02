@@ -1,0 +1,50 @@
+{
+  "version": 3,
+  "targets": {
+    "net8.0": {
+      "Benchmark.Core/1.2.3": {
+        "type": "package",
+        "dependencies": {},
+        "compile": {
+          "lib/net8.0/Benchmark.Core.dll": {}
+        },
+        "runtime": {
+          "lib/net8.0/Benchmark.Core.dll": {}
+        }
+      },
+      "Benchmark.Local/1.0.0": {
+        "type": "project"
+      }
+    }
+  },
+  "libraries": {
+    "Benchmark.Core/1.2.3": {
+      "sha512": "z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg==",
+      "type": "package",
+      "path": "benchmark.core/1.2.3",
+      "files": [
+        "lib/net8.0/Benchmark.Core.dll"
+      ]
+    },
+    "Benchmark.Local/1.0.0": {
+      "type": "project",
+      "path": "../local/local.csproj",
+      "msbuildProject": "../local/local.csproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    "net8.0": [
+      "Benchmark.Core >= 1.2.3",
+      "Benchmark.Local >= 1.0.0"
+    ]
+  },
+  "packageFolders": {
+    "/packages/": {}
+  },
+  "project": {
+    "version": "0.1.0",
+    "frameworks": {
+      "net8.0": {}
+    }
+  }
+}

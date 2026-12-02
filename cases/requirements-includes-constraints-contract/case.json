@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "requirements-includes-constraints-contract",
+  "title": "pip: constraints alone do not introduce dependencies",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/constraints.txt",
+        "sha256": "78283bd637110a770e74f5c30ea45ca75efdf157285313eb7ab33463eb7f0d5a"
+      },
+      {
+        "path": "input/extra.txt",
+        "sha256": "c8ccf77659943a54f34ff6bb3045b81408a99661ce94a080b1cddaa0e73aeabc"
+      },
+      {
+        "path": "input/requirements.txt",
+        "sha256": "0c1d1b37deae5639efb2bfabb47aa98d93e994510752811e0aaca7dff6f55ac4"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "805adadcc4bcd45a207482241803ef74c1d21a71bf9b5a50f525516212d826cc"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored pip contract: constraints alone do not introduce dependencies. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://pip.pypa.io/en/stable/reference/requirements-file-format/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/constraints.txt",
+      "sha256": "78283bd637110a770e74f5c30ea45ca75efdf157285313eb7ab33463eb7f0d5a",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored pip contract: constraints alone do not introduce dependencies. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    },
+    {
+      "path": "input/extra.txt",
+      "sha256": "c8ccf77659943a54f34ff6bb3045b81408a99661ce94a080b1cddaa0e73aeabc",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored pip contract: constraints alone do not introduce dependencies. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    },
+    {
+      "path": "input/requirements.txt",
+      "sha256": "0c1d1b37deae5639efb2bfabb47aa98d93e994510752811e0aaca7dff6f55ac4",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored pip contract: constraints alone do not introduce dependencies. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

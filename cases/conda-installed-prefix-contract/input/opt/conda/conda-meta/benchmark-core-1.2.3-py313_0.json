@@ -1,0 +1,12 @@
+{
+  "name": "benchmark-core",
+  "version": "1.2.3",
+  "build": "py313_0",
+  "build_number": 0,
+  "channel": "https://conda.example.invalid/channel",
+  "subdir": "linux-aarch64",
+  "url": "https://conda.example.invalid/channel/linux-aarch64/benchmark-core-1.2.3-py313_0.conda",
+  "depends": [
+    "benchmark-leaf >=2"
+  ]
+}

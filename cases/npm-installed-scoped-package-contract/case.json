@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "npm-installed-scoped-package-contract",
+  "title": "npm: installed scoped metadata is independent of ordinary README text",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "rootfs",
+    "files": [
+      {
+        "path": "input/app/README.txt",
+        "sha256": "b4c4d7a80b0aed3ac9eced5e2fbfd67bc8ace5ce99dfc2d7fe9f8ad4b85bff60"
+      },
+      {
+        "path": "input/app/node_modules/@benchmark/core/package.json",
+        "sha256": "8cfc660d064a3e73e302335cc7e0670dd9ce8f5cf07f5a5c787f02737392aee5"
+      },
+      {
+        "path": "input/app/node_modules/benchmark-leaf/package.json",
+        "sha256": "30bb265ce5bb9ebb931a39b08d2e526c831b6d353ec6cdf42e7b741263d23ad6"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "433c89c882b4ecaabfbf9f76e6505ba765503e264a5e6a488ff834ec58902d1f"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored npm contract: installed scoped metadata is independent of ordinary README text. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/app/README.txt",
+      "sha256": "b4c4d7a80b0aed3ac9eced5e2fbfd67bc8ace5ce99dfc2d7fe9f8ad4b85bff60",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored npm contract: installed scoped metadata is independent of ordinary README text. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    },
+    {
+      "path": "input/app/node_modules/@benchmark/core/package.json",
+      "sha256": "8cfc660d064a3e73e302335cc7e0670dd9ce8f5cf07f5a5c787f02737392aee5",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored npm contract: installed scoped metadata is independent of ordinary README text. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    },
+    {
+      "path": "input/app/node_modules/benchmark-leaf/package.json",
+      "sha256": "30bb265ce5bb9ebb931a39b08d2e526c831b6d353ec6cdf42e7b741263d23ad6",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored npm contract: installed scoped metadata is independent of ordinary README text. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

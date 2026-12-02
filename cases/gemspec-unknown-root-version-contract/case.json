@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "gemspec-unknown-root-version-contract",
+  "title": "gemspec: a dynamic root version remains unknown",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/benchmark.gemspec",
+        "sha256": "36465e38a1b0f482921603b26ac10a143b86ba0cf54fe0bd7ee3fb7bdde572b5"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "9be00335aa06511a365e4d50d20699846cf802d00d291d7ba8b4f5815ee1152f"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored gemspec contract: a dynamic root version remains unknown. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://guides.rubygems.org/specification-reference/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/benchmark.gemspec",
+      "sha256": "36465e38a1b0f482921603b26ac10a143b86ba0cf54fe0bd7ee3fb7bdde572b5",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored gemspec contract: a dynamic root version remains unknown. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

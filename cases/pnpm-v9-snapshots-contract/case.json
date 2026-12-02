@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "pnpm-v9-snapshots-contract",
+  "title": "pnpm: v9 packages and snapshots describe a dependency edge",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pnpm-lock.yaml",
+        "sha256": "f3a18acf51c377208fbfcd3d4dc26097ae26ddbde9ae1c48339fd58f50cd44ae"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "335362e7c71d42751bce45f924eba17ab708bfac96cb8e4b27ec20e7ac0082cb"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored pnpm contract: v9 packages and snapshots describe a dependency edge. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://github.com/pnpm/spec/blob/master/lockfile/9.0.md",
+      "https://github.com/pnpm/pnpm/blob/main/pnpm/docs/lockfile.md"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pnpm-lock.yaml",
+      "sha256": "f3a18acf51c377208fbfcd3d4dc26097ae26ddbde9ae1c48339fd58f50cd44ae",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored pnpm contract: v9 packages and snapshots describe a dependency edge. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "dpkg-epoch-status-contract",
+  "title": "dpkg: epoch preservation and configuration-only records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "rootfs",
+    "files": [
+      {
+        "path": "input/etc/os-release",
+        "sha256": "280140cdebf52d2d404ced30b19da6302fc144948fe503228f24583c554d0d4d"
+      },
+      {
+        "path": "input/var/lib/dpkg/status",
+        "sha256": "d8b78dcf9ee28ad70ab76924a4bc263aa1985e7830b475cf233a2258d0d8746c"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "637f4b701995bb54846244b9e033acca0b09383effd7cd98ddc701d581353dba"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored dpkg contract: epoch preservation and configuration-only records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://www.debian.org/doc/debian-policy/ap-pkg-controlfiles.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/etc/os-release",
+      "sha256": "280140cdebf52d2d404ced30b19da6302fc144948fe503228f24583c554d0d4d",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored dpkg contract: epoch preservation and configuration-only records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    },
+    {
+      "path": "input/var/lib/dpkg/status",
+      "sha256": "d8b78dcf9ee28ad70ab76924a4bc263aa1985e7830b475cf233a2258d0d8746c",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored dpkg contract: epoch preservation and configuration-only records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

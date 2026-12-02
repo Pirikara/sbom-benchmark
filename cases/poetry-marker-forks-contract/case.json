@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "poetry-marker-forks-contract",
+  "title": "poetry: multiple versions and their marker declarations",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/poetry.lock",
+        "sha256": "18413ec5bb5787660ffdb8208aee41f39f1c9f48d8723a02ad10acaa5f2e8c3c"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "61c146551c76ebd8a69e37175049216b4eb03d4c768905ee58acc82914c4663d"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored poetry contract: multiple versions and their marker declarations. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://python-poetry.org/docs/basic-usage/#installing-dependencies"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/poetry.lock",
+      "sha256": "18413ec5bb5787660ffdb8208aee41f39f1c9f48d8723a02ad10acaa5f2e8c3c",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored poetry contract: multiple versions and their marker declarations. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

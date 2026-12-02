@@ -1,0 +1,8 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+ <modelVersion>4.0.0</modelVersion><groupId>invalid.example</groupId><artifactId>benchmark-app</artifactId><version>0.1.0</version>
+ <properties><benchmark.core.version>1.2.3</benchmark.core.version></properties>
+ <dependencies>
+  <dependency><groupId>invalid.example</groupId><artifactId>benchmark-core</artifactId><version>${benchmark.core.version}</version></dependency>
+  <dependency><groupId>invalid.example</groupId><artifactId>benchmark-tools</artifactId><version>3.1.0</version><scope>test</scope></dependency>
+ </dependencies>
+</project>

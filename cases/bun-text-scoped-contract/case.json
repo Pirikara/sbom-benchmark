@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "bun-text-scoped-contract",
+  "title": "bun: text lock scoped package names",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/bun.lock",
+        "sha256": "1bf03e7092329f7cf4fe03482b7dac6d6ace902be2bcf6a66783a476c0efd797"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "13ece77e890bd63e5a490a7eb205fe471cf25d16e1e811fa8aa18f951c2cc84a"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored bun contract: text lock scoped package names. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://bun.com/docs/pm/lockfile",
+      "https://bun.com/reference/globals/bun/BunLockFile"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/bun.lock",
+      "sha256": "1bf03e7092329f7cf4fe03482b7dac6d6ace902be2bcf6a66783a476c0efd797",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored bun contract: text lock scoped package names. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

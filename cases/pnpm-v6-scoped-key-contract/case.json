@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "pnpm-v6-scoped-key-contract",
+  "title": "pnpm: v6 slash-prefixed scoped package keys",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pnpm-lock.yaml",
+        "sha256": "33770208a34fbd03cc01f7c73e9bc16d1d614818205215eb04dc684332a50f9a"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "c1dafd3f4220dffa4846ebfc26740e66ff25432a5e26de2539845420d5d9c3a8"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored pnpm contract: v6 slash-prefixed scoped package keys. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "specifications": [
+      "https://github.com/pnpm/spec/blob/master/lockfile/9.0.md",
+      "https://github.com/pnpm/pnpm/blob/main/pnpm/docs/lockfile.md"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pnpm-lock.yaml",
+      "sha256": "33770208a34fbd03cc01f7c73e9bc16d1d614818205215eb04dc684332a50f9a",
+      "method": "authored fixture metadata",
+      "claim": "Independently authored pnpm contract: v6 slash-prefixed scoped package keys. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

@@ -1,0 +1,15 @@
+GEM
+  remote: https://gems.example.invalid/
+  specs:
+    benchmark-core (1.2.3-aarch64-linux)
+    benchmark-core (1.2.3-x86_64-linux)
+
+PLATFORMS
+  aarch64-linux
+  x86_64-linux
+
+DEPENDENCIES
+  benchmark-core
+
+BUNDLED WITH
+   2.5.23

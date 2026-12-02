@@ -1,0 +1,11 @@
+version = 4
+[[package]]
+name = "benchmark-core"
+version = "1.2.3"
+source = "registry+https://index.crates.io"
+checksum = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+dependencies = ["benchmark-leaf"]
+[[package]]
+name = "benchmark-leaf"
+version = "2.4.0"
+source = "git+https://git.example.invalid/benchmark-leaf?rev=0123456789abcdef0123456789abcdef01234567#0123456789abcdef0123456789abcdef01234567"
