@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "nuget",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges"
+      ],
+      "coverage": "The package subgraph in targets supplies two directed edges with case-insensitive names. Project references are outside the external package population. project.restore.sources lists configuration candidates, not the selected source of each library. No package cache or .nupkg.metadata is present.",
+      "evidence": [
+        "input/NuGet.Config",
+        "input/obj/project.assets.json"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark.core",
+          "version": "1.2.3",
+          "declared_origins": []
+        },
+        {
+          "id": "p2",
+          "name": "benchmark.leaf",
+          "version": "2.4.0",
+          "declared_origins": []
+        },
+        {
+          "id": "p3",
+          "name": "benchmark.tools",
+          "version": "3.1.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "p1",
+          "to": "p2",
+          "relationship": "depends_on"
+        },
+        {
+          "from": "p2",
+          "to": "p3",
+          "relationship": "depends_on"
+        }
+      ]
+    }
+  ]
+}

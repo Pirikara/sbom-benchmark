@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "cargo-alternate-origins-contract",
+  "title": "Cargo: sparse, Git and registry-index declarations retain their sources",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Cargo.lock",
+        "sha256": "a2cd8b5cb9917d81bc7bf8cdc8ea96d2fde12e216221ec39cd59f8df66a85880"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "5c0b4493bf90865de30e1f258d5e628b5e0f81f4f57c4a733288dee321ffb9bd"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://doc.rust-lang.org/cargo/reference/registry-index.html",
+      "https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html",
+      "https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited format specifications and upstream serialization source. Names, reserved locators and placeholder revisions are fictional. No real project, third-party fixture or scanner output is copied. Expectations are reviewed against the declarations before scanning."
+  },
+  "evidence": [
+    {
+      "path": "input/Cargo.lock",
+      "sha256": "a2cd8b5cb9917d81bc7bf8cdc8ea96d2fde12e216221ec39cd59f8df66a85880",
+      "method": "authored fixture metadata",
+      "claim": "Explicit index locators and resolved Git commit, with package edges in the lock union. Registry indexes are not crate download endpoints. Query branch selection is not the resolved revision. Feature/target activation and root-direct edges are unscored."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Origins are declared metadata, not evidence of downloaded bytes or an installation source. Empty origin arrays do not forbid separately labeled inference.",
+    "Distinct coordinates collapse placements. Target activation, root edges, artifact authenticity, PURL completeness and VCS implementation type are unscored.",
+    "Explicit index locators and resolved Git commit, with package edges in the lock union. Registry indexes are not crate download endpoints. Query branch selection is not the resolved revision. Feature/target activation and root-direct edges are unscored."
+  ]
+}

@@ -32,6 +32,16 @@
       "sha256": "ae69dfb9b69c561dcb9b2bb6634283e7009d13faa849b258308a7ba261efbce2"
     },
     {
+      "id": "cargo-alternate-origins-contract",
+      "path": "cases/cargo-alternate-origins-contract/case.json",
+      "sha256": "eeae2c87cf6329317a98d143b5b0805b067c47d4c5eebe17f669185c9301b08d"
+    },
+    {
+      "id": "cargo-qualified-source-edges-contract",
+      "path": "cases/cargo-qualified-source-edges-contract/case.json",
+      "sha256": "a1c8c9f6b0bef73e19843f174cbfff470d708a8a1e1b9b4f779ba624f8644ea0"
+    },
+    {
       "id": "cargo-v3-two-versions-contract",
       "path": "cases/cargo-v3-two-versions-contract/case.json",
       "sha256": "50d4f49693a6987e911c374ee1b44b363e14ad334e404dca84086fafce76dbfb"
@@ -137,9 +147,24 @@
       "sha256": "96d15140011ecbbc4ad8cd52635d2ba81d4f7b02debe8d8fb51ad56abecdaaef"
     },
     {
+      "id": "npm-v1-git-origins-contract",
+      "path": "cases/npm-v1-git-origins-contract/case.json",
+      "sha256": "850ebf6da023ec8de502a7cf14ddb02b37af9b6fcd8e0ec47b052749251308d6"
+    },
+    {
       "id": "npm-v1-nested-versions-contract",
       "path": "cases/npm-v1-nested-versions-contract/case.json",
       "sha256": "6325762e2c8b74844a06b7dc326a07bf30ad9936b8ed9b560c3ecae77023c9b1"
+    },
+    {
+      "id": "npm-v3-declared-origins-contract",
+      "path": "cases/npm-v3-declared-origins-contract/case.json",
+      "sha256": "d000c21b7813a8e6b3bc759bca204dd34c6b24ed73a7b81f9e5839ac109eea4c"
+    },
+    {
+      "id": "nuget-assets-origins-edges-contract",
+      "path": "cases/nuget-assets-origins-edges-contract/case.json",
+      "sha256": "3cf9971bdafa8c8bc3d0d3ec85a695a5327c6427ac315fbb571949257261be49"
     },
     {
       "id": "nuget-assets-project-boundary-contract",
@@ -150,6 +175,16 @@
       "id": "nuget-lock-frameworks-contract",
       "path": "cases/nuget-lock-frameworks-contract/case.json",
       "sha256": "7ed382cb556995d059b699f79f1fc059945332297505866f76b75ebca1e6297e"
+    },
+    {
+      "id": "nuget-lock-origins-edges-contract",
+      "path": "cases/nuget-lock-origins-edges-contract/case.json",
+      "sha256": "4813768be936baccbaa2640655c3915dae8aec0b87d134c04baeb598deef0afd"
+    },
+    {
+      "id": "nuget-packages-config-origins-contract",
+      "path": "cases/nuget-packages-config-origins-contract/case.json",
+      "sha256": "3f80c215cc95ed6ae8e06ed4c240bbe4d08cda9789b2ca6c0049a89623e1db2e"
     },
     {
       "id": "pdm-declared-origins-contract",
@@ -262,9 +297,24 @@
       "sha256": "02b91c7b20d6e33ce57b6d7177a107ec254539d4354964ca6112132e1d91e6d2"
     },
     {
+      "id": "swift-v1-declared-origins-contract",
+      "path": "cases/swift-v1-declared-origins-contract/case.json",
+      "sha256": "5ad6229ff3adbea0db187f4640a19c71aaf26dd758636ea9d9f86006d813bc2c"
+    },
+    {
+      "id": "swift-v2-declared-origins-contract",
+      "path": "cases/swift-v2-declared-origins-contract/case.json",
+      "sha256": "9d9b056eedc3012a130f0dc8c0787d925c1a899305417d9f3aead29d400fedf1"
+    },
+    {
       "id": "swift-v3-pins-contract",
       "path": "cases/swift-v3-pins-contract/case.json",
       "sha256": "77a9584e0a7f7a9f2c86822d7c0939603f58051d231b1b92d3600ac90d1f81fc"
+    },
+    {
+      "id": "swift-v3-registry-origin-boundary-contract",
+      "path": "cases/swift-v3-registry-origin-boundary-contract/case.json",
+      "sha256": "5f07b9e88b1b450aec54a29433a0e2a79ff580b6dda40ab4b0c300434b5cd204"
     },
     {
       "id": "uv-environment-forks-contract",

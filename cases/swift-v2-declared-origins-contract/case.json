@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "swift-v2-declared-origins-contract",
+  "title": "SwiftPM v2: semantic release and revision-only pins preserve their locators",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Package.resolved",
+        "sha256": "d84a4e8a7f53e82416b93690c31bdc57faf626d8cb2c5530d5b466994d334afa"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "09ffe7b220d962d30978da7eb15d85ed31054521f29d9243371304343405260a"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://github.com/swiftlang/swift-package-manager/blob/237cd2fe1946eb6c38391a0974144bd320d668d6/Sources/PackageGraph/ResolvedPackagesStore.swift"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited format specifications and upstream serialization source. Names, reserved locators and placeholder revisions are fictional. No real project, third-party fixture or scanner output is copied. Expectations are reviewed against the declarations before scanning."
+  },
+  "evidence": [
+    {
+      "path": "input/Package.resolved",
+      "sha256": "d84a4e8a7f53e82416b93690c31bdc57faf626d8cb2c5530d5b466994d334afa",
+      "method": "authored fixture metadata",
+      "claim": "Top-level pins carry explicit remoteSourceControl URLs and resolved revisions. A revision-only pin has an unknown distribution version. Only distinct coordinates and explicit source facts are scored; dependency edges and branch activation are unscored."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Origins are declared metadata, not evidence of downloaded bytes or an installation source. Empty origin arrays do not forbid separately labeled inference.",
+    "Distinct coordinates collapse placements. Target activation, root edges, artifact authenticity, PURL completeness and VCS implementation type are unscored.",
+    "Top-level pins carry explicit remoteSourceControl URLs and resolved revisions. A revision-only pin has an unknown distribution version. Only distinct coordinates and explicit source facts are scored; dependency edges and branch activation are unscored."
+  ]
+}

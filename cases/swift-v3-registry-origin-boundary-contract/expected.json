@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "swift",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins"
+      ],
+      "coverage": "The registry pin has a scope.name identity and empty location, matching the cited writer. originalLocation is the original SCM URL of a mapped package, not the package acquisition source. It must not become an explicit registry or Git origin. Dependency edges, registry configuration and PURL completeness are unscored.",
+      "evidence": [
+        "input/Package.resolved"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark.core",
+          "version": "1.2.3",
+          "declared_origins": []
+        },
+        {
+          "id": "p2",
+          "name": "benchmark-leaf",
+          "version": null,
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://code.example.invalid/team/benchmark-leaf.git",
+              "revision": "1123456789abcdef0123456789abcdef01234567"
+            }
+          ],
+          "version_status": "unknown"
+        }
+      ]
+    }
+  ]
+}

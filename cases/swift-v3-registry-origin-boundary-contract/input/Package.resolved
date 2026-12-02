@@ -1,0 +1,24 @@
+{
+  "version": 3,
+  "originHash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "pins": [
+    {
+      "identity": "benchmark.core",
+      "kind": "registry",
+      "location": "",
+      "state": {
+        "version": "1.2.3"
+      },
+      "originalLocation": "https://code.example.invalid/team/benchmark-core.git"
+    },
+    {
+      "identity": "benchmark-leaf",
+      "kind": "remoteSourceControl",
+      "location": "https://code.example.invalid/team/benchmark-leaf.git",
+      "state": {
+        "branch": "stable",
+        "revision": "1123456789abcdef0123456789abcdef01234567"
+      }
+    }
+  ]
+}

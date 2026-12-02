@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "cargo-qualified-source-edges-contract",
+  "title": "Cargo: a qualified dependency selects one of two locked versions",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Cargo.lock",
+        "sha256": "d5226aa6be6a0cea24eb3db1ae97c6e93605518a7cde6c6da43202169318f1dd"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "74597671dfb9dd329d2ede5515f52894ef7ad6804a3167cb86467887d43af1ad"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://doc.rust-lang.org/cargo/reference/registry-index.html",
+      "https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html",
+      "https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited format specifications and upstream serialization source. Names, reserved locators and placeholder revisions are fictional. No real project, third-party fixture or scanner output is copied. Expectations are reviewed against the declarations before scanning."
+  },
+  "evidence": [
+    {
+      "path": "input/Cargo.lock",
+      "sha256": "d5226aa6be6a0cea24eb3db1ae97c6e93605518a7cde6c6da43202169318f1dd",
+      "method": "authored fixture metadata",
+      "claim": "Version/source-qualified dependency must select the Git-backed 2.4.0 leaf, retaining the unrelated 1.2.3 registry coordinate. Distinct coordinates and source facts are asserted; feature selection, placement identities and root edges are unscored."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Origins are declared metadata, not evidence of downloaded bytes or an installation source. Empty origin arrays do not forbid separately labeled inference.",
+    "Distinct coordinates collapse placements. Target activation, root edges, artifact authenticity, PURL completeness and VCS implementation type are unscored.",
+    "Version/source-qualified dependency must select the Git-backed 2.4.0 leaf, retaining the unrelated 1.2.3 registry coordinate. Distinct coordinates and source facts are asserted; feature selection, placement identities and root edges are unscored."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "swift-v1-declared-origins-contract",
+  "title": "SwiftPM v1: release and branch pins preserve separate version and revision",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Package.resolved",
+        "sha256": "8488d9ae53ecb0d2f8d171c71b740437adb1559eedf82785ca9f7cbea2a6ed4b"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "bda97c145b42fa34711e98f80676840a19f7bda92434f5dba2d09c1553a815c9"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://github.com/swiftlang/swift-package-manager/blob/237cd2fe1946eb6c38391a0974144bd320d668d6/Sources/PackageGraph/ResolvedPackagesStore.swift"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited format specifications and upstream serialization source. Names, reserved locators and placeholder revisions are fictional. No real project, third-party fixture or scanner output is copied. Expectations are reviewed against the declarations before scanning."
+  },
+  "evidence": [
+    {
+      "path": "input/Package.resolved",
+      "sha256": "8488d9ae53ecb0d2f8d171c71b740437adb1559eedf82785ca9f7cbea2a6ed4b",
+      "method": "authored fixture metadata",
+      "claim": "Legacy object.pins repositoryURL and resolved revision are explicit. A branch pin has no semantic release version. Package.resolved does not describe package dependency edges; no graph metric or graph completeness is asserted."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Origins are declared metadata, not evidence of downloaded bytes or an installation source. Empty origin arrays do not forbid separately labeled inference.",
+    "Distinct coordinates collapse placements. Target activation, root edges, artifact authenticity, PURL completeness and VCS implementation type are unscored.",
+    "Legacy object.pins repositoryURL and resolved revision are explicit. A branch pin has no semantic release version. Package.resolved does not describe package dependency edges; no graph metric or graph completeness is asserted."
+  ]
+}
