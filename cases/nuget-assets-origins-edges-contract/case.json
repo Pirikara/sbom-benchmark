@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "nuget-assets-origins-edges-contract",
+  "title": "NuGet assets: restored package edges stay separate from feed configuration",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/NuGet.Config",
+        "sha256": "a77b2b06df64f0d0920dc66538f01a62fcbd146d25f3a48047c72f79840fd017"
+      },
+      {
+        "path": "input/obj/project.assets.json",
+        "sha256": "429cecb52a2e3d7a259047943d2241c44896b00361660e265b89b259756d3481"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "0513f09e5c22a18c6d11caa936b3e3d1575e493650e10ea5925411dc523fd6d1"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/concepts/dependency-resolution",
+      "https://learn.microsoft.com/en-us/nuget/concepts/troubleshooting-installed-packages",
+      "https://learn.microsoft.com/en-us/nuget/reference/nuget-config-file"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited format specifications and upstream serialization source. Names, reserved locators and placeholder revisions are fictional. No real project, third-party fixture or scanner output is copied. Expectations are reviewed against the declarations before scanning."
+  },
+  "evidence": [
+    {
+      "path": "input/NuGet.Config",
+      "sha256": "a77b2b06df64f0d0920dc66538f01a62fcbd146d25f3a48047c72f79840fd017",
+      "method": "authored fixture metadata",
+      "claim": "The package subgraph in targets supplies two directed edges with case-insensitive names. Project references are outside the external package population. project.restore.sources lists configuration candidates, not the selected source of each library. No package cache or .nupkg.metadata is present."
+    },
+    {
+      "path": "input/obj/project.assets.json",
+      "sha256": "429cecb52a2e3d7a259047943d2241c44896b00361660e265b89b259756d3481",
+      "method": "authored fixture metadata",
+      "claim": "The package subgraph in targets supplies two directed edges with case-insensitive names. Project references are outside the external package population. project.restore.sources lists configuration candidates, not the selected source of each library. No package cache or .nupkg.metadata is present."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Origins are declared metadata, not evidence of downloaded bytes or an installation source. Empty origin arrays do not forbid separately labeled inference.",
+    "Distinct coordinates collapse placements. Target activation, root edges, artifact authenticity, PURL completeness and VCS implementation type are unscored.",
+    "The package subgraph in targets supplies two directed edges with case-insensitive names. Project references are outside the external package population. project.restore.sources lists configuration candidates, not the selected source of each library. No package cache or .nupkg.metadata is present."
+  ]
+}

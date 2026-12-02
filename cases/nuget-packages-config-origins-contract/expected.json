@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "nuget",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins"
+      ],
+      "coverage": "Legacy flat records retain the declared package versions. Neither the flat list nor configured source candidates supplies per-package feed attribution. Empty origin arrays assert absence of explicit source attribution. Installation, dependency edges and development activation are unscored.",
+      "evidence": [
+        "input/NuGet.Config",
+        "input/packages.config"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark.core",
+          "version": "1.2.3",
+          "declared_origins": []
+        },
+        {
+          "id": "p2",
+          "name": "benchmark.tools",
+          "version": "2.4.0",
+          "declared_origins": []
+        }
+      ]
+    }
+  ]
+}

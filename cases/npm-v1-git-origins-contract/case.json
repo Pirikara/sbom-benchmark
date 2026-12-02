@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "npm-v1-git-origins-contract",
+  "title": "npm v1: a Git locator is not a distribution version",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package-lock.json",
+        "sha256": "87dd838ebaea86c3779acd3fae86c1001b9aa0844f887f2f84ebee61265ed7f3"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "091e4fdd07974910cfd510f2a554b009210d0209e944820702d41e2658da1aad"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited format specifications and upstream serialization source. Names, reserved locators and placeholder revisions are fictional. No real project, third-party fixture or scanner output is copied. Expectations are reviewed against the declarations before scanning."
+  },
+  "evidence": [
+    {
+      "path": "input/package-lock.json",
+      "sha256": "87dd838ebaea86c3779acd3fae86c1001b9aa0844f887f2f84ebee61265ed7f3",
+      "method": "authored fixture metadata",
+      "claim": "Legacy version may carry a Git locator rather than a semantic distribution version. The source commit does not supply a release version. The requires field establishes the package edge to the locked leaf."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Origins are declared metadata, not evidence of downloaded bytes or an installation source. Empty origin arrays do not forbid separately labeled inference.",
+    "Distinct coordinates collapse placements. Target activation, root edges, artifact authenticity, PURL completeness and VCS implementation type are unscored.",
+    "Legacy version may carry a Git locator rather than a semantic distribution version. The source commit does not supply a release version. The requires field establishes the package edge to the locked leaf."
+  ]
+}

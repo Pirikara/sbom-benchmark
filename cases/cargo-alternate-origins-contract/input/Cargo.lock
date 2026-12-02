@@ -1,0 +1,18 @@
+version = 4
+
+[[package]]
+name = "benchmark-core"
+version = "1.2.3"
+source = "sparse+https://mirror.example.invalid/index/"
+dependencies = ["benchmark-leaf"]
+
+[[package]]
+name = "benchmark-leaf"
+version = "2.4.0"
+source = "git+https://code.example.invalid/team/benchmark-leaf.git?branch=stable#0123456789abcdef0123456789abcdef01234567"
+dependencies = ["benchmark-tools"]
+
+[[package]]
+name = "benchmark-tools"
+version = "3.1.0"
+source = "registry+https://packages.example.invalid/index"

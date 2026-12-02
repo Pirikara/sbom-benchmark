@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges"
+      ],
+      "coverage": "Resolved tarball and Git declarations, including the resolved commit. A record without resolved must not acquire an explicit source from another record or a default. Package-to-package edges only; root and unreachable-state classification are unscored.",
+      "evidence": [
+        "input/package-lock.json"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-core",
+          "version": "1.2.3",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://packages.example.invalid/benchmark-core/-/benchmark-core-1.2.3.tgz"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "name": "benchmark-leaf",
+          "version": "2.4.0",
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://code.example.invalid/team/benchmark-leaf.git",
+              "revision": "0123456789abcdef0123456789abcdef01234567"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "name": "benchmark-unspecified",
+          "version": "3.1.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "p1",
+          "to": "p2",
+          "relationship": "depends_on"
+        }
+      ]
+    }
+  ]
+}

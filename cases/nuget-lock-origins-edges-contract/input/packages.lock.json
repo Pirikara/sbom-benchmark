@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net8.0": {
+      "Benchmark.Core": {
+        "type": "Direct",
+        "requested": "[1.2.3, )",
+        "resolved": "1.2.3",
+        "dependencies": {
+          "benchmark.leaf": "2.4.0"
+        }
+      },
+      "Benchmark.Leaf": {
+        "type": "Transitive",
+        "resolved": "2.4.0"
+      }
+    }
+  }
+}
