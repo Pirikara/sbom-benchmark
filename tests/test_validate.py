@@ -91,6 +91,19 @@ class CorpusTests(unittest.TestCase):
         with self.assertRaises(corpus.InvalidCorpus):
             corpus.validate(self.root)
 
+    def test_recorded_origins_require_installation_metadata_scope(self):
+        self.reset_case('composer-installed-runtime-contract')
+        self.assertEqual(corpus.validate(self.root)['cases'], 1)
+        self.change_expected(lambda d: d['populations'][0].update(lifecycle='resolved-declaration'))
+        with self.assertRaisesRegex(corpus.InvalidCorpus, 'recorded origins require installed metadata'):
+            corpus.validate(self.root)
+
+    def test_recorded_origins_require_explicit_expectations(self):
+        self.reset_case('composer-installed-runtime-contract')
+        self.change_expected(lambda d: d['populations'][0]['packages'][0].pop('recorded_origins'))
+        with self.assertRaises(corpus.InvalidCorpus):
+            corpus.validate(self.root)
+
     def test_invalid_declared_origins_fail(self):
         for patch in [
             {'url':'https://user:password@code.example.invalid/library.git'},

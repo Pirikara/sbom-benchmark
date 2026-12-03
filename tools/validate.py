@@ -202,7 +202,8 @@ def validate(root):
             require(pop.get('identity_fields') == ['name', 'version'] and pop.get('comparison') == 'distinct-coordinates', 'undefined comparison')
             require(isinstance(pop.get('closed_world'), bool) and text(pop.get('coverage')), 'missing population boundary')
             metrics = pop.get('metrics', [])
-            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','forbidden_packages'}, 'invalid metrics')
+            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','recorded_origins','forbidden_packages'}, 'invalid metrics')
+            require('recorded_origins' not in metrics or pop.get('lifecycle') in {'installed','installed-metadata'}, 'recorded origins require installed metadata')
             require('coordinate_precision' not in metrics or pop['closed_world'], 'precision on an open population')
             require(case['category'] != 'observed-image' or not pop['closed_world'], 'observed populations are open in schema v1')
             require(pop.get('evidence') and set(pop['evidence']) <= evidence_paths, 'population evidence not registered')
@@ -210,7 +211,7 @@ def validate(root):
             require(isinstance(packages, list) and packages, 'empty expected packages')
             pkg_ids, coordinates = set(), set()
             for package in packages:
-                keys(package, {'id','name','version','version_status','declared_distribution_url','declared_origins'})
+                keys(package, {'id','name','version','version_status','declared_distribution_url','declared_origins','recorded_origins'})
                 require(all(text(package.get(k)) for k in ['id','name']), 'invalid expected identity')
                 require('version' in package and (text(package['version']) or (package['version'] is None and package.get('version_status') == 'unknown')), 'invalid expected version')
                 require(package.get('version_status') is None or (package['version'] is None and package['version_status'] == 'unknown'), 'contradictory version status')
@@ -224,10 +225,12 @@ def validate(root):
                     require(package['name'].lower() == package['name'], 'noncanonical NuGet name')
                 if 'declared_distribution_urls' in metrics:
                     require(re.fullmatch(r'https://[^\s]+', package.get('declared_distribution_url','')), 'missing declared URL')
-                if 'declared_origins' in metrics:
-                    require('declared_origins' in package, 'missing expected origins')
-                if 'declared_origins' in package:
-                    origins = package['declared_origins']
+                for metric in ['declared_origins','recorded_origins']:
+                    if metric in metrics:
+                        require(metric in package, 'missing expected origins')
+                    if metric not in package:
+                        continue
+                    origins = package[metric]
                     require(isinstance(origins, list) and len(origins) <= 32, 'invalid expected origins')
                     seen_origins = set()
                     for origin in origins:

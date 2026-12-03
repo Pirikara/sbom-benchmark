@@ -16,11 +16,11 @@
   },
   "expectations": {
     "path": "expected.json",
-    "sha256": "bd6cea177e4bf3ca9cd273e2e2a6e8835bb45b1da1929cf9b06857075e9789fb"
+    "sha256": "8fe7affb46bc77db780b11455a30b30eb8ce0b9968fdba1d931b36e8ee3d0fae"
   },
   "provenance": {
     "authored_by": "Pirikara",
-    "basis": "Independently authored deno contract: Deno v4 npm specifiers and package records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "basis": "Independently authored deno contract: Deno v4 npm specifiers and package records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation. The expectations additionally check existing source/dependency fields against their declarations; input bytes are unchanged.",
     "specifications": [
       "https://docs.deno.com/examples/dependency_lockfile_tutorial/"
     ]

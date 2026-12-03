@@ -12,7 +12,7 @@ unscored unless a population explicitly defines them.
 | Input family | Condition | Asserted metrics | Case |
 | --- | --- | --- | --- |
 | npm | npm alias lock contract | coordinate_recall, coordinate_precision, dependency_edges, declared_distribution_urls | [npm-alias-lock-contract](../cases/npm-alias-lock-contract/case.json) |
-| python | python installed metadata contract | coordinate_recall, coordinate_precision, forbidden_packages | [python-installed-metadata-contract](../cases/python-installed-metadata-contract/case.json) |
+| python | python installed metadata contract | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [python-installed-metadata-contract](../cases/python-installed-metadata-contract/case.json) |
 | npm | nested copies retain two versions of one dependency | coordinate_recall, coordinate_precision, dependency_edges | [npm-v1-nested-versions-contract](../cases/npm-v1-nested-versions-contract/case.json) |
 | npm | locked dev and platform-optional records remain visible | coordinate_recall, coordinate_precision | [npm-dev-optional-records-contract](../cases/npm-dev-optional-records-contract/case.json) |
 | npm | shrinkwrap records carry declared distribution URLs | coordinate_recall, coordinate_precision, declared_distribution_urls | [npm-shrinkwrap-contract](../cases/npm-shrinkwrap-contract/case.json) |
@@ -25,11 +25,11 @@ unscored unless a population explicitly defines them.
 | yarn | different ranges select different versions | coordinate_recall, coordinate_precision | [yarn-classic-two-versions-contract](../cases/yarn-classic-two-versions-contract/case.json) |
 | bun | text lock package arrays and dependency metadata | coordinate_recall, coordinate_precision, dependency_edges | [bun-text-registry-contract](../cases/bun-text-registry-contract/case.json) |
 | bun | text lock scoped package names | coordinate_recall, coordinate_precision | [bun-text-scoped-contract](../cases/bun-text-scoped-contract/case.json) |
-| deno | Deno v4 npm specifiers and package records | coordinate_recall, coordinate_precision | [deno-v4-npm-contract](../cases/deno-v4-npm-contract/case.json) |
+| deno | Deno v4 npm specifiers and package records | coordinate_recall, coordinate_precision, dependency_edges | [deno-v4-npm-contract](../cases/deno-v4-npm-contract/case.json) |
 | deno | Deno JSR package identities have their own ecosystem | coordinate_recall, coordinate_precision | [deno-v4-jsr-contract](../cases/deno-v4-jsr-contract/case.json) |
 | deno | multiple resolved versions remain distinct | coordinate_recall, coordinate_precision | [deno-v4-two-npm-versions-contract](../cases/deno-v4-two-npm-versions-contract/case.json) |
-| uv | registry packages and dependency references | coordinate_recall, coordinate_precision, dependency_edges | [uv-registry-dependency-contract](../cases/uv-registry-dependency-contract/case.json) |
-| uv | alternative versions with mutually exclusive Python markers | coordinate_recall, coordinate_precision | [uv-environment-forks-contract](../cases/uv-environment-forks-contract/case.json) |
+| uv | registry packages and dependency references | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [uv-registry-dependency-contract](../cases/uv-registry-dependency-contract/case.json) |
+| uv | alternative versions with mutually exclusive Python markers | coordinate_recall, coordinate_precision, declared_origins | [uv-environment-forks-contract](../cases/uv-environment-forks-contract/case.json) |
 | poetry | main and dev groups both have concrete locked records | coordinate_recall, coordinate_precision, dependency_edges | [poetry-v2-groups-contract](../cases/poetry-v2-groups-contract/case.json) |
 | poetry | multiple versions and their marker declarations | coordinate_recall, coordinate_precision | [poetry-marker-forks-contract](../cases/poetry-marker-forks-contract/case.json) |
 | pipenv | default and development lock records | coordinate_recall, coordinate_precision | [pipenv-default-develop-contract](../cases/pipenv-default-develop-contract/case.json) |
@@ -38,18 +38,18 @@ unscored unless a population explicitly defines them.
 | go | pseudo-versions and toolchain directives have different roles | coordinate_recall, coordinate_precision | [go-pseudo-version-contract](../cases/go-pseudo-version-contract/case.json) |
 | cargo | registry and Git-sourced package records | coordinate_recall, coordinate_precision, dependency_edges | [cargo-v4-git-contract](../cases/cargo-v4-git-contract/case.json) |
 | cargo | dependency disambiguation by package version | coordinate_recall, coordinate_precision, dependency_edges | [cargo-v3-two-versions-contract](../cases/cargo-v3-two-versions-contract/case.json) |
-| composer | production and development package arrays | coordinate_recall, coordinate_precision, dependency_edges | [composer-lock-dev-contract](../cases/composer-lock-dev-contract/case.json) |
-| composer | Composer v2 installed.json package records | coordinate_recall, coordinate_precision, dependency_edges | [composer-installed-runtime-contract](../cases/composer-installed-runtime-contract/case.json) |
-| bundler | locked transitive gem dependency | coordinate_recall, coordinate_precision, dependency_edges | [bundler-registry-contract](../cases/bundler-registry-contract/case.json) |
+| composer | production and development package arrays | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [composer-lock-dev-contract](../cases/composer-lock-dev-contract/case.json) |
+| composer | Composer v2 installed.json package records | coordinate_recall, coordinate_precision, dependency_edges, recorded_origins | [composer-installed-runtime-contract](../cases/composer-installed-runtime-contract/case.json) |
+| bundler | locked transitive gem dependency | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [bundler-registry-contract](../cases/bundler-registry-contract/case.json) |
 | bundler | platform-specific variants share one name/version coordinate | coordinate_recall, coordinate_precision | [bundler-platform-variants-contract](../cases/bundler-platform-variants-contract/case.json) |
 | nuget | framework-specific selected versions | coordinate_recall, coordinate_precision | [nuget-lock-frameworks-contract](../cases/nuget-lock-frameworks-contract/case.json) |
 | nuget | package and project entries in the same assets target | coordinate_recall, coordinate_precision | [nuget-assets-project-boundary-contract](../cases/nuget-assets-project-boundary-contract/case.json) |
 | swift | resolved identities and exact tagged versions | coordinate_recall, coordinate_precision | [swift-v3-pins-contract](../cases/swift-v3-pins-contract/case.json) |
 | maven | literal version properties in dependency declarations | coordinate_recall, coordinate_precision | [maven-property-version-contract](../cases/maven-property-version-contract/case.json) |
 | apk | two installed records and one dependency declaration | coordinate_recall, coordinate_precision, dependency_edges | [apk-v2-installed-records-contract](../cases/apk-v2-installed-records-contract/case.json) |
-| dpkg | epoch preservation and configuration-only records | coordinate_recall, coordinate_precision, forbidden_packages | [dpkg-epoch-status-contract](../cases/dpkg-epoch-status-contract/case.json) |
-| renv | repository and Git package records | coordinate_recall, coordinate_precision | [renv-source-records-contract](../cases/renv-source-records-contract/case.json) |
-| conda | Conda prefix records and build strings | coordinate_recall, coordinate_precision | [conda-installed-prefix-contract](../cases/conda-installed-prefix-contract/case.json) |
+| dpkg | epoch preservation and configuration-only records | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [dpkg-epoch-status-contract](../cases/dpkg-epoch-status-contract/case.json) |
+| renv | repository and Git package records | coordinate_recall, coordinate_precision, declared_origins | [renv-source-records-contract](../cases/renv-source-records-contract/case.json) |
+| conda | Conda prefix records and build strings | coordinate_recall, coordinate_precision, recorded_origins, dependency_edges | [conda-installed-prefix-contract](../cases/conda-installed-prefix-contract/case.json) |
 | gemspec | a dynamic root version remains unknown | coordinate_recall, coordinate_precision | [gemspec-unknown-root-version-contract](../cases/gemspec-unknown-root-version-contract/case.json) |
 | python | single-file egg-info carries installed metadata | coordinate_recall, coordinate_precision | [python-legacy-egg-info-contract](../cases/python-legacy-egg-info-contract/case.json) |
 | pyproject | Static PEP 621 dependencies, optional declarations, and unresolved direct sources without a lockfile | coordinate_recall, coordinate_precision, forbidden_packages | [pyproject-static-declarations-contract](../cases/pyproject-static-declarations-contract/case.json) |
@@ -75,32 +75,30 @@ unscored unless a population explicitly defines them.
 
 ## Scored fields by ecosystem
 
-Counts below are separately scoped populations, not independent project samples.
-A zero means this field has no assertion in that ecosystem yet. Origin facts
-count explicit URL/ref declarations; empty-origin packages check that configuration
-or unrelated URLs do not become explicit acquisition claims.
+Counts are scoped populations, not independent project samples or accuracy
+scores. Declared and installation-recorded source assertions are kept separate.
 
-| Ecosystem | Coordinates | Dependency edges | Origins: populations | Explicit origin facts | Empty-origin packages |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| apk | 4 | 1 | 0 | 0 | 0 |
-| cargo | 4 | 4 | 2 | 6 | 0 |
-| composer | 3 | 2 | 0 | 0 | 0 |
-| conda | 1 | 0 | 0 | 0 | 0 |
-| deb | 5 | 0 | 0 | 0 | 0 |
-| gem | 4 | 1 | 0 | 0 | 0 |
-| golang | 2 | 0 | 0 | 0 | 0 |
-| jsr | 1 | 0 | 0 | 0 | 0 |
-| maven | 2 | 0 | 0 | 0 | 0 |
-| npm | 18 | 9 | 2 | 4 | 1 |
-| nuget | 5 | 2 | 3 | 0 | 7 |
-| pypi | 20 | 3 | 5 | 12 | 0 |
-| r | 2 | 0 | 0 | 0 | 0 |
-| swift | 4 | 0 | 3 | 5 | 1 |
+| Ecosystem | Coordinates | Dependency edges | Declared-origin assertions | Recorded-origin assertions |
+| --- | ---: | ---: | ---: | ---: |
+| apk | 4 | 1 | 0 | 0 |
+| cargo | 4 | 4 | 2 | 0 |
+| composer | 3 | 2 | 1 | 1 |
+| conda | 1 | 1 | 0 | 1 |
+| deb | 5 | 1 | 0 | 0 |
+| gem | 4 | 1 | 1 | 0 |
+| golang | 2 | 0 | 0 | 0 |
+| jsr | 1 | 0 | 0 | 0 |
+| maven | 2 | 0 | 0 | 0 |
+| npm | 18 | 10 | 2 | 0 |
+| nuget | 5 | 2 | 3 | 0 |
+| pypi | 20 | 4 | 7 | 0 |
+| r | 2 | 0 | 1 | 0 |
+| swift | 4 | 0 | 3 | 0 |
 
-NuGet origin assertions currently check absence of unsupported feed attribution.
-They do not test positive source attribution from `.nupkg.metadata` or restore logs.
-SwiftPM pin assertions cover declared locators and revisions; pin lists do not
-establish package dependency edges.
+NuGet origin assertions currently reject unsupported feed attribution; they do
+not test positive installation provenance. SwiftPM pins do not establish
+package dependency edges. A zero means no assertion for that field, rather than
+a producer failure.
 
 ## Deliberate gaps
 

@@ -16,11 +16,11 @@
   },
   "expectations": {
     "path": "expected.json",
-    "sha256": "0ba3952d0714cba083b9ffcadfe6ce7b349c01cd26d9f0da1a3b350e0cf12f34"
+    "sha256": "df603a13ba425f8a8ba9a587a268660770a10e1dbd614a70264e536ada6faad5"
   },
   "provenance": {
     "authored_by": "Pirikara",
-    "basis": "Independently authored uv contract: registry packages and dependency references. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "basis": "Independently authored uv contract: registry packages and dependency references. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation. The expectations additionally check existing source/dependency fields against their declarations; input bytes are unchanged.",
     "specifications": [
       "https://docs.astral.sh/uv/concepts/projects/layout/"
     ]

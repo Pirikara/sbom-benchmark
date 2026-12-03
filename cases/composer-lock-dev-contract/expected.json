@@ -14,9 +14,10 @@
       "metrics": [
         "coordinate_recall",
         "coordinate_precision",
-        "dependency_edges"
+        "dependency_edges",
+        "declared_origins"
       ],
-      "coverage": "Only the named non-root records in this minimized metadata contract. No installed state is implied. Root projects, unlisted toolchain directives and artifacts outside these files are outside this population.",
+      "coverage": "Only the named non-root records in this minimized metadata contract. No installed state is implied. Root projects, unlisted toolchain directives and artifacts outside these files are outside this population. Source locators are compared as metadata declarations, not download attestations. Recorded installation origins retain a separate status. Dependency pairs include conditional declaration links; constraint activation and graph completeness are unscored.",
       "evidence": [
         "input/composer.lock"
       ],
@@ -24,17 +25,30 @@
         {
           "id": "p1",
           "name": "benchmark/core",
-          "version": "1.2.3"
+          "version": "1.2.3",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://packages.example.invalid/core-1.2.3.zip"
+            }
+          ]
         },
         {
           "id": "p2",
           "name": "benchmark/leaf",
-          "version": "2.4.0"
+          "version": "2.4.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://packages.example.invalid/leaf-2.4.0.zip"
+            }
+          ]
         },
         {
           "id": "p3",
           "name": "benchmark/tools",
-          "version": "3.1.0"
+          "version": "3.1.0",
+          "declared_origins": []
         }
       ],
       "dependencies": [

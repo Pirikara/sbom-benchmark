@@ -20,11 +20,11 @@
   },
   "expectations": {
     "path": "expected.json",
-    "sha256": "637f4b701995bb54846244b9e033acca0b09383effd7cd98ddc701d581353dba"
+    "sha256": "c1ed81600b295380a9cec41f92876b390e670a1d535c6a497d63d87e85986c8e"
   },
   "provenance": {
     "authored_by": "Pirikara",
-    "basis": "Independently authored dpkg contract: epoch preservation and configuration-only records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "basis": "Independently authored dpkg contract: epoch preservation and configuration-only records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation. The expectations additionally check existing source/dependency fields against their declarations; input bytes are unchanged.",
     "specifications": [
       "https://www.debian.org/doc/debian-policy/ap-pkg-controlfiles.html"
     ]

@@ -13,9 +13,10 @@
       "closed_world": true,
       "metrics": [
         "coordinate_recall",
-        "coordinate_precision"
+        "coordinate_precision",
+        "declared_origins"
       ],
-      "coverage": "Only the named non-root records in this minimized metadata contract. No installed state is implied. Root projects, unlisted toolchain directives and artifacts outside these files are outside this population.",
+      "coverage": "Only the named non-root records in this minimized metadata contract. No installed state is implied. Root projects, unlisted toolchain directives and artifacts outside these files are outside this population. Source locators are compared as metadata declarations, not download attestations. Recorded installation origins retain a separate status. Dependency pairs include conditional declaration links; constraint activation and graph completeness are unscored.",
       "evidence": [
         "input/renv.lock"
       ],
@@ -23,12 +24,25 @@
         {
           "id": "p1",
           "name": "BenchCore",
-          "version": "1.2.3"
+          "version": "1.2.3",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://r.example.invalid"
+            }
+          ]
         },
         {
           "id": "p2",
           "name": "BenchLeaf",
-          "version": "2.4.0"
+          "version": "2.4.0",
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://git.example.invalid/BenchLeaf",
+              "revision": "0123456789abcdef0123456789abcdef01234567"
+            }
+          ]
         }
       ]
     }

@@ -16,11 +16,11 @@
   },
   "expectations": {
     "path": "expected.json",
-    "sha256": "fe4433eb8431fda8ffc1ab3cd5e0f9d68e8d10f5a4216149ea636a18457994a8"
+    "sha256": "00a56fc489ea060cf795ef7b8da0d37627f5313c2379b0d742e78fb1da63c8a1"
   },
   "provenance": {
     "authored_by": "Pirikara",
-    "basis": "Independently authored composer contract: Composer v2 installed.json package records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "basis": "Independently authored composer contract: Composer v2 installed.json package records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation. The expectations additionally check existing source/dependency fields against their declarations; input bytes are unchanged.",
     "specifications": [
       "https://getcomposer.org/doc/01-basic-usage.md#installing-with-composer-lock"
     ]

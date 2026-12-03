@@ -14,9 +14,10 @@
       "metrics": [
         "coordinate_recall",
         "coordinate_precision",
-        "dependency_edges"
+        "dependency_edges",
+        "recorded_origins"
       ],
-      "coverage": "Only the named non-root records in this minimized metadata contract. No installed state is implied. Root projects, unlisted toolchain directives and artifacts outside these files are outside this population.",
+      "coverage": "Scoped installed.json records: exact coordinates, recorded source locators and declared requirement links. Source status remains installation metadata; actual acquisition and constraint activation are unscored.",
       "evidence": [
         "input/app/vendor/composer/installed.json"
       ],
@@ -24,12 +25,24 @@
         {
           "id": "p1",
           "name": "benchmark/core",
-          "version": "1.2.3"
+          "version": "1.2.3",
+          "recorded_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://packages.example.invalid/core-1.2.3.zip"
+            }
+          ]
         },
         {
           "id": "p2",
           "name": "benchmark/leaf",
-          "version": "2.4.0"
+          "version": "2.4.0",
+          "recorded_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://packages.example.invalid/leaf-2.4.0.zip"
+            }
+          ]
         }
       ],
       "dependencies": [
