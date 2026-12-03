@@ -110,6 +110,9 @@ def validate_coverage_plan(root):
             metrics = set(pop['metrics'])
             if check == 'coordinates':
                 valid = pop['closed_world'] and {'coordinate_recall','coordinate_precision'} <= metrics
+            elif check == 'unknown-version':
+                valid = pop['closed_world'] and {'coordinate_recall','coordinate_precision'} <= metrics and any(
+                    p['version'] is None and p.get('version_status') == 'unknown' for p in pop['packages'])
             elif check == 'edges':
                 valid = 'dependency_edges' in metrics and bool(pop.get('dependencies'))
             elif check in {'origins','no-origin'}:

@@ -15,8 +15,8 @@ Asserted never means that a producer passed or that all features of a format are
 
 | State | Requirements |
 | --- | ---: |
-| asserted | 63 |
-| gap | 104 |
+| asserted | 65 |
+| gap | 102 |
 | not_applicable | 6 |
 | unassessed | 7 |
 
@@ -37,7 +37,7 @@ The seven observed-image inventories are outside this authored-pattern matrix.
 | [deno](#deno) | asserted | gap | gap | gap | gap | gap | gap |
 | [uv](#uv) | asserted | asserted | gap | asserted | gap | gap | gap |
 | [poetry](#poetry) | asserted | unassessed | gap | asserted | asserted | gap | gap |
-| [pipenv](#pipenv) | asserted | unassessed | gap | not_applicable | asserted | gap | gap |
+| [pipenv](#pipenv) | asserted | unassessed | asserted | not_applicable | asserted | gap | gap |
 | [pip](#pip) | asserted | asserted | asserted | not_applicable | asserted | gap | asserted |
 | [go](#go) | asserted | gap | gap | gap | gap | gap | gap |
 | [cargo](#cargo) | asserted | asserted | gap | asserted | asserted | gap | asserted |
@@ -50,7 +50,7 @@ The seven observed-image inventories are outside this authored-pattern matrix.
 | [dpkg](#dpkg) | asserted | gap | asserted | gap | unassessed | gap | gap |
 | [renv](#renv) | asserted | unassessed | gap | gap | gap | gap | gap |
 | [conda](#conda) | asserted | gap | gap | gap | gap | gap | gap |
-| [gemspec](#gemspec) | asserted | gap | gap | not_applicable | not_applicable | gap | gap |
+| [gemspec](#gemspec) | asserted | gap | asserted | not_applicable | not_applicable | gap | gap |
 | [pyproject](#pyproject) | asserted | asserted | asserted | not_applicable | asserted | gap | asserted |
 | [pdm](#pdm) | asserted | unassessed | gap | asserted | asserted | gap | gap |
 
@@ -222,8 +222,9 @@ Specification references: [reference 1](https://github.com/serenacofano/SBOM-pyt
 - **pipenv.dependency — not_applicable**: Selected package dependency edges. Pipfile.lock records do not generally encode package-to-package dependencies; obtaining a selected graph requires additional input.
 - **pipenv.origin — asserted**: Positive explicit source URL/ref equality. Positive origins are asserted, not just an empty array or an inferred default.
   - [pipenv-declared-origins-contract](../cases/pipenv-declared-origins-contract/expected.json), population `fixture-records`, check `origins`.
-- **pipenv.negative — gap**: Local/Git records must not receive a guessed distribution version or feed. Closed coordinate precision checks extras within its population, but no oracle asserts this contextual boundary.
-  - Missing capability: `missing_assertion`.
+- **pipenv.negative — asserted**: Git/archive requirements must not acquire guessed versions or explicit registry origins. Explicit null-version expectations reject guessed exact releases. For Pipenv, source equality additionally rejects unsupported explicit registry attribution.
+  - [pipenv-declared-origins-contract](../cases/pipenv-declared-origins-contract/expected.json), population `fixture-records`, check `unknown-version`.
+  - [pipenv-declared-origins-contract](../cases/pipenv-declared-origins-contract/expected.json), population `fixture-records`, check `origins`.
 - **pipenv.semantics — gap**: Default/develop grouping and direct-source version uncertainty. Fields may be present in input/output, but current metrics do not assert these annotations or context associations.
   - Missing capability: `missing_metric`.
 - **pipenv.interaction — gap**: A reviewed interaction of identity, selection, source or placement conditions. Single-axis coordinate sets do not establish correct context/source/edge association when conditions interact. Define the pair and an oracle before adding a fixture.
@@ -473,8 +474,8 @@ Specification references: [reference 1](https://guides.rubygems.org/specificatio
   - Missing capability: `missing_case`.
 - **gemspec.dependency — not_applicable**: Selected graph from a standalone source gemspec. A standalone source declaration does not identify a selected dependency set or installed versions.
 - **gemspec.origin — not_applicable**: Distribution acquisition source from source gemspec. A source gemspec is not a record of the distribution acquisition origin; its development repository is a different field.
-- **gemspec.negative — gap**: Dynamic metadata must not become guessed exact versions. Closed coordinate precision checks extras within its population, but no oracle asserts this contextual boundary.
-  - Missing capability: `missing_assertion`.
+- **gemspec.negative — asserted**: Dynamic root metadata must retain an unknown version. Explicit null-version expectations reject guessed exact releases. For Pipenv, source equality additionally rejects unsupported explicit registry attribution.
+  - [gemspec-unknown-root-version-contract](../cases/gemspec-unknown-root-version-contract/expected.json), population `fixture-records`, check `unknown-version`.
 - **gemspec.semantics — gap**: Literal versus unresolved metadata and declaration conditions. Fields may be present in input/output, but current metrics do not assert these annotations or context associations.
   - Missing capability: `missing_metric`.
 - **gemspec.interaction — gap**: A reviewed interaction of identity, selection, source or placement conditions. Single-axis coordinate sets do not establish correct context/source/edge association when conditions interact. Define the pair and an oracle before adding a fixture.

@@ -87,6 +87,16 @@ class CoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(corpus.InvalidCorpus, 'lacks requested expectation'):
             self.validate()
 
+    def test_known_versions_do_not_supply_an_unknown_version_negative(self):
+        self.base['assertions'] = [self.ref('unknown-version')]
+        with self.assertRaisesRegex(corpus.InvalidCorpus, 'lacks requested expectation'):
+            self.validate()
+        path = 'cases/npm-alias-lock-contract/expected.json'
+        expected = json.loads((self.root/path).read_text())
+        expected['populations'][0]['packages'][0].update(version=None, version_status='unknown')
+        self.write(path, expected)
+        self.assertEqual(self.validate()['states']['asserted'], 1)
+
     def test_interaction_requires_multiple_checks_in_same_population(self):
         row = next(r for r in self.plan['families'][0]['requirements'] if r['dimension'] == 'interaction')
         row.update(state='asserted', assertions=[self.ref('coordinates')])

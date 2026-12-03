@@ -829,11 +829,21 @@
         {
           "id": "pipenv.negative",
           "dimension": "negative",
-          "state": "gap",
-          "claim": "Local/Git records must not receive a guessed distribution version or feed.",
-          "rationale": "Closed coordinate precision checks extras within its population, but no oracle asserts this contextual boundary.",
-          "assertions": [],
-          "gap_kind": "missing_assertion"
+          "state": "asserted",
+          "claim": "Git/archive requirements must not acquire guessed versions or explicit registry origins",
+          "rationale": "Explicit null-version expectations reject guessed exact releases. For Pipenv, source equality additionally rejects unsupported explicit registry attribution.",
+          "assertions": [
+            {
+              "case_id": "pipenv-declared-origins-contract",
+              "population_id": "fixture-records",
+              "check": "unknown-version"
+            },
+            {
+              "case_id": "pipenv-declared-origins-contract",
+              "population_id": "fixture-records",
+              "check": "origins"
+            }
+          ]
         },
         {
           "id": "pipenv.semantics",
@@ -2027,11 +2037,16 @@
         {
           "id": "gemspec.negative",
           "dimension": "negative",
-          "state": "gap",
-          "claim": "Dynamic metadata must not become guessed exact versions.",
-          "rationale": "Closed coordinate precision checks extras within its population, but no oracle asserts this contextual boundary.",
-          "assertions": [],
-          "gap_kind": "missing_assertion"
+          "state": "asserted",
+          "claim": "Dynamic root metadata must retain an unknown version",
+          "rationale": "Explicit null-version expectations reject guessed exact releases. For Pipenv, source equality additionally rejects unsupported explicit registry attribution.",
+          "assertions": [
+            {
+              "case_id": "gemspec-unknown-root-version-contract",
+              "population_id": "fixture-records",
+              "check": "unknown-version"
+            }
+          ]
         },
         {
           "id": "gemspec.semantics",

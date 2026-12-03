@@ -52,7 +52,7 @@
             "properties": {
               "case_id": {"$ref": "#/$defs/id"},
               "population_id": {"$ref": "#/$defs/id"},
-              "check": {"enum": ["coordinates", "edges", "origins", "no-origin", "exclusions", "distribution-urls"]}
+              "check": {"enum": ["coordinates", "edges", "origins", "no-origin", "exclusions", "distribution-urls", "unknown-version"]}
             }
           }
         }
