@@ -17,7 +17,10 @@ Keep claims narrow enough that the input and evidence actually establish them.
    not import a real project or its large lockfiles just to increase the count.
    Authored inputs are limited to 16 files, 8 KiB per file and 32 KiB per case.
    A larger regression must be reduced before submission.
-6. Register all files and hashes, and add the descriptor to the catalog.
+6. Register all files and hashes, and add the descriptor to the catalog. Assign
+   the authored case to a family in `coverage-plan.json`. Credit only actual
+   expectations, with separate positive, negative and interaction assertions.
+   Regenerate the matrix with `python3 tools/render_coverage.py`.
 7. Install the pinned data-validation dependencies, then run the offline validator and tests. Review the case against its cited input
    specification or raw evidence before submission.
 
