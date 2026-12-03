@@ -9,11 +9,6 @@ The table describes assertions, not complete support for every feature of a form
 Peer occurrences, marker activation, installation, and archive authenticity are
 unscored unless a population explicitly defines them.
 
-This case inventory is not a specification-completeness assessment. Use the
-[specification matrix](coverage-matrix.md) and [completion criteria](coverage-policy.md)
-to distinguish assertions, applicable gaps, input-specific non-applicability and
-unassessed requirements. The current audit does not establish sufficiency.
-
 | Input family | Condition | Asserted metrics | Case |
 | --- | --- | --- | --- |
 | npm | npm alias lock contract | coordinate_recall, coordinate_precision, dependency_edges, declared_distribution_urls | [npm-alias-lock-contract](../cases/npm-alias-lock-contract/case.json) |

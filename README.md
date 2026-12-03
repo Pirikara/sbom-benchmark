@@ -8,10 +8,6 @@ The corpus contains seven immutable public container images with observed
 package-manager inventories, plus 61 independently authored, minimized metadata
 contracts across 24 input families. There are 68 cases in total.
 The contracts are regression examples; they are not additional real-world projects.
-The [specification coverage audit](docs/coverage-matrix.md) and
-[completion criteria](docs/coverage-policy.md) track what remains unasserted.
-The requirement inventory is still under review; proactive pattern analysis
-cannot yet be considered complete. Passing all cases does not close these gaps.
 No real-project source trees or copied project lockfiles are included. The
 contracts isolate individual formats and conditions; their count is not an
 empirical project sample size or a claim of comprehensive ecosystem coverage.
