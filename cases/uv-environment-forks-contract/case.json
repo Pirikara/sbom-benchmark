@@ -16,11 +16,11 @@
   },
   "expectations": {
     "path": "expected.json",
-    "sha256": "5bab31bdb5ee8b268454b68f118f311951fb0e366542ba146db1ca876ea241b2"
+    "sha256": "b48bfe2d19e2a0bdac7bf9013639c37bde46681286ea504efe710ec3711b1b25"
   },
   "provenance": {
     "authored_by": "Pirikara",
-    "basis": "Independently authored uv contract: alternative versions with mutually exclusive Python markers. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "basis": "Independently authored uv contract: alternative versions with mutually exclusive Python markers. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation. The expectations additionally check existing source/dependency fields against their declarations; input bytes are unchanged.",
     "specifications": [
       "https://docs.astral.sh/uv/concepts/projects/layout/"
     ]

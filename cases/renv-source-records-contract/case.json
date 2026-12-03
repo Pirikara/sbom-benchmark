@@ -16,11 +16,11 @@
   },
   "expectations": {
     "path": "expected.json",
-    "sha256": "eb3803e5d857a834addc1be99d0b1892c8351fc4a52177754765a0eacde5cb20"
+    "sha256": "6ed7ca6006fac42b673b1f1f10e9155ea93d022e7745ece25a09db523707117e"
   },
   "provenance": {
     "authored_by": "Pirikara",
-    "basis": "Independently authored renv contract: repository and Git package records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "basis": "Independently authored renv contract: repository and Git package records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation. The expectations additionally check existing source/dependency fields against their declarations; input bytes are unchanged.",
     "specifications": [
       "https://rstudio.github.io/renv/articles/lockfile.html"
     ]

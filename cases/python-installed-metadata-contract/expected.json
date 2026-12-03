@@ -14,9 +14,10 @@
       "metrics": [
         "coordinate_recall",
         "coordinate_precision",
-        "forbidden_packages"
+        "forbidden_packages",
+        "dependency_edges"
       ],
-      "coverage": "Distribution METADATA records in this authored fixture. The ordinary README text is not a distribution. Names use PyPI normalization. No interpreter or package code is included.",
+      "coverage": "Distribution METADATA records: normalized coordinates, the Requires-Dist pair and a README-only forbidden coordinate. Marker/constraint activation, interpreter state and installed package files are unscored.",
       "evidence": [
         "input/lib/python3.13/site-packages/benchmark_core-1.2.3.dist-info/METADATA",
         "input/lib/python3.13/site-packages/benchmark_leaf-2.4.0.dist-info/METADATA",
@@ -38,6 +39,13 @@
         {
           "name": "benchmark-phantom",
           "version": "9.9.9"
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "core",
+          "to": "leaf",
+          "relationship": "depends_on"
         }
       ]
     }

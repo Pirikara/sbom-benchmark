@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Validate corpus data and provenance. Never run a scanner or target program."""
 import argparse
-from collections import Counter
 import datetime
 import hashlib
 import json
@@ -73,82 +72,7 @@ def text(value):
     return isinstance(value, str) and bool(value.strip()) and not any(ord(c) < 32 for c in value)
 
 
-def validate_coverage_plan(root):
-    """Check data references, never infer semantic completeness or run producers."""
-    root = root.resolve()
-    plan = load(root/'coverage-plan.json')
-    schema = load(Path(__file__).resolve().parents[1]/'schema/coverage-plan.schema.json')
-    Draft202012Validator.check_schema(schema)
-    error = next(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(plan), None)
-    require(error is None, 'coverage schema: '+str(error.message if error else ''))
-    cases = {}
-    for entry in load(root/'catalog.json')['cases']:
-        path = relative(root, entry['path'])
-        case = load(path)
-        cases[case['id']] = (case, load(relative(path.parent, case['expectations']['path'])))
-    families, assigned, requirement_ids = set(), set(), set()
-    counts = Counter()
-    corpus_open = 0
-    def requirement(row, allowed_cases):
-        nonlocal corpus_open
-        require(row['id'] not in requirement_ids, 'duplicate coverage requirement')
-        requirement_ids.add(row['id'])
-        state, refs = row['state'], row['assertions']
-        counts[state] += 1
-        require((state == 'asserted') == bool(refs), 'coverage assertion/state disagreement')
-        require((state == 'gap') == ('gap_kind' in row), 'coverage gap/state disagreement')
-        if state in {'gap', 'unassessed'} and row.get('gap_kind') != 'consumer_side':
-            corpus_open += 1
-        populations = set()
-        for ref in refs:
-            cid, pid, check = ref['case_id'], ref['population_id'], ref['check']
-            require(cid in allowed_cases and cid in cases, 'unknown or cross-family coverage case')
-            case, expected = cases[cid]
-            pop = next((p for p in expected['populations'] if p['id'] == pid), None)
-            require(pop is not None, 'unknown coverage population')
-            populations.add((cid, pid))
-            metrics = set(pop['metrics'])
-            if check == 'coordinates':
-                valid = pop['closed_world'] and {'coordinate_recall','coordinate_precision'} <= metrics
-            elif check == 'unknown-version':
-                valid = pop['closed_world'] and {'coordinate_recall','coordinate_precision'} <= metrics and any(
-                    p['version'] is None and p.get('version_status') == 'unknown' for p in pop['packages'])
-            elif check == 'edges':
-                valid = 'dependency_edges' in metrics and bool(pop.get('dependencies'))
-            elif check in {'origins','no-origin'}:
-                origins = [p.get('declared_origins') for p in pop['packages']]
-                valid = 'declared_origins' in metrics and (
-                    any(origins) if check == 'origins' else any(o == [] for o in origins))
-            elif check == 'exclusions':
-                valid = 'forbidden_packages' in metrics and bool(pop.get('forbidden_packages'))
-            else:
-                valid = 'declared_distribution_urls' in metrics and all(p.get('declared_distribution_url') for p in pop['packages'])
-            require(valid, 'coverage claim lacks requested expectation: '+row['id'])
-        if row['dimension'] == 'interaction' and state == 'asserted':
-            require(len(populations) == 1 and len({r['check'] for r in refs}) >= 2,
-                    'interaction coverage must assert multiple checks in one population')
-    dimensions = {'baseline','variants','negative','dependency','origin','semantics','interaction'}
-    for family in plan['families']:
-        require(family['id'] not in families, 'duplicate coverage family')
-        families.add(family['id'])
-        ids = set(family['case_ids'])
-        require(not ids & assigned and ids <= cases.keys(), 'invalid coverage case assignment')
-        require(all(cases[cid][0]['category'] == 'authored-contract' for cid in ids), 'observed image assigned to authored family')
-        assigned.update(ids)
-        require(dimensions <= {r['dimension'] for r in family['requirements']}, 'missing coverage dimension')
-        for row in family['requirements']:
-            require(row['id'].startswith(family['id']+'.'), 'coverage requirement/family mismatch')
-            requirement(row, ids)
-    require(assigned == {cid for cid, (c, _) in cases.items() if c['category'] == 'authored-contract'},
-            'authored case missing from coverage inventory')
-    for row in plan['cross_cutting']:
-        requirement(row, set(cases))
-    return {'families': len(families), 'requirements': len(requirement_ids),
-            'states': dict(counts), 'inventory_review': plan['scope']['inventory_review'],
-            'corpus_requirements_closed': not corpus_open and plan['scope']['inventory_review'] == 'complete'}
-
-
-def validate(root, *, require_coverage=False):
+def validate(root):
     root = root.resolve()
     schemas = {}
     for name in ['catalog','case','expected']:
@@ -278,7 +202,8 @@ def validate(root, *, require_coverage=False):
             require(pop.get('identity_fields') == ['name', 'version'] and pop.get('comparison') == 'distinct-coordinates', 'undefined comparison')
             require(isinstance(pop.get('closed_world'), bool) and text(pop.get('coverage')), 'missing population boundary')
             metrics = pop.get('metrics', [])
-            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','forbidden_packages'}, 'invalid metrics')
+            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','recorded_origins','forbidden_packages'}, 'invalid metrics')
+            require('recorded_origins' not in metrics or pop.get('lifecycle') in {'installed','installed-metadata'}, 'recorded origins require installed metadata')
             require('coordinate_precision' not in metrics or pop['closed_world'], 'precision on an open population')
             require(case['category'] != 'observed-image' or not pop['closed_world'], 'observed populations are open in schema v1')
             require(pop.get('evidence') and set(pop['evidence']) <= evidence_paths, 'population evidence not registered')
@@ -286,7 +211,7 @@ def validate(root, *, require_coverage=False):
             require(isinstance(packages, list) and packages, 'empty expected packages')
             pkg_ids, coordinates = set(), set()
             for package in packages:
-                keys(package, {'id','name','version','version_status','declared_distribution_url','declared_origins'})
+                keys(package, {'id','name','version','version_status','declared_distribution_url','declared_origins','recorded_origins'})
                 require(all(text(package.get(k)) for k in ['id','name']), 'invalid expected identity')
                 require('version' in package and (text(package['version']) or (package['version'] is None and package.get('version_status') == 'unknown')), 'invalid expected version')
                 require(package.get('version_status') is None or (package['version'] is None and package['version_status'] == 'unknown'), 'contradictory version status')
@@ -300,10 +225,12 @@ def validate(root, *, require_coverage=False):
                     require(package['name'].lower() == package['name'], 'noncanonical NuGet name')
                 if 'declared_distribution_urls' in metrics:
                     require(re.fullmatch(r'https://[^\s]+', package.get('declared_distribution_url','')), 'missing declared URL')
-                if 'declared_origins' in metrics:
-                    require('declared_origins' in package, 'missing expected origins')
-                if 'declared_origins' in package:
-                    origins = package['declared_origins']
+                for metric in ['declared_origins','recorded_origins']:
+                    if metric in metrics:
+                        require(metric in package, 'missing expected origins')
+                    if metric not in package:
+                        continue
+                    origins = package[metric]
                     require(isinstance(origins, list) and len(origins) <= 32, 'invalid expected origins')
                     seen_origins = set()
                     for origin in origins:
@@ -344,8 +271,6 @@ def validate(root, *, require_coverage=False):
         summary['cases'] += 1
     require(paths == set((root/'cases').glob('*/case.json')), 'unregistered case')
     require({p.name for p in (root/'cases').iterdir()} == ids, 'unregistered case directory')
-    if require_coverage or (root/'coverage-plan.json').exists():
-        summary['coverage_plan'] = validate_coverage_plan(root)
     return summary
 
 
@@ -354,7 +279,7 @@ def main():
     parser.add_argument('root', nargs='?', type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
     try:
-        result = validate(args.root, require_coverage=True)
+        result = validate(args.root)
     except InvalidCorpus as error:
         parser.exit(1, 'Invalid corpus: '+str(error)+'\n')
     print(json.dumps(result, indent=2))

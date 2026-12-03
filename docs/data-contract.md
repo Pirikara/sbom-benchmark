@@ -109,6 +109,11 @@ Only evaluate metrics listed in a population's `metrics`.
   explicit origins both fail; inferred defaults and development/homepage URLs
   cannot supply these facts. This metric does not score other origin kinds,
   artifact bytes, installation provenance, or the VCS implementation type.
+- `recorded_origins`: the same locator/ref comparison, using a separate
+  `recorded_origins` package array in an installed population. Only origins
+  recorded in installation metadata qualify. A declared lock source, inferred
+  default, development URL or claim of actual acquisition does not satisfy it.
+  Missing and extra recorded locators both fail.
 - `forbidden_packages`: listed coordinates must not be classified inside the
   named population. Examples are ordinary README text, constraints that do not
   introduce a dependency, and configuration-only records outside an installed
@@ -134,8 +139,8 @@ The benchmark owns the input/evidence contract and its review history. No
 producer-specific flags, scanner dependencies, adapters, results, or rankings are
 maintained here.
 
-The optional `declared_origins` metric extends the version-1 data contract.
-Existing cases are unchanged. Consumers that do not implement it must report
+The optional `declared_origins` and `recorded_origins` metrics extend the version-1 data contract.
+Cases explicitly request each metric. Consumers that do not implement a requested metric must report
 unsupported capability, rather than treating the case as passed. A clean origin
 URL excludes userinfo, query and fragment fields; a VCS package subdirectory is
 recorded separately. URL escaping must preserve reserved URI delimiters.

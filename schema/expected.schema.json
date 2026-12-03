@@ -65,7 +65,8 @@
                 "dependency_edges",
                 "declared_distribution_urls",
                 "forbidden_packages",
-                "declared_origins"
+                "declared_origins",
+                "recorded_origins"
               ]
             }
           },
@@ -113,61 +114,15 @@
                   "type": "array",
                   "uniqueItems": true,
                   "items": {
-                    "type": "object",
-                    "properties": {
-                      "kind": {
-                        "enum": [
-                          "declared_registry",
-                          "download_url",
-                          "vcs"
-                        ]
-                      },
-                      "url": {
-                        "type": "string",
-                        "format": "uri",
-                        "pattern": "^(https?|ssh|git)://"
-                      },
-                      "revision": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "subdirectory": {
-                        "type": "string",
-                        "minLength": 1
-                      }
-                    },
-                    "required": [
-                      "kind",
-                      "url"
-                    ],
-                    "additionalProperties": false,
-                    "allOf": [
-                      {
-                        "if": {
-                          "properties": {
-                            "kind": {
-                              "const": "vcs"
-                            }
-                          }
-                        },
-                        "else": {
-                          "not": {
-                            "anyOf": [
-                              {
-                                "required": [
-                                  "revision"
-                                ]
-                              },
-                              {
-                                "required": [
-                                  "subdirectory"
-                                ]
-                              }
-                            ]
-                          }
-                        }
-                      }
-                    ]
+                    "$ref": "#/$defs/origin"
+                  },
+                  "maxItems": 32
+                },
+                "recorded_origins": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "$ref": "#/$defs/origin"
                   },
                   "maxItems": 32
                 }
@@ -348,5 +303,64 @@
     "schema_version",
     "populations"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$defs": {
+    "origin": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "declared_registry",
+            "download_url",
+            "vcs"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^(https?|ssh|git)://"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subdirectory": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "url"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "vcs"
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "revision"
+                  ]
+                },
+                {
+                  "required": [
+                    "subdirectory"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
 }

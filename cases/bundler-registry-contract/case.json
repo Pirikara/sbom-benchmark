@@ -16,11 +16,11 @@
   },
   "expectations": {
     "path": "expected.json",
-    "sha256": "3122d26eca76427986293c6a29c2ffb1a27ab1972bdc3dbc65722fcac6203d9c"
+    "sha256": "363c85197154b09483d1995f49167749d87541a62ccb50b2feb6a0fb26cab0e4"
   },
   "provenance": {
     "authored_by": "Pirikara",
-    "basis": "Independently authored bundler contract: locked transitive gem dependency. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "basis": "Independently authored bundler contract: locked transitive gem dependency. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation. The expectations additionally check existing source/dependency fields against their declarations; input bytes are unchanged.",
     "specifications": [
       "https://bundler.io/man/gemfile.5.html"
     ]

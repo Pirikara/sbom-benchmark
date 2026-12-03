@@ -20,11 +20,11 @@
   },
   "expectations": {
     "path": "expected.json",
-    "sha256": "01c6d04583d4604b75133fe524c57883b276888b885a41ab1e7fd08d0469c70b"
+    "sha256": "0250d20b390f6986e13f06998aec2eafb5dee6e7f13218d5d659eb00bf879d28"
   },
   "provenance": {
     "authored_by": "Pirikara",
-    "basis": "Independently authored conda contract: Conda prefix records and build strings. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation.",
+    "basis": "Independently authored conda contract: Conda prefix records and build strings. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation. The expectations additionally check existing source/dependency fields against their declarations; input bytes are unchanged.",
     "specifications": [
       "https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html"
     ]

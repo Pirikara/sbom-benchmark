@@ -23,11 +23,11 @@
   },
   "expectations": {
     "path": "expected.json",
-    "sha256": "450ce5be1f5e1f20046504fa253fd813589130f9df71f513fe11d0d6a5406982"
+    "sha256": "2aaab099c0565d6ea9cf8b50968b61cce39de44ff6d5a2805103b8102b56cf96"
   },
   "provenance": {
     "authored_by": "Pirikara",
-    "basis": "Authored contract using Python installed-distribution metadata. Literal records define the expected coordinates; this is not an empirical installation or a complete Python environment.",
+    "basis": "Authored contract using Python installed-distribution metadata. Literal records define the expected coordinates; this is not an empirical installation or a complete Python environment. The expectations additionally check existing source/dependency fields against their declarations; input bytes are unchanged.",
     "specifications": [
       "https://packaging.python.org/en/latest/specifications/recording-installed-packages/",
       "https://packaging.python.org/en/latest/specifications/name-normalization/"

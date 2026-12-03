@@ -29,7 +29,7 @@
     {
       "id": "bundler-registry-contract",
       "path": "cases/bundler-registry-contract/case.json",
-      "sha256": "ae69dfb9b69c561dcb9b2bb6634283e7009d13faa849b258308a7ba261efbce2"
+      "sha256": "e6e050dfadf30856aa9922d8f2fac86ad17b666c67eba3f97e5e9cfdaa1f63f1"
     },
     {
       "id": "cargo-alternate-origins-contract",
@@ -59,17 +59,17 @@
     {
       "id": "composer-installed-runtime-contract",
       "path": "cases/composer-installed-runtime-contract/case.json",
-      "sha256": "b36780ef5bdc72dd79aa80ba50cce7d9cded9ecb4ae5959510cbdc3402c00aa7"
+      "sha256": "1d923f23d8c3169bc639b32b97cc588316694d973f6619118b250401471041f6"
     },
     {
       "id": "composer-lock-dev-contract",
       "path": "cases/composer-lock-dev-contract/case.json",
-      "sha256": "3fc9c29c1716dcdd31dae290865a18f2156e800fe5c1164174b4cbfe0f948873"
+      "sha256": "9229cd53ec1411776d12a8e3071dec2af9f95fa08dd8ab5d3835adaf31d8bd4d"
     },
     {
       "id": "conda-installed-prefix-contract",
       "path": "cases/conda-installed-prefix-contract/case.json",
-      "sha256": "35339744a79785c43025cd58619a292830583cd79bec1eca1a9a58ca03d94d83"
+      "sha256": "9d2e848fbb561b1b95baa93115d8736cd603576245edc868c9acbc5db6324cf2"
     },
     {
       "id": "debian-bookworm-arm64",
@@ -84,7 +84,7 @@
     {
       "id": "deno-v4-npm-contract",
       "path": "cases/deno-v4-npm-contract/case.json",
-      "sha256": "398964518da130a86dd51a0626bb77f145f74af80968b27248d2e5646f8b3e0c"
+      "sha256": "2ad83e7fee30075a591ab88a47f15a3e3c4dcab2fba98e4e194827ca4388c95a"
     },
     {
       "id": "deno-v4-two-npm-versions-contract",
@@ -94,7 +94,7 @@
     {
       "id": "dpkg-epoch-status-contract",
       "path": "cases/dpkg-epoch-status-contract/case.json",
-      "sha256": "c2ed98b609e2374de4d0cf882a3528edde0e15c319c8670274c67dddf29c875c"
+      "sha256": "1c047adba847f39f85912ffb731a9c90bb488150d70dce2b7669e21da3d62124"
     },
     {
       "id": "gemspec-unknown-root-version-contract",
@@ -264,7 +264,7 @@
     {
       "id": "python-installed-metadata-contract",
       "path": "cases/python-installed-metadata-contract/case.json",
-      "sha256": "629a82a3207065b1e43420657ffde939d33429e18e50179cd1fed35dcd232acf"
+      "sha256": "268ec25310cc1da2e274b3c257124e9520ffcbb2e065bb61c9aa650eb3170e17"
     },
     {
       "id": "python-legacy-egg-info-contract",
@@ -274,7 +274,7 @@
     {
       "id": "renv-source-records-contract",
       "path": "cases/renv-source-records-contract/case.json",
-      "sha256": "91bd80d575255813cf426b4cfd721e4d49b19a84f5a4bc50a5b1035d340e3aaa"
+      "sha256": "b8317a3df36b510a9bfedccdd99f448b0125de8faf08e5f22f16638972405ca3"
     },
     {
       "id": "requirements-direct-origins-contract",
@@ -319,12 +319,12 @@
     {
       "id": "uv-environment-forks-contract",
       "path": "cases/uv-environment-forks-contract/case.json",
-      "sha256": "211bc1710a37f97c46d0f3f5968d82f5e6a3dde7c10215a54cb93c7cdd9b7a7c"
+      "sha256": "9689908328879a2fae889bd2b76b663f31198b9f3352cacbc0974d75aaebed4c"
     },
     {
       "id": "uv-registry-dependency-contract",
       "path": "cases/uv-registry-dependency-contract/case.json",
-      "sha256": "f77275fddd2168ce091aa06e269aeccc9bc3e9ecc88d29c5307555928fd26f65"
+      "sha256": "a75b5be6b5c989a9527653e3296bfabfbf60f08e65cb5100460703d7b638ea28"
     },
     {
       "id": "yarn-berry-npm-contract",
