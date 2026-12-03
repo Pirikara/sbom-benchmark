@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 41 cases are minimized first-party metadata fixtures, not 41 real projects.
+These 61 cases are minimized first-party metadata fixtures, not 61 real projects.
 The seven observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -52,6 +52,55 @@ unscored unless a population explicitly defines them.
 | conda | Conda prefix records and build strings | coordinate_recall, coordinate_precision | [conda-installed-prefix-contract](../cases/conda-installed-prefix-contract/case.json) |
 | gemspec | a dynamic root version remains unknown | coordinate_recall, coordinate_precision | [gemspec-unknown-root-version-contract](../cases/gemspec-unknown-root-version-contract/case.json) |
 | python | single-file egg-info carries installed metadata | coordinate_recall, coordinate_precision | [python-legacy-egg-info-contract](../cases/python-legacy-egg-info-contract/case.json) |
+| pyproject | Static PEP 621 dependencies, optional declarations, and unresolved direct sources without a lockfile | coordinate_recall, coordinate_precision, forbidden_packages | [pyproject-static-declarations-contract](../cases/pyproject-static-declarations-contract/case.json) |
+| pyproject | PEP 735 groups, normalized include names, and repeated includes | coordinate_recall, coordinate_precision | [pyproject-dependency-groups-contract](../cases/pyproject-dependency-groups-contract/case.json) |
+| pip | Conventional development and optional requirements filenames | coordinate_recall, coordinate_precision, forbidden_packages | [requirements-named-entrypoints-contract](../cases/requirements-named-entrypoints-contract/case.json) |
+| maven | Version ranges and unresolved properties retain versionless declarations | coordinate_recall, coordinate_precision | [maven-version-requirements-contract](../cases/maven-version-requirements-contract/case.json) |
+| pip | Git refs, source subdirectories and URL semicolons | coordinate_recall, coordinate_precision, declared_origins | [requirements-direct-origins-contract](../cases/requirements-direct-origins-contract/case.json) |
+| pyproject | Direct sources preserve URI identity and unknown versions | coordinate_recall, coordinate_precision, declared_origins | [pyproject-direct-origins-contract](../cases/pyproject-direct-origins-contract/case.json) |
+| pipenv | Explicit mirror, Git revision and archive locators | coordinate_recall, coordinate_precision, declared_origins | [pipenv-declared-origins-contract](../cases/pipenv-declared-origins-contract/case.json) |
+| poetry | Resolved Git revision and archive locator | coordinate_recall, coordinate_precision, declared_origins | [poetry-declared-origins-contract](../cases/poetry-declared-origins-contract/case.json) |
+| pdm | Direct Git and archive locators | coordinate_recall, coordinate_precision, declared_origins | [pdm-declared-origins-contract](../cases/pdm-declared-origins-contract/case.json) |
+| pdm | Locked default/optional/development records and package edges | coordinate_recall, coordinate_precision, dependency_edges | [pdm-locked-groups-contract](../cases/pdm-locked-groups-contract/case.json) |
+| npm | tarball and Git locators stay distinct from an unspecified source | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [npm-v3-declared-origins-contract](../cases/npm-v3-declared-origins-contract/case.json) |
+| npm | a Git locator is not a distribution version | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [npm-v1-git-origins-contract](../cases/npm-v1-git-origins-contract/case.json) |
+| cargo | sparse, Git and registry-index declarations retain their sources | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [cargo-alternate-origins-contract](../cases/cargo-alternate-origins-contract/case.json) |
+| cargo | a qualified dependency selects one of two locked versions | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [cargo-qualified-source-edges-contract](../cases/cargo-qualified-source-edges-contract/case.json) |
+| nuget | case-insensitive dependency edges do not attribute configured feeds | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [nuget-lock-origins-edges-contract](../cases/nuget-lock-origins-edges-contract/case.json) |
+| nuget | restored package edges stay separate from feed configuration | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [nuget-assets-origins-edges-contract](../cases/nuget-assets-origins-edges-contract/case.json) |
+| nuget | flat records do not identify feeds or package edges | coordinate_recall, coordinate_precision, declared_origins | [nuget-packages-config-origins-contract](../cases/nuget-packages-config-origins-contract/case.json) |
+| swift | release and branch pins preserve separate version and revision | coordinate_recall, coordinate_precision, declared_origins | [swift-v1-declared-origins-contract](../cases/swift-v1-declared-origins-contract/case.json) |
+| swift | semantic release and revision-only pins preserve their locators | coordinate_recall, coordinate_precision, declared_origins | [swift-v2-declared-origins-contract](../cases/swift-v2-declared-origins-contract/case.json) |
+| swift | registry identity and original SCM do not establish a registry URL | coordinate_recall, coordinate_precision, declared_origins | [swift-v3-registry-origin-boundary-contract](../cases/swift-v3-registry-origin-boundary-contract/case.json) |
+
+## Scored fields by ecosystem
+
+Counts below are separately scoped populations, not independent project samples.
+A zero means this field has no assertion in that ecosystem yet. Origin facts
+count explicit URL/ref declarations; empty-origin packages check that configuration
+or unrelated URLs do not become explicit acquisition claims.
+
+| Ecosystem | Coordinates | Dependency edges | Origins: populations | Explicit origin facts | Empty-origin packages |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| apk | 4 | 1 | 0 | 0 | 0 |
+| cargo | 4 | 4 | 2 | 6 | 0 |
+| composer | 3 | 2 | 0 | 0 | 0 |
+| conda | 1 | 0 | 0 | 0 | 0 |
+| deb | 5 | 0 | 0 | 0 | 0 |
+| gem | 4 | 1 | 0 | 0 | 0 |
+| golang | 2 | 0 | 0 | 0 | 0 |
+| jsr | 1 | 0 | 0 | 0 | 0 |
+| maven | 2 | 0 | 0 | 0 | 0 |
+| npm | 18 | 9 | 2 | 4 | 1 |
+| nuget | 5 | 2 | 3 | 0 | 7 |
+| pypi | 20 | 3 | 5 | 12 | 0 |
+| r | 2 | 0 | 0 | 0 | 0 |
+| swift | 4 | 0 | 3 | 5 | 1 |
+
+NuGet origin assertions currently check absence of unsupported feed attribution.
+They do not test positive source attribution from `.nupkg.metadata` or restore logs.
+SwiftPM pin assertions cover declared locators and revisions; pin lists do not
+establish package dependency edges.
 
 ## Deliberate gaps
 

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "maven-version-requirements-contract",
+  "title": "Maven: ranges and unresolved properties retain versionless dependency records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pom.xml",
+        "sha256": "0a32bce4c97c61a12c1e51cb6d531e9a79f30ab6441391180eebcc89ba68e9ea"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "a57e9ebf1936f14d195d0c6be89523c9b57b0846c4b44e4ca63910823715e3ce"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored minimized contract informed by the ranged dependencies observed in the fixed netty-socketio source referenced below, selected via the MSR 2025 dataset repository list. Names and coordinates are fictional; no project POM or source is copied. Version expectations follow the Maven POM specification, not scanner output.",
+    "specifications": [
+      "https://maven.apache.org/pom.html#Dependency_Version_Requirement_Specification",
+      "https://zenodo.org/records/14808410",
+      "https://github.com/mrniko/netty-socketio/blob/c4ca71e0c91483f8832a58e97f3a25f00f8b97a5/pom.xml"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pom.xml",
+      "sha256": "0a32bce4c97c61a12c1e51cb6d531e9a79f30ab6441391180eebcc89ba68e9ea",
+      "method": "authored fixture metadata",
+      "claim": "Named direct Maven dependencies in the base POM. Version ranges and externally defined properties establish requirements, not selected exact versions. Root project, dependency management entries, profile activation and transitive resolution are outside this population."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package.",
+    "Distinct coordinates alone do not validate optional/group activation, include multiplicity, version-range resolution, build dependencies, or actual artifact provenance."
+  ]
+}

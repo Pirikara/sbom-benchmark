@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "pypi",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins"
+      ],
+      "coverage": "Named non-root records in this minimized authored contract. Direct source requirements do not establish a distribution version; lock-declared versions remain recorded versions. Explicit origins are metadata locators and refs, not artifact or installation attestations. Group/marker activation and all unlisted fields are unscored.",
+      "evidence": [
+        "input/poetry.lock"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-vcs",
+          "version": "1.2.3",
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://code.example.invalid/team/library.git",
+              "revision": "0123456789abcdef0123456789abcdef01234567"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "name": "benchmark-archive",
+          "version": "2.4.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://packages.example.invalid/archive.tar.gz"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

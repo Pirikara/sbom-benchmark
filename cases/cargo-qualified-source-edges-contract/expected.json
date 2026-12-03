@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "cargo",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges"
+      ],
+      "coverage": "Version/source-qualified dependency must select the Git-backed 2.4.0 leaf, retaining the unrelated 1.2.3 registry coordinate. Distinct coordinates and source facts are asserted; feature selection, placement identities and root edges are unscored.",
+      "evidence": [
+        "input/Cargo.lock"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-core",
+          "version": "1.2.3",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://packages.example.invalid/index"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "name": "benchmark-leaf",
+          "version": "1.2.3",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://packages.example.invalid/index"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "name": "benchmark-leaf",
+          "version": "2.4.0",
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://code.example.invalid/team/benchmark-leaf.git",
+              "revision": "0123456789abcdef0123456789abcdef01234567"
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "p1",
+          "to": "p3",
+          "relationship": "depends_on"
+        }
+      ]
+    }
+  ]
+}

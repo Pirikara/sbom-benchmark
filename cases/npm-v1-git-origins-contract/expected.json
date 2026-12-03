@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges"
+      ],
+      "coverage": "Legacy version may carry a Git locator rather than a semantic distribution version. The source commit does not supply a release version. The requires field establishes the package edge to the locked leaf.",
+      "evidence": [
+        "input/package-lock.json"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-core",
+          "version": null,
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://code.example.invalid/team/benchmark-leaf.git",
+              "revision": "0123456789abcdef0123456789abcdef01234567"
+            }
+          ],
+          "version_status": "unknown"
+        },
+        {
+          "id": "p2",
+          "name": "benchmark-leaf",
+          "version": "2.4.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror.example.invalid/files/benchmark-leaf-2.4.0.tgz"
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "p1",
+          "to": "p2",
+          "relationship": "depends_on"
+        }
+      ]
+    }
+  ]
+}

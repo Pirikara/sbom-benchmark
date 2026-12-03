@@ -1,0 +1,2 @@
+benchmark-vcs @ git+https://code.example.invalid/team/library.git@release/2#subdirectory=packages/core
+benchmark-archive @ https://packages.example.invalid/archive;flavor/src.tar.gz ; python_version >= "3.11"

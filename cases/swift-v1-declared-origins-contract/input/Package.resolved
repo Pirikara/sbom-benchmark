@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "object": {
+    "pins": [
+      {
+        "package": "BenchmarkCore",
+        "repositoryURL": "https://code.example.invalid/team/BenchmarkCore.git",
+        "state": {
+          "version": "1.2.3",
+          "revision": "0123456789abcdef0123456789abcdef01234567"
+        }
+      },
+      {
+        "package": "BenchmarkLeaf",
+        "repositoryURL": "https://code.example.invalid/team/BenchmarkLeaf.git",
+        "state": {
+          "branch": "stable",
+          "revision": "1123456789abcdef0123456789abcdef01234567"
+        }
+      }
+    ]
+  }
+}

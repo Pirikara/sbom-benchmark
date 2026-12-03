@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "pins": [
+    {
+      "identity": "benchmark-core",
+      "kind": "remoteSourceControl",
+      "location": "https://code.example.invalid/team/benchmark-core.git",
+      "state": {
+        "version": "1.2.3",
+        "revision": "0123456789abcdef0123456789abcdef01234567"
+      }
+    },
+    {
+      "identity": "benchmark-leaf",
+      "kind": "remoteSourceControl",
+      "location": "https://code.example.invalid/team/benchmark-leaf.git",
+      "state": {
+        "revision": "1123456789abcdef0123456789abcdef01234567"
+      }
+    }
+  ]
+}

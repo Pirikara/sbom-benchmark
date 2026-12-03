@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains seven immutable public container images with observed
-package-manager inventories, plus 41 independently authored, minimized metadata
-contracts across 22 input families. There are 48 cases in total.
+package-manager inventories, plus 61 independently authored, minimized metadata
+contracts across 24 input families. There are 68 cases in total.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
 contracts isolate individual formats and conditions; their count is not an
@@ -44,11 +44,15 @@ and third-party application source code are not vendored here.
 
 The [coverage inventory](docs/coverage.md) lists every authored case and its
 assertions. Inputs cover npm, pnpm, Yarn Classic/Berry, Bun text locks, Deno
-npm/JSR, uv, Poetry, Pipenv, requirements includes, Go modules, Cargo, Composer,
+npm/JSR, uv, Poetry, Pipenv, PDM, PEP 621/735 declarations, requirements entrypoints and includes, Go modules, Cargo, Composer,
 Bundler, gemspec, NuGet, SwiftPM, Maven, APK, dpkg, renv, Conda, and Python
 installed metadata. Cases include multiple versions, environment forks, alias
 identity, dev/optional records, rootfs/prefix layouts, configuration-only OS
-records, and an explicitly unknown root version.
+records, an explicitly unknown root version, and explicit registry/archive/Git origins.
+Origin assertions also cover npm tarball/Git records, alternate Cargo indexes,
+SwiftPM v1/v2/v3 pins, and NuGet records whose configured feeds do not establish
+per-package sources. Missing locators remain unknown rather than becoming
+explicit source claims. SwiftPM pin lists do not supply dependency edges.
 
 These are small first-party fixtures with fictional package names and reserved
 locators. Source expressions are metadata samples and must not be evaluated.

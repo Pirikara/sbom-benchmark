@@ -8,6 +8,7 @@ from pathlib import Path, PurePosixPath
 import re
 import tomllib
 import xml.etree.ElementTree as ET
+from urllib.parse import urlsplit
 
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
@@ -201,7 +202,7 @@ def validate(root):
             require(pop.get('identity_fields') == ['name', 'version'] and pop.get('comparison') == 'distinct-coordinates', 'undefined comparison')
             require(isinstance(pop.get('closed_world'), bool) and text(pop.get('coverage')), 'missing population boundary')
             metrics = pop.get('metrics', [])
-            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','forbidden_packages'}, 'invalid metrics')
+            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','forbidden_packages'}, 'invalid metrics')
             require('coordinate_precision' not in metrics or pop['closed_world'], 'precision on an open population')
             require(case['category'] != 'observed-image' or not pop['closed_world'], 'observed populations are open in schema v1')
             require(pop.get('evidence') and set(pop['evidence']) <= evidence_paths, 'population evidence not registered')
@@ -209,7 +210,7 @@ def validate(root):
             require(isinstance(packages, list) and packages, 'empty expected packages')
             pkg_ids, coordinates = set(), set()
             for package in packages:
-                keys(package, {'id','name','version','version_status','declared_distribution_url'})
+                keys(package, {'id','name','version','version_status','declared_distribution_url','declared_origins'})
                 require(all(text(package.get(k)) for k in ['id','name']), 'invalid expected identity')
                 require('version' in package and (text(package['version']) or (package['version'] is None and package.get('version_status') == 'unknown')), 'invalid expected version')
                 require(package.get('version_status') is None or (package['version'] is None and package['version_status'] == 'unknown'), 'contradictory version status')
@@ -223,6 +224,33 @@ def validate(root):
                     require(package['name'].lower() == package['name'], 'noncanonical NuGet name')
                 if 'declared_distribution_urls' in metrics:
                     require(re.fullmatch(r'https://[^\s]+', package.get('declared_distribution_url','')), 'missing declared URL')
+                if 'declared_origins' in metrics:
+                    require('declared_origins' in package, 'missing expected origins')
+                if 'declared_origins' in package:
+                    origins = package['declared_origins']
+                    require(isinstance(origins, list) and len(origins) <= 32, 'invalid expected origins')
+                    seen_origins = set()
+                    for origin in origins:
+                        keys(origin, {'kind','url','revision','subdirectory'}, {'kind','url'})
+                        require(origin['kind'] in {'declared_registry','download_url','vcs'}, 'unknown origin kind')
+                        require(text(origin['url']) and not re.search(r'\s', origin['url']), 'invalid origin URL')
+                        try:
+                            parsed = urlsplit(origin['url'])
+                        except ValueError as error:
+                            raise InvalidCorpus('invalid origin URL') from error
+                        require(parsed.scheme in {'https','http','ssh','git'} and parsed.hostname and parsed.username is None and parsed.password is None and not parsed.query and not parsed.fragment, 'origin URL must be a clean explicit locator')
+                        require(origin['kind'] == 'vcs' or parsed.scheme in {'http','https'}, 'unsupported distribution scheme')
+                        for field in ['revision','subdirectory']:
+                            if field in origin:
+                                require(origin['kind'] == 'vcs' and text(origin[field]), 'invalid VCS origin field')
+                        if 'revision' in origin:
+                            require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._/-]{0,127}', origin['revision']) and '..' not in origin['revision'], 'invalid VCS revision')
+                        if 'subdirectory' in origin:
+                            subdir = PurePosixPath(origin['subdirectory'])
+                            require(not subdir.is_absolute() and '..' not in subdir.parts and str(subdir) == origin['subdirectory'] and str(subdir) != '.' and not re.search(r'[\\\x00\r\n]', origin['subdirectory']), 'invalid VCS subdirectory')
+                        key = (origin['kind'], origin['url'], origin.get('revision',''), origin.get('subdirectory',''))
+                        require(key not in seen_origins, 'duplicate expected origin')
+                        seen_origins.add(key)
             for edge in pop.get('dependencies', []):
                 keys(edge, {'from','to','relationship'})
                 require(edge.get('from') in pkg_ids and edge.get('to') in pkg_ids and edge.get('relationship') == 'depends_on', 'dangling dependency edge')

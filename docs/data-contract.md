@@ -100,6 +100,15 @@ Only evaluate metrics listed in a population's `metrics`.
   roots or edges outside the explicitly closed contract.
 - `declared_distribution_urls`: exact decoded URLs from expected package records.
   These are metadata declarations, not inferred defaults or download attestations.
+- `declared_origins`: exact `(coordinate, kind, url, revision, subdirectory)`
+  declarations. Every package supplies a `declared_origins` array, which may be
+  empty. Kinds are `declared_registry`, `download_url`, and `vcs`; only VCS
+  declarations may include `revision` and `subdirectory`. Match cleaned explicit
+  locators, keeping refs separate from repository URLs and package versions.
+  A ref is the declared ref, not proof that a tag is immutable. Missing and extra
+  explicit origins both fail; inferred defaults and development/homepage URLs
+  cannot supply these facts. This metric does not score other origin kinds,
+  artifact bytes, installation provenance, or the VCS implementation type.
 - `forbidden_packages`: listed coordinates must not be classified inside the
   named population. Examples are ordinary README text, constraints that do not
   introduce a dependency, and configuration-only records outside an installed
@@ -124,3 +133,9 @@ normalization, scoring implementations, configuration, and result retention.
 The benchmark owns the input/evidence contract and its review history. No
 producer-specific flags, scanner dependencies, adapters, results, or rankings are
 maintained here.
+
+The optional `declared_origins` metric extends the version-1 data contract.
+Existing cases are unchanged. Consumers that do not implement it must report
+unsupported capability, rather than treating the case as passed. A clean origin
+URL excludes userinfo, query and fragment fields; a VCS package subdirectory is
+recorded separately. URL escaping must preserve reserved URI delimiters.

@@ -1,0 +1,8 @@
+[project]
+name = "benchmark-project"
+version = "0.1.0"
+dependencies = [
+ "benchmark-vcs @ git+https://code.example.invalid/team/library.git@release/2#subdirectory=packages/core",
+ "benchmark-encoded @ git+https://code.example.invalid/team/library%40tools.git",
+ "benchmark-archive @ https://packages.example.invalid/archive;flavor/src.tar.gz",
+]

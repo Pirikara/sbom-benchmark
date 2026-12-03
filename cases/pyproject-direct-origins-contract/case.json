@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "pyproject-direct-origins-contract",
+  "title": "pyproject: named direct sources keep locator identity",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pyproject.toml",
+        "sha256": "eca092d27ba4a6b2184988579af5cbebb0966d12f0fb00be8c8bba3f7f08f10b"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "9c3617266d26a8ba21dead27c21337e6053e9168b48fb8ef7e1f7ef498caf86c"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored minimized contract informed by the public Python ecosystem research inputs at the fixed revision linked below. Fictional package names, reserved locators and placeholder revisions replace the original metadata; no project source or lockfile is copied. URI delimiter variants are first-party boundary cases derived from the cited syntax. Expected coordinates and sources come from declarations and format specifications, not scanner outputs.",
+    "specifications": [
+      "https://packaging.python.org/en/latest/specifications/dependency-specifiers/",
+      "https://pip.pypa.io/en/stable/topics/vcs-support/",
+      "https://github.com/serenacofano/SBOM-python-ecosystem/tree/e2070973821f188cd64c5b17a24b06872f2cdc3a/projects"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pyproject.toml",
+      "sha256": "eca092d27ba4a6b2184988579af5cbebb0966d12f0fb00be8c8bba3f7f08f10b",
+      "method": "authored fixture metadata",
+      "claim": "Named non-root records in this minimized authored contract. Direct source requirements do not establish a distribution version; lock-declared versions remain recorded versions. Explicit origins are metadata locators and refs, not artifact or installation attestations. Group/marker activation and all unlisted fields are unscored."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package.",
+    "Distinct coordinates alone do not validate optional/group activation, include multiplicity, version-range resolution, build dependencies, or actual artifact provenance.",
+    "Explicit URL/ref equality does not verify repository contents, downloaded bytes, ref immutability, inferred registries, or an installed origin."
+  ]
+}

@@ -32,6 +32,16 @@
       "sha256": "ae69dfb9b69c561dcb9b2bb6634283e7009d13faa849b258308a7ba261efbce2"
     },
     {
+      "id": "cargo-alternate-origins-contract",
+      "path": "cases/cargo-alternate-origins-contract/case.json",
+      "sha256": "eeae2c87cf6329317a98d143b5b0805b067c47d4c5eebe17f669185c9301b08d"
+    },
+    {
+      "id": "cargo-qualified-source-edges-contract",
+      "path": "cases/cargo-qualified-source-edges-contract/case.json",
+      "sha256": "a1c8c9f6b0bef73e19843f174cbfff470d708a8a1e1b9b4f779ba624f8644ea0"
+    },
+    {
       "id": "cargo-v3-two-versions-contract",
       "path": "cases/cargo-v3-two-versions-contract/case.json",
       "sha256": "50d4f49693a6987e911c374ee1b44b363e14ad334e404dca84086fafce76dbfb"
@@ -107,6 +117,11 @@
       "sha256": "827783b9951d8cfd5c404899a719f73ee1a1460debe679f539a643494117f909"
     },
     {
+      "id": "maven-version-requirements-contract",
+      "path": "cases/maven-version-requirements-contract/case.json",
+      "sha256": "f8f7159f4d6cf7570220bb8fd9c68f9779888c30f89f672f9aad8114c5116fd0"
+    },
+    {
       "id": "node-24-arm64",
       "path": "cases/node-24-arm64/case.json",
       "sha256": "80fa247d7ae70b4309c83fc8905be5215b988a80a3511f83e25754d5762e8e47"
@@ -132,9 +147,24 @@
       "sha256": "96d15140011ecbbc4ad8cd52635d2ba81d4f7b02debe8d8fb51ad56abecdaaef"
     },
     {
+      "id": "npm-v1-git-origins-contract",
+      "path": "cases/npm-v1-git-origins-contract/case.json",
+      "sha256": "850ebf6da023ec8de502a7cf14ddb02b37af9b6fcd8e0ec47b052749251308d6"
+    },
+    {
       "id": "npm-v1-nested-versions-contract",
       "path": "cases/npm-v1-nested-versions-contract/case.json",
       "sha256": "6325762e2c8b74844a06b7dc326a07bf30ad9936b8ed9b560c3ecae77023c9b1"
+    },
+    {
+      "id": "npm-v3-declared-origins-contract",
+      "path": "cases/npm-v3-declared-origins-contract/case.json",
+      "sha256": "d000c21b7813a8e6b3bc759bca204dd34c6b24ed73a7b81f9e5839ac109eea4c"
+    },
+    {
+      "id": "nuget-assets-origins-edges-contract",
+      "path": "cases/nuget-assets-origins-edges-contract/case.json",
+      "sha256": "3cf9971bdafa8c8bc3d0d3ec85a695a5327c6427ac315fbb571949257261be49"
     },
     {
       "id": "nuget-assets-project-boundary-contract",
@@ -147,9 +177,34 @@
       "sha256": "7ed382cb556995d059b699f79f1fc059945332297505866f76b75ebca1e6297e"
     },
     {
+      "id": "nuget-lock-origins-edges-contract",
+      "path": "cases/nuget-lock-origins-edges-contract/case.json",
+      "sha256": "4813768be936baccbaa2640655c3915dae8aec0b87d134c04baeb598deef0afd"
+    },
+    {
+      "id": "nuget-packages-config-origins-contract",
+      "path": "cases/nuget-packages-config-origins-contract/case.json",
+      "sha256": "3f80c215cc95ed6ae8e06ed4c240bbe4d08cda9789b2ca6c0049a89623e1db2e"
+    },
+    {
+      "id": "pdm-declared-origins-contract",
+      "path": "cases/pdm-declared-origins-contract/case.json",
+      "sha256": "fbe9683dcdc2406a0efc17cd366151aefa7b14272e79823f0283ebaac630caba"
+    },
+    {
+      "id": "pdm-locked-groups-contract",
+      "path": "cases/pdm-locked-groups-contract/case.json",
+      "sha256": "c3af242e54397ebabe50cb68e40647e5e116fa8dc42d13ab6fb8ad3b48e3c394"
+    },
+    {
       "id": "pggb-0.7.4-amd64",
       "path": "cases/pggb-0.7.4-amd64/case.json",
       "sha256": "f578344c009705e0f536280b9cd39c85f0e046ec3c89e4b08ab1aa8ab7fbedcb"
+    },
+    {
+      "id": "pipenv-declared-origins-contract",
+      "path": "cases/pipenv-declared-origins-contract/case.json",
+      "sha256": "846086829de0c6b72700c75bd4e2cdd6e08e54cad509015f9375ba5765aa2b48"
     },
     {
       "id": "pipenv-default-develop-contract",
@@ -172,6 +227,11 @@
       "sha256": "58798025b316ec056684968345464d5ca169fc718db6981921ede2648680d127"
     },
     {
+      "id": "poetry-declared-origins-contract",
+      "path": "cases/poetry-declared-origins-contract/case.json",
+      "sha256": "5552600fcf857e61364ce5c230b4344e5e3cac199eb6b985d105bf6e62c8d225"
+    },
+    {
       "id": "poetry-marker-forks-contract",
       "path": "cases/poetry-marker-forks-contract/case.json",
       "sha256": "fc72433546cc6b3997dde7434cc69408d50c80f7df65972db22900931610591a"
@@ -180,6 +240,21 @@
       "id": "poetry-v2-groups-contract",
       "path": "cases/poetry-v2-groups-contract/case.json",
       "sha256": "320083c63117b84cbdda30c01dd1f1070a15277261758b54c858dd76300e9b97"
+    },
+    {
+      "id": "pyproject-dependency-groups-contract",
+      "path": "cases/pyproject-dependency-groups-contract/case.json",
+      "sha256": "e1472754f6e63bd5e468bf0b9ff953993e836929b49b3a058c610004ef1709ef"
+    },
+    {
+      "id": "pyproject-direct-origins-contract",
+      "path": "cases/pyproject-direct-origins-contract/case.json",
+      "sha256": "2291fae027ca8c398bede0c56303681885c9026ca04f5b8b4db96a50e6aee7aa"
+    },
+    {
+      "id": "pyproject-static-declarations-contract",
+      "path": "cases/pyproject-static-declarations-contract/case.json",
+      "sha256": "10fbaf452c967345c7adbc1e33a9316c49eb1654e8db5931f23f7c933e7399eb"
     },
     {
       "id": "python-3.13-arm64",
@@ -202,9 +277,19 @@
       "sha256": "91bd80d575255813cf426b4cfd721e4d49b19a84f5a4bc50a5b1035d340e3aaa"
     },
     {
+      "id": "requirements-direct-origins-contract",
+      "path": "cases/requirements-direct-origins-contract/case.json",
+      "sha256": "7546d2a3fad333d8c8f67d5aab8ea7e44e4197cff3b0d4a22578815477c427d3"
+    },
+    {
       "id": "requirements-includes-constraints-contract",
       "path": "cases/requirements-includes-constraints-contract/case.json",
       "sha256": "eb5def6a0bac7db261fd9bc1e483590ebfd3ca001b477e22ed4b98a9ee97011b"
+    },
+    {
+      "id": "requirements-named-entrypoints-contract",
+      "path": "cases/requirements-named-entrypoints-contract/case.json",
+      "sha256": "70453826c4cb90f6f10d81e9934e1194c25b3c483aa29a4a07e7334daae5513e"
     },
     {
       "id": "ruby-3.3-arm64",
@@ -212,9 +297,24 @@
       "sha256": "02b91c7b20d6e33ce57b6d7177a107ec254539d4354964ca6112132e1d91e6d2"
     },
     {
+      "id": "swift-v1-declared-origins-contract",
+      "path": "cases/swift-v1-declared-origins-contract/case.json",
+      "sha256": "5ad6229ff3adbea0db187f4640a19c71aaf26dd758636ea9d9f86006d813bc2c"
+    },
+    {
+      "id": "swift-v2-declared-origins-contract",
+      "path": "cases/swift-v2-declared-origins-contract/case.json",
+      "sha256": "9d9b056eedc3012a130f0dc8c0787d925c1a899305417d9f3aead29d400fedf1"
+    },
+    {
       "id": "swift-v3-pins-contract",
       "path": "cases/swift-v3-pins-contract/case.json",
       "sha256": "77a9584e0a7f7a9f2c86822d7c0939603f58051d231b1b92d3600ac90d1f81fc"
+    },
+    {
+      "id": "swift-v3-registry-origin-boundary-contract",
+      "path": "cases/swift-v3-registry-origin-boundary-contract/case.json",
+      "sha256": "5f07b9e88b1b450aec54a29433a0e2a79ff580b6dda40ab4b0c300434b5cd204"
     },
     {
       "id": "uv-environment-forks-contract",

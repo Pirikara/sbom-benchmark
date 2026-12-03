@@ -1,0 +1,17 @@
+[build-system]
+requires = ["benchmark-build-only==9.9.9"]
+build-backend = "benchmark.build"
+
+[project]
+name = "benchmark-project"
+dynamic = ["version"]
+dependencies = [
+  "benchmark-core==1.2.3",
+  "benchmark-range>=2,<3",
+  "benchmark-vcs @ git+https://code.example.invalid/team/repo.git@v1",
+  "benchmark-archive @ https://packages.example.invalid/archive.tar.gz",
+]
+
+[project.optional-dependencies]
+docs = ["benchmark-docs==2.0"]
+test = ["benchmark-tests"]

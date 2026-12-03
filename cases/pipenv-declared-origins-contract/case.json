@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "pipenv-declared-origins-contract",
+  "title": "Pipenv: registry, Git and file records have distinct origins",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Pipfile.lock",
+        "sha256": "9b4b5f6c03892510b5248217d326a9ebe14c397c599ffdb7e0bff8a86a0b8b12"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "ef0613c6d7b2c124f49acb1cf2faf48eea4fe2d43612163dfb5c51c38da5ce6a"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored minimized contract informed by the public Python ecosystem research inputs at the fixed revision linked below. Fictional package names, reserved locators and placeholder revisions replace the original metadata; no project source or lockfile is copied. URI delimiter variants are first-party boundary cases derived from the cited syntax. Expected coordinates and sources come from declarations and format specifications, not scanner outputs.",
+    "specifications": [
+      "https://pipenv.pypa.io/en/latest/pipfile.html",
+      "https://github.com/serenacofano/SBOM-python-ecosystem/tree/e2070973821f188cd64c5b17a24b06872f2cdc3a/projects"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/Pipfile.lock",
+      "sha256": "9b4b5f6c03892510b5248217d326a9ebe14c397c599ffdb7e0bff8a86a0b8b12",
+      "method": "authored fixture metadata",
+      "claim": "Named non-root records in this minimized authored contract. Direct source requirements do not establish a distribution version; lock-declared versions remain recorded versions. Explicit origins are metadata locators and refs, not artifact or installation attestations. Group/marker activation and all unlisted fields are unscored."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package.",
+    "Distinct coordinates alone do not validate optional/group activation, include multiplicity, version-range resolution, build dependencies, or actual artifact provenance.",
+    "Explicit URL/ref equality does not verify repository contents, downloaded bytes, ref immutability, inferred registries, or an installed origin."
+  ]
+}
