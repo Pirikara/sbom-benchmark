@@ -8,6 +8,7 @@ from pathlib import Path, PurePosixPath
 import re
 import tomllib
 import xml.etree.ElementTree as ET
+import zipfile
 from urllib.parse import urlsplit
 
 import yaml
@@ -70,6 +71,33 @@ def file_ref(root, ref):
 
 def text(value):
     return isinstance(value, str) and bool(value.strip()) and not any(ord(c) < 32 for c in value)
+
+
+def fixture_file_limit(path):
+    """Allow small binary metadata contracts without relaxing text limits."""
+    suffix = path.suffix.lower()
+    if suffix in {'.jar', '.war', '.whl', '.nupkg'}:
+        require(path.stat().st_size <= 65536, 'binary fixture is not minimized')
+        try:
+            with zipfile.ZipFile(path) as archive:
+                entries = archive.infolist()
+                require(len(entries) <= 64 and sum(e.file_size for e in entries) <= 65536,
+                        'ZIP fixture is not minimized')
+                require(all(e.file_size <= 8192 for e in entries), 'ZIP member is not minimized')
+                require(archive.testzip() is None, 'invalid ZIP fixture CRC')
+        except InvalidCorpus:
+            raise
+        except (OSError, ValueError, RuntimeError, zipfile.BadZipFile) as error:
+            raise InvalidCorpus('invalid ZIP fixture') from error
+        return 65536
+    magic = {'.deb': b'!<arch>\n', '.rpm': bytes.fromhex('edabeedb')}.get(suffix)
+    if path.name == 'rpmdb.sqlite':
+        magic = b'SQLite format 3\x00'
+    if magic:
+        with path.open('rb') as stream:
+            require(stream.read(len(magic)) == magic, 'invalid binary fixture magic')
+        return 65536
+    return 8192
 
 
 def validate(root):
@@ -165,11 +193,14 @@ def validate(root):
             require(len(target.get('files', [])) <= 16, 'authored fixture has too many files; minimize it')
             declared = set()
             input_bytes = 0
+            binary_input = False
             for ref in target.get('files', []):
                 fp = file_ref(home, ref)
-                require(fp.stat().st_size <= 8192, 'authored fixture is not minimized: '+str(fp))
+                limit = fixture_file_limit(fp)
+                binary_input |= limit > 8192
+                require(fp.stat().st_size <= limit, 'authored fixture is not minimized: '+str(fp))
                 input_bytes += fp.stat().st_size
-                require(input_bytes <= 32768, 'authored fixture input exceeds 32 KiB; minimize it')
+                require(input_bytes <= 131072, 'authored fixture input exceeds 128 KiB; minimize it')
                 require(fp.is_relative_to(directory), 'fixture file outside input directory')
                 require(fp not in declared, 'duplicate fixture file')
                 if fp.suffix == '.toml' or fp.name in {'Cargo.lock','uv.lock','poetry.lock'}:
@@ -177,7 +208,7 @@ def validate(root):
                     except (ValueError,UnicodeError) as error: raise InvalidCorpus('invalid TOML fixture: '+str(fp)) from error
                 elif fp.suffix == '.json' or fp.name in {'Pipfile.lock','bun.lock','deno.lock','renv.lock','Package.resolved','conan.lock'}:
                     load(fp)
-                elif fp.suffix in {'.yaml','.yml'} or fp.name == 'pubspec.lock' or (fp.name == 'yarn.lock' and fp.read_text().lstrip().startswith('__metadata:')):
+                elif fp.suffix in {'.yaml','.yml'} or fp.name in {'pubspec.lock', 'Podfile.lock', 'stack.yaml.lock'} or (fp.name == 'yarn.lock' and fp.read_text().lstrip().startswith('__metadata:')):
                     try:
                         docs = list(yaml.safe_load_all(fp.read_text()))
                         require(docs and all(isinstance(d,dict) for d in docs), 'invalid YAML document type: '+str(fp))
@@ -187,6 +218,7 @@ def validate(root):
                     except ET.ParseError as error: raise InvalidCorpus('invalid XML fixture: '+str(fp)) from error
                 declared.add(fp)
                 registered.add(str(fp.relative_to(home)))
+            require(binary_input or input_bytes <= 32768, 'text fixture input exceeds 32 KiB; minimize it')
             require(declared and declared == {f for f in directory.rglob('*') if f.is_file()}, 'fixture file inventory mismatch')
             summary['authored_contracts'] += 1
         populations = expected.get('populations')
@@ -197,8 +229,8 @@ def validate(root):
             pid = pop.get('id')
             require(text(pid) and pid not in population_ids, 'duplicate/invalid population id')
             population_ids.add(pid)
-            require(pop.get('ecosystem') in {'apk', 'deb', 'pypi', 'npm', 'gem', 'composer', 'r', 'golang', 'cargo', 'nuget', 'swift', 'maven', 'conda', 'jsr', 'conan', 'pub', 'julia', 'hex'}, 'unknown ecosystem')
-            require(pop.get('lifecycle') in {'installed', 'installed-metadata', 'resolved-declaration', 'declared', 'declared-project'}, 'unknown lifecycle')
+            require(pop.get('ecosystem') in {'apk', 'deb', 'pypi', 'npm', 'gem', 'composer', 'r', 'golang', 'cargo', 'nuget', 'swift', 'maven', 'conda', 'jsr', 'conan', 'pub', 'julia', 'hex', 'rpm', 'cocoapods', 'hackage'}, 'unknown ecosystem')
+            require(pop.get('lifecycle') in {'installed', 'installed-metadata', 'resolved-declaration', 'declared', 'declared-project', 'artifact'}, 'unknown lifecycle')
             require(pop.get('identity_fields') == ['name', 'version'] and pop.get('comparison') == 'distinct-coordinates', 'undefined comparison')
             require(isinstance(pop.get('closed_world'), bool) and text(pop.get('coverage')), 'missing population boundary')
             metrics = pop.get('metrics', [])

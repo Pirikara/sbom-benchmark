@@ -1,0 +1,26 @@
+[
+  {
+    "path": "Benchmark.Core.nuspec",
+    "sha256": "8797215c0a430aa54706a4a34d7e8e27f4167df5c28bce38ca6d6c67cb267d2a",
+    "bytes": 574,
+    "text": "<?xml version=\"1.0\" encoding=\"utf-8\"?><package xmlns=\"http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd\"><metadata><id>Benchmark.Core</id><version>1.2.3</version><authors>Benchmark</authors><description>First-party metadata-only fixture</description><license type=\"expression\">MIT</license><repository type=\"git\" url=\"https://code.example.invalid/team/benchmark-core\" commit=\"0123456789abcdef0123456789abcdef01234567\"/><dependencies><group targetFramework=\"net8.0\"><dependency id=\"Benchmark.NotBundled\" version=\"[9.9.9]\"/></group></dependencies></metadata></package>"
+  },
+  {
+    "path": "[Content_Types].xml",
+    "sha256": "dca7c1f485da99440f80ba0c07f82e25d954e06c7b2b3181485320f43d90ae28",
+    "bytes": 264,
+    "text": "<?xml version=\"1.0\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"nuspec\" ContentType=\"application/octet\"/><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/></Types>"
+  },
+  {
+    "path": "_rels/.rels",
+    "sha256": "da809479bc03d8d1f2b7a29f783b12f1848d6987974b9640e3cd40b1ba4af772",
+    "bytes": 239,
+    "text": "<?xml version=\"1.0\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Type=\"http://schemas.microsoft.com/packaging/2010/07/manifest\" Target=\"/Benchmark.Core.nuspec\" Id=\"R1\"/></Relationships>"
+  },
+  {
+    "path": "lib/net8.0/_._",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "text": ""
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "wheel-artifact-identity-contract",
+  "title": "Wheel: artifact identity without an installed dependency population",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/benchmark_wheel-1.2.3-py3-none-any.whl",
+        "sha256": "8959f8239347ebf1a63c4c65fb5047f0df410fc129d3dea433308aaa29284569"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "f86561fef7477a53874376c4f4b4ef4dbe0ac62c4fb7e8d50f075b398b28c35b"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://packaging.python.org/en/latest/specifications/binary-distribution-format/",
+      "https://packaging.python.org/en/latest/specifications/core-metadata/"
+    ],
+    "basis": "Independently authored minimized metadata contract. Fictional names, reserved locators and placeholder revisions were chosen from format specifications before running an SBOM producer. Archives contain only first-party metadata and no application code. RPM packages and the isolated database were built solely from the included empty-payload specifications; no real OS database, project tree, upstream fixture or producer output was copied."
+  },
+  "evidence": [
+    {
+      "path": "input/benchmark_wheel-1.2.3-py3-none-any.whl",
+      "sha256": "8959f8239347ebf1a63c4c65fb5047f0df410fc129d3dea433308aaa29284569",
+      "method": "authored fixture metadata",
+      "claim": "METADATA supplies the wheel distribution identity. Requires-Dist describes an external requirement, not another artifact contained in this metadata-only wheel. A development repository is not a package download origin."
+    },
+    {
+      "path": "evidence/archive-members.json",
+      "sha256": "5b2f494ce76b0fa3ac8e32c136dc8cd3d63bc22df8815785b69ff6a8d6909413",
+      "method": "authored metadata / independent package-tool observation",
+      "claim": "METADATA supplies the wheel distribution identity. Requires-Dist describes an external requirement, not another artifact contained in this metadata-only wheel. A development repository is not a package download origin."
+    }
+  ],
+  "limitations": [
+    "Artificial format contract, not an empirical project sample or proof of an installation.",
+    "Only listed metrics are scored. Coordinates collapse placement and qualifiers. Root edges, conditional activation, PURL completeness, signatures and artifact authenticity are unscored.",
+    "Origins are explicit declared locators, not acquisition proof. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference."
+  ]
+}

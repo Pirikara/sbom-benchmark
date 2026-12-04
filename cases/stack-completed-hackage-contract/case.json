@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "stack-completed-hackage-contract",
+  "title": "Stack: completed Hackage pins remain distinct from snapshot locations",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/stack.yaml.lock",
+        "sha256": "ee0070789eed4c775ca85e16b5a821928d1fd8a1d6d12a6330175bdd3f4d8d8b"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "1a6a06779a11beff6c664c86ea04e6b8b153eafaf75088068c6ff8bd2995d184"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://docs.haskellstack.org/en/stable/topics/lock_files/",
+      "https://github.com/commercialhaskell/pantry/blob/master/int/Pantry/Types.hs"
+    ],
+    "basis": "Independently authored minimized metadata contract. Fictional names, reserved locators and placeholder revisions were chosen from format specifications before running an SBOM producer. Archives contain only first-party metadata and no application code. RPM packages and the isolated database were built solely from the included empty-payload specifications; no real OS database, project tree, upstream fixture or producer output was copied."
+  },
+  "evidence": [
+    {
+      "path": "input/stack.yaml.lock",
+      "sha256": "ee0070789eed4c775ca85e16b5a821928d1fd8a1d6d12a6330175bdd3f4d8d8b",
+      "method": "authored fixture metadata",
+      "claim": "Completed Hackage locations provide package versions. Cabal-file revisions and Pantry tree hashes are not package archive versions or URLs; snapshot metadata does not enumerate the selected package graph."
+    }
+  ],
+  "limitations": [
+    "Artificial format contract, not an empirical project sample or proof of an installation.",
+    "Only listed metrics are scored. Coordinates collapse placement and qualifiers. Root edges, conditional activation, PURL completeness, signatures and artifact authenticity are unscored.",
+    "Origins are explicit declared locators, not acquisition proof. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference."
+  ]
+}

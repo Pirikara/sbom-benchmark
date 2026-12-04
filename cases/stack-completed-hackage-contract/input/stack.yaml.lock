@@ -1,0 +1,21 @@
+packages:
+- completed:
+    hackage: benchmark-core-1.2.3@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,123
+    pantry-tree:
+      sha256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+      size: 456
+  original:
+    hackage: benchmark-core-1.2.3
+- completed:
+    hackage: benchmark-leaf-2.4.0@sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee,321
+    pantry-tree:
+      sha256: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+      size: 789
+  original:
+    hackage: benchmark-leaf-2.4.0@rev:2
+snapshots:
+- completed:
+    sha256: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+    size: 1234
+    url: https://snapshots.example.invalid/snapshot.yaml
+  original: https://snapshots.example.invalid/snapshot.yaml

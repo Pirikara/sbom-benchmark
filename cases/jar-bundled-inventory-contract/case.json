@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "jar-bundled-inventory-contract",
+  "title": "Java archive: physically bundled metadata inventory",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/misleading-9.9.9.jar",
+        "sha256": "7371808b4d4a8046385ca2cc0783d744849ecc9d423a26bba2c6036932d88296"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "70d93413a50ab4b02dcb5e6f794a2ecaa60493a47f7b7352e4cbb165f10df97b"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://docs.oracle.com/en/java/javase/21/docs/specs/jar/jar.html",
+      "https://maven.apache.org/shared/maven-archiver/",
+      "https://docs.spring.io/spring-boot/specification/executable-jar/nested-jars.html"
+    ],
+    "basis": "Independently authored minimized metadata contract. Fictional names, reserved locators and placeholder revisions were chosen from format specifications before running an SBOM producer. Archives contain only first-party metadata and no application code. RPM packages and the isolated database were built solely from the included empty-payload specifications; no real OS database, project tree, upstream fixture or producer output was copied."
+  },
+  "evidence": [
+    {
+      "path": "input/misleading-9.9.9.jar",
+      "sha256": "7371808b4d4a8046385ca2cc0783d744849ecc9d423a26bba2c6036932d88296",
+      "method": "authored fixture metadata",
+      "claim": "The artifact population includes the enclosing archive and physically nested JARs with Maven coordinates. Filename guesses and a POM-only unbundled requirement must not add artifacts. This is a metadata-only archive layout, not an executable application."
+    },
+    {
+      "path": "evidence/archive-members.json",
+      "sha256": "ecd98de6bed473d36c1d0da2980e6e05d7a848be0d7bc7b8fce9748fbf6172fe",
+      "method": "authored metadata / independent package-tool observation",
+      "claim": "The artifact population includes the enclosing archive and physically nested JARs with Maven coordinates. Filename guesses and a POM-only unbundled requirement must not add artifacts. This is a metadata-only archive layout, not an executable application."
+    }
+  ],
+  "limitations": [
+    "Artificial format contract, not an empirical project sample or proof of an installation.",
+    "Only listed metrics are scored. Coordinates collapse placement and qualifiers. Root edges, conditional activation, PURL completeness, signatures and artifact authenticity are unscored.",
+    "Origins are explicit declared locators, not acquisition proof. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference.",
+    "Dependency and containment edges, class loading, WAR provided activation and Java class contents are unscored."
+  ]
+}

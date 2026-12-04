@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "cocoapods",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges"
+      ],
+      "coverage": "PODS entries retain root/subspec coordinates and explicit package links. A subspec inherits its root spec repository. CHECKOUT OPTIONS records the Git commit independently of the package version; local paths are not registry URLs.",
+      "evidence": [
+        "input/Podfile.lock"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "BenchmarkCore",
+          "version": "1.2.3",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://specs.example.invalid/"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "name": "BenchmarkCore/Network",
+          "version": "1.2.3",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://specs.example.invalid/"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "name": "BenchmarkGit",
+          "version": "2.4.0",
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://code.example.invalid/team/benchmark.git",
+              "revision": "0123456789abcdef0123456789abcdef01234567"
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "name": "BenchmarkLocal",
+          "version": "3.0.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "p1",
+          "to": "p2",
+          "relationship": "depends_on"
+        },
+        {
+          "from": "p2",
+          "to": "p3",
+          "relationship": "depends_on"
+        }
+      ]
+    }
+  ]
+}

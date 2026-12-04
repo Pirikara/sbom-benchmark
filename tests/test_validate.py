@@ -5,6 +5,8 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+import io
+import zipfile
 
 spec = importlib.util.spec_from_file_location('corpus', Path(__file__).resolve().parents[1]/'tools/validate.py')
 corpus = importlib.util.module_from_spec(spec)
@@ -147,6 +149,45 @@ class CorpusTests(unittest.TestCase):
         self.reset_case('pub-hosted-git-path-contract')
         self.change_input('input/pubspec.lock', 'packages: [\n')
         with self.assertRaisesRegex(corpus.InvalidCorpus, 'invalid YAML'):
+            corpus.validate(self.root)
+
+    def test_minimized_artifact_and_installed_database_contracts(self):
+        for name in ['jar-bundled-inventory-contract', 'war-provided-inventory-contract',
+                     'wheel-artifact-identity-contract', 'nuget-artifact-identity-contract',
+                     'deb-artifact-epoch-contract', 'rpm-artifact-epoch-contract',
+                     'rpm-sqlite-capability-contract']:
+            with self.subTest(case=name):
+                self.reset_case(name)
+                self.assertEqual(corpus.validate(self.root)['cases'], 1)
+
+    def change_binary(self, name, data):
+        p = self.home/name
+        p.write_bytes(data)
+        def update(case):
+            for ref in case['target']['files']+case['evidence']:
+                if ref['path'] == name:
+                    ref['sha256'] = corpus.digest(p)
+        self.change_case(update)
+
+    def test_invalid_zip_with_updated_hash_fails(self):
+        self.reset_case('jar-bundled-inventory-contract')
+        self.change_binary('input/misleading-9.9.9.jar', b'not a ZIP')
+        with self.assertRaisesRegex(corpus.InvalidCorpus, 'invalid ZIP'):
+            corpus.validate(self.root)
+
+    def test_large_compressed_member_fails(self):
+        self.reset_case('jar-bundled-inventory-contract')
+        stream = io.BytesIO()
+        with zipfile.ZipFile(stream, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr('padding', b'x'*9000)
+        self.change_binary('input/misleading-9.9.9.jar', stream.getvalue())
+        with self.assertRaisesRegex(corpus.InvalidCorpus, 'member is not minimized'):
+            corpus.validate(self.root)
+
+    def test_binary_size_limit_is_not_unbounded(self):
+        self.reset_case('rpm-artifact-epoch-contract')
+        self.change_binary('input/misleading-name-9.9.9.noarch.rpm', bytes.fromhex('edabeedb')+b'x'*65536)
+        with self.assertRaisesRegex(corpus.InvalidCorpus, 'not minimized'):
             corpus.validate(self.root)
 
     def test_invalid_xml_with_updated_hashes_fails(self):

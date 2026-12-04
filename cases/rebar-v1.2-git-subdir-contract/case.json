@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "rebar-v1.2-git-subdir-contract",
+  "title": "Rebar 1.2: Git subdirectory and lock depth without inferred edges",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/rebar.lock",
+        "sha256": "1cd27fdf6a71ff522161639aed0aed7438c476f66d576c9bc02c8f3de75dd70d"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "f857cfc9990d9d6201d639b65a8591183ddbaf7c6b93f7ef41563c2739f0cab7"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://www.rebar3.org/docs/configuration/dependencies/",
+      "https://github.com/erlang/rebar3/blob/main/apps/rebar/src/rebar_git_subdir_resource.erl"
+    ],
+    "basis": "Independently authored minimized metadata contract. Fictional names, reserved locators and placeholder revisions were chosen from format specifications before running an SBOM producer. Archives contain only first-party metadata and no application code. RPM packages and the isolated database were built solely from the included empty-payload specifications; no real OS database, project tree, upstream fixture or producer output was copied."
+  },
+  "evidence": [
+    {
+      "path": "input/rebar.lock",
+      "sha256": "1cd27fdf6a71ff522161639aed0aed7438c476f66d576c9bc02c8f3de75dd70d",
+      "method": "authored fixture metadata",
+      "claim": "Rebar format 1.2 preserves a Git subdirectory and commit separately from an unknown release version. Depth and checksum attribute sections are not packages or package-to-package edges."
+    }
+  ],
+  "limitations": [
+    "Artificial format contract, not an empirical project sample or proof of an installation.",
+    "Only listed metrics are scored. Coordinates collapse placement and qualifiers. Root edges, conditional activation, PURL completeness, signatures and artifact authenticity are unscored.",
+    "Origins are explicit declared locators, not acquisition proof. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference.",
+    "Archive checksum semantics are not scored by the coordinate/origin metrics."
+  ]
+}

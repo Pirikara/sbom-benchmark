@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "deb",
+      "lifecycle": "artifact",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges",
+        "forbidden_packages"
+      ],
+      "coverage": "The control member supplies the archive name and complete epoch/version/revision. The filename and Depends declarations do not identify additional contained or installed packages. The payload is empty.",
+      "evidence": [
+        "input/misleading-name_9.9.9_all.deb",
+        "evidence/control"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-deb-core",
+          "version": "2:1.2.3-4",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [],
+      "forbidden_packages": [
+        {
+          "name": "benchmark-not-bundled",
+          "version": "9.9.9"
+        }
+      ]
+    }
+  ]
+}

@@ -380,6 +380,66 @@
       "id": "mix-hex-git-contract",
       "path": "cases/mix-hex-git-contract/case.json",
       "sha256": "7dc2a2f2860604d12e7e9a9a1fe1cf8eeae06775397de3756481b5ab0e7833f6"
+    },
+    {
+      "id": "cocoapods-subspec-sources-contract",
+      "path": "cases/cocoapods-subspec-sources-contract/case.json",
+      "sha256": "a63af4628dc282a5558bc7f404d63460da5ca98b1bfc9266c2b7f13528a59a35"
+    },
+    {
+      "id": "rebar-v1.1-git-contract",
+      "path": "cases/rebar-v1.1-git-contract/case.json",
+      "sha256": "8195624fd28366dcde5da3d7b227b212dde966ddad604770b7309ceb09181990"
+    },
+    {
+      "id": "rebar-v1.2-git-subdir-contract",
+      "path": "cases/rebar-v1.2-git-subdir-contract/case.json",
+      "sha256": "092cf713de7902ad5327b5ba8cf2159203d6a336a70d42d15e8c4f91de1ec5ea"
+    },
+    {
+      "id": "cabal-freeze-constraints-contract",
+      "path": "cases/cabal-freeze-constraints-contract/case.json",
+      "sha256": "e4231c57c7a3231f9282b3137b7a8a3d8f036d4bb9ce94dc3750cca69f142ecd"
+    },
+    {
+      "id": "stack-completed-hackage-contract",
+      "path": "cases/stack-completed-hackage-contract/case.json",
+      "sha256": "8626ee3d365d0e14c6070ff7506f8b2f4e6825882c5d9d3378ba0af6fc84a3fb"
+    },
+    {
+      "id": "jar-bundled-inventory-contract",
+      "path": "cases/jar-bundled-inventory-contract/case.json",
+      "sha256": "655eba4197d7d0dcd720972ac7669634663729e41a151c07860a22db01af5d1d"
+    },
+    {
+      "id": "war-provided-inventory-contract",
+      "path": "cases/war-provided-inventory-contract/case.json",
+      "sha256": "dae8644132b19ad2b128dbc7c129584a29efe133df29d75bff581d5152f6c9b1"
+    },
+    {
+      "id": "wheel-artifact-identity-contract",
+      "path": "cases/wheel-artifact-identity-contract/case.json",
+      "sha256": "28c70663db8d77f0aae4e7be85da2ad5b30d93c4b9c01fe48a1dcc36b0ae5c5b"
+    },
+    {
+      "id": "nuget-artifact-identity-contract",
+      "path": "cases/nuget-artifact-identity-contract/case.json",
+      "sha256": "08059b8b393b6dcac72060ed116a98f870fe01844a3b75253d5478f6cd9bbac3"
+    },
+    {
+      "id": "deb-artifact-epoch-contract",
+      "path": "cases/deb-artifact-epoch-contract/case.json",
+      "sha256": "da1547d183e2150b898373213a89935fc3ea7c773089eeb390a618e830281533"
+    },
+    {
+      "id": "rpm-artifact-epoch-contract",
+      "path": "cases/rpm-artifact-epoch-contract/case.json",
+      "sha256": "0bb2c4af2b43d29f58760755dbb3e5da35fbd5520cf09b49ced777870c7a03c5"
+    },
+    {
+      "id": "rpm-sqlite-capability-contract",
+      "path": "cases/rpm-sqlite-capability-contract/case.json",
+      "sha256": "a13f9e820feec922511e556fff5ba1e6b422d18409d45e907ec76542ff7398f9"
     }
   ]
 }

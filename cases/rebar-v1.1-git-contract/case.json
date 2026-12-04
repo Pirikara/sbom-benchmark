@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "rebar-v1.1-git-contract",
+  "title": "Rebar 1.1: package alias and immutable Git source without a release version",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/rebar.lock",
+        "sha256": "46843d2137dd312441f01f0f102435f33ffbce594b7de84b9f78f1f98205e304"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "cb2e5a9a0d85487b7f780103c317546e115ae8bb9116e2212ff4f69f22ad73b8"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://www.rebar3.org/docs/configuration/dependencies/",
+      "https://github.com/erlang/rebar3/blob/main/apps/rebar/src/rebar_git_resource.erl"
+    ],
+    "basis": "Independently authored minimized metadata contract. Fictional names, reserved locators and placeholder revisions were chosen from format specifications before running an SBOM producer. Archives contain only first-party metadata and no application code. RPM packages and the isolated database were built solely from the included empty-payload specifications; no real OS database, project tree, upstream fixture or producer output was copied."
+  },
+  "evidence": [
+    {
+      "path": "input/rebar.lock",
+      "sha256": "46843d2137dd312441f01f0f102435f33ffbce594b7de84b9f78f1f98205e304",
+      "method": "authored fixture metadata",
+      "claim": "Rebar lock format 1.1 records a Hex package name separately from its application alias. A Git ref is an immutable source revision, not a distribution version. Lock depths do not identify package-to-package edges or feed URLs."
+    }
+  ],
+  "limitations": [
+    "Artificial format contract, not an empirical project sample or proof of an installation.",
+    "Only listed metrics are scored. Coordinates collapse placement and qualifiers. Root edges, conditional activation, PURL completeness, signatures and artifact authenticity are unscored.",
+    "Origins are explicit declared locators, not acquisition proof. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference."
+  ]
+}

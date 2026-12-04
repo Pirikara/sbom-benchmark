@@ -23,8 +23,12 @@ are case-relative POSIX paths; absolute paths, traversal, and symlinks are not
 allowed. Fixture filenames and directories are part of the input contract. Optional
 `target.layout` identifies a project directory, a rootfs, or an installed prefix;
 the consumer chooses a suitable materialization and scan mode. Authored inputs
-are capped at 16 files, 8 KiB per file and 32 KiB per case to keep contracts
-minimized rather than admitting complete project dumps. A rootfs fixture
+are capped at 16 files, 8 KiB per text file and 32 KiB per text-only case to keep contracts
+minimized rather than admitting complete project dumps. Explicit ZIP-based
+artifact files, DEB/RPM archives and `rpmdb.sqlite` may be up to 64 KiB each,
+with a 128 KiB case cap. ZIP fixtures are limited to 64 entries, 8 KiB per
+uncompressed member and 64 KiB total uncompressed data. These bounds permit
+small binary metadata structures without admitting project dumps. A rootfs fixture
 is a metadata subset, not an independently observed complete operating system.
 
 Use a pinned corpus commit in addition to the case ID. New inputs, platforms,
@@ -49,6 +53,10 @@ locked candidate set, including entries not selected by a current recipe.
 `installed-metadata` is authored
 metadata, not a measured install. `declared-project` explicitly covers a root
 identity, which a consumer may map from document metadata or a project component.
+An `artifact` population inventories package identities physically present in the
+submitted package/archive metadata, including an enclosing application archive.
+It does not imply installation. External requirements recorded inside an artifact
+are not other contained packages; development URLs are not acquisition origins.
 
 Each population specifies its ecosystem, lifecycle, evidence, and coverage.
 Python system and virtual-environment populations are distinct even when they

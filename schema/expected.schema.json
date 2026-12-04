@@ -34,7 +34,10 @@
               "conan",
               "pub",
               "julia",
-              "hex"
+              "hex",
+              "rpm",
+              "cocoapods",
+              "hackage"
             ]
           },
           "lifecycle": {
@@ -43,7 +46,8 @@
               "installed-metadata",
               "resolved-declaration",
               "declared",
-              "declared-project"
+              "declared-project",
+              "artifact"
             ]
           },
           "identity_fields": {

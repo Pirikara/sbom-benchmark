@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "cocoapods-subspec-sources-contract",
+  "title": "CocoaPods: subspecs, declared spec repository and Git checkout",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Podfile.lock",
+        "sha256": "31fd524af2e454400706710a9cd373572b5333af95bc455932ec845df009694d"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "2c9cd1430c949962bc2f25233a8f71dc15ee0d7e6c7162cce701e0d23b944da4"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://guides.cocoapods.org/using/using-cocoapods.html",
+      "https://github.com/CocoaPods/Core/blob/master/lib/cocoapods-core/lockfile.rb"
+    ],
+    "basis": "Independently authored minimized metadata contract. Fictional names, reserved locators and placeholder revisions were chosen from format specifications before running an SBOM producer. Archives contain only first-party metadata and no application code. RPM packages and the isolated database were built solely from the included empty-payload specifications; no real OS database, project tree, upstream fixture or producer output was copied."
+  },
+  "evidence": [
+    {
+      "path": "input/Podfile.lock",
+      "sha256": "31fd524af2e454400706710a9cd373572b5333af95bc455932ec845df009694d",
+      "method": "authored fixture metadata",
+      "claim": "PODS entries retain root/subspec coordinates and explicit package links. A subspec inherits its root spec repository. CHECKOUT OPTIONS records the Git commit independently of the package version; local paths are not registry URLs."
+    }
+  ],
+  "limitations": [
+    "Artificial format contract, not an empirical project sample or proof of an installation.",
+    "Only listed metrics are scored. Coordinates collapse placement and qualifiers. Root edges, conditional activation, PURL completeness, signatures and artifact authenticity are unscored.",
+    "Origins are explicit declared locators, not acquisition proof. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference.",
+    "Target selection, spec checksum interpretation and local path identity are unscored."
+  ]
+}

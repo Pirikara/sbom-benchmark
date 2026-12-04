@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "pypi",
+      "lifecycle": "artifact",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges",
+        "forbidden_packages"
+      ],
+      "coverage": "METADATA supplies the wheel distribution identity. Requires-Dist describes an external requirement, not another artifact contained in this metadata-only wheel. A development repository is not a package download origin.",
+      "evidence": [
+        "input/benchmark_wheel-1.2.3-py3-none-any.whl",
+        "evidence/archive-members.json"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-wheel",
+          "version": "1.2.3",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [],
+      "forbidden_packages": [
+        {
+          "name": "benchmark-not-bundled",
+          "version": "9.9.9"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{"1.2.0", [
+ {<<"benchmark_core">>, {pkg, <<"benchmark_core">>, <<"1.2.3">>}, 0},
+ {<<"benchmark_git">>, {git_subdir, "https://code.example.invalid/team/benchmark.git", {ref, "0123456789abcdef0123456789abcdef01234567"}, "apps/git"}, 1}
+]}.
+[{pkg_hash, [{<<"benchmark_core">>, <<"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa">>}]},
+ {pkg_hash_ext, [{<<"benchmark_core">>, <<"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb">>}]}].

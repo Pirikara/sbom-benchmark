@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "rpm",
+      "lifecycle": "artifact",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges",
+        "forbidden_packages"
+      ],
+      "coverage": "The independently built RPM v4 header supplies name, nonzero epoch, version and release. The filename does not override header identity. The empty-payload archive is not evidence of installation or a repository URL.",
+      "evidence": [
+        "input/misleading-name-9.9.9.noarch.rpm",
+        "evidence/core.spec",
+        "evidence/build-version.txt"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-rpm-core",
+          "version": "2:1.2.3-4",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [],
+      "forbidden_packages": [
+        {
+          "name": "misleading-name",
+          "version": "9.9.9"
+        }
+      ]
+    }
+  ]
+}

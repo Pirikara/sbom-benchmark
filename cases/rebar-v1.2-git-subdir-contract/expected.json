@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "hex",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges"
+      ],
+      "coverage": "Rebar format 1.2 preserves a Git subdirectory and commit separately from an unknown release version. Depth and checksum attribute sections are not packages or package-to-package edges.",
+      "evidence": [
+        "input/rebar.lock"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark_core",
+          "version": "1.2.3",
+          "declared_origins": []
+        },
+        {
+          "id": "p2",
+          "name": "benchmark_git",
+          "version": null,
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://code.example.invalid/team/benchmark.git",
+              "revision": "0123456789abcdef0123456789abcdef01234567",
+              "subdirectory": "apps/git"
+            }
+          ],
+          "version_status": "unknown"
+        }
+      ],
+      "dependencies": []
+    }
+  ]
+}

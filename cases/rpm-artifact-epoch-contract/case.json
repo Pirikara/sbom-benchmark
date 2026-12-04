@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "rpm-artifact-epoch-contract",
+  "title": "RPM binary archive: header epoch and identity override the filename",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/misleading-name-9.9.9.noarch.rpm",
+        "sha256": "bfb358a515ae4baf4be51369ed50a1de4244b930f133d368effe04a6e0c8f9a8"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "09a5e4a26873a8fcbfa155156667a8ddcae62ca9b29c833ee0483df14d6285a4"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://rpm.org/docs/latest/manual/format_v4.html",
+      "https://rpm.org/docs/latest/manual/tags.html",
+      "https://rpm.org/docs/6.0.x/man/rpmbuild-config.5"
+    ],
+    "basis": "Independently authored minimized metadata contract. Fictional names, reserved locators and placeholder revisions were chosen from format specifications before running an SBOM producer. Archives contain only first-party metadata and no application code. RPM packages and the isolated database were built solely from the included empty-payload specifications; no real OS database, project tree, upstream fixture or producer output was copied."
+  },
+  "evidence": [
+    {
+      "path": "input/misleading-name-9.9.9.noarch.rpm",
+      "sha256": "bfb358a515ae4baf4be51369ed50a1de4244b930f133d368effe04a6e0c8f9a8",
+      "method": "authored fixture metadata",
+      "claim": "The independently built RPM v4 header supplies name, nonzero epoch, version and release. The filename does not override header identity. The empty-payload archive is not evidence of installation or a repository URL."
+    },
+    {
+      "path": "evidence/core.spec",
+      "sha256": "315923ed46d6fef6ee1bc8247412b5b4d7eeef3e3f8f63f4612ff7e438dac9cf",
+      "method": "authored metadata / independent package-tool observation",
+      "claim": "The independently built RPM v4 header supplies name, nonzero epoch, version and release. The filename does not override header identity. The empty-payload archive is not evidence of installation or a repository URL."
+    },
+    {
+      "path": "evidence/build-version.txt",
+      "sha256": "72b160aefbf58efeb6a58232607c88d99d1ef8f3d5173df762dcd7835570d972",
+      "method": "authored metadata / independent package-tool observation",
+      "claim": "The independently built RPM v4 header supplies name, nonzero epoch, version and release. The filename does not override header identity. The empty-payload archive is not evidence of installation or a repository URL."
+    }
+  ],
+  "limitations": [
+    "Artificial format contract, not an empirical project sample or proof of an installation.",
+    "Only listed metrics are scored. Coordinates collapse placement and qualifiers. Root edges, conditional activation, PURL completeness, signatures and artifact authenticity are unscored.",
+    "Origins are explicit declared locators, not acquisition proof. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference."
+  ]
+}

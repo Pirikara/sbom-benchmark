@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "hex",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges"
+      ],
+      "coverage": "Rebar lock format 1.1 records a Hex package name separately from its application alias. A Git ref is an immutable source revision, not a distribution version. Lock depths do not identify package-to-package edges or feed URLs.",
+      "evidence": [
+        "input/rebar.lock"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark_core",
+          "version": "1.2.3",
+          "declared_origins": []
+        },
+        {
+          "id": "p2",
+          "name": "benchmark_git",
+          "version": null,
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://code.example.invalid/team/benchmark.git",
+              "revision": "0123456789abcdef0123456789abcdef01234567"
+            }
+          ],
+          "version_status": "unknown"
+        }
+      ],
+      "dependencies": []
+    }
+  ]
+}
