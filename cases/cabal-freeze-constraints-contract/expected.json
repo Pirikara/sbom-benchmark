@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "hackage",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges"
+      ],
+      "coverage": "Only exact version constraints introduce pinned package coordinates. A feature flag and index-state are not additional versions, and a configured repository label does not prove a per-package source or graph.",
+      "evidence": [
+        "input/cabal.project.freeze"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-core",
+          "version": "1.2.3",
+          "declared_origins": []
+        },
+        {
+          "id": "p2",
+          "name": "benchmark-leaf",
+          "version": "2.4.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": []
+    }
+  ]
+}

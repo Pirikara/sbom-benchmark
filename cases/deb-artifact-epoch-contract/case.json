@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "deb-artifact-epoch-contract",
+  "title": "Debian binary archive: epoch and control identity override the filename",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/misleading-name_9.9.9_all.deb",
+        "sha256": "4b8b72331845a7738ef27f98f171fa4b2f8e766848a75205d04548aed41dc29d"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "1252d12662892c05867aea205ced5b2312017fc4e386d79e0849456b6b03c59c"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://manpages.debian.org/bookworm/dpkg-dev/deb.5.en.html",
+      "https://www.debian.org/doc/debian-policy/ch-controlfields.html"
+    ],
+    "basis": "Independently authored minimized metadata contract. Fictional names, reserved locators and placeholder revisions were chosen from format specifications before running an SBOM producer. Archives contain only first-party metadata and no application code. RPM packages and the isolated database were built solely from the included empty-payload specifications; no real OS database, project tree, upstream fixture or producer output was copied."
+  },
+  "evidence": [
+    {
+      "path": "input/misleading-name_9.9.9_all.deb",
+      "sha256": "4b8b72331845a7738ef27f98f171fa4b2f8e766848a75205d04548aed41dc29d",
+      "method": "authored fixture metadata",
+      "claim": "The control member supplies the archive name and complete epoch/version/revision. The filename and Depends declarations do not identify additional contained or installed packages. The payload is empty."
+    },
+    {
+      "path": "evidence/control",
+      "sha256": "3ac4c8ae893cf1c803623edcd2eef1d792d168de3b282334e01a9f348b404341",
+      "method": "authored metadata / independent package-tool observation",
+      "claim": "The control member supplies the archive name and complete epoch/version/revision. The filename and Depends declarations do not identify additional contained or installed packages. The payload is empty."
+    }
+  ],
+  "limitations": [
+    "Artificial format contract, not an empirical project sample or proof of an installation.",
+    "Only listed metrics are scored. Coordinates collapse placement and qualifiers. Root edges, conditional activation, PURL completeness, signatures and artifact authenticity are unscored.",
+    "Origins are explicit declared locators, not acquisition proof. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference."
+  ]
+}

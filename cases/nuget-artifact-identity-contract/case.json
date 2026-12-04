@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "nuget-artifact-identity-contract",
+  "title": "NuGet archive: nuspec identity and external requirements",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/benchmark.core.1.2.3.nupkg",
+        "sha256": "1ef2d8ab7a61174613e9c423bd129bdc4d7ef96f8870bbd748b167eb19d13f0e"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "cb529d8fee7bdf301f413d5c97d4a9e2bc989444427c6bddb3bf975954275879"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/reference/nuspec"
+    ],
+    "basis": "Independently authored minimized metadata contract. Fictional names, reserved locators and placeholder revisions were chosen from format specifications before running an SBOM producer. Archives contain only first-party metadata and no application code. RPM packages and the isolated database were built solely from the included empty-payload specifications; no real OS database, project tree, upstream fixture or producer output was copied."
+  },
+  "evidence": [
+    {
+      "path": "input/benchmark.core.1.2.3.nupkg",
+      "sha256": "1ef2d8ab7a61174613e9c423bd129bdc4d7ef96f8870bbd748b167eb19d13f0e",
+      "method": "authored fixture metadata",
+      "claim": "The nuspec records the submitted NuGet artifact identity. A framework dependency group does not mean the required package is bundled or installed. Repository metadata is development information, not a feed or download URL."
+    },
+    {
+      "path": "evidence/archive-members.json",
+      "sha256": "ae58668e301b13e84058de202f91da47e624f86a90c7622f2bd2a1f018a9e285",
+      "method": "authored metadata / independent package-tool observation",
+      "claim": "The nuspec records the submitted NuGet artifact identity. A framework dependency group does not mean the required package is bundled or installed. Repository metadata is development information, not a feed or download URL."
+    }
+  ],
+  "limitations": [
+    "Artificial format contract, not an empirical project sample or proof of an installation.",
+    "Only listed metrics are scored. Coordinates collapse placement and qualifiers. Root edges, conditional activation, PURL completeness, signatures and artifact authenticity are unscored.",
+    "Origins are explicit declared locators, not acquisition proof. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference."
+  ]
+}

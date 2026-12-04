@@ -1,0 +1,6 @@
+Package: benchmark-deb-core
+Version: 2:1.2.3-4
+Architecture: all
+Maintainer: Benchmark <benchmark@example.invalid>
+Description: First-party empty payload metadata fixture
+Depends: benchmark-not-bundled (>= 9.9.9)

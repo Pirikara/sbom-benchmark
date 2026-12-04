@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "rpm-sqlite-capability-contract",
+  "title": "RPM installed SQLite metadata: capability-selected dependency and epoch",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "rootfs",
+    "files": [
+      {
+        "path": "input/var/lib/rpm/rpmdb.sqlite",
+        "sha256": "8fa6f7fc0ba8b0a51a596ecdd035bd4a1d3b0c03363864b4b5b290f499b413ed"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "09acd866c234794d72fecb5073d3c909bb2e6b5c761a7578066655815e3b6040"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://rpm.org/docs/latest/manual/format_v4.html",
+      "https://rpm.org/docs/latest/manual/tags.html",
+      "https://rpm.org/docs/6.0.x/man/rpmbuild-config.5",
+      "https://rpm.org/docs/latest/manual/rpmdb.html",
+      "https://www.sqlite.org/fileformat.html"
+    ],
+    "basis": "Independently authored minimized metadata contract. Fictional names, reserved locators and placeholder revisions were chosen from format specifications before running an SBOM producer. Archives contain only first-party metadata and no application code. RPM packages and the isolated database were built solely from the included empty-payload specifications; no real OS database, project tree, upstream fixture or producer output was copied."
+  },
+  "evidence": [
+    {
+      "path": "input/var/lib/rpm/rpmdb.sqlite",
+      "sha256": "8fa6f7fc0ba8b0a51a596ecdd035bd4a1d3b0c03363864b4b5b290f499b413ed",
+      "method": "authored fixture metadata",
+      "claim": "An isolated RPM database contains exactly the two independently built empty-payload packages. Core requires a versioned capability supplied uniquely by leaf; preserve core epoch. Repacking SQLite to 512-byte pages changes storage, not package header blobs."
+    },
+    {
+      "path": "evidence/core.spec",
+      "sha256": "315923ed46d6fef6ee1bc8247412b5b4d7eeef3e3f8f63f4612ff7e438dac9cf",
+      "method": "authored metadata / independent package-tool observation",
+      "claim": "An isolated RPM database contains exactly the two independently built empty-payload packages. Core requires a versioned capability supplied uniquely by leaf; preserve core epoch. Repacking SQLite to 512-byte pages changes storage, not package header blobs."
+    },
+    {
+      "path": "evidence/leaf.spec",
+      "sha256": "cdc89d59a244ef7712b08daf80b8db7289060503a93199fe2d79dcfdfdf39f06",
+      "method": "authored metadata / independent package-tool observation",
+      "claim": "An isolated RPM database contains exactly the two independently built empty-payload packages. Core requires a versioned capability supplied uniquely by leaf; preserve core epoch. Repacking SQLite to 512-byte pages changes storage, not package header blobs."
+    },
+    {
+      "path": "evidence/rpm-query.tsv",
+      "sha256": "8f2413cc96e91cd5d70eadeed177b37e26baf44c480a3346099176c90a754739",
+      "method": "authored metadata / independent package-tool observation",
+      "claim": "An isolated RPM database contains exactly the two independently built empty-payload packages. Core requires a versioned capability supplied uniquely by leaf; preserve core epoch. Repacking SQLite to 512-byte pages changes storage, not package header blobs."
+    },
+    {
+      "path": "evidence/build-version.txt",
+      "sha256": "72b160aefbf58efeb6a58232607c88d99d1ef8f3d5173df762dcd7835570d972",
+      "method": "authored metadata / independent package-tool observation",
+      "claim": "An isolated RPM database contains exactly the two independently built empty-payload packages. Core requires a versioned capability supplied uniquely by leaf; preserve core epoch. Repacking SQLite to 512-byte pages changes storage, not package header blobs."
+    }
+  ],
+  "limitations": [
+    "Artificial format contract, not an empirical project sample or proof of an installation.",
+    "Only listed metrics are scored. Coordinates collapse placement and qualifiers. Root edges, conditional activation, PURL completeness, signatures and artifact authenticity are unscored.",
+    "Origins are explicit declared locators, not acquisition proof. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference.",
+    "Artificial installed-metadata subset, not a measured OS image. RPM BDB/NDB layouts, file ownership and rich dependency expressions are unscored."
+  ]
+}

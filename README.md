@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains seven immutable public container images with observed
-package-manager inventories, plus 69 independently authored, minimized metadata
-contracts across 29 input families. There are 76 cases in total.
+package-manager inventories, plus 81 independently authored, minimized metadata
+contracts across 40 input families. There are 88 cases in total.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
 contracts isolate individual formats and conditions; their count is not an
@@ -47,7 +47,8 @@ assertions. Inputs cover npm, pnpm, Yarn Classic/Berry, Bun text locks, Deno
 npm/JSR, uv, Poetry, Pipenv, PDM, PEP 621/735 declarations, requirements entrypoints and includes, Go modules, Cargo, Composer,
 Bundler, gemspec, NuGet, SwiftPM, Maven, APK, dpkg, renv, Conda, and Python
 installed metadata; Conan 1/2, Gradle locks, Dart Pub, Julia Manifest v1/v2,
-and Elixir Mix Hex/Git records. Cases include multiple versions, environment forks, alias
+Elixir Mix/Rebar Hex/Git, CocoaPods, Cabal/Stack, RPM SQLite records, and
+JAR/WAR, Wheel, NuGet, Debian and RPM artifact metadata. Cases include multiple versions, environment forks, alias
 identity, dev/optional records, rootfs/prefix layouts, configuration-only OS
 records, an explicitly unknown root version, and explicit registry/archive/Git origins.
 Origin assertions also cover npm tarball/Git records, alternate Cargo indexes,

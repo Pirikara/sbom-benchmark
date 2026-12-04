@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "rpm",
+      "lifecycle": "installed-metadata",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges"
+      ],
+      "coverage": "An isolated RPM database contains exactly the two independently built empty-payload packages. Core requires a versioned capability supplied uniquely by leaf; preserve core epoch. Repacking SQLite to 512-byte pages changes storage, not package header blobs.",
+      "evidence": [
+        "input/var/lib/rpm/rpmdb.sqlite",
+        "evidence/core.spec",
+        "evidence/leaf.spec",
+        "evidence/rpm-query.tsv",
+        "evidence/build-version.txt"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-rpm-core",
+          "version": "2:1.2.3-4",
+          "declared_origins": []
+        },
+        {
+          "id": "p2",
+          "name": "benchmark-rpm-leaf",
+          "version": "2.4.0-1",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "p1",
+          "to": "p2",
+          "relationship": "depends_on"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "cabal-freeze-constraints-contract",
+  "title": "Cabal freeze: exact version pins and non-version constraints",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/cabal.project.freeze",
+        "sha256": "79ecc4896799881399ca4c58ca48fa6d31df93d5c91343673832718f85eb3ea4"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "20e669e26b3e3fc7bd7b0f1d1d3679163b23fcbe5c611bc6f3f424309aa82d55"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://cabal.readthedocs.io/en/stable/cabal-commands.html#cabal-freeze",
+      "https://cabal.readthedocs.io/en/stable/cabal-project-description-file.html"
+    ],
+    "basis": "Independently authored minimized metadata contract. Fictional names, reserved locators and placeholder revisions were chosen from format specifications before running an SBOM producer. Archives contain only first-party metadata and no application code. RPM packages and the isolated database were built solely from the included empty-payload specifications; no real OS database, project tree, upstream fixture or producer output was copied."
+  },
+  "evidence": [
+    {
+      "path": "input/cabal.project.freeze",
+      "sha256": "79ecc4896799881399ca4c58ca48fa6d31df93d5c91343673832718f85eb3ea4",
+      "method": "authored fixture metadata",
+      "claim": "Only exact version constraints introduce pinned package coordinates. A feature flag and index-state are not additional versions, and a configured repository label does not prove a per-package source or graph."
+    }
+  ],
+  "limitations": [
+    "Artificial format contract, not an empirical project sample or proof of an installation.",
+    "Only listed metrics are scored. Coordinates collapse placement and qualifiers. Root edges, conditional activation, PURL completeness, signatures and artifact authenticity are unscored.",
+    "Origins are explicit declared locators, not acquisition proof. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference."
+  ]
+}

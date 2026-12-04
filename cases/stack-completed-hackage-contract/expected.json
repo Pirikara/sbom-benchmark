@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "hackage",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges"
+      ],
+      "coverage": "Completed Hackage locations provide package versions. Cabal-file revisions and Pantry tree hashes are not package archive versions or URLs; snapshot metadata does not enumerate the selected package graph.",
+      "evidence": [
+        "input/stack.yaml.lock"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-core",
+          "version": "1.2.3",
+          "declared_origins": []
+        },
+        {
+          "id": "p2",
+          "name": "benchmark-leaf",
+          "version": "2.4.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": []
+    }
+  ]
+}

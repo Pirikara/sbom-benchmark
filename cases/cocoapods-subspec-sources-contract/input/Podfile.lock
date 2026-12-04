@@ -1,0 +1,24 @@
+PODS:
+  - BenchmarkCore (1.2.3):
+    - BenchmarkCore/Network (= 1.2.3)
+  - BenchmarkCore/Network (1.2.3):
+    - BenchmarkGit (= 2.4.0)
+  - BenchmarkGit (2.4.0)
+  - BenchmarkLocal (3.0.0)
+DEPENDENCIES:
+  - BenchmarkCore
+  - BenchmarkLocal (from `packages/local`)
+SPEC REPOS:
+  https://specs.example.invalid/:
+    - BenchmarkCore
+EXTERNAL SOURCES:
+  BenchmarkGit:
+    :git: https://code.example.invalid/team/benchmark.git
+    :branch: main
+  BenchmarkLocal:
+    :path: packages/local
+CHECKOUT OPTIONS:
+  BenchmarkGit:
+    :git: https://code.example.invalid/team/benchmark.git
+    :commit: 0123456789abcdef0123456789abcdef01234567
+COCOAPODS: 1.16.2

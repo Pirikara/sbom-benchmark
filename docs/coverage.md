@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 69 cases are minimized first-party metadata fixtures, not 69 real projects.
+These 81 cases are minimized first-party metadata fixtures, not 81 real projects.
 The seven observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -80,6 +80,18 @@ unscored unless a population explicitly defines them.
 | julia | registry, Git and local records | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [julia-v1-sources-contract](../cases/julia-v1-sources-contract/case.json) |
 | julia | UUID-selected duplicate names and a versionless module | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [julia-v2-uuid-dependencies-contract](../cases/julia-v2-uuid-dependencies-contract/case.json) |
 | mix | Hex package aliases, Git revisions and absent optional entries | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [mix-hex-git-contract](../cases/mix-hex-git-contract/case.json) |
+| cocoapods | subspecs, declared spec repository and Git checkout | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [cocoapods-subspec-sources-contract](../cases/cocoapods-subspec-sources-contract/case.json) |
+| rebar | package alias and immutable Git source without a release version | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [rebar-v1.1-git-contract](../cases/rebar-v1.1-git-contract/case.json) |
+| rebar | Git subdirectory and lock depth without inferred edges | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [rebar-v1.2-git-subdir-contract](../cases/rebar-v1.2-git-subdir-contract/case.json) |
+| cabal | exact version pins and non-version constraints | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [cabal-freeze-constraints-contract](../cases/cabal-freeze-constraints-contract/case.json) |
+| stack | completed Hackage pins remain distinct from snapshot locations | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [stack-completed-hackage-contract](../cases/stack-completed-hackage-contract/case.json) |
+| jar | physically bundled metadata inventory | coordinate_recall, coordinate_precision, declared_origins, forbidden_packages | [jar-bundled-inventory-contract](../cases/jar-bundled-inventory-contract/case.json) |
+| war | physically bundled metadata inventory | coordinate_recall, coordinate_precision, declared_origins, forbidden_packages | [war-provided-inventory-contract](../cases/war-provided-inventory-contract/case.json) |
+| wheel | artifact identity without an installed dependency population | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, forbidden_packages | [wheel-artifact-identity-contract](../cases/wheel-artifact-identity-contract/case.json) |
+| nuget-archive | nuspec identity and external requirements | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, forbidden_packages | [nuget-artifact-identity-contract](../cases/nuget-artifact-identity-contract/case.json) |
+| deb-archive | epoch and control identity override the filename | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, forbidden_packages | [deb-artifact-epoch-contract](../cases/deb-artifact-epoch-contract/case.json) |
+| rpm-archive | header epoch and identity override the filename | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, forbidden_packages | [rpm-artifact-epoch-contract](../cases/rpm-artifact-epoch-contract/case.json) |
+| rpmdb | capability-selected dependency and epoch | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [rpm-sqlite-capability-contract](../cases/rpm-sqlite-capability-contract/case.json) |
 
 ## Scored fields by ecosystem
 
@@ -90,21 +102,24 @@ scores. Declared and installation-recorded source assertions are kept separate.
 | --- | ---: | ---: | ---: | ---: |
 | apk | 4 | 1 | 0 | 0 |
 | cargo | 4 | 4 | 2 | 0 |
+| cocoapods | 1 | 1 | 1 | 0 |
 | composer | 3 | 2 | 1 | 1 |
 | conan | 2 | 2 | 2 | 0 |
 | conda | 1 | 1 | 0 | 1 |
-| deb | 5 | 1 | 0 | 0 |
+| deb | 6 | 2 | 1 | 0 |
 | gem | 4 | 1 | 1 | 0 |
 | golang | 2 | 0 | 0 | 0 |
-| hex | 1 | 1 | 1 | 0 |
+| hackage | 2 | 2 | 2 | 0 |
+| hex | 3 | 3 | 3 | 0 |
 | jsr | 1 | 0 | 0 | 0 |
 | julia | 2 | 2 | 2 | 0 |
-| maven | 3 | 1 | 1 | 0 |
+| maven | 5 | 1 | 3 | 0 |
 | npm | 18 | 10 | 2 | 0 |
-| nuget | 5 | 2 | 3 | 0 |
+| nuget | 6 | 3 | 4 | 0 |
 | pub | 2 | 2 | 2 | 0 |
-| pypi | 20 | 4 | 7 | 0 |
+| pypi | 21 | 5 | 8 | 0 |
 | r | 2 | 0 | 1 | 0 |
+| rpm | 2 | 2 | 2 | 0 |
 | swift | 4 | 0 | 3 | 0 |
 
 NuGet origin assertions currently reject unsupported feed attribution; they do
@@ -132,15 +147,12 @@ current cases does not close these gaps.
 
 | Area | Missing shared contracts |
 | --- | --- |
-| Erlang | Rebar lockfiles |
 | Crystal | Shards lockfiles |
-| Haskell | Cabal freeze and Stack locks |
-| Apple | CocoaPods locks |
-| Java / Scala | sbt locks, JAR and WAR metadata |
+| Java / Scala | sbt locks |
 | Go | Vendoring and compiled build metadata |
 | CI dependencies | GitHub Actions workflows |
 | Conda projects | conda-lock and Pixi locks |
-| OS and artifacts | RPM databases and package archives |
+| OS database variants | RPM Berkeley DB and NDB |
 | Application metadata | WordPress plugin headers |
 
 Within the newly represented families, Mix path dependencies need manifest/source
@@ -149,3 +161,14 @@ Julia weak dependencies / manifest 2.1 registry records, and Pub SDK records
 also remain outside these basic contracts. Coordinate identity in schema v1
 cannot distinguish equal name/version pairs that differ only in Julia UUID or
 Conan context; this limitation is not claimed as covered by adding cases.
+
+
+The artifact populations cover names/versions of submitted JAR/WAR, Wheel,
+NuGet, Debian and RPM files, not installation or runtime reachability. JAR/WAR
+contracts include enclosing archives and physically nested libraries; dependency
+and containment edges are not yet scored there. Source-only requirements inside
+POM, METADATA, nuspec and control files are not additional bundled artifacts.
+The RPM SQLite contract is an isolated two-package database built from first-party
+empty-payload specs and queried independently with RPM. It is not an OS snapshot.
+Archive variants, executable contents, signature verification, package hash metrics,
+rich RPM requirements and file ownership links remain unscored.

@@ -1,0 +1,70 @@
+[
+  {
+    "path": "META-INF/MANIFEST.MF",
+    "sha256": "566ad1a80220026d05099562645ce968ff0e7c36cde22634332605bb34cc3eff",
+    "bytes": 25,
+    "text": "Manifest-Version: 1.0\r\n\r\n"
+  },
+  {
+    "path": "META-INF/maven/invalid.example/benchmark-web/pom.properties",
+    "sha256": "961109001f2ecb6ca5e0b9e3c6c8e1d4c5afa1e9a2904c73261ede0bbf894571",
+    "bytes": 63,
+    "text": "groupId=invalid.example\nartifactId=benchmark-web\nversion=3.0.0\n"
+  },
+  {
+    "path": "META-INF/maven/invalid.example/benchmark-web/pom.xml",
+    "sha256": "bcbb2af05b67e7e5c9345d1cdda29f4783443b51104b63dc273d5644aa11e7fa",
+    "bytes": 307,
+    "text": "<project><modelVersion>4.0.0</modelVersion><groupId>invalid.example</groupId><artifactId>benchmark-web</artifactId><version>3.0.0</version><dependencies><dependency><groupId>invalid.example</groupId><artifactId>benchmark-not-bundled</artifactId><version>9.9.9</version></dependency></dependencies></project>"
+  },
+  {
+    "path": "WEB-INF/lib/benchmark-leaf-2.4.0.jar",
+    "sha256": "330defaa7724eb7217a5973bc875e7ae07f463b89a67c469db4786993bb45d2c",
+    "bytes": 711,
+    "members": [
+      {
+        "path": "META-INF/MANIFEST.MF",
+        "sha256": "566ad1a80220026d05099562645ce968ff0e7c36cde22634332605bb34cc3eff",
+        "bytes": 25,
+        "text": "Manifest-Version: 1.0\r\n\r\n"
+      },
+      {
+        "path": "META-INF/maven/invalid.example/benchmark-leaf/pom.properties",
+        "sha256": "28fe298bbe9a5ad128bfd9873f440d095ee2c5e16e38bac8157f16d756beb087",
+        "bytes": 64,
+        "text": "groupId=invalid.example\nartifactId=benchmark-leaf\nversion=2.4.0\n"
+      },
+      {
+        "path": "META-INF/maven/invalid.example/benchmark-leaf/pom.xml",
+        "sha256": "6d112bd1b6e087451cfad37ab39f841e9e83ee8a745f8e0d739724e668c4e763",
+        "bytes": 150,
+        "text": "<project><modelVersion>4.0.0</modelVersion><groupId>invalid.example</groupId><artifactId>benchmark-leaf</artifactId><version>2.4.0</version></project>"
+      }
+    ]
+  },
+  {
+    "path": "WEB-INF/lib-provided/benchmark-provided-4.0.0.jar",
+    "sha256": "7a2330e5972ef33343568f540ef55b5e5532d4a06ea6fc75659121d9be3681d6",
+    "bytes": 727,
+    "members": [
+      {
+        "path": "META-INF/MANIFEST.MF",
+        "sha256": "566ad1a80220026d05099562645ce968ff0e7c36cde22634332605bb34cc3eff",
+        "bytes": 25,
+        "text": "Manifest-Version: 1.0\r\n\r\n"
+      },
+      {
+        "path": "META-INF/maven/invalid.example/benchmark-provided/pom.properties",
+        "sha256": "77e4f9daff32d66d6b9ad9000e071a77fc58cff6d9a9760aed07795b433e056f",
+        "bytes": 68,
+        "text": "groupId=invalid.example\nartifactId=benchmark-provided\nversion=4.0.0\n"
+      },
+      {
+        "path": "META-INF/maven/invalid.example/benchmark-provided/pom.xml",
+        "sha256": "d960312a61daaa1420e419ee34154f1b802a847cf338dbfd7e1d89092920f13e",
+        "bytes": 154,
+        "text": "<project><modelVersion>4.0.0</modelVersion><groupId>invalid.example</groupId><artifactId>benchmark-provided</artifactId><version>4.0.0</version></project>"
+      }
+    ]
+  }
+]

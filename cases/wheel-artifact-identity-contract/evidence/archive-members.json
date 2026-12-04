@@ -1,0 +1,20 @@
+[
+  {
+    "path": "benchmark_wheel-1.2.3.dist-info/METADATA",
+    "sha256": "300fe8588f26decda7247ad4548637a3f21d21a98e8a3ac54e04ed7271ab40fe",
+    "bytes": 223,
+    "text": "Metadata-Version: 2.1\nName: benchmark-wheel\nVersion: 1.2.3\nSummary: First-party metadata-only benchmark\nRequires-Dist: benchmark-not-bundled (>=9.9.9)\nProject-URL: Source, https://code.example.invalid/team/benchmark-wheel\n\n"
+  },
+  {
+    "path": "benchmark_wheel-1.2.3.dist-info/WHEEL",
+    "sha256": "74471623742ac0ff25d629db246ba5e88d8d9d0aee5448cf26ed76ac796a5949",
+    "bytes": 88,
+    "text": "Wheel-Version: 1.0\nGenerator: benchmark-fixture\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
+  },
+  {
+    "path": "benchmark_wheel-1.2.3.dist-info/RECORD",
+    "sha256": "3b2353059131e651324be4fe6e5d10aa51601ddca77499ec13efd4a9b7d5e68c",
+    "bytes": 229,
+    "text": "benchmark_wheel-1.2.3.dist-info/METADATA,sha256=MA_oWI8m3s2nJHrUVIY3o_IdIamOijrFTgTtcnGrQP4,223\nbenchmark_wheel-1.2.3.dist-info/WHEEL,sha256=dEcWI3QqwP8l1inbJGul6I2NnQruVEjPJu12rHlqWUk,88\nbenchmark_wheel-1.2.3.dist-info/RECORD,,\n"
+  }
+]

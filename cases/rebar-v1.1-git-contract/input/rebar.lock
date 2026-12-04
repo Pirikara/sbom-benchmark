@@ -1,0 +1,4 @@
+{"1.1.0", [
+ {<<"benchmark_app">>, {pkg, <<"benchmark_core">>, <<"1.2.3">>}, 0},
+ {<<"benchmark_git">>, {git, "https://code.example.invalid/team/benchmark.git", {ref, "0123456789abcdef0123456789abcdef01234567"}}, 1}
+]}.

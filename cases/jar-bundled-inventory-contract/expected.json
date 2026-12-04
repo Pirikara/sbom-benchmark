@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "maven",
+      "lifecycle": "artifact",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "forbidden_packages"
+      ],
+      "coverage": "The artifact population includes the enclosing archive and physically nested JARs with Maven coordinates. Filename guesses and a POM-only unbundled requirement must not add artifacts. This is a metadata-only archive layout, not an executable application.",
+      "evidence": [
+        "input/misleading-9.9.9.jar",
+        "evidence/archive-members.json"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "invalid.example:benchmark-app",
+          "version": "1.2.3",
+          "declared_origins": []
+        },
+        {
+          "id": "p2",
+          "name": "invalid.example:benchmark-leaf",
+          "version": "2.4.0",
+          "declared_origins": []
+        }
+      ],
+      "forbidden_packages": [
+        {
+          "name": "invalid.example:benchmark-not-bundled",
+          "version": "9.9.9"
+        }
+      ]
+    }
+  ]
+}
