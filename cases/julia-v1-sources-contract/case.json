@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "julia-v1-sources-contract",
+  "title": "Julia Manifest v1: registry, Git and local records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Manifest.toml",
+        "sha256": "2c05900ff10e71a4525479eb532121ace582cc16da0149e0cc18d0bbdc6c37eb"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "1886960ffc04a483bf3577d15587d6ac6aefd799d4c0abb4d4cd0c6721e62dc8"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://pkgdocs.julialang.org/v1/toml-files/",
+      "https://github.com/JuliaLang/Pkg.jl/blob/v1.6.7/src/manifest.jl"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited specifications and upstream serialization source. Package names, UUIDs, revisions and reserved locators are fictional. No real project, third-party fixture or producer output is copied. Expected coordinates, edges and origins are set from input fields before running a producer."
+  },
+  "evidence": [
+    {
+      "path": "input/Manifest.toml",
+      "sha256": "2c05900ff10e71a4525479eb532121ace582cc16da0149e0cc18d0bbdc6c37eb",
+      "method": "authored fixture metadata",
+      "claim": "Manifest v1 table arrays retain package versions, one named dependency edge and the explicit Git locator/revision. git-tree-sha1 and UUID do not identify a registry URL. Local source paths are not remote URLs."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Name/version coordinates collapse placements and qualifiers. Root edges, PURL correctness, artifact hashes and installed contents are unscored.",
+    "Origins are declarations, not proof of download or installation. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference.",
+    "Registry identity, local path identity, project-root edges and freshness are unscored."
+  ]
+}

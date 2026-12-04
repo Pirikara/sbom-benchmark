@@ -340,6 +340,46 @@
       "id": "yarn-classic-two-versions-contract",
       "path": "cases/yarn-classic-two-versions-contract/case.json",
       "sha256": "652170fe1b6a20d026de6253810828b3296e18c1a2df1cbb7013c7453db8dd67"
+    },
+    {
+      "id": "conan-v1-host-build-contract",
+      "path": "cases/conan-v1-host-build-contract/case.json",
+      "sha256": "a444f0ccdef5b6082e32d4ec685ffd4fa0c870b4b080bba40001b53640c77c98"
+    },
+    {
+      "id": "conan-v2-candidate-set-contract",
+      "path": "cases/conan-v2-candidate-set-contract/case.json",
+      "sha256": "3bfaa6ab0e21f44b2f72a892f7988b1d00a95986492f99134da2d914264c95c1"
+    },
+    {
+      "id": "gradle-configurations-contract",
+      "path": "cases/gradle-configurations-contract/case.json",
+      "sha256": "ee5e3ea2b86e79c7e39e04cb6661e1c7786e7b661d51d41c023aca5560a13dea"
+    },
+    {
+      "id": "pub-hosted-git-path-contract",
+      "path": "cases/pub-hosted-git-path-contract/case.json",
+      "sha256": "1c285708f0b1da6197a26b91e1577249f3dd66fb7f4198a6db47de68f4197cf2"
+    },
+    {
+      "id": "pub-legacy-hosted-contract",
+      "path": "cases/pub-legacy-hosted-contract/case.json",
+      "sha256": "21e4c503d85fdd628c97f1530b8b57529c7ac2e9f0db38b78f2569aa8dd0aa5f"
+    },
+    {
+      "id": "julia-v1-sources-contract",
+      "path": "cases/julia-v1-sources-contract/case.json",
+      "sha256": "bb9878ffe6dbcc1e2e652e70128a3dafbe2057e6b060f7abeadb320ef0b94a55"
+    },
+    {
+      "id": "julia-v2-uuid-dependencies-contract",
+      "path": "cases/julia-v2-uuid-dependencies-contract/case.json",
+      "sha256": "a568534ff4a039fb5789fc834a7a6e262f7da1b204e88b3d29a9fa23ae6a5f8a"
+    },
+    {
+      "id": "mix-hex-git-contract",
+      "path": "cases/mix-hex-git-contract/case.json",
+      "sha256": "7dc2a2f2860604d12e7e9a9a1fe1cf8eeae06775397de3756481b5ab0e7833f6"
     }
   ]
 }

@@ -1,0 +1,6 @@
+%{
+  "benchmark_app": {:hex, :benchmark_core, "1.2.3", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", [:mix], [{:benchmark_leaf, "~> 2.0", [hex: :benchmark_leaf, repo: "hexpm", optional: false]}, {:benchmark_absent, "~> 9.0", [hex: :benchmark_absent, repo: "hexpm", optional: true]}], "hexpm", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+  "benchmark_leaf": {:hex, :benchmark_leaf, "2.4.0", "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", [:mix], [], "hexpm", "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"},
+  "benchmark_git": {:git, "https://code.example.invalid/team/benchmark.git", "0123456789abcdef0123456789abcdef01234567", [branch: "main", subdir: "apps/git"]},
+  "benchmark_private": {:hex, :benchmark_private, "3.0.0", "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", [:mix], [], "private", "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"}
+}

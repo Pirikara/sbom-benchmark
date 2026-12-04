@@ -1,0 +1,27 @@
+packages:
+  benchmark_core:
+    dependency: "direct main"
+    description:
+      name: benchmark_core
+      url: "https://packages.example.invalid/pub"
+      sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    source: hosted
+    version: "1.2.3"
+  benchmark_git:
+    dependency: transitive
+    description:
+      url: "https://code.example.invalid/team/benchmark.git"
+      ref: release/2
+      resolved-ref: "0123456789abcdef0123456789abcdef01234567"
+      path: packages/git
+    source: git
+    version: "2.4.0"
+  benchmark_local:
+    dependency: "direct dev"
+    description:
+      path: packages/local
+      relative: true
+    source: path
+    version: "3.0.0"
+sdks:
+  dart: ">=3.0.0 <4.0.0"

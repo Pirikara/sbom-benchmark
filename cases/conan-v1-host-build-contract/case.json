@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "conan-v1-host-build-contract",
+  "title": "Conan 1: explicit graph nodes and host/build contexts",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/conan.lock",
+        "sha256": "86f99348ded0a0adfc3fee31f6a7cbfcf2cd2e8b6ddfeffe0d6a79f417254476"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "f9ce31e4b5a7281369d4404d80f8e8c169c30c2efef31cdd8fff541afd2dc699"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://docs.conan.io/1/versioning/lockfiles/introduction.html"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited specifications and upstream serialization source. Package names, UUIDs, revisions and reserved locators are fictional. No real project, third-party fixture or producer output is copied. Expected coordinates, edges and origins are set from input fields before running a producer."
+  },
+  "evidence": [
+    {
+      "path": "input/conan.lock",
+      "sha256": "86f99348ded0a0adfc3fee31f6a7cbfcf2cd2e8b6ddfeffe0d6a79f417254476",
+      "method": "authored fixture metadata",
+      "claim": "Conan 1 format 0.4 inventories host/build nodes and the explicit core-to-leaf package edge. The anonymous consumer is not a package. User/channel and recipe revisions do not identify a registry URL."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Name/version coordinates collapse placements and qualifiers. Root edges, PURL correctness, artifact hashes and installed contents are unscored.",
+    "Origins are declarations, not proof of download or installation. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference.",
+    "Build-context activation, recipe execution, binary selection and package revisions are unscored."
+  ]
+}

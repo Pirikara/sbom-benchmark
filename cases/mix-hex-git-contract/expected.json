@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "hex",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins"
+      ],
+      "coverage": "Hex package identity comes from the tuple package atom, separately from its application key. The dependency list links core to leaf; an absent optional requirement is not a locked component. A Git lock gives locator, commit and subdir, not a distribution version. Repository names do not supply explicit registry URLs.",
+      "evidence": [
+        "input/mix.lock"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark_core",
+          "version": "1.2.3",
+          "declared_origins": []
+        },
+        {
+          "id": "p2",
+          "name": "benchmark_leaf",
+          "version": "2.4.0",
+          "declared_origins": []
+        },
+        {
+          "id": "p3",
+          "name": "benchmark_git",
+          "version": null,
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://code.example.invalid/team/benchmark.git",
+              "revision": "0123456789abcdef0123456789abcdef01234567",
+              "subdirectory": "apps/git"
+            }
+          ],
+          "version_status": "unknown"
+        },
+        {
+          "id": "p4",
+          "name": "benchmark_private",
+          "version": "3.0.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "p1",
+          "to": "p2",
+          "relationship": "depends_on"
+        }
+      ]
+    }
+  ]
+}

@@ -137,6 +137,18 @@ class CorpusTests(unittest.TestCase):
         with self.assertRaisesRegex(corpus.InvalidCorpus, 'invalid YAML'):
             corpus.validate(self.root)
 
+    def test_invalid_conan_json_with_updated_hashes_fails(self):
+        self.reset_case('conan-v1-host-build-contract')
+        self.change_input('input/conan.lock', '{"version": "0.4",\n')
+        with self.assertRaises(corpus.InvalidCorpus):
+            corpus.validate(self.root)
+
+    def test_invalid_pub_yaml_with_updated_hashes_fails(self):
+        self.reset_case('pub-hosted-git-path-contract')
+        self.change_input('input/pubspec.lock', 'packages: [\n')
+        with self.assertRaisesRegex(corpus.InvalidCorpus, 'invalid YAML'):
+            corpus.validate(self.root)
+
     def test_invalid_xml_with_updated_hashes_fails(self):
         self.reset_case('maven-property-version-contract')
         self.change_input('input/pom.xml', '<project>')

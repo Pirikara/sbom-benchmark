@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "pub-legacy-hosted-contract",
+  "title": "Dart Pub: a legacy scalar hosted description has no explicit locator",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pubspec.lock",
+        "sha256": "626cb68790ca0d4a5b3d5bc16b00ddc3a0e4a95981b9ce7b718d14d30b82b5a7"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "a3499a5f62a7a997877331c4e69d42573faa411459a1bfa696e1b5227cf4c8ee"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://github.com/dart-lang/pub/blob/036e1a0448016d41f961fd26b2e18cc4d0d28c59/lib/src/source/hosted.dart"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited specifications and upstream serialization source. Package names, UUIDs, revisions and reserved locators are fictional. No real project, third-party fixture or producer output is copied. Expected coordinates, edges and origins are set from input fields before running a producer."
+  },
+  "evidence": [
+    {
+      "path": "input/pubspec.lock",
+      "sha256": "626cb68790ca0d4a5b3d5bc16b00ddc3a0e4a95981b9ce7b718d14d30b82b5a7",
+      "method": "authored fixture metadata",
+      "claim": "A legacy scalar hosted description provides the locked package name/version, not an explicit repository locator or package edges. Default-host inference must remain distinct from declared URLs."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Name/version coordinates collapse placements and qualifiers. Root edges, PURL correctness, artifact hashes and installed contents are unscored.",
+    "Origins are declarations, not proof of download or installation. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference.",
+    "PUB_HOSTED_URL and download locations are not recorded by this input; registry inference and root edges are unscored."
+  ]
+}
