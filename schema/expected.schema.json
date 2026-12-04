@@ -30,7 +30,11 @@
               "swift",
               "maven",
               "conda",
-              "jsr"
+              "jsr",
+              "conan",
+              "pub",
+              "julia",
+              "hex"
             ]
           },
           "lifecycle": {

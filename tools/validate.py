@@ -175,9 +175,9 @@ def validate(root):
                 if fp.suffix == '.toml' or fp.name in {'Cargo.lock','uv.lock','poetry.lock'}:
                     try: tomllib.loads(fp.read_text())
                     except (ValueError,UnicodeError) as error: raise InvalidCorpus('invalid TOML fixture: '+str(fp)) from error
-                elif fp.suffix == '.json' or fp.name in {'Pipfile.lock','bun.lock','deno.lock','renv.lock','Package.resolved'}:
+                elif fp.suffix == '.json' or fp.name in {'Pipfile.lock','bun.lock','deno.lock','renv.lock','Package.resolved','conan.lock'}:
                     load(fp)
-                elif fp.suffix in {'.yaml','.yml'} or (fp.name == 'yarn.lock' and fp.read_text().lstrip().startswith('__metadata:')):
+                elif fp.suffix in {'.yaml','.yml'} or fp.name == 'pubspec.lock' or (fp.name == 'yarn.lock' and fp.read_text().lstrip().startswith('__metadata:')):
                     try:
                         docs = list(yaml.safe_load_all(fp.read_text()))
                         require(docs and all(isinstance(d,dict) for d in docs), 'invalid YAML document type: '+str(fp))
@@ -197,7 +197,7 @@ def validate(root):
             pid = pop.get('id')
             require(text(pid) and pid not in population_ids, 'duplicate/invalid population id')
             population_ids.add(pid)
-            require(pop.get('ecosystem') in {'apk', 'deb', 'pypi', 'npm', 'gem', 'composer', 'r', 'golang', 'cargo', 'nuget', 'swift', 'maven', 'conda', 'jsr'}, 'unknown ecosystem')
+            require(pop.get('ecosystem') in {'apk', 'deb', 'pypi', 'npm', 'gem', 'composer', 'r', 'golang', 'cargo', 'nuget', 'swift', 'maven', 'conda', 'jsr', 'conan', 'pub', 'julia', 'hex'}, 'unknown ecosystem')
             require(pop.get('lifecycle') in {'installed', 'installed-metadata', 'resolved-declaration', 'declared', 'declared-project'}, 'unknown lifecycle')
             require(pop.get('identity_fields') == ['name', 'version'] and pop.get('comparison') == 'distinct-coordinates', 'undefined comparison')
             require(isinstance(pop.get('closed_world'), bool) and text(pop.get('coverage')), 'missing population boundary')

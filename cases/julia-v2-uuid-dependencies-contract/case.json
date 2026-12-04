@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "julia-v2-uuid-dependencies-contract",
+  "title": "Julia Manifest v2: UUID-selected duplicate names and a versionless module",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Manifest.toml",
+        "sha256": "8f1f959cf40852333ca9789b2399de1362d4f90564bcac44cf214234116461c2"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "95e8829579ca67e692fbd26d4d70acfcdd908be05779449548213223f5e8f897"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://pkgdocs.julialang.org/v1/toml-files/"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited specifications and upstream serialization source. Package names, UUIDs, revisions and reserved locators are fictional. No real project, third-party fixture or producer output is copied. Expected coordinates, edges and origins are set from input fields before running a producer."
+  },
+  "evidence": [
+    {
+      "path": "input/Manifest.toml",
+      "sha256": "8f1f959cf40852333ca9789b2399de1362d4f90564bcac44cf214234116461c2",
+      "method": "authored fixture metadata",
+      "claim": "Manifest format 2.0 retains two versions of a shared name and selects the required UUID. A local record lacking version remains unknown, not the manifest-generating Julia version. No explicit remote URL is recorded."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Name/version coordinates collapse placements and qualifiers. Root edges, PURL correctness, artifact hashes and installed contents are unscored.",
+    "Origins are declarations, not proof of download or installation. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference.",
+    "UUIDs guide edge selection, but equal-name/equal-version UUID collisions cannot be distinguished by schema v1 coordinates. Weak dependencies, format 2.1 registries and version-specific manifest selection are unscored."
+  ]
+}

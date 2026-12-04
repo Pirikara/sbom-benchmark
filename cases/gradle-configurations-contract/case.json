@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "gradle-configurations-contract",
+  "title": "Gradle: configuration-specific module versions and empty configurations",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/gradle.lockfile",
+        "sha256": "26d2beca0698b85a740b20e6ec3706e07408d04f09d9f097b0a7409ba9c6b676"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "eb76f57958ad47d386ab000f000744f84741db305abb4100d36ff5562b705d81"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://docs.gradle.org/current/userguide/dependency_locking.html#lock_state_location_and_format"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited specifications and upstream serialization source. Package names, UUIDs, revisions and reserved locators are fictional. No real project, third-party fixture or producer output is copied. Expected coordinates, edges and origins are set from input fields before running a producer."
+  },
+  "evidence": [
+    {
+      "path": "input/gradle.lockfile",
+      "sha256": "26d2beca0698b85a740b20e6ec3706e07408d04f09d9f097b0a7409ba9c6b676",
+      "method": "authored fixture metadata",
+      "claim": "Gradle single-file locks retain distinct module versions across configurations. The empty-configuration sentinel is not a component. A module inventory cannot establish dependency edges or repository URLs."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Name/version coordinates collapse placements and qualifiers. Root edges, PURL correctness, artifact hashes and installed contents are unscored.",
+    "Origins are declarations, not proof of download or installation. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference.",
+    "Configuration activation, custom lock locations, legacy per-configuration locks and build script evaluation are unscored."
+  ]
+}

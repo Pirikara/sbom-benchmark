@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "pub-hosted-git-path-contract",
+  "title": "Dart Pub: hosted, Git subdirectory and local locked records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pubspec.lock",
+        "sha256": "bdc1016406e73475c5808a2ff9a61e9e94fb0834032fa36246f33089e309c764"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "1427b5a88e4be004fa62d4b833d4e1d43a2e38c3956c17a5f9514fcb0b706803"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://dart.dev/tools/pub/dependencies",
+      "https://github.com/dart-lang/pub/blob/036e1a0448016d41f961fd26b2e18cc4d0d28c59/lib/src/source/git.dart",
+      "https://github.com/dart-lang/pub/blob/036e1a0448016d41f961fd26b2e18cc4d0d28c59/lib/src/source/hosted.dart"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited specifications and upstream serialization source. Package names, UUIDs, revisions and reserved locators are fictional. No real project, third-party fixture or producer output is copied. Expected coordinates, edges and origins are set from input fields before running a producer."
+  },
+  "evidence": [
+    {
+      "path": "input/pubspec.lock",
+      "sha256": "bdc1016406e73475c5808a2ff9a61e9e94fb0834032fa36246f33089e309c764",
+      "method": "authored fixture metadata",
+      "claim": "Pub lock records retain hosted, Git and path package versions. The hosted URL is explicit, and Git resolved-ref/path identify revision and source subdirectory separately. The Dart SDK range is not a locked package; direct/transitive labels do not identify package-to-package edges."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Name/version coordinates collapse placements and qualifiers. Root edges, PURL correctness, artifact hashes and installed contents are unscored.",
+    "Origins are declarations, not proof of download or installation. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference.",
+    "Path origins and direct/dev root edges are outside the URL and package-edge metrics. Installation, SDK contents and transitive dependency resolution are unscored."
+  ]
+}

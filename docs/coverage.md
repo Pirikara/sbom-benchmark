@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 61 cases are minimized first-party metadata fixtures, not 61 real projects.
+These 69 cases are minimized first-party metadata fixtures, not 69 real projects.
 The seven observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -72,6 +72,14 @@ unscored unless a population explicitly defines them.
 | swift | release and branch pins preserve separate version and revision | coordinate_recall, coordinate_precision, declared_origins | [swift-v1-declared-origins-contract](../cases/swift-v1-declared-origins-contract/case.json) |
 | swift | semantic release and revision-only pins preserve their locators | coordinate_recall, coordinate_precision, declared_origins | [swift-v2-declared-origins-contract](../cases/swift-v2-declared-origins-contract/case.json) |
 | swift | registry identity and original SCM do not establish a registry URL | coordinate_recall, coordinate_precision, declared_origins | [swift-v3-registry-origin-boundary-contract](../cases/swift-v3-registry-origin-boundary-contract/case.json) |
+| conan | explicit graph nodes and host/build contexts | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [conan-v1-host-build-contract](../cases/conan-v1-host-build-contract/case.json) |
+| conan | retained candidates do not establish a selected graph | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [conan-v2-candidate-set-contract](../cases/conan-v2-candidate-set-contract/case.json) |
+| gradle | configuration-specific module versions and empty configurations | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [gradle-configurations-contract](../cases/gradle-configurations-contract/case.json) |
+| pub | hosted, Git subdirectory and local locked records | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [pub-hosted-git-path-contract](../cases/pub-hosted-git-path-contract/case.json) |
+| pub | a legacy scalar hosted description has no explicit locator | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [pub-legacy-hosted-contract](../cases/pub-legacy-hosted-contract/case.json) |
+| julia | registry, Git and local records | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [julia-v1-sources-contract](../cases/julia-v1-sources-contract/case.json) |
+| julia | UUID-selected duplicate names and a versionless module | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [julia-v2-uuid-dependencies-contract](../cases/julia-v2-uuid-dependencies-contract/case.json) |
+| mix | Hex package aliases, Git revisions and absent optional entries | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [mix-hex-git-contract](../cases/mix-hex-git-contract/case.json) |
 
 ## Scored fields by ecosystem
 
@@ -83,14 +91,18 @@ scores. Declared and installation-recorded source assertions are kept separate.
 | apk | 4 | 1 | 0 | 0 |
 | cargo | 4 | 4 | 2 | 0 |
 | composer | 3 | 2 | 1 | 1 |
+| conan | 2 | 2 | 2 | 0 |
 | conda | 1 | 1 | 0 | 1 |
 | deb | 5 | 1 | 0 | 0 |
 | gem | 4 | 1 | 1 | 0 |
 | golang | 2 | 0 | 0 | 0 |
+| hex | 1 | 1 | 1 | 0 |
 | jsr | 1 | 0 | 0 | 0 |
-| maven | 2 | 0 | 0 | 0 |
+| julia | 2 | 2 | 2 | 0 |
+| maven | 3 | 1 | 1 | 0 |
 | npm | 18 | 10 | 2 | 0 |
 | nuget | 5 | 2 | 3 | 0 |
+| pub | 2 | 2 | 2 | 0 |
 | pypi | 20 | 4 | 7 | 0 |
 | r | 2 | 0 | 1 | 0 |
 | swift | 4 | 0 | 3 | 0 |
@@ -98,7 +110,10 @@ scores. Declared and installation-recorded source assertions are kept separate.
 NuGet origin assertions currently reject unsupported feed attribution; they do
 not test positive installation provenance. SwiftPM pins do not establish
 package dependency edges. A zero means no assertion for that field, rather than
-a producer failure.
+a producer failure. Counts include explicit empty edge/origin sets: for example,
+Gradle and Conan 2 check that an inventory is not turned into a package graph.
+Mix Git revisions are compared as source refs, not distribution versions.
+Conan 2 populations inventory locked candidates, not selected installations.
 
 ## Deliberate gaps
 
@@ -107,3 +122,30 @@ placement counts, context-preserving peer graphs, evaluated platform markers,
 runtime reachability, artifact-content verification, or universal precision.
 It contains authored format contracts and recorded installed populations, not
 a substitute for independently measured large-scale software-project samples.
+
+## Input families not yet represented
+
+The current basic contracts do not cover the following input families. This is
+an outstanding work list, not an assertion that a producer lacks support. Add a
+case link here when a listed family gains an executable contract; passing the
+current cases does not close these gaps.
+
+| Area | Missing shared contracts |
+| --- | --- |
+| Erlang | Rebar lockfiles |
+| Crystal | Shards lockfiles |
+| Haskell | Cabal freeze and Stack locks |
+| Apple | CocoaPods locks |
+| Java / Scala | sbt locks, JAR and WAR metadata |
+| Go | Vendoring and compiled build metadata |
+| CI dependencies | GitHub Actions workflows |
+| Conda projects | conda-lock and Pixi locks |
+| OS and artifacts | RPM databases and package archives |
+| Application metadata | WordPress plugin headers |
+
+Within the newly represented families, Mix path dependencies need manifest/source
+analysis because upstream Path SCM does not lock them. Gradle legacy locks,
+Julia weak dependencies / manifest 2.1 registry records, and Pub SDK records
+also remain outside these basic contracts. Coordinate identity in schema v1
+cannot distinguish equal name/version pairs that differ only in Julia UUID or
+Conan context; this limitation is not claimed as covered by adding cases.

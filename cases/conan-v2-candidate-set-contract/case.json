@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "conan-v2-candidate-set-contract",
+  "title": "Conan 2: retained candidates do not establish a selected graph",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/conan.lock",
+        "sha256": "a66dab8701f91100837766457948d627eb9fba48494a5ae3e9017a59022b9683"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "c4fef6dc6192cbe7cf44947f399587f2c7c1db1071836e2a0fd56c80d1e2fcbc"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://docs.conan.io/2/tutorial/versioning/lockfiles.html",
+      "https://docs.conan.io/2/reference/commands/lock/add.html"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited specifications and upstream serialization source. Package names, UUIDs, revisions and reserved locators are fictional. No real project, third-party fixture or producer output is copied. Expected coordinates, edges and origins are set from input fields before running a producer."
+  },
+  "evidence": [
+    {
+      "path": "input/conan.lock",
+      "sha256": "a66dab8701f91100837766457948d627eb9fba48494a5ae3e9017a59022b9683",
+      "method": "authored fixture metadata",
+      "claim": "Conan 2 format 0.5 inventories all locked candidates including two versions and build/python requirements. The candidate lists contain neither package-to-package edges nor remote URLs."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Name/version coordinates collapse placements and qualifiers. Root edges, PURL correctness, artifact hashes and installed contents are unscored.",
+    "Origins are declarations, not proof of download or installation. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference.",
+    "The population is the lock candidate set, not selected or installed dependencies. Candidate activation, root relationships and recipe revisions are unscored."
+  ]
+}

@@ -1,0 +1,8 @@
+packages:
+  benchmark_legacy:
+    dependency: "direct main"
+    description: benchmark_legacy
+    source: hosted
+    version: "1.2.3"
+sdks:
+  dart: ">=2.12.0 <3.0.0"

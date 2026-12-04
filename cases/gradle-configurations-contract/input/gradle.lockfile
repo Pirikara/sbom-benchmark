@@ -1,0 +1,5 @@
+# Independently authored format contract.
+invalid.example:benchmark-core:1.2.3=compileClasspath,runtimeClasspath
+invalid.example:benchmark-leaf:1.0.0=compileClasspath
+invalid.example:benchmark-leaf:2.0.0=runtimeClasspath
+empty=annotationProcessor,testAnnotationProcessor

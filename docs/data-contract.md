@@ -44,7 +44,9 @@ the included metadata. It is a specification/regression example, not empirical
 proof that packages were installed. Its provenance cites the input semantics. A `declared` population covers literal
 requirements without claiming installation or a complete transitive graph. A
 `resolved-declaration` population can include alternative locked environments
-without asserting which branch is active. `installed-metadata` is authored
+without asserting which branch is active. Conan 2 uses this lifecycle for the
+locked candidate set, including entries not selected by a current recipe.
+`installed-metadata` is authored
 metadata, not a measured install. `declared-project` explicitly covers a root
 identity, which a consumer may map from document metadata or a project component.
 
@@ -78,6 +80,7 @@ Canonical comparison rules:
   An output may encode the epoch separately; combine it before comparison.
 - Other initial ecosystems: compare names and versions exactly after decoding
   any serialization or PURL escaping. Preserve npm scopes and alias target names.
+  Hex package coordinates use the tuple package identity, separately from the Mix application key.
 - Do not invent an ecosystem, version, registry, or package URL to make an identity
   comparable. A missing PURL does not by itself mean a package is absent: names,
   versions, and documented evidence/context may establish identity.

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "mix-hex-git-contract",
+  "title": "Elixir Mix: Hex package aliases, Git revisions and absent optional entries",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/mix.lock",
+        "sha256": "5486b715516d3c83b2bb66651f52e0174e24ac0be495230e34aee3ec0be6f30c"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "d4937e9048d26aea0a4c2f22808ecbd58ee9883425abb13d70b502408a50656a"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://hexdocs.pm/mix/Mix.Tasks.Deps.html",
+      "https://github.com/hexpm/hex/blob/5a6bfc332bea0673ad78b287d8884f762729a895/lib/hex/mix.ex",
+      "https://github.com/elixir-lang/elixir/blob/19e5c845ede48bdccf713664fd8ca745363a268a/lib/mix/lib/mix/scm/git.ex",
+      "https://github.com/elixir-lang/elixir/blob/19e5c845ede48bdccf713664fd8ca745363a268a/lib/mix/lib/mix/scm/path.ex"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited specifications and upstream serialization source. Package names, UUIDs, revisions and reserved locators are fictional. No real project, third-party fixture or producer output is copied. Expected coordinates, edges and origins are set from input fields before running a producer."
+  },
+  "evidence": [
+    {
+      "path": "input/mix.lock",
+      "sha256": "5486b715516d3c83b2bb66651f52e0174e24ac0be495230e34aee3ec0be6f30c",
+      "method": "authored fixture metadata",
+      "claim": "Hex package identity comes from the tuple package atom, separately from its application key. The dependency list links core to leaf; an absent optional requirement is not a locked component. A Git lock gives locator, commit and subdir, not a distribution version. Repository names do not supply explicit registry URLs."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Name/version coordinates collapse placements and qualifiers. Root edges, PURL correctness, artifact hashes and installed contents are unscored.",
+    "Origins are declarations, not proof of download or installation. Empty origin arrays reject fabricated explicit URLs, not separately labeled inference.",
+    "Mix path dependencies are not locked by the upstream Path SCM and require separate manifest/source analysis; no invented :path tuple is used. Dependency constraint satisfaction, root dependencies, optional activation and registry inference are unscored."
+  ]
+}
