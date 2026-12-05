@@ -7,6 +7,7 @@ import tempfile
 import unittest
 import io
 import zipfile
+import itertools
 
 spec = importlib.util.spec_from_file_location('corpus', Path(__file__).resolve().parents[1]/'tools/validate.py')
 corpus = importlib.util.module_from_spec(spec)
@@ -15,6 +16,50 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CorpusTests(unittest.TestCase):
+    def test_interaction_rows_cover_every_selected_condition_pair(self):
+        axes = {'topology':['diamond','cycle','missing'], 'source':['shared','split'],
+                'layout':['single','nested'], 'versions':['same','two'], 'manifest':['fresh','stale']}
+        names = list(axes)
+        wanted = {(a,x,b,y) for a,b in itertools.combinations(names,2) for x in axes[a] for y in axes[b]}
+        observed = set()
+        for p in (ROOT/'cases').glob('npm-interactions-*/evidence/conditions.json'):
+            row = self.read(p)
+            self.assertEqual(set(row),set(axes))
+            for name, value in row.items():
+                self.assertIn(value, axes[name])
+            observed.update((a,row[a],b,row[b]) for a,b in itertools.combinations(names,2))
+        self.assertEqual(len(wanted),48)
+        self.assertEqual(observed,wanted)
+
+    def test_empty_inventory_is_an_explicit_closed_negative(self):
+        self.reset_case('npm-empty-lock-contract')
+        self.assertEqual(corpus.validate(self.root)['coordinate_expectations'], 0)
+        self.change_expected(lambda d:d['populations'][0].update(metrics=['coordinate_recall']))
+        with self.assertRaises(corpus.InvalidCorpus):
+            corpus.validate(self.root)
+
+    def test_empty_inventory_cannot_be_open_or_contain_expected_packages(self):
+        for action in [lambda p:p.update(closed_world=False),
+                       lambda p:p.update(packages=[{'id':'x','name':'unexpected','version':'1.0'}])]:
+            self.reset_case('npm-empty-lock-contract')
+            self.change_expected(lambda d:action(d['populations'][0]))
+            with self.assertRaises(corpus.InvalidCorpus):
+                corpus.validate(self.root)
+
+    def test_source_record_selectors_are_registered_and_resolve(self):
+        for update in [{'input':'evidence/not-an-input.json'}, {'pointer':'/packages/absent'},
+                       {'pointer':'/packages/~2invalid'}, {'package':'missing'}]:
+            self.reset_case('npm-interactions-01-contract')
+            self.change_expected(lambda d:d['populations'][0]['source_records'][0].update(update))
+            with self.assertRaises(corpus.InvalidCorpus):
+                corpus.validate(self.root)
+
+    def test_source_records_cannot_change_the_coordinate_origin_union(self):
+        self.reset_case('npm-interactions-01-contract')
+        self.change_expected(lambda d:d['populations'][0]['source_records'][0]['declared_origins'][0].update(url='https://different.example.invalid/artifact.tgz'))
+        with self.assertRaises(corpus.InvalidCorpus):
+            corpus.validate(self.root)
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)

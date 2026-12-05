@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "pypi-installed-metadata",
+      "ecosystem": "pypi",
+      "lifecycle": "installed-metadata",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "forbidden_packages"
+      ],
+      "coverage": "All external records in this minimized metadata input; project roots and runtime activation are outside this population.",
+      "packages": [
+        {
+          "id": "left",
+          "name": "benchmark-left",
+          "version": "1.0.0"
+        },
+        {
+          "id": "right",
+          "name": "benchmark-right",
+          "version": "1.0.0"
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "left",
+          "to": "right",
+          "relationship": "depends_on"
+        },
+        {
+          "from": "right",
+          "to": "left",
+          "relationship": "depends_on"
+        }
+      ],
+      "forbidden_packages": [
+        {
+          "name": "benchmark-absent",
+          "version": "9.0.0"
+        }
+      ],
+      "evidence": [
+        "input/lib/python3.11/site-packages/benchmark_left-1.0.0.dist-info/METADATA",
+        "input/lib/python3.11/site-packages/benchmark_right-1.0.0.dist-info/METADATA"
+      ]
+    }
+  ]
+}

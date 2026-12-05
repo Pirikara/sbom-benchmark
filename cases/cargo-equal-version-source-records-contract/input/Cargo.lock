@@ -1,0 +1,23 @@
+version = 4
+
+[[package]]
+name = "benchmark-left"
+version = "1.0.0"
+source = "registry+https://index.example.invalid/crates"
+dependencies = ["benchmark-shared 1.0.0 (registry+https://index.example.invalid/crates)"]
+
+[[package]]
+name = "benchmark-right"
+version = "1.0.0"
+source = "registry+https://index.example.invalid/crates"
+dependencies = ["benchmark-shared 1.0.0 (git+https://code.example.invalid/shared.git#1111111111111111111111111111111111111111)"]
+
+[[package]]
+name = "benchmark-shared"
+version = "1.0.0"
+source = "registry+https://index.example.invalid/crates"
+
+[[package]]
+name = "benchmark-shared"
+version = "1.0.0"
+source = "git+https://code.example.invalid/shared.git#1111111111111111111111111111111111111111"

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "python-installed-cycle-missing-contract",
+  "title": "Installed Python cycle keeps both directed edges without inventing an absent distribution",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/lib/python3.11/site-packages/benchmark_left-1.0.0.dist-info/METADATA",
+        "sha256": "0c788066431be58e036480523b32834f0e202f3c37686b747efdf183f14eb0b6"
+      },
+      {
+        "path": "input/lib/python3.11/site-packages/benchmark_right-1.0.0.dist-info/METADATA",
+        "sha256": "86c09a139b24be75dd478ad288e42f67d72acb83216c161a8ff55d6223cd11c8"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "f36d42462684b0797b64fad1dd5dc4e343c9e55754320f747727d007a86394a1"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored metadata. Fictional names and reserved locators, not copied projects or producer output.",
+    "specifications": [
+      "https://packaging.python.org/en/latest/specifications/core-metadata/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/lib/python3.11/site-packages/benchmark_left-1.0.0.dist-info/METADATA",
+      "sha256": "0c788066431be58e036480523b32834f0e202f3c37686b747efdf183f14eb0b6",
+      "method": "authored fixture metadata",
+      "claim": "Installed Python cycle keeps both directed edges without inventing an absent distribution"
+    },
+    {
+      "path": "input/lib/python3.11/site-packages/benchmark_right-1.0.0.dist-info/METADATA",
+      "sha256": "86c09a139b24be75dd478ad288e42f67d72acb83216c161a8ff55d6223cd11c8",
+      "method": "authored fixture metadata",
+      "claim": "Installed Python cycle keeps both directed edges without inventing an absent distribution"
+    }
+  ],
+  "limitations": [
+    "Metadata interpretation contract, not an observed installation or a claim that stale/incomplete input is installable.",
+    "Only listed metrics are scored. Source records are logical declarations, not physical installed files or runtime activation.",
+    "Distinct coordinates collapse placement; source_records separately preserve input record locators and their explicit origins."
+  ]
+}

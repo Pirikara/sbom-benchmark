@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "npm-interactions-02-contract",
+  "title": "npm interaction row 2: diamond, split, nested, two, stale",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/apps/a/package-lock.json",
+        "sha256": "e268cdc0cbc0d1556539245dbdc73a4bca21095eec6b33ff111cbda02a6820d9"
+      },
+      {
+        "path": "input/apps/a/package.json",
+        "sha256": "10d0a7b39d15ac8a1c36acbe8db0f9dabbaa6610ae50e3af5131d77f82115467"
+      },
+      {
+        "path": "input/apps/b/package-lock.json",
+        "sha256": "e268cdc0cbc0d1556539245dbdc73a4bca21095eec6b33ff111cbda02a6820d9"
+      },
+      {
+        "path": "input/apps/b/package.json",
+        "sha256": "10d0a7b39d15ac8a1c36acbe8db0f9dabbaa6610ae50e3af5131d77f82115467"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "3dc948bce0a4fb1c20e3832d0dd769c0c806d24e779e55cdfe90a69a4571fc17"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored metadata. Fictional names and reserved locators, not copied projects or producer output.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/",
+      "https://www.rfc-editor.org/rfc/rfc6901"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/apps/a/package-lock.json",
+      "sha256": "e268cdc0cbc0d1556539245dbdc73a4bca21095eec6b33ff111cbda02a6820d9",
+      "method": "authored fixture metadata",
+      "claim": "npm interaction row 2: diamond, split, nested, two, stale"
+    },
+    {
+      "path": "input/apps/a/package.json",
+      "sha256": "10d0a7b39d15ac8a1c36acbe8db0f9dabbaa6610ae50e3af5131d77f82115467",
+      "method": "authored fixture metadata",
+      "claim": "npm interaction row 2: diamond, split, nested, two, stale"
+    },
+    {
+      "path": "input/apps/b/package-lock.json",
+      "sha256": "e268cdc0cbc0d1556539245dbdc73a4bca21095eec6b33ff111cbda02a6820d9",
+      "method": "authored fixture metadata",
+      "claim": "npm interaction row 2: diamond, split, nested, two, stale"
+    },
+    {
+      "path": "input/apps/b/package.json",
+      "sha256": "10d0a7b39d15ac8a1c36acbe8db0f9dabbaa6610ae50e3af5131d77f82115467",
+      "method": "authored fixture metadata",
+      "claim": "npm interaction row 2: diamond, split, nested, two, stale"
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "3415c169056b4180c5c7a53c465f1e69c4b4506d2e5c86e011a80daa2cfe0297",
+      "method": "authored condition selection",
+      "claim": "One row of the published constrained interaction design; no producer output was used to choose expected answers."
+    }
+  ],
+  "limitations": [
+    "Metadata interpretation contract, not an observed installation or a claim that stale/incomplete input is installable.",
+    "Only listed metrics are scored. Source records are logical declarations, not physical installed files or runtime activation.",
+    "Distinct coordinates collapse placement; source_records separately preserve input record locators and their explicit origins."
+  ]
+}

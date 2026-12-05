@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "npm-resolved-declaration",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "empty_inventory"
+      ],
+      "coverage": "All external records in this minimized metadata input; project roots and runtime activation are outside this population.",
+      "packages": [],
+      "evidence": [
+        "input/README.md",
+        "input/package-lock.json",
+        "input/package.json"
+      ]
+    },
+    {
+      "id": "pypi-resolved-declaration",
+      "ecosystem": "pypi",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "empty_inventory"
+      ],
+      "coverage": "All external records in this minimized metadata input; project roots and runtime activation are outside this population.",
+      "packages": [],
+      "evidence": [
+        "input/README.md",
+        "input/package-lock.json",
+        "input/package.json"
+      ]
+    }
+  ]
+}

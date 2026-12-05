@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "npm-resolved-declaration",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins"
+      ],
+      "coverage": "All external records in this minimized metadata input; project roots and runtime activation are outside this population.",
+      "packages": [
+        {
+          "id": "shared",
+          "name": "benchmark-shared",
+          "version": "1.0.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://npm.example.invalid/benchmark-shared-1.0.0.tgz"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        "input/package-lock.json",
+        "input/uv.lock"
+      ]
+    },
+    {
+      "id": "pypi-resolved-declaration",
+      "ecosystem": "pypi",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins"
+      ],
+      "coverage": "All external records in this minimized metadata input; project roots and runtime activation are outside this population.",
+      "packages": [
+        {
+          "id": "shared",
+          "name": "benchmark-shared",
+          "version": "1.0.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://python.example.invalid/benchmark_shared-1.0.0.whl"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        "input/package-lock.json",
+        "input/uv.lock"
+      ]
+    }
+  ]
+}

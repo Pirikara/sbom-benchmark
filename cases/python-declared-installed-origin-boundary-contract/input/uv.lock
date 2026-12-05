@@ -1,0 +1,7 @@
+version = 1
+requires-python = ">=3.11"
+
+[[package]]
+name = "benchmark-shared"
+version = "1.0.0"
+source = { registry = "https://declared.example.invalid/simple" }

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "mixed-same-name-origins-contract",
+  "title": "Equal names and versions in npm and Python retain separate ecosystem and source identities",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package-lock.json",
+        "sha256": "152042977874c31193a897b0396d22218cff84b581e67ac88573f078e554683f"
+      },
+      {
+        "path": "input/uv.lock",
+        "sha256": "b3f66d16e2c494c5e14c31d0890c257b4ed8475d565fef9b55e646505872a4a4"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "be7646c35b8077f3d533afac7fda2f469ef6bd4af2b0b775cd52e1720d0cb5b1"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored metadata. Fictional names and reserved locators, not copied projects or producer output.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/",
+      "https://docs.astral.sh/uv/concepts/projects/layout/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package-lock.json",
+      "sha256": "152042977874c31193a897b0396d22218cff84b581e67ac88573f078e554683f",
+      "method": "authored fixture metadata",
+      "claim": "Equal names and versions in npm and Python retain separate ecosystem and source identities"
+    },
+    {
+      "path": "input/uv.lock",
+      "sha256": "b3f66d16e2c494c5e14c31d0890c257b4ed8475d565fef9b55e646505872a4a4",
+      "method": "authored fixture metadata",
+      "claim": "Equal names and versions in npm and Python retain separate ecosystem and source identities"
+    }
+  ],
+  "limitations": [
+    "Metadata interpretation contract, not an observed installation or a claim that stale/incomplete input is installable.",
+    "Only listed metrics are scored. Source records are logical declarations, not physical installed files or runtime activation.",
+    "Distinct coordinates collapse placement; source_records separately preserve input record locators and their explicit origins."
+  ]
+}

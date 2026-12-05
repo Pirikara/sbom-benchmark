@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "npm-interactions-01-contract",
+  "title": "npm interaction row 1: diamond, shared, single, same, fresh",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package-lock.json",
+        "sha256": "d6fe8a1c42b21bdb1c52cdd8b991a6792fc5e6c84d4ff76d9dfbdfca038f2f13"
+      },
+      {
+        "path": "input/package.json",
+        "sha256": "a5ef94513a0a7a4c551fcc6629f805a25071373c8572c1832d05938c3d18055d"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "1a2c9b671d991e3326bdacc48f12c7ebbc8e5ec8a6b8a653de63d5de5722a634"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored metadata. Fictional names and reserved locators, not copied projects or producer output.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/",
+      "https://www.rfc-editor.org/rfc/rfc6901"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package-lock.json",
+      "sha256": "d6fe8a1c42b21bdb1c52cdd8b991a6792fc5e6c84d4ff76d9dfbdfca038f2f13",
+      "method": "authored fixture metadata",
+      "claim": "npm interaction row 1: diamond, shared, single, same, fresh"
+    },
+    {
+      "path": "input/package.json",
+      "sha256": "a5ef94513a0a7a4c551fcc6629f805a25071373c8572c1832d05938c3d18055d",
+      "method": "authored fixture metadata",
+      "claim": "npm interaction row 1: diamond, shared, single, same, fresh"
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "a757645eff294123a059563a5a8bb5e9c4516b03b5c018a01dcb939967b2ffec",
+      "method": "authored condition selection",
+      "claim": "One row of the published constrained interaction design; no producer output was used to choose expected answers."
+    }
+  ],
+  "limitations": [
+    "Metadata interpretation contract, not an observed installation or a claim that stale/incomplete input is installable.",
+    "Only listed metrics are scored. Source records are logical declarations, not physical installed files or runtime activation.",
+    "Distinct coordinates collapse placement; source_records separately preserve input record locators and their explicit origins."
+  ]
+}

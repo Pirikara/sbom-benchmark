@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "cargo-equal-version-source-records-contract",
+  "title": "Cargo source-qualified equal-version records preserve occurrence-specific registry and Git origins",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Cargo.lock",
+        "sha256": "a72e8382075b9af7077e74697cf077f5227c3a1a2bfff900b6b552821f217c60"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "0a16f8df834a2b94c9fb5a93cfd151543c0291fd930fcfd30c4293824907b10c"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored metadata. Fictional names and reserved locators, not copied projects or producer output.",
+    "specifications": [
+      "https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html",
+      "https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html",
+      "https://www.rfc-editor.org/rfc/rfc6901"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/Cargo.lock",
+      "sha256": "a72e8382075b9af7077e74697cf077f5227c3a1a2bfff900b6b552821f217c60",
+      "method": "authored fixture metadata",
+      "claim": "Cargo source-qualified equal-version records preserve occurrence-specific registry and Git origins"
+    }
+  ],
+  "limitations": [
+    "Metadata interpretation contract, not an observed installation or a claim that stale/incomplete input is installable.",
+    "Only listed metrics are scored. Source records are logical declarations, not physical installed files or runtime activation.",
+    "Distinct coordinates collapse placement; source_records separately preserve input record locators and their explicit origins."
+  ]
+}

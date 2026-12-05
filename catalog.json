@@ -440,6 +440,71 @@
       "id": "rpm-sqlite-capability-contract",
       "path": "cases/rpm-sqlite-capability-contract/case.json",
       "sha256": "a13f9e820feec922511e556fff5ba1e6b422d18409d45e907ec76542ff7398f9"
+    },
+    {
+      "path": "cases/npm-interactions-01-contract/case.json",
+      "sha256": "442931e2704faffdce3f0f02c4d7577fef2943027a23dc30b5fed03594f7c097",
+      "id": "npm-interactions-01-contract"
+    },
+    {
+      "path": "cases/npm-interactions-02-contract/case.json",
+      "sha256": "d8ea8dc2657a61e314c0f8ba7856d00e268ea7541e158f50ee73e550bf83d252",
+      "id": "npm-interactions-02-contract"
+    },
+    {
+      "path": "cases/npm-interactions-03-contract/case.json",
+      "sha256": "b465957b8cd6daacbd3362d13b37359df69b456ac54c97fb5268d47a0c78ac52",
+      "id": "npm-interactions-03-contract"
+    },
+    {
+      "path": "cases/npm-interactions-04-contract/case.json",
+      "sha256": "c239abc080bd6e077584e4bf23c920705e47bc12bd5f5b5058c7e5d8165398d2",
+      "id": "npm-interactions-04-contract"
+    },
+    {
+      "path": "cases/npm-interactions-05-contract/case.json",
+      "sha256": "ddad47d40c78395ca065458689ddf037d82359fb295d8d6d1330c3ae0dd5a330",
+      "id": "npm-interactions-05-contract"
+    },
+    {
+      "path": "cases/npm-interactions-06-contract/case.json",
+      "sha256": "741c708e4b0e1dd040da65630523e2aaa86d2b92fc0b24d624e36dc976b286df",
+      "id": "npm-interactions-06-contract"
+    },
+    {
+      "path": "cases/npm-workspace-split-sources-contract/case.json",
+      "sha256": "61118300a205f044373b0b9d062f6238592cd653f03d4c43a36eb733945f5067",
+      "id": "npm-workspace-split-sources-contract"
+    },
+    {
+      "path": "cases/cargo-equal-version-source-records-contract/case.json",
+      "sha256": "fa7e594d791fc2846b1e3ecb0e73f978084c429226ae18eab65cc454166beb8e",
+      "id": "cargo-equal-version-source-records-contract"
+    },
+    {
+      "path": "cases/python-installed-cycle-missing-contract/case.json",
+      "sha256": "f9d47ef0591ff1274da03bf15c355ff0c85f18c086ad536ccde77e92a876c74c",
+      "id": "python-installed-cycle-missing-contract"
+    },
+    {
+      "path": "cases/mixed-same-name-origins-contract/case.json",
+      "sha256": "d6448e3a5c2f03fa634192757007e4e7c4e35b6d1bea86d4ac61b03637696290",
+      "id": "mixed-same-name-origins-contract"
+    },
+    {
+      "path": "cases/python-declared-installed-origin-boundary-contract/case.json",
+      "sha256": "483f6f8f75d6b1276fd5232a67415af8f9a39282c0ef4b25ccd095e8b296503a",
+      "id": "python-declared-installed-origin-boundary-contract"
+    },
+    {
+      "path": "cases/npm-empty-lock-contract/case.json",
+      "sha256": "9b0ea1677148a97dd1cf10f6c464ed61944237d277a1e281dbf8a087c3e39d92",
+      "id": "npm-empty-lock-contract"
+    },
+    {
+      "path": "cases/readme-package-noise-contract/case.json",
+      "sha256": "24a30d470d42347bb1f56c8867ad3bdf949b49c0d51e4c391374e7e967c0beab",
+      "id": "readme-package-noise-contract"
     }
   ]
 }

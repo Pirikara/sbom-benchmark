@@ -225,7 +225,7 @@ def validate(root):
         require(isinstance(populations, list) and populations, 'missing populations')
         population_ids = set()
         for pop in populations:
-            keys(pop, {'id','ecosystem','lifecycle','identity_fields','comparison','closed_world','metrics','coverage','evidence','packages','dependencies','forbidden_packages'})
+            keys(pop, {'id','ecosystem','lifecycle','identity_fields','comparison','closed_world','metrics','coverage','evidence','packages','dependencies','forbidden_packages','source_records'})
             pid = pop.get('id')
             require(text(pid) and pid not in population_ids, 'duplicate/invalid population id')
             population_ids.add(pid)
@@ -234,13 +234,14 @@ def validate(root):
             require(pop.get('identity_fields') == ['name', 'version'] and pop.get('comparison') == 'distinct-coordinates', 'undefined comparison')
             require(isinstance(pop.get('closed_world'), bool) and text(pop.get('coverage')), 'missing population boundary')
             metrics = pop.get('metrics', [])
-            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','recorded_origins','forbidden_packages'}, 'invalid metrics')
+            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','recorded_origins','forbidden_packages','source_records','empty_inventory'}, 'invalid metrics')
             require('recorded_origins' not in metrics or pop.get('lifecycle') in {'installed','installed-metadata'}, 'recorded origins require installed metadata')
             require('coordinate_precision' not in metrics or pop['closed_world'], 'precision on an open population')
             require(case['category'] != 'observed-image' or not pop['closed_world'], 'observed populations are open in schema v1')
             require(pop.get('evidence') and set(pop['evidence']) <= evidence_paths, 'population evidence not registered')
             packages = pop.get('packages')
-            require(isinstance(packages, list) and packages, 'empty expected packages')
+            require(isinstance(packages, list) and (bool(packages) or metrics == ['empty_inventory'] and pop['closed_world']), 'empty expected packages require empty_inventory')
+            require('empty_inventory' not in metrics or not packages, 'empty_inventory must have no packages')
             pkg_ids, coordinates = set(), set()
             for package in packages:
                 keys(package, {'id','name','version','version_status','declared_distribution_url','declared_origins','recorded_origins'})
@@ -286,6 +287,36 @@ def validate(root):
                         key = (origin['kind'], origin['url'], origin.get('revision',''), origin.get('subdirectory',''))
                         require(key not in seen_origins, 'duplicate expected origin')
                         seen_origins.add(key)
+            if 'source_records' in metrics:
+                require(pop['closed_world'] and pop.get('source_records'), 'source records require a closed explicit set')
+                by_id = {p['id']: p for p in packages}
+                seen_records = set()
+                input_paths = {ref['path'] for ref in case['target'].get('files', [])}
+                for record in pop['source_records']:
+                    require(record['package'] in by_id and record['input'] in input_paths, 'unregistered source record')
+                    selector = record['input'], record['pointer']
+                    require(selector not in seen_records, 'duplicate source record selector')
+                    seen_records.add(selector)
+                    require(re.fullmatch(r'(?:/(?:[^~]|~[01])*)+', record['pointer']), 'invalid JSON pointer')
+                    path = relative(home, record['input'])
+                    require(path.suffix in {'.json','.lock'}, 'unsupported source-record format')
+                    try:
+                        value = load(path) if path.suffix == '.json' else tomllib.loads(path.read_text())
+                        for token in record['pointer'].split('/')[1:]:
+                            token = token.replace('~1','/').replace('~0','~')
+                            value = value[int(token)] if isinstance(value,list) else value[token]
+                        require(isinstance(value,dict), 'source record must select an object')
+                    except (KeyError,IndexError,ValueError,TypeError,tomllib.TOMLDecodeError) as error:
+                        raise InvalidCorpus('source-record pointer does not resolve') from error
+                    require('declared_origins' in by_id[record['package']], 'source record lacks package origin union')
+                    require(all(origin in by_id[record['package']]['declared_origins'] for origin in record['declared_origins']),
+                            'source-record origin outside package origin union')
+                require({r['package'] for r in pop['source_records']} == pkg_ids, 'source records omit an expected package')
+                for package in packages:
+                    observed = {json.dumps(o, sort_keys=True) for r in pop['source_records']
+                                if r['package'] == package['id'] for o in r['declared_origins']}
+                    require(observed == {json.dumps(o, sort_keys=True) for o in package['declared_origins']},
+                            'source-record origins do not equal package origin union')
             for edge in pop.get('dependencies', []):
                 keys(edge, {'from','to','relationship'})
                 require(edge.get('from') in pkg_ids and edge.get('to') in pkg_ids and edge.get('relationship') == 'depends_on', 'dangling dependency edge')
