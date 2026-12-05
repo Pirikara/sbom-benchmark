@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 106 cases are minimized first-party metadata fixtures, not 81 real projects.
+These 117 cases are minimized first-party metadata fixtures, not real projects.
 The seven observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -120,6 +120,18 @@ unscored unless a population explicitly defines them.
 | python | uv interactions 08 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-08-contract](../cases/uv-interactions-08-contract/case.json) |
 | python | uv interactions 09 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-09-contract](../cases/uv-interactions-09-contract/case.json) |
 
+| maven | maven interactions 01 | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-01-contract](../cases/maven-interactions-01-contract/case.json) |
+| maven | maven interactions 02 | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-02-contract](../cases/maven-interactions-02-contract/case.json) |
+| maven | maven interactions 03 | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-03-contract](../cases/maven-interactions-03-contract/case.json) |
+| maven | maven interactions 04 | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-04-contract](../cases/maven-interactions-04-contract/case.json) |
+| maven | maven interactions 05 | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-05-contract](../cases/maven-interactions-05-contract/case.json) |
+| maven | maven interactions 06 | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-06-contract](../cases/maven-interactions-06-contract/case.json) |
+| maven | maven interactions 07 | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-07-contract](../cases/maven-interactions-07-contract/case.json) |
+| maven | maven interactions 08 | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-08-contract](../cases/maven-interactions-08-contract/case.json) |
+| maven | maven interactions 09 | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-09-contract](../cases/maven-interactions-09-contract/case.json) |
+| maven | maven managed precedence | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-managed-precedence-contract](../cases/maven-managed-precedence-contract/case.json) |
+| maven | maven managed reordered | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-managed-reordered-contract](../cases/maven-managed-reordered-contract/case.json) |
+
 ## Scored fields by ecosystem
 
 Counts are scoped populations, not independent project samples or accuracy
@@ -140,7 +152,7 @@ scores. Declared and installation-recorded source assertions are kept separate.
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 |
 | jsr | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
-| maven | 5 | 1 | 0 | 3 | 0 | 0 | 0 |
+| maven | 16 | 12 | 11 | 14 | 0 | 0 | 0 |
 | npm | 26 | 16 | 0 | 10 | 0 | 7 | 2 |
 | nuget | 6 | 3 | 0 | 4 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
@@ -257,3 +269,31 @@ requires all recorded forks and locators, without selecting a host environment.
 Boolean equivalence remain unscored. This is neither full Python format coverage
 nor complete three-factor coverage, and the input checks are maintainer-authored,
 not independent third-party review.
+
+
+## Maven declaration interactions
+
+Nine `maven-interactions-*` rows cover all 57 two-factor value pairs among
+72 assignments of these five factors:
+
+| Axis | Values |
+| --- | --- |
+| Version authority | Explicit direct version, same-POM management default, unavailable imported BOM |
+| Properties | Literal versions, chained local properties |
+| Scope | Default compile, explicit runtime, explicit test |
+| Layout | Single POM, two independent nested projects |
+| Parent descriptor | No parent, external parent coordinates with an empty relativePath |
+
+Data tests compare factor claims with actual XML and expected target/scope sets.
+The parent factor asserts only group/version from the literal parent descriptor.
+It does not claim parent model inheritance. An absent external BOM leaves the
+direct dependency version unknown; neither the BOM nor unused management
+entries are package inventory. No package source can be proven by these POMs.
+
+Two focused contracts cover explicit values overriding local management,
+managed scope defaults, default jar/type/classifier matching and unused entries.
+The second reverses dependency, management and property order without changing
+semantics or expected coordinates/roots, providing one bounded metamorphic pair.
+These are static declarations, not proof of a buildable or resolved project.
+Local-parent inheritance, local BOM imports, profiles, actual reactor modules,
+transitive mediation, repository selection and three-factor coverage remain gaps.

@@ -1,0 +1,7 @@
+{
+  "version": "managed",
+  "properties": "chained",
+  "scope": "mixed",
+  "layout": "single",
+  "parent": "none"
+}
