@@ -138,7 +138,7 @@ Only evaluate metrics listed in a population's `metrics`.
   declared locator set; missing, extra, collapsed or misattributed records fail.
   A record's origins must be included in the package-level origin union, and
   every expected package must have a record. The current contracts use npm v3
-  `packages` and Cargo `package` entries. This does not assert actual installed
+  `packages` and Cargo, uv, and Poetry `package` entries. This does not assert actual installed
   placement, source authenticity, or occurrence-level dependency edges.
 - `empty_inventory`: an explicit closed negative population with `packages: []`
   and no other metrics. No package may be emitted inside that population.
@@ -146,6 +146,15 @@ Only evaluate metrics listed in a population's `metrics`.
   assigned synthetic values for an empty denominator. A preparation/parse/scan
   error or an unsupported metric is not a successful empty inventory. Other
   populations still require at least one expected package.
+- `root_dependencies`: exact potential project-to-package targets, separately
+  from package-to-package `dependency_edges`. Each entry references a package
+  with `to`, plus `scope: base|extra|group` and `name` (empty for base, canonical
+  PEP-style extra/group name otherwise). Compare distinct coordinate/scope/name
+  tuples. Missing, extra or unclassified scopes fail. These declarations do not
+  assert current marker activation, Boolean equivalence, installation, per-project
+  occurrence counts or physical graph placements. The initial contracts cover
+  Python uv and Poetry. Multiple root records with the same target and scope
+  collapse under this metric, just as coordinate inventory collapses placement.
 
 Image observations are open populations in version 1. They permit recall only.
 Reporting every extra package as a false positive, or converting unscored fields
@@ -167,7 +176,7 @@ producer-specific flags, scanner dependencies, adapters, results, or rankings ar
 maintained here.
 
 The optional `declared_origins`, `recorded_origins`, `source_records` and
-`empty_inventory` metrics extend the version-1 data contract.
+`empty_inventory` and `root_dependencies` metrics extend the version-1 data contract.
 Cases explicitly request each metric. Consumers that do not implement a requested metric must report
 unsupported capability, rather than treating the case as passed. A clean origin
 URL excludes userinfo, query and fragment fields; a VCS package subdirectory is

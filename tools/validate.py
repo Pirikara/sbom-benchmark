@@ -225,7 +225,7 @@ def validate(root):
         require(isinstance(populations, list) and populations, 'missing populations')
         population_ids = set()
         for pop in populations:
-            keys(pop, {'id','ecosystem','lifecycle','identity_fields','comparison','closed_world','metrics','coverage','evidence','packages','dependencies','forbidden_packages','source_records'})
+            keys(pop, {'id','ecosystem','lifecycle','identity_fields','comparison','closed_world','metrics','coverage','evidence','packages','dependencies','forbidden_packages','source_records','root_dependencies'})
             pid = pop.get('id')
             require(text(pid) and pid not in population_ids, 'duplicate/invalid population id')
             population_ids.add(pid)
@@ -234,7 +234,7 @@ def validate(root):
             require(pop.get('identity_fields') == ['name', 'version'] and pop.get('comparison') == 'distinct-coordinates', 'undefined comparison')
             require(isinstance(pop.get('closed_world'), bool) and text(pop.get('coverage')), 'missing population boundary')
             metrics = pop.get('metrics', [])
-            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','recorded_origins','forbidden_packages','source_records','empty_inventory'}, 'invalid metrics')
+            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','recorded_origins','forbidden_packages','source_records','empty_inventory','root_dependencies'}, 'invalid metrics')
             require('recorded_origins' not in metrics or pop.get('lifecycle') in {'installed','installed-metadata'}, 'recorded origins require installed metadata')
             require('coordinate_precision' not in metrics or pop['closed_world'], 'precision on an open population')
             require(case['category'] != 'observed-image' or not pop['closed_world'], 'observed populations are open in schema v1')
@@ -306,6 +306,16 @@ def validate(root):
                             token = token.replace('~1','/').replace('~0','~')
                             value = value[int(token)] if isinstance(value,list) else value[token]
                         require(isinstance(value,dict), 'source record must select an object')
+                        package = by_id[record['package']]
+                        name = value.get('name')
+                        if name is None and pop['ecosystem'] == 'npm' and 'node_modules/' in token:
+                            name = token.rsplit('node_modules/',1)[1]
+                        if pop['ecosystem'] == 'pypi' and isinstance(name,str):
+                            name = re.sub(r'[-_.]+','-',name).lower()
+                        require(name == package['name'] and value.get('version') == package['version'],
+                                'source record identity differs from referenced package')
+                    except InvalidCorpus:
+                        raise
                     except (KeyError,IndexError,ValueError,TypeError,tomllib.TOMLDecodeError) as error:
                         raise InvalidCorpus('source-record pointer does not resolve') from error
                     require('declared_origins' in by_id[record['package']], 'source record lacks package origin union')
@@ -317,6 +327,17 @@ def validate(root):
                                 if r['package'] == package['id'] for o in r['declared_origins']}
                     require(observed == {json.dumps(o, sort_keys=True) for o in package['declared_origins']},
                             'source-record origins do not equal package origin union')
+            if 'root_dependencies' in metrics:
+                require(pop['closed_world'] and isinstance(pop.get('root_dependencies'),list), 'root dependencies require a closed explicit set')
+                seen_roots = set()
+                for edge in pop['root_dependencies']:
+                    require(edge['to'] in pkg_ids, 'dangling root dependency')
+                    require(edge['scope'] in {'base','extra','group'} and (edge['name'] == '' if edge['scope'] == 'base' else text(edge['name'])), 'invalid root scope')
+                    normalized = re.sub(r'[-_.]+','-',edge['name']).lower()
+                    require(edge['name'] == normalized, 'noncanonical root scope name')
+                    key = edge['to'], edge['scope'], normalized
+                    require(key not in seen_roots, 'duplicate root dependency')
+                    seen_roots.add(key)
             for edge in pop.get('dependencies', []):
                 keys(edge, {'from','to','relationship'})
                 require(edge.get('from') in pkg_ids and edge.get('to') in pkg_ids and edge.get('relationship') == 'depends_on', 'dangling dependency edge')

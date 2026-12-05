@@ -1,0 +1,6 @@
+{
+  "scope": "base",
+  "marker": "platform",
+  "source": "git",
+  "fork": "split"
+}

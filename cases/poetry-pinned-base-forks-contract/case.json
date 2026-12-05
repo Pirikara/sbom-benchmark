@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "poetry-pinned-base-forks-contract",
+  "title": "poetry pinned base forks",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/poetry.lock",
+        "sha256": "d42b6a614c044a7c1993956e2104fa9b79b834616bee895addda8262de51eddd"
+      },
+      {
+        "path": "input/pyproject.toml",
+        "sha256": "a3249020dab3a692cc82f80affcae06750e72a2c0ca0690588629692982b16dc"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "741e3d3fffc1afbdda1ad043bdc9c83e05373c946d6a560f1184509e0b7a1fc3"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata, not copied projects, upstream fixtures or SBOM output. Expected identities, scopes and locators follow literal input records.",
+    "specifications": [
+      "https://python-poetry.org/docs/dependency-specification/",
+      "https://python-poetry.org/docs/managing-dependencies/",
+      "https://packaging.python.org/en/latest/specifications/dependency-specifiers/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/poetry.lock",
+      "sha256": "d42b6a614c044a7c1993956e2104fa9b79b834616bee895addda8262de51eddd",
+      "method": "authored fixture metadata",
+      "claim": "Literal locked candidates and declarations, not an installed or selected runtime environment."
+    },
+    {
+      "path": "input/pyproject.toml",
+      "sha256": "a3249020dab3a692cc82f80affcae06750e72a2c0ca0690588629692982b16dc",
+      "method": "authored fixture metadata",
+      "claim": "Literal locked candidates and declarations, not an installed or selected runtime environment."
+    }
+  ],
+  "limitations": [
+    "All locked forks remain in inventory; no current-host installation or marker activation is asserted.",
+    "Root scope assertions compare potential declarations, not Boolean marker equivalence, physical graph placements or execution.",
+    "Only explicitly requested metrics are scored. The factor model is bounded, not complete Python format coverage."
+  ]
+}

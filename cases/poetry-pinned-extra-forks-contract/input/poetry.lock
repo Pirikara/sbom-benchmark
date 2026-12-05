@@ -1,0 +1,65 @@
+
+[[package]]
+name = "benchmark-core"
+version = "1.0.0"
+description = "Authored fixture"
+python-versions = ">=3.10"
+files = []
+optional = true
+groups = ["main"]
+markers = "python_version < '3.12'"
+[package.dependencies]
+benchmark-leaf = { version = "==1.0.0", markers = "python_version < '3.12'" }
+[package.source]
+type = "legacy"
+url = "https://packages.example.invalid/simple"
+reference = "private"
+
+[[package]]
+name = "benchmark-leaf"
+version = "1.0.0"
+description = "Authored fixture"
+python-versions = ">=3.10"
+files = []
+optional = true
+groups = ["main"]
+markers = "python_version < '3.12'"
+[package.source]
+type = "legacy"
+url = "https://packages.example.invalid/simple"
+reference = "private"
+
+[[package]]
+name = "benchmark-core"
+version = "2.0.0"
+description = "Authored fixture"
+python-versions = ">=3.10"
+files = []
+optional = true
+groups = ["main"]
+markers = "python_version >= '3.12'"
+[package.dependencies]
+benchmark-leaf = { version = "==2.0.0", markers = "python_version >= '3.12'" }
+[package.source]
+type = "legacy"
+url = "https://packages.example.invalid/simple"
+reference = "private"
+
+[[package]]
+name = "benchmark-leaf"
+version = "2.0.0"
+description = "Authored fixture"
+python-versions = ">=3.10"
+files = []
+optional = true
+groups = ["main"]
+markers = "python_version >= '3.12'"
+[package.source]
+type = "legacy"
+url = "https://packages.example.invalid/simple"
+reference = "private"
+
+[metadata]
+lock-version = "2.1"
+python-versions = ">=3.10"
+content-hash = "0000000000000000000000000000000000000000000000000000000000000000"

@@ -505,6 +505,66 @@
       "path": "cases/readme-package-noise-contract/case.json",
       "sha256": "24a30d470d42347bb1f56c8867ad3bdf949b49c0d51e4c391374e7e967c0beab",
       "id": "readme-package-noise-contract"
+    },
+    {
+      "id": "uv-interactions-01-contract",
+      "path": "cases/uv-interactions-01-contract/case.json",
+      "sha256": "0ae6e91dcd7580d6d249f61bfd5f897897ad854c4b4049e1823b6dd06f42cd4b"
+    },
+    {
+      "id": "uv-interactions-02-contract",
+      "path": "cases/uv-interactions-02-contract/case.json",
+      "sha256": "f8810e4f45e622f8c0558fd4bbcfd5cb79ddc588f1f445a1ca7f9949344b5e68"
+    },
+    {
+      "id": "uv-interactions-03-contract",
+      "path": "cases/uv-interactions-03-contract/case.json",
+      "sha256": "d9b35d572f03e30eb98aeb27ffee961713f0bf3c4842ebef57afe9fa4ce66a74"
+    },
+    {
+      "id": "uv-interactions-04-contract",
+      "path": "cases/uv-interactions-04-contract/case.json",
+      "sha256": "2e63a3f39441f5a13b3a840c673a78b11d62651be069ee2db0b9c575b5044460"
+    },
+    {
+      "id": "uv-interactions-05-contract",
+      "path": "cases/uv-interactions-05-contract/case.json",
+      "sha256": "b541ae7fd74a0d26e5e4c938036c23c926884bfb67598bb04e2c2c5e62ce07ea"
+    },
+    {
+      "id": "uv-interactions-06-contract",
+      "path": "cases/uv-interactions-06-contract/case.json",
+      "sha256": "4f53aecf051aa4cf4aa75461fbcfa09005a42d36ce4b72ced75c1b9d9b7b5e8d"
+    },
+    {
+      "id": "uv-interactions-07-contract",
+      "path": "cases/uv-interactions-07-contract/case.json",
+      "sha256": "9214726d203ebbb7fc6ad3c9ea7572a553923c07a72e446c515da1dfedf928a3"
+    },
+    {
+      "id": "uv-interactions-08-contract",
+      "path": "cases/uv-interactions-08-contract/case.json",
+      "sha256": "2d484db01a3efb14edcb9c0dc0b85efe0b6e173439589a07fbaa3bdee592a665"
+    },
+    {
+      "id": "uv-interactions-09-contract",
+      "path": "cases/uv-interactions-09-contract/case.json",
+      "sha256": "2bede432f8724986c0d6cb89e0dfdd481c414c3c15893d0561f60588ce19c097"
+    },
+    {
+      "id": "poetry-pinned-base-forks-contract",
+      "path": "cases/poetry-pinned-base-forks-contract/case.json",
+      "sha256": "23edb9a1a58ce5be35bf3efd9351fb92406be90ee3a7813cf8bcb156e8227214"
+    },
+    {
+      "id": "poetry-pinned-extra-forks-contract",
+      "path": "cases/poetry-pinned-extra-forks-contract/case.json",
+      "sha256": "3db8920c12c94d6bd39525aad52ed52e0b72438c0ef082c6dd33838f36cf2d60"
+    },
+    {
+      "id": "poetry-pinned-group-forks-contract",
+      "path": "cases/poetry-pinned-group-forks-contract/case.json",
+      "sha256": "cef70b11fafa339ec7a763ec6cd631de1c99e7f8521e1ab60b23407eb0e04477"
     }
   ]
 }

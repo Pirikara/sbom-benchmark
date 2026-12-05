@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 94 cases are minimized first-party metadata fixtures, not 81 real projects.
+These 106 cases are minimized first-party metadata fixtures, not 81 real projects.
 The seven observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -107,34 +107,47 @@ unscored unless a population explicitly defines them.
 | pypi | Installed Python cycle keeps both directed edges without inventing an absent distribution | coordinate_precision, coordinate_recall, dependency_edges, forbidden_packages | [python-installed-cycle-missing-contract](../cases/python-installed-cycle-missing-contract/case.json) |
 | npm, pypi | Package-like prose next to dependency-free metadata does not create npm or Python package records | empty_inventory | [readme-package-noise-contract](../cases/readme-package-noise-contract/case.json) |
 
+| python | poetry pinned base forks | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [poetry-pinned-base-forks-contract](../cases/poetry-pinned-base-forks-contract/case.json) |
+| python | poetry pinned extra forks | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [poetry-pinned-extra-forks-contract](../cases/poetry-pinned-extra-forks-contract/case.json) |
+| python | poetry pinned group forks | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [poetry-pinned-group-forks-contract](../cases/poetry-pinned-group-forks-contract/case.json) |
+| python | uv interactions 01 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-01-contract](../cases/uv-interactions-01-contract/case.json) |
+| python | uv interactions 02 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-02-contract](../cases/uv-interactions-02-contract/case.json) |
+| python | uv interactions 03 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-03-contract](../cases/uv-interactions-03-contract/case.json) |
+| python | uv interactions 04 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-04-contract](../cases/uv-interactions-04-contract/case.json) |
+| python | uv interactions 05 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-05-contract](../cases/uv-interactions-05-contract/case.json) |
+| python | uv interactions 06 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-06-contract](../cases/uv-interactions-06-contract/case.json) |
+| python | uv interactions 07 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-07-contract](../cases/uv-interactions-07-contract/case.json) |
+| python | uv interactions 08 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-08-contract](../cases/uv-interactions-08-contract/case.json) |
+| python | uv interactions 09 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-09-contract](../cases/uv-interactions-09-contract/case.json) |
+
 ## Scored fields by ecosystem
 
 Counts are scoped populations, not independent project samples or accuracy
 scores. Declared and installation-recorded source assertions are kept separate.
 
-| Ecosystem | Coordinates | Dependency edges | Declared origins | Recorded origins | Source records | Empty inventories |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| apk | 4 | 1 | 0 | 0 | 0 | 0 |
-| cargo | 5 | 5 | 3 | 0 | 1 | 0 |
-| cocoapods | 1 | 1 | 1 | 0 | 0 | 0 |
-| composer | 3 | 2 | 1 | 1 | 0 | 0 |
-| conan | 2 | 2 | 2 | 0 | 0 | 0 |
-| conda | 1 | 1 | 0 | 1 | 0 | 0 |
-| deb | 6 | 2 | 1 | 0 | 0 | 0 |
-| gem | 4 | 1 | 1 | 0 | 0 | 0 |
-| golang | 2 | 0 | 0 | 0 | 0 | 0 |
-| hackage | 2 | 2 | 2 | 0 | 0 | 0 |
-| hex | 3 | 3 | 3 | 0 | 0 | 0 |
-| jsr | 1 | 0 | 0 | 0 | 0 | 0 |
-| julia | 2 | 2 | 2 | 0 | 0 | 0 |
-| maven | 5 | 1 | 3 | 0 | 0 | 0 |
-| npm | 26 | 16 | 10 | 0 | 7 | 2 |
-| nuget | 6 | 3 | 4 | 0 | 0 | 0 |
-| pub | 2 | 2 | 2 | 0 | 0 | 0 |
-| pypi | 25 | 6 | 10 | 1 | 0 | 1 |
-| r | 2 | 0 | 1 | 0 | 0 | 0 |
-| rpm | 2 | 2 | 2 | 0 | 0 | 0 |
-| swift | 4 | 0 | 3 | 0 | 0 | 0 |
+| Ecosystem | Coordinates | Package edges | Root declarations | Declared origins | Recorded origins | Source records | Empty inventories |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| apk | 4 | 1 | 0 | 0 | 0 | 0 | 0 |
+| cargo | 5 | 5 | 0 | 3 | 0 | 1 | 0 |
+| cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 |
+| composer | 3 | 2 | 0 | 1 | 1 | 0 | 0 |
+| conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
+| conda | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
+| deb | 6 | 2 | 0 | 1 | 0 | 0 | 0 |
+| gem | 4 | 1 | 0 | 1 | 0 | 0 | 0 |
+| golang | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
+| hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 |
+| jsr | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
+| maven | 5 | 1 | 0 | 3 | 0 | 0 | 0 |
+| npm | 26 | 16 | 0 | 10 | 0 | 7 | 2 |
+| nuget | 6 | 3 | 0 | 4 | 0 | 0 | 0 |
+| pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
+| pypi | 37 | 18 | 12 | 22 | 1 | 12 | 1 |
+| r | 2 | 0 | 0 | 1 | 0 | 0 | 0 |
+| rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
+| swift | 4 | 0 | 0 | 3 | 0 | 0 | 0 |
 
 NuGet origin assertions currently reject unsupported feed attribution; they do
 not test positive installation provenance. SwiftPM pins do not establish
@@ -196,7 +209,7 @@ these five axes (48 pairs, drawn from 48 possible complete assignments):
 | Axis | Values |
 | --- | --- |
 | Topology | Coordinate-level shared leaf (diamond), explicit cycle, missing target |
-| Source | Same archive locator, occurrence-specific archive locators |
+| Source | Shared archive host, occurrence-specific archive hosts |
 | Layout | One project, two independent nested projects |
 | Versions | Equal versions, two versions of the shared dependency |
 | Manifest | Matches the recorded lock, deliberately stale declaration |
@@ -217,3 +230,30 @@ outcomes, arbitrary file-order permutations, occurrence-level graphs, package
 hashes or license normalization. Empty-inventory cases test dependency-free
 metadata and metadata-looking prose alongside a recognized empty project;
 README-only rejection is not reinterpreted as a successful empty scan.
+
+
+## Python interaction design
+
+Nine `uv-interactions-*` contracts cover all 37 two-factor value pairs among
+36 possible complete assignments of these four factors:
+
+| Axis | Values |
+| --- | --- |
+| Root scope | Base dependencies, optional extra `feature`, dependency group `dev` |
+| Marker | Python-version boundary, Windows/non-Windows platform boundary |
+| Primary source | Explicit registry, immutable Git ref, direct wheel URL |
+| Locked forks | One recorded version, two versions in disjoint marker forks |
+
+Data tests verify each factor against decoded `uv.lock` and `pyproject.toml`,
+including scope tables, marker clauses, candidate versions, source declarations
+and expected root targets. They also check existing npm factor labels against
+actual locks/manifests; the npm source axis compares hosts, not URL equality.
+Source-record selectors must reference their actual decoded package identities.
+
+Three Poetry contracts independently check base/extra/group root declarations
+and version-pinned package dependencies across two locked versions. The corpus
+requires all recorded forks and locators, without selecting a host environment.
+`root_dependencies` scores potential target/scope pairs; marker activation and
+Boolean equivalence remain unscored. This is neither full Python format coverage
+nor complete three-factor coverage, and the input checks are maintainer-authored,
+not independent third-party review.

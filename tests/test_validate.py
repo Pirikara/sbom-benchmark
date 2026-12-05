@@ -16,6 +16,22 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CorpusTests(unittest.TestCase):
+    def test_source_record_must_reference_its_actual_lock_identity(self):
+        self.reset_case('uv-interactions-01-contract')
+        def swap(d):
+            records=d['populations'][0]['source_records']
+            records[0]['package'],records[1]['package']=records[1]['package'],records[0]['package']
+        self.change_expected(swap)
+        with self.assertRaisesRegex(corpus.InvalidCorpus,'identity differs'):
+            corpus.validate(self.root)
+
+    def test_root_dependencies_require_registered_targets_and_named_scopes(self):
+        for patch in [{'to':'missing'},{'scope':'unknown'},{'scope':'extra','name':''},
+                      {'scope':'base','name':'unexpected'},{'scope':'group','name':'DEV'}]:
+            self.reset_case('uv-interactions-01-contract')
+            self.change_expected(lambda d:d['populations'][0]['root_dependencies'][0].update(patch))
+            with self.assertRaises(corpus.InvalidCorpus):corpus.validate(self.root)
+
     def test_interaction_rows_cover_every_selected_condition_pair(self):
         axes = {'topology':['diamond','cycle','missing'], 'source':['shared','split'],
                 'layout':['single','nested'], 'versions':['same','two'], 'manifest':['fresh','stale']}
