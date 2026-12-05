@@ -620,6 +620,56 @@
       "id": "maven-managed-reordered-contract",
       "path": "cases/maven-managed-reordered-contract/case.json",
       "sha256": "ca3ca1bd80cff4f6a956d3c9382ba730bca8abbb5b0bd0576ec0822ef981deb8"
+    },
+    {
+      "id": "nuget-interactions-01-contract",
+      "path": "cases/nuget-interactions-01-contract/case.json",
+      "sha256": "d17ead36af94b0ac16cf545f2af2cb317a1211d26825481555a10fa1497440ba"
+    },
+    {
+      "id": "nuget-interactions-02-contract",
+      "path": "cases/nuget-interactions-02-contract/case.json",
+      "sha256": "f8c96fda18cc9d4519fc9b3ac271fb78056ef508b02bd8e0fc310caee6cb1d0d"
+    },
+    {
+      "id": "nuget-interactions-03-contract",
+      "path": "cases/nuget-interactions-03-contract/case.json",
+      "sha256": "f8167f4bcc7b616c4b474875ef06c2eed24c686b620043070e6cb847c2618945"
+    },
+    {
+      "id": "nuget-interactions-04-contract",
+      "path": "cases/nuget-interactions-04-contract/case.json",
+      "sha256": "3744b28f0c9f89de076e366d73d706d47c7ed515c26ef54915f1b3786d003c4d"
+    },
+    {
+      "id": "nuget-interactions-05-contract",
+      "path": "cases/nuget-interactions-05-contract/case.json",
+      "sha256": "0bc8c09de4b6762dc42ee91fd617fcafe0986587c4f32ac22855c5d5cd2e7362"
+    },
+    {
+      "id": "nuget-interactions-06-contract",
+      "path": "cases/nuget-interactions-06-contract/case.json",
+      "sha256": "8feffdc96b43060f861789749361be12c9391f21fc0a7b875395bd8c7ac7f234"
+    },
+    {
+      "id": "nuget-interactions-07-contract",
+      "path": "cases/nuget-interactions-07-contract/case.json",
+      "sha256": "d0866e783d99b2d8b14f049552bd7c15ac6be2c09e56008854d4f1b8538122eb"
+    },
+    {
+      "id": "nuget-interactions-08-contract",
+      "path": "cases/nuget-interactions-08-contract/case.json",
+      "sha256": "85a049c7518d4dfd84f68968d583c7863aa96619194fe51d725c929cbe5624ad"
+    },
+    {
+      "id": "nuget-assets-reordered-contract",
+      "path": "cases/nuget-assets-reordered-contract/case.json",
+      "sha256": "3f86e5c71d583c776caae099288cb75a1ea4514334cda6aae5133b4ef5269c43"
+    },
+    {
+      "id": "nuget-assets-rid-project-contract",
+      "path": "cases/nuget-assets-rid-project-contract/case.json",
+      "sha256": "8ca4f28973f0e01ca5d88a7f51f349ad41c22c377ca345643e8dd2c865c88ab1"
     }
   ]
 }

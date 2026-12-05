@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "nuget-interactions-01-contract",
+  "title": "nuget interactions 01",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/NuGet.Config",
+        "sha256": "f3b25bfb51c4bbfdb63373c57e63df23da6c54b0bb6a6ed602746680f4a5ddaa"
+      },
+      {
+        "path": "input/app.csproj",
+        "sha256": "ad7fa3607d6493ec24bdb0ebd8eaf16a0eeaed9c879d6f497847e573d1f41e36"
+      },
+      {
+        "path": "input/packages.lock.json",
+        "sha256": "f8362a416dd77682391178ace0e0f14f1ad620b88a275f7d645c66659dad0695"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "68e1a74a4c395c181a00fb6098c9e160bab5ca7db59e256f36614164449d6c04"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata, not real projects, copied upstream fixtures or producer output.",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files",
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/package-source-mapping",
+      "https://github.com/NuGet/NuGet.Client"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/NuGet.Config",
+      "sha256": "f3b25bfb51c4bbfdb63373c57e63df23da6c54b0bb6a6ed602746680f4a5ddaa",
+      "method": "independently authored NuGet metadata",
+      "claim": "Literal restore graph candidates. Configured feeds/mappings are not acquisition records; project nodes are not registry packages."
+    },
+    {
+      "path": "input/app.csproj",
+      "sha256": "ad7fa3607d6493ec24bdb0ebd8eaf16a0eeaed9c879d6f497847e573d1f41e36",
+      "method": "independently authored NuGet metadata",
+      "claim": "Literal restore graph candidates. Configured feeds/mappings are not acquisition records; project nodes are not registry packages."
+    },
+    {
+      "path": "input/packages.lock.json",
+      "sha256": "f8362a416dd77682391178ace0e0f14f1ad620b88a275f7d645c66659dad0695",
+      "method": "independently authored NuGet metadata",
+      "claim": "Literal restore graph candidates. Configured feeds/mappings are not acquisition records; project nodes are not registry packages."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "14b8bb4ca9132fdb8e1dd06512561e231fd99ccddc9afb1c9eeb93d4c217e906",
+      "method": "authored condition design",
+      "claim": "Data tests check each factor against decoded input targets, graph, project entries and config."
+    }
+  ],
+  "limitations": [
+    "Multiple versions occur across distinct TFM records, never multiple selected versions of an ID within a TFM.",
+    "Source mappings configure eligible endpoints; no .nupkg.metadata, downloaded bytes or actual acquisition is supplied.",
+    "Scopes are literal target-record names, not host selection, Boolean activation or occurrence/project-identity graph assertions.",
+    "No MSBuild evaluation, restore execution, private-assets flow, central package management or binary runtime inventory is asserted."
+  ]
+}

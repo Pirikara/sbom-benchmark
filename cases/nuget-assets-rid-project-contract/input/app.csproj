@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFrameworks>net8.0</TargetFrameworks></PropertyGroup><ItemGroup Condition="'$(TargetFramework)' == 'net8.0'"><PackageReference Include="Benchmark.Core" Version="1.0.0"/></ItemGroup><ItemGroup><ProjectReference Include="bridge/Bridge.csproj"/></ItemGroup></Project>

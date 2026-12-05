@@ -271,7 +271,8 @@
                     "base",
                     "extra",
                     "group",
-                    "maven"
+                    "maven",
+                    "nuget"
                   ]
                 },
                 "name": {

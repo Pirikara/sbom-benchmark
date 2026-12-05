@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "nuget-records",
+      "ecosystem": "nuget",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies"
+      ],
+      "coverage": "All type=package records across declared targets. Root declarations include explicit Direct/package groups and recorded outgoing project-to-package targets, not an invented root-to-project link. Config sources are not per-package origin evidence.",
+      "evidence": [
+        "input/NuGet.Config",
+        "input/app.csproj",
+        "input/bridge/Bridge.csproj",
+        "input/packages.lock.json",
+        "evidence/conditions.json"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark.core",
+          "version": "1.0.0",
+          "declared_origins": []
+        },
+        {
+          "id": "p2",
+          "name": "benchmark.core",
+          "version": "2.0.0",
+          "declared_origins": []
+        },
+        {
+          "id": "p3",
+          "name": "benchmark.leaf",
+          "version": "1.0.0",
+          "declared_origins": []
+        },
+        {
+          "id": "p4",
+          "name": "benchmark.leaf",
+          "version": "2.0.0",
+          "declared_origins": []
+        },
+        {
+          "id": "p5",
+          "name": "benchmark.left",
+          "version": "1.0.0",
+          "declared_origins": []
+        },
+        {
+          "id": "p6",
+          "name": "benchmark.left",
+          "version": "2.0.0",
+          "declared_origins": []
+        },
+        {
+          "id": "p7",
+          "name": "benchmark.tools",
+          "version": "5.0.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "p1",
+          "to": "p5",
+          "relationship": "depends_on"
+        },
+        {
+          "from": "p2",
+          "to": "p6",
+          "relationship": "depends_on"
+        },
+        {
+          "from": "p5",
+          "to": "p3",
+          "relationship": "depends_on"
+        },
+        {
+          "from": "p6",
+          "to": "p4",
+          "relationship": "depends_on"
+        }
+      ],
+      "root_dependencies": [
+        {
+          "to": "p1",
+          "scope": "nuget",
+          "name": "net8.0"
+        },
+        {
+          "to": "p2",
+          "scope": "nuget",
+          "name": "net9.0"
+        },
+        {
+          "to": "p7",
+          "scope": "nuget",
+          "name": "net8.0"
+        },
+        {
+          "to": "p7",
+          "scope": "nuget",
+          "name": "net9.0"
+        }
+      ]
+    }
+  ]
+}

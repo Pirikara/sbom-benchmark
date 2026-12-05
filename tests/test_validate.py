@@ -16,6 +16,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CorpusTests(unittest.TestCase):
+    def test_nuget_root_scopes_preserve_literal_targets(self):
+        for patch in [{'scope':'base','name':''},{'name':'net8.0\nnet9.0'}]:
+            self.reset_case('nuget-interactions-01-contract')
+            self.change_expected(lambda d:d['populations'][0]['root_dependencies'][0].update(patch))
+            with self.assertRaises(corpus.InvalidCorpus):corpus.validate(self.root)
+
     def test_maven_root_scopes_match_ecosystem_and_scope_vocabulary(self):
         for patch in [{'scope':'base','name':''},{'scope':'maven','name':'import'}, {'scope':'maven','name':'Runtime'}]:
             self.reset_case('maven-interactions-01-contract')

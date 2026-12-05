@@ -148,12 +148,12 @@ Only evaluate metrics listed in a population's `metrics`.
   populations still require at least one expected package.
 - `root_dependencies`: exact potential project-to-package targets, separately
   from package-to-package `dependency_edges`. Each entry references a package
-  with `to`, plus `scope: base|extra|group|maven` and `name` (empty for base, canonical
+  with `to`, plus `scope: base|extra|group|maven|nuget` and `name` (empty for base, canonical
   PEP-style extra/group name otherwise; for `maven`, one of compile, runtime, test, provided or system). Compare distinct coordinate/scope/name
   tuples. Missing, extra or unclassified scopes fail. These declarations do not
   assert current marker activation, Boolean equivalence, installation, per-project
   occurrence counts or physical graph placements. The initial contracts cover
-  Python uv/Poetry and Maven direct declarations. Multiple root records with the same target and scope
+  Python uv/Poetry, Maven declarations and NuGet restore targets. Multiple root records with the same target and scope
   collapse under this metric, just as coordinate inventory collapses placement.
 
 Image observations are open populations in version 1. They permit recall only.
@@ -181,3 +181,9 @@ Cases explicitly request each metric. Consumers that do not implement a requeste
 unsupported capability, rather than treating the case as passed. A clean origin
 URL excludes userinfo, query and fragment fields; a VCS package subdirectory is
 recorded separately. URL escaping must preserve reserved URI delimiters.
+
+For `root_dependencies` with `scope: nuget`, `name` is the exact literal target
+record (TFM or TFM/RID), preserving punctuation/case rather than applying Python
+name normalization. Potential project-to-package targets include outgoing
+project-reference links. They do not assert a root-to-project link absent from
+the lock, identify individual source projects, or select a host framework.
