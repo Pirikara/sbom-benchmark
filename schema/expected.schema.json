@@ -76,7 +76,8 @@
                 "declared_origins",
                 "recorded_origins",
                 "source_records",
-                "empty_inventory"
+                "empty_inventory",
+                "root_dependencies"
               ]
             }
           },
@@ -253,6 +254,37 @@
               ],
               "additionalProperties": false
             }
+          },
+          "root_dependencies": {
+            "type": "array",
+            "maxItems": 64,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "to": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "scope": {
+                  "enum": [
+                    "base",
+                    "extra",
+                    "group"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "maxLength": 128
+                }
+              },
+              "required": [
+                "to",
+                "scope",
+                "name"
+              ],
+              "additionalProperties": false
+            }
           }
         },
         "required": [
@@ -391,6 +423,27 @@
               "properties": {
                 "packages": {
                   "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "metrics": {
+                  "contains": {
+                    "const": "root_dependencies"
+                  }
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "root_dependencies"
+              ],
+              "properties": {
+                "closed_world": {
+                  "const": true
                 }
               }
             }

@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains seven immutable public container images with observed
-package-manager inventories, plus 94 independently authored, minimized metadata
-contracts across 40 input families. There are 101 cases in total.
+package-manager inventories, plus 106 independently authored, minimized metadata
+contracts across 40 input families. There are 113 cases in total.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
 contracts isolate individual formats and conditions; their count is not an
@@ -60,7 +60,10 @@ A six-row interaction design covers all 48 two-factor value pairs across npm
 graph topology, source choice, nested project layout, version multiplicity and
 manifest freshness. Additional contracts cover Workspace links, equal-coordinate
 source records, mixed ecosystems, installed/declaration source boundaries, and
-explicit empty inventories. See the coverage inventory for the exact boundaries.
+explicit empty inventories. A nine-row uv design adds all 37 value pairs across
+root scope, marker type, source kind and version forks, with factor-to-input
+checks. Poetry contracts check literal version selection and named root scopes.
+See the coverage inventory for the exact boundaries.
 
 These are small first-party fixtures with fictional package names and reserved
 locators. Source expressions are metadata samples and must not be evaluated.

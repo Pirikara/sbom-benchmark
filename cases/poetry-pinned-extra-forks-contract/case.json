@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "poetry-pinned-extra-forks-contract",
+  "title": "poetry pinned extra forks",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/poetry.lock",
+        "sha256": "7e63bf80defc74d2d3c5b11b9929343420f94dbff2218cca7d284e7ea4ad8e34"
+      },
+      {
+        "path": "input/pyproject.toml",
+        "sha256": "ccf7aca25632d13415a6ac2692276b515eb646b7fcb60f5849df415e9cf4001d"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "02f695eb0e3b57a0fa32b91fff5e4e2e065f04523676d14990a4977155b8871d"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata, not copied projects, upstream fixtures or SBOM output. Expected identities, scopes and locators follow literal input records.",
+    "specifications": [
+      "https://python-poetry.org/docs/dependency-specification/",
+      "https://python-poetry.org/docs/managing-dependencies/",
+      "https://packaging.python.org/en/latest/specifications/dependency-specifiers/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/poetry.lock",
+      "sha256": "7e63bf80defc74d2d3c5b11b9929343420f94dbff2218cca7d284e7ea4ad8e34",
+      "method": "authored fixture metadata",
+      "claim": "Literal locked candidates and declarations, not an installed or selected runtime environment."
+    },
+    {
+      "path": "input/pyproject.toml",
+      "sha256": "ccf7aca25632d13415a6ac2692276b515eb646b7fcb60f5849df415e9cf4001d",
+      "method": "authored fixture metadata",
+      "claim": "Literal locked candidates and declarations, not an installed or selected runtime environment."
+    }
+  ],
+  "limitations": [
+    "All locked forks remain in inventory; no current-host installation or marker activation is asserted.",
+    "Root scope assertions compare potential declarations, not Boolean marker equivalence, physical graph placements or execution.",
+    "Only explicitly requested metrics are scored. The factor model is bounded, not complete Python format coverage."
+  ]
+}

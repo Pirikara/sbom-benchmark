@@ -1,0 +1,12 @@
+[project]
+name = "benchmark-app"
+version = "0.1.0"
+requires-python = ">=3.10"
+
+[tool.poetry.group.dev.dependencies]
+benchmark-core = [ { version = "==1.0.0", markers = "python_version < '3.12'" }, { version = "==2.0.0", markers = "python_version >= '3.12'" } ]
+
+[[tool.poetry.source]]
+name = "private"
+url = "https://packages.example.invalid/simple"
+priority = "primary"

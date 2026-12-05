@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "uv-interactions-08-contract",
+  "title": "uv interactions 08",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pyproject.toml",
+        "sha256": "a2c60f24e6c5f9004381d035d412f496f20fe000f639246cbf59dec751152f1d"
+      },
+      {
+        "path": "input/uv.lock",
+        "sha256": "3d7e09b14b9ff6101a8e4a6b2b2acac4b268f59067d188bbf0e8409796115202"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "31d1574ca22b8d603d351f9aa0c7de8a648628fe61ff672c18a3065d68bd457a"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata, not copied projects, upstream fixtures or SBOM output. Expected identities, scopes and locators follow literal input records.",
+    "specifications": [
+      "https://packaging.python.org/en/latest/specifications/dependency-specifiers/",
+      "https://packaging.python.org/en/latest/specifications/dependency-groups/",
+      "https://docs.astral.sh/uv/concepts/resolution/",
+      "https://docs.astral.sh/uv/concepts/projects/dependencies/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pyproject.toml",
+      "sha256": "a2c60f24e6c5f9004381d035d412f496f20fe000f639246cbf59dec751152f1d",
+      "method": "authored fixture metadata",
+      "claim": "Literal locked candidates and declarations, not an installed or selected runtime environment."
+    },
+    {
+      "path": "input/uv.lock",
+      "sha256": "3d7e09b14b9ff6101a8e4a6b2b2acac4b268f59067d188bbf0e8409796115202",
+      "method": "authored fixture metadata",
+      "claim": "Literal locked candidates and declarations, not an installed or selected runtime environment."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "ccf9bcc54bf75e957f2940df0c51ea663fefc9a35f7db5250dc366d65501a976",
+      "method": "authored condition design",
+      "claim": "The factor row is checked against the decoded lock and manifest, not producer output."
+    }
+  ],
+  "limitations": [
+    "All locked forks remain in inventory; no current-host installation or marker activation is asserted.",
+    "Root scope assertions compare potential declarations, not Boolean marker equivalence, physical graph placements or execution.",
+    "Only explicitly requested metrics are scored. The factor model is bounded, not complete Python format coverage."
+  ]
+}
