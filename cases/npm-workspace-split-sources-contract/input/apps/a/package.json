@@ -1,0 +1,7 @@
+{
+  "name": "benchmark-app-a",
+  "version": "0.1.0",
+  "dependencies": {
+    "benchmark-shared": "1.0.0"
+  }
+}

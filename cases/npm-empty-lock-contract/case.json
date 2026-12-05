@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "npm-empty-lock-contract",
+  "title": "A valid dependency-free npm lock contains no external package records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package-lock.json",
+        "sha256": "6f90b7a96559bc157631ef7a0bdbaa8888b4b37a51031a9b336ee57eda133e8d"
+      },
+      {
+        "path": "input/package.json",
+        "sha256": "e3072ac9ad5dc783451b8c0e3e4ad6f7b0bca5730d1881721717241b9729f524"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "dae82bfba247fdad026320a3e1677c5dd73c3490aaa31c3234b0d7a0f5bc330f"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored metadata. Fictional names and reserved locators, not copied projects or producer output.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package-lock.json",
+      "sha256": "6f90b7a96559bc157631ef7a0bdbaa8888b4b37a51031a9b336ee57eda133e8d",
+      "method": "authored fixture metadata",
+      "claim": "A valid dependency-free npm lock contains no external package records"
+    },
+    {
+      "path": "input/package.json",
+      "sha256": "e3072ac9ad5dc783451b8c0e3e4ad6f7b0bca5730d1881721717241b9729f524",
+      "method": "authored fixture metadata",
+      "claim": "A valid dependency-free npm lock contains no external package records"
+    }
+  ],
+  "limitations": [
+    "Metadata interpretation contract, not an observed installation or a claim that stale/incomplete input is installable.",
+    "Only listed metrics are scored. Source records are logical declarations, not physical installed files or runtime activation.",
+    "Distinct coordinates collapse placement; source_records separately preserve input record locators and their explicit origins."
+  ]
+}

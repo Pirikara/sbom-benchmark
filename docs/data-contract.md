@@ -130,6 +130,22 @@ Only evaluate metrics listed in a population's `metrics`.
   introduce a dependency, and configuration-only records outside an installed
   package population. This does not forbid a correctly distinguished record in
   another population or lifecycle stage.
+- `source_records`: exact logical declaration records, separate from distinct
+  coordinates. Each `source_records` entry references a population-local package,
+  a registered input file and a JSON Pointer selecting its record in the decoded
+  JSON/TOML data model. Its `declared_origins` belong to that record, not every
+  occurrence of the coordinate. Compare both the record set and its explicitly
+  declared locator set; missing, extra, collapsed or misattributed records fail.
+  A record's origins must be included in the package-level origin union, and
+  every expected package must have a record. The current contracts use npm v3
+  `packages` and Cargo `package` entries. This does not assert actual installed
+  placement, source authenticity, or occurrence-level dependency edges.
+- `empty_inventory`: an explicit closed negative population with `packages: []`
+  and no other metrics. No package may be emitted inside that population.
+  Unclassified package records prevent a pass. Recall and precision are not
+  assigned synthetic values for an empty denominator. A preparation/parse/scan
+  error or an unsupported metric is not a successful empty inventory. Other
+  populations still require at least one expected package.
 
 Image observations are open populations in version 1. They permit recall only.
 Reporting every extra package as a false positive, or converting unscored fields
@@ -150,7 +166,8 @@ The benchmark owns the input/evidence contract and its review history. No
 producer-specific flags, scanner dependencies, adapters, results, or rankings are
 maintained here.
 
-The optional `declared_origins` and `recorded_origins` metrics extend the version-1 data contract.
+The optional `declared_origins`, `recorded_origins`, `source_records` and
+`empty_inventory` metrics extend the version-1 data contract.
 Cases explicitly request each metric. Consumers that do not implement a requested metric must report
 unsupported capability, rather than treating the case as passed. A clean origin
 URL excludes userinfo, query and fragment fields; a VCS package subdirectory is

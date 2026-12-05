@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "npm-workspace-split-sources-contract",
+  "title": "Workspace links retain equal-version package records with different explicit archive sources",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/apps/a/package.json",
+        "sha256": "563ea8a3c2e9915b6ed66f2d4c9e1c9d127d8a88909cf3b8f018941b402a8892"
+      },
+      {
+        "path": "input/apps/b/package.json",
+        "sha256": "5435fb31158cfa064a61fa44d738e7c43db59f735b9c3eb436e5188b61e9bff0"
+      },
+      {
+        "path": "input/package-lock.json",
+        "sha256": "6c381051cca51bf303caf1621c1540193eadd96aac07cac386afab42f5c1b3c4"
+      },
+      {
+        "path": "input/package.json",
+        "sha256": "c22cf536d437f228420519c27e0335f04752af67c5e9b615ccc358e8995b8f9f"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "aad3df91637a20a9c80e02510d68d61d657621a2e2fe2dbba9069e387332489b"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored metadata. Fictional names and reserved locators, not copied projects or producer output.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/",
+      "https://docs.npmjs.com/cli/v11/using-npm/workspaces/",
+      "https://www.rfc-editor.org/rfc/rfc6901"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/apps/a/package.json",
+      "sha256": "563ea8a3c2e9915b6ed66f2d4c9e1c9d127d8a88909cf3b8f018941b402a8892",
+      "method": "authored fixture metadata",
+      "claim": "Workspace links retain equal-version package records with different explicit archive sources"
+    },
+    {
+      "path": "input/apps/b/package.json",
+      "sha256": "5435fb31158cfa064a61fa44d738e7c43db59f735b9c3eb436e5188b61e9bff0",
+      "method": "authored fixture metadata",
+      "claim": "Workspace links retain equal-version package records with different explicit archive sources"
+    },
+    {
+      "path": "input/package-lock.json",
+      "sha256": "6c381051cca51bf303caf1621c1540193eadd96aac07cac386afab42f5c1b3c4",
+      "method": "authored fixture metadata",
+      "claim": "Workspace links retain equal-version package records with different explicit archive sources"
+    },
+    {
+      "path": "input/package.json",
+      "sha256": "c22cf536d437f228420519c27e0335f04752af67c5e9b615ccc358e8995b8f9f",
+      "method": "authored fixture metadata",
+      "claim": "Workspace links retain equal-version package records with different explicit archive sources"
+    }
+  ],
+  "limitations": [
+    "Metadata interpretation contract, not an observed installation or a claim that stale/incomplete input is installable.",
+    "Only listed metrics are scored. Source records are logical declarations, not physical installed files or runtime activation.",
+    "Distinct coordinates collapse placement; source_records separately preserve input record locators and their explicit origins."
+  ]
+}

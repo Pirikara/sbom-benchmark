@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "readme-package-noise-contract",
+  "title": "Package-like prose next to dependency-free metadata does not create npm or Python package records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/README.md",
+        "sha256": "9fe5b4088d815589e70b7450b2bb863b63cff4f7b0d57db93e65909009251de0"
+      },
+      {
+        "path": "input/package-lock.json",
+        "sha256": "6f90b7a96559bc157631ef7a0bdbaa8888b4b37a51031a9b336ee57eda133e8d"
+      },
+      {
+        "path": "input/package.json",
+        "sha256": "e3072ac9ad5dc783451b8c0e3e4ad6f7b0bca5730d1881721717241b9729f524"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "63fcc01401425bb9769916272350cd4f84762564ef733c5e880467460eb4519a"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored metadata. Fictional names and reserved locators, not copied projects or producer output.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/",
+      "https://packaging.python.org/en/latest/specifications/core-metadata/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/README.md",
+      "sha256": "9fe5b4088d815589e70b7450b2bb863b63cff4f7b0d57db93e65909009251de0",
+      "method": "authored fixture metadata",
+      "claim": "Package-like prose next to dependency-free metadata does not create npm or Python package records"
+    },
+    {
+      "path": "input/package-lock.json",
+      "sha256": "6f90b7a96559bc157631ef7a0bdbaa8888b4b37a51031a9b336ee57eda133e8d",
+      "method": "authored fixture metadata",
+      "claim": "Package-like prose next to dependency-free metadata does not create npm or Python package records"
+    },
+    {
+      "path": "input/package.json",
+      "sha256": "e3072ac9ad5dc783451b8c0e3e4ad6f7b0bca5730d1881721717241b9729f524",
+      "method": "authored fixture metadata",
+      "claim": "Package-like prose next to dependency-free metadata does not create npm or Python package records"
+    }
+  ],
+  "limitations": [
+    "Metadata interpretation contract, not an observed installation or a claim that stale/incomplete input is installable.",
+    "Only listed metrics are scored. Source records are logical declarations, not physical installed files or runtime activation.",
+    "Distinct coordinates collapse placement; source_records separately preserve input record locators and their explicit origins."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "npm-resolved-declaration",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "source_records"
+      ],
+      "coverage": "All external records in this minimized metadata input; project roots and runtime activation are outside this population.",
+      "packages": [
+        {
+          "id": "shared",
+          "name": "benchmark-shared",
+          "version": "1.0.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror-a.example.invalid/shared-1.0.0.tgz"
+            },
+            {
+              "kind": "download_url",
+              "url": "https://mirror-b.example.invalid/shared-1.0.0.tgz"
+            }
+          ]
+        }
+      ],
+      "source_records": [
+        {
+          "package": "shared",
+          "input": "input/package-lock.json",
+          "pointer": "/packages/apps~1a~1node_modules~1benchmark-shared",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror-a.example.invalid/shared-1.0.0.tgz"
+            }
+          ]
+        },
+        {
+          "package": "shared",
+          "input": "input/package-lock.json",
+          "pointer": "/packages/apps~1b~1node_modules~1benchmark-shared",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror-b.example.invalid/shared-1.0.0.tgz"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        "input/apps/a/package.json",
+        "input/apps/b/package.json",
+        "input/package-lock.json",
+        "input/package.json"
+      ]
+    }
+  ]
+}

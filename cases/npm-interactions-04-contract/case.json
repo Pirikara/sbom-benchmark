@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "npm-interactions-04-contract",
+  "title": "npm interaction row 4: cycle, split, nested, same, fresh",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/apps/a/package-lock.json",
+        "sha256": "012c744698504a3b28168ec304cce9cf22871cb26a626ca6922b07ef998aefaa"
+      },
+      {
+        "path": "input/apps/a/package.json",
+        "sha256": "a5ef94513a0a7a4c551fcc6629f805a25071373c8572c1832d05938c3d18055d"
+      },
+      {
+        "path": "input/apps/b/package-lock.json",
+        "sha256": "012c744698504a3b28168ec304cce9cf22871cb26a626ca6922b07ef998aefaa"
+      },
+      {
+        "path": "input/apps/b/package.json",
+        "sha256": "a5ef94513a0a7a4c551fcc6629f805a25071373c8572c1832d05938c3d18055d"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "1199c814f599090e87d0b201ed8630a24fd4483ae589b426abe8973e40c7a826"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored metadata. Fictional names and reserved locators, not copied projects or producer output.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/",
+      "https://www.rfc-editor.org/rfc/rfc6901"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/apps/a/package-lock.json",
+      "sha256": "012c744698504a3b28168ec304cce9cf22871cb26a626ca6922b07ef998aefaa",
+      "method": "authored fixture metadata",
+      "claim": "npm interaction row 4: cycle, split, nested, same, fresh"
+    },
+    {
+      "path": "input/apps/a/package.json",
+      "sha256": "a5ef94513a0a7a4c551fcc6629f805a25071373c8572c1832d05938c3d18055d",
+      "method": "authored fixture metadata",
+      "claim": "npm interaction row 4: cycle, split, nested, same, fresh"
+    },
+    {
+      "path": "input/apps/b/package-lock.json",
+      "sha256": "012c744698504a3b28168ec304cce9cf22871cb26a626ca6922b07ef998aefaa",
+      "method": "authored fixture metadata",
+      "claim": "npm interaction row 4: cycle, split, nested, same, fresh"
+    },
+    {
+      "path": "input/apps/b/package.json",
+      "sha256": "a5ef94513a0a7a4c551fcc6629f805a25071373c8572c1832d05938c3d18055d",
+      "method": "authored fixture metadata",
+      "claim": "npm interaction row 4: cycle, split, nested, same, fresh"
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "6f3cc80bbc56871a380d25e658ee8de7b50aab4eaed984dad3bbcd2e94097a7b",
+      "method": "authored condition selection",
+      "claim": "One row of the published constrained interaction design; no producer output was used to choose expected answers."
+    }
+  ],
+  "limitations": [
+    "Metadata interpretation contract, not an observed installation or a claim that stale/incomplete input is installable.",
+    "Only listed metrics are scored. Source records are logical declarations, not physical installed files or runtime activation.",
+    "Distinct coordinates collapse placement; source_records separately preserve input record locators and their explicit origins."
+  ]
+}

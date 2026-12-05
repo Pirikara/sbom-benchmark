@@ -1,0 +1,7 @@
+version = 1
+requires-python = ">=3.11"
+
+[[package]]
+name = "benchmark-shared"
+version = "1.0.0"
+source = { url = "https://python.example.invalid/benchmark_shared-1.0.0.whl" }
