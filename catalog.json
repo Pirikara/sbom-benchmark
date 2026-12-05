@@ -565,6 +565,61 @@
       "id": "poetry-pinned-group-forks-contract",
       "path": "cases/poetry-pinned-group-forks-contract/case.json",
       "sha256": "cef70b11fafa339ec7a763ec6cd631de1c99e7f8521e1ab60b23407eb0e04477"
+    },
+    {
+      "id": "maven-interactions-01-contract",
+      "path": "cases/maven-interactions-01-contract/case.json",
+      "sha256": "ffc6a4e4b31f2a4359f8acb0840d796cf61f0f64b6531cdb940ce757bb59960e"
+    },
+    {
+      "id": "maven-interactions-02-contract",
+      "path": "cases/maven-interactions-02-contract/case.json",
+      "sha256": "f9cdc755d504c3bedc7841ce839f37ac7c39924468d893c161edc3f57b013393"
+    },
+    {
+      "id": "maven-interactions-03-contract",
+      "path": "cases/maven-interactions-03-contract/case.json",
+      "sha256": "a53ebb1fa43db00d90b848da2b270973a79fba683ac2ff652ac1a8d40a62a0b5"
+    },
+    {
+      "id": "maven-interactions-04-contract",
+      "path": "cases/maven-interactions-04-contract/case.json",
+      "sha256": "ca66e1c6da9d6d7cf92525fb5f42d9fd3dbb28f99879230bf28a0f1da528e962"
+    },
+    {
+      "id": "maven-interactions-05-contract",
+      "path": "cases/maven-interactions-05-contract/case.json",
+      "sha256": "5ecf2641cd0a50fd2b8fa7f446818f9b94407d80d545f8b1a7bb6e6bbee4f7f4"
+    },
+    {
+      "id": "maven-interactions-06-contract",
+      "path": "cases/maven-interactions-06-contract/case.json",
+      "sha256": "a393b4331b08254710382d78e01679238c36db795668f720264a46239f535b88"
+    },
+    {
+      "id": "maven-interactions-07-contract",
+      "path": "cases/maven-interactions-07-contract/case.json",
+      "sha256": "8d4b6ec09c227c2e2a1937af5d184bb2a2f2c538dbb6225ac3db565faca6089e"
+    },
+    {
+      "id": "maven-interactions-08-contract",
+      "path": "cases/maven-interactions-08-contract/case.json",
+      "sha256": "d30719d92281234e356ef3a32da1074080ab5d4d0cd668cab57d3b9d7f40e24e"
+    },
+    {
+      "id": "maven-interactions-09-contract",
+      "path": "cases/maven-interactions-09-contract/case.json",
+      "sha256": "408f24c75bda1179409b41d8f1149dd7905663d24d9cf346bf28f8c6d0d0b386"
+    },
+    {
+      "id": "maven-managed-precedence-contract",
+      "path": "cases/maven-managed-precedence-contract/case.json",
+      "sha256": "9ccc3222dcde97ec7b84e55787d35ee68046b3ff923b9864f80588628574f9c1"
+    },
+    {
+      "id": "maven-managed-reordered-contract",
+      "path": "cases/maven-managed-reordered-contract/case.json",
+      "sha256": "ca3ca1bd80cff4f6a956d3c9382ba730bca8abbb5b0bd0576ec0822ef981deb8"
     }
   ]
 }

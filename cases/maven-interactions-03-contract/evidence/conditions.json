@@ -1,0 +1,7 @@
+{
+  "version": "managed",
+  "properties": "literal",
+  "scope": "test",
+  "layout": "single",
+  "parent": "external"
+}

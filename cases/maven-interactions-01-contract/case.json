@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "maven-interactions-01-contract",
+  "title": "maven interactions 01",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pom.xml",
+        "sha256": "d20179bcda5c5efbcef1684c8f03c87b30f5072d4d5a8047f02611fc3508fd16"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "1ecb11ca7c596e53a666685588225e22934e4dd05add89c2db05ca08bd8dbcd9"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional POM metadata; no real project, upstream fixture or SBOM output is used as gold.",
+    "specifications": [
+      "https://maven.apache.org/pom.html",
+      "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pom.xml",
+      "sha256": "d20179bcda5c5efbcef1684c8f03c87b30f5072d4d5a8047f02611fc3508fd16",
+      "method": "independently authored POM declarations",
+      "claim": "Direct declarations and literal local management only; remote POM content and selected transitive dependencies are absent."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "a4cf39d0064de57991e9907ddf97557bfaca9997806d6c81ca2f301b35795298",
+      "method": "authored interaction design",
+      "claim": "Data tests check factors against actual XML, management fields and expected roots."
+    }
+  ],
+  "limitations": [
+    "Literal direct declarations, not resolved installation or a complete effective POM.",
+    "External parent/BOM files are deliberately absent. Parent coordinates may establish group/version, not inherited properties or dependencies.",
+    "No local-parent model inheritance, local BOM imports, profiles, transitive mediation, module graph, source authentication or physical placement is asserted.",
+    "Maven scopes are declaration scopes, not evaluated runtime reachability. Empty package edges prohibit invented edges between unrelated direct dependencies."
+  ]
+}

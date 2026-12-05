@@ -16,6 +16,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CorpusTests(unittest.TestCase):
+    def test_maven_root_scopes_match_ecosystem_and_scope_vocabulary(self):
+        for patch in [{'scope':'base','name':''},{'scope':'maven','name':'import'}, {'scope':'maven','name':'Runtime'}]:
+            self.reset_case('maven-interactions-01-contract')
+            self.change_expected(lambda d:d['populations'][0]['root_dependencies'][0].update(patch))
+            with self.assertRaises(corpus.InvalidCorpus):corpus.validate(self.root)
+
     def test_source_record_must_reference_its_actual_lock_identity(self):
         self.reset_case('uv-interactions-01-contract')
         def swap(d):

@@ -148,12 +148,12 @@ Only evaluate metrics listed in a population's `metrics`.
   populations still require at least one expected package.
 - `root_dependencies`: exact potential project-to-package targets, separately
   from package-to-package `dependency_edges`. Each entry references a package
-  with `to`, plus `scope: base|extra|group` and `name` (empty for base, canonical
-  PEP-style extra/group name otherwise). Compare distinct coordinate/scope/name
+  with `to`, plus `scope: base|extra|group|maven` and `name` (empty for base, canonical
+  PEP-style extra/group name otherwise; for `maven`, one of compile, runtime, test, provided or system). Compare distinct coordinate/scope/name
   tuples. Missing, extra or unclassified scopes fail. These declarations do not
   assert current marker activation, Boolean equivalence, installation, per-project
   occurrence counts or physical graph placements. The initial contracts cover
-  Python uv and Poetry. Multiple root records with the same target and scope
+  Python uv/Poetry and Maven direct declarations. Multiple root records with the same target and scope
   collapse under this metric, just as coordinate inventory collapses placement.
 
 Image observations are open populations in version 1. They permit recall only.

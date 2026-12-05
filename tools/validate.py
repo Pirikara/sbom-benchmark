@@ -332,7 +332,9 @@ def validate(root):
                 seen_roots = set()
                 for edge in pop['root_dependencies']:
                     require(edge['to'] in pkg_ids, 'dangling root dependency')
-                    require(edge['scope'] in {'base','extra','group'} and (edge['name'] == '' if edge['scope'] == 'base' else text(edge['name'])), 'invalid root scope')
+                    require(edge['scope'] in {'base','extra','group','maven'} and (edge['name'] == '' if edge['scope'] == 'base' else text(edge['name'])), 'invalid root scope')
+                    require((edge['scope'] == 'maven') == (pop['ecosystem'] == 'maven'), 'root scope ecosystem mismatch')
+                    require(edge['scope'] != 'maven' or edge['name'] in {'compile','runtime','test','provided','system'}, 'invalid Maven root scope')
                     normalized = re.sub(r'[-_.]+','-',edge['name']).lower()
                     require(edge['name'] == normalized, 'noncanonical root scope name')
                     key = edge['to'], edge['scope'], normalized

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "maven-interactions-07-contract",
+  "title": "maven interactions 07",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/nested/pom.xml",
+        "sha256": "6395dc3af83745dae23107a77ed7a334423192f5444d0edd8c3bb6eb86b801bd"
+      },
+      {
+        "path": "input/pom.xml",
+        "sha256": "391b5b40f7b108150f982b5046b23aaf0ceb178136ca84a24e1783c8494aebc8"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "588b3f147df45a30430259bbe259ff44fb3389d339db07b8b15a6a6f6bec6efe"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional POM metadata; no real project, upstream fixture or SBOM output is used as gold.",
+    "specifications": [
+      "https://maven.apache.org/pom.html",
+      "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/nested/pom.xml",
+      "sha256": "6395dc3af83745dae23107a77ed7a334423192f5444d0edd8c3bb6eb86b801bd",
+      "method": "independently authored POM declarations",
+      "claim": "Direct declarations and literal local management only; remote POM content and selected transitive dependencies are absent."
+    },
+    {
+      "path": "input/pom.xml",
+      "sha256": "391b5b40f7b108150f982b5046b23aaf0ceb178136ca84a24e1783c8494aebc8",
+      "method": "independently authored POM declarations",
+      "claim": "Direct declarations and literal local management only; remote POM content and selected transitive dependencies are absent."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "1d04d020759d3f9949ef229e9ad5beac3bca72c4c29519ca97e9815842f7ea97",
+      "method": "authored interaction design",
+      "claim": "Data tests check factors against actual XML, management fields and expected roots."
+    }
+  ],
+  "limitations": [
+    "Literal direct declarations, not resolved installation or a complete effective POM.",
+    "External parent/BOM files are deliberately absent. Parent coordinates may establish group/version, not inherited properties or dependencies.",
+    "No local-parent model inheritance, local BOM imports, profiles, transitive mediation, module graph, source authentication or physical placement is asserted.",
+    "Maven scopes are declaration scopes, not evaluated runtime reachability. Empty package edges prohibit invented edges between unrelated direct dependencies."
+  ]
+}

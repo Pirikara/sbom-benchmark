@@ -270,7 +270,8 @@
                   "enum": [
                     "base",
                     "extra",
-                    "group"
+                    "group",
+                    "maven"
                   ]
                 },
                 "name": {

@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains seven immutable public container images with observed
-package-manager inventories, plus 106 independently authored, minimized metadata
-contracts across 40 input families. There are 113 cases in total.
+package-manager inventories, plus 117 independently authored, minimized metadata
+contracts across 40 input families. There are 124 cases in total.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
 contracts isolate individual formats and conditions; their count is not an
@@ -129,3 +129,8 @@ All producers use the same published expectations, including when they disagree.
 Repository-authored material is available under [MIT](LICENSE). Referenced images
 and software retain their respective upstream licenses. Provenance records do not
 redistribute or relicense those images.
+
+Maven declaration contracts add a bounded nine-row interaction design and a
+management/order-invariance pair. They assert local version/scope defaults and
+unknown external parent/BOM information without executing Maven or pretending
+that direct declarations are a selected transitive graph.
