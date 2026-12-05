@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 117 cases are minimized first-party metadata fixtures, not real projects.
+These 127 cases are minimized first-party metadata fixtures, not real projects.
 The seven observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -132,6 +132,17 @@ unscored unless a population explicitly defines them.
 | maven | maven managed precedence | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-managed-precedence-contract](../cases/maven-managed-precedence-contract/case.json) |
 | maven | maven managed reordered | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-managed-reordered-contract](../cases/maven-managed-reordered-contract/case.json) |
 
+| nuget | nuget assets reordered | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-assets-reordered-contract](../cases/nuget-assets-reordered-contract/case.json) |
+| nuget | nuget assets rid project | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-assets-rid-project-contract](../cases/nuget-assets-rid-project-contract/case.json) |
+| nuget | nuget interactions 01 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-01-contract](../cases/nuget-interactions-01-contract/case.json) |
+| nuget | nuget interactions 02 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-02-contract](../cases/nuget-interactions-02-contract/case.json) |
+| nuget | nuget interactions 03 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-03-contract](../cases/nuget-interactions-03-contract/case.json) |
+| nuget | nuget interactions 04 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-04-contract](../cases/nuget-interactions-04-contract/case.json) |
+| nuget | nuget interactions 05 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-05-contract](../cases/nuget-interactions-05-contract/case.json) |
+| nuget | nuget interactions 06 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-06-contract](../cases/nuget-interactions-06-contract/case.json) |
+| nuget | nuget interactions 07 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-07-contract](../cases/nuget-interactions-07-contract/case.json) |
+| nuget | nuget interactions 08 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-08-contract](../cases/nuget-interactions-08-contract/case.json) |
+
 ## Scored fields by ecosystem
 
 Counts are scoped populations, not independent project samples or accuracy
@@ -154,7 +165,7 @@ scores. Declared and installation-recorded source assertions are kept separate.
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
 | maven | 16 | 12 | 11 | 14 | 0 | 0 | 0 |
 | npm | 26 | 16 | 0 | 10 | 0 | 7 | 2 |
-| nuget | 6 | 3 | 0 | 4 | 0 | 0 | 0 |
+| nuget | 16 | 13 | 10 | 14 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
 | pypi | 37 | 18 | 12 | 22 | 1 | 12 | 1 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -297,3 +308,32 @@ semantics or expected coordinates/roots, providing one bounded metamorphic pair.
 These are static declarations, not proof of a buildable or resolved project.
 Local-parent inheritance, local BOM imports, profiles, actual reactor modules,
 transitive mediation, repository selection and three-factor coverage remain gaps.
+
+
+## NuGet restore-graph interactions
+
+Eight `nuget-interactions-*` contracts cover all 48 two-factor value pairs across
+48 assignments of these five factors. Target/version multiplicity is one factor
+so the model never places two selected versions of an ID within the same TFM.
+
+| Axis | Values |
+| --- | --- |
+| Format | packages.lock.json v2, project.assets.json v3 |
+| Targets | Single TFM, two TFMs with equal versions, two TFMs with different versions |
+| Project entry | Absent, present with an outgoing package dependency |
+| Package graph | Chain, diamond |
+| Feed configuration | One feed, two feeds with package-source mapping |
+
+Data tests check factors, graph edges, project entries, target-scoped roots and
+configuration against literal JSON/XML. Two focused cases add an assets object
+order-invariance pair and a portable/RID target with framework-group fallback.
+All target records remain inventory; the current host does not select a TFM/RID.
+
+Project nodes are outside the NuGet distribution population. Potential project
+targets include their recorded outgoing package links, without inventing which
+projects the outer root references when lock metadata does not say. Input-record
+project identities and physical graph placement are not asserted. Feed mappings
+only restrict eligible endpoints: no per-package acquisition records are supplied.
+Therefore the origin assertions are negative, not positive feed provenance.
+MSBuild evaluation, restore execution, central package management, private-assets
+flow, framework activation and installed package-cache sources remain gaps.

@@ -332,12 +332,14 @@ def validate(root):
                 seen_roots = set()
                 for edge in pop['root_dependencies']:
                     require(edge['to'] in pkg_ids, 'dangling root dependency')
-                    require(edge['scope'] in {'base','extra','group','maven'} and (edge['name'] == '' if edge['scope'] == 'base' else text(edge['name'])), 'invalid root scope')
+                    require(edge['scope'] in {'base','extra','group','maven','nuget'} and (edge['name'] == '' if edge['scope'] == 'base' else text(edge['name'])), 'invalid root scope')
                     require((edge['scope'] == 'maven') == (pop['ecosystem'] == 'maven'), 'root scope ecosystem mismatch')
+                    require((edge['scope'] == 'nuget') == (pop['ecosystem'] == 'nuget'), 'root scope ecosystem mismatch')
+                    require(edge['scope'] != 'nuget' or re.fullmatch(r'[A-Za-z0-9._,+=/\-]+',edge['name']), 'invalid NuGet target scope')
                     require(edge['scope'] != 'maven' or edge['name'] in {'compile','runtime','test','provided','system'}, 'invalid Maven root scope')
                     normalized = re.sub(r'[-_.]+','-',edge['name']).lower()
-                    require(edge['name'] == normalized, 'noncanonical root scope name')
-                    key = edge['to'], edge['scope'], normalized
+                    require(edge['scope'] == 'nuget' or edge['name'] == normalized, 'noncanonical root scope name')
+                    key = edge['to'], edge['scope'], edge['name'] if edge['scope']=='nuget' else normalized
                     require(key not in seen_roots, 'duplicate root dependency')
                     seen_roots.add(key)
             for edge in pop.get('dependencies', []):

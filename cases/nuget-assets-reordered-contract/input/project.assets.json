@@ -1,0 +1,94 @@
+{
+  "project": {
+    "frameworks": {
+      "net8.0": {
+        "dependencies": {
+          "Benchmark.Core": {
+            "version": "[1.0.0, )",
+            "target": "Package"
+          }
+        }
+      }
+    },
+    "restore": {
+      "sources": {
+        "https://packages.example.invalid/v3/index.json": {}
+      }
+    },
+    "version": "1.0.0"
+  },
+  "packageFolders": {
+    "/packages/": {}
+  },
+  "projectFileDependencyGroups": {
+    "net8.0": [
+      "Benchmark.Core >= 1.0.0",
+      "Benchmark.Bridge >= 0.1.0"
+    ]
+  },
+  "libraries": {
+    "Benchmark.Bridge/0.1.0": {
+      "msbuildProject": "bridge/Bridge.csproj",
+      "path": "bridge/Bridge.csproj",
+      "type": "project"
+    },
+    "Benchmark.Tools/5.0.0": {
+      "path": "benchmark.tools/5.0.0",
+      "type": "package"
+    },
+    "Benchmark.Right/1.0.0": {
+      "path": "benchmark.right/1.0.0",
+      "type": "package"
+    },
+    "Benchmark.Leaf/1.0.0": {
+      "path": "benchmark.leaf/1.0.0",
+      "type": "package"
+    },
+    "Benchmark.Left/1.0.0": {
+      "path": "benchmark.left/1.0.0",
+      "type": "package"
+    },
+    "Benchmark.Core/1.0.0": {
+      "path": "benchmark.core/1.0.0",
+      "type": "package"
+    }
+  },
+  "targets": {
+    "net8.0": {
+      "Benchmark.Bridge/0.1.0": {
+        "dependencies": {
+          "Benchmark.Tools": "5.0.0"
+        },
+        "type": "project"
+      },
+      "Benchmark.Tools/5.0.0": {
+        "dependencies": {},
+        "type": "package"
+      },
+      "Benchmark.Right/1.0.0": {
+        "dependencies": {
+          "Benchmark.Leaf": "1.0.0"
+        },
+        "type": "package"
+      },
+      "Benchmark.Leaf/1.0.0": {
+        "dependencies": {},
+        "type": "package"
+      },
+      "Benchmark.Left/1.0.0": {
+        "dependencies": {
+          "Benchmark.Leaf": "1.0.0"
+        },
+        "type": "package"
+      },
+      "Benchmark.Core/1.0.0": {
+        "dependencies": {
+          "Benchmark.Right": "1.0.0",
+          "Benchmark.Left": "1.0.0"
+        },
+        "type": "package"
+      }
+    }
+  },
+  "version": 3
+}

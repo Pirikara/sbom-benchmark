@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains seven immutable public container images with observed
-package-manager inventories, plus 117 independently authored, minimized metadata
-contracts across 40 input families. There are 124 cases in total.
+package-manager inventories, plus 127 independently authored, minimized metadata
+contracts across 40 input families. There are 134 cases in total.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
 contracts isolate individual formats and conditions; their count is not an
@@ -134,3 +134,8 @@ Maven declaration contracts add a bounded nine-row interaction design and a
 management/order-invariance pair. They assert local version/scope defaults and
 unknown external parent/BOM information without executing Maven or pretending
 that direct declarations are a selected transitive graph.
+
+NuGet restore contracts cover target/version multiplicity, project entries,
+package graph shapes and source-mapping configurations. Feed configuration is
+not treated as acquisition proof. Portable/RID and object-order checks remain
+metadata contracts, with no restore or project-code execution.

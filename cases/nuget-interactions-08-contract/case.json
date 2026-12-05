@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "nuget-interactions-08-contract",
+  "title": "nuget interactions 08",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/NuGet.Config",
+        "sha256": "f3b25bfb51c4bbfdb63373c57e63df23da6c54b0bb6a6ed602746680f4a5ddaa"
+      },
+      {
+        "path": "input/app.csproj",
+        "sha256": "88d07dac14e122bdebb5fee43d35f71a246508bf89e39f6db67c39565970a664"
+      },
+      {
+        "path": "input/bridge/Bridge.csproj",
+        "sha256": "2703f8faf4efbbec52c5a797cb9a405fee289453461ae4e5606117ba8739b39a"
+      },
+      {
+        "path": "input/packages.lock.json",
+        "sha256": "98a88edaf6bce8623aaf3500e282ad7ca8e51939f4e834fde5194936f42ed095"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "a8a99ffd06edccc9045d74f11f808430c163781d157575ebf9f6d7687bf34b65"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata, not real projects, copied upstream fixtures or producer output.",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files",
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/package-source-mapping",
+      "https://github.com/NuGet/NuGet.Client"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/NuGet.Config",
+      "sha256": "f3b25bfb51c4bbfdb63373c57e63df23da6c54b0bb6a6ed602746680f4a5ddaa",
+      "method": "independently authored NuGet metadata",
+      "claim": "Literal restore graph candidates. Configured feeds/mappings are not acquisition records; project nodes are not registry packages."
+    },
+    {
+      "path": "input/app.csproj",
+      "sha256": "88d07dac14e122bdebb5fee43d35f71a246508bf89e39f6db67c39565970a664",
+      "method": "independently authored NuGet metadata",
+      "claim": "Literal restore graph candidates. Configured feeds/mappings are not acquisition records; project nodes are not registry packages."
+    },
+    {
+      "path": "input/bridge/Bridge.csproj",
+      "sha256": "2703f8faf4efbbec52c5a797cb9a405fee289453461ae4e5606117ba8739b39a",
+      "method": "independently authored NuGet metadata",
+      "claim": "Literal restore graph candidates. Configured feeds/mappings are not acquisition records; project nodes are not registry packages."
+    },
+    {
+      "path": "input/packages.lock.json",
+      "sha256": "98a88edaf6bce8623aaf3500e282ad7ca8e51939f4e834fde5194936f42ed095",
+      "method": "independently authored NuGet metadata",
+      "claim": "Literal restore graph candidates. Configured feeds/mappings are not acquisition records; project nodes are not registry packages."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "6779e2ed8fbb106839b9d2557161588bf11fe87fdc9a5a8112241f2c1efe946c",
+      "method": "authored condition design",
+      "claim": "Data tests check each factor against decoded input targets, graph, project entries and config."
+    }
+  ],
+  "limitations": [
+    "Multiple versions occur across distinct TFM records, never multiple selected versions of an ID within a TFM.",
+    "Source mappings configure eligible endpoints; no .nupkg.metadata, downloaded bytes or actual acquisition is supplied.",
+    "Scopes are literal target-record names, not host selection, Boolean activation or occurrence/project-identity graph assertions.",
+    "No MSBuild evaluation, restore execution, private-assets flow, central package management or binary runtime inventory is asserted."
+  ]
+}
