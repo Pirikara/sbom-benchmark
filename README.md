@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains seven immutable public container images with observed
-package-manager inventories, plus 127 independently authored, minimized metadata
-contracts across 40 input families. There are 134 cases in total.
+package-manager inventories, plus 299 independently authored, minimized metadata
+contracts across 40 input families. There are 306 cases in total.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
 contracts isolate individual formats and conditions; their count is not an
@@ -56,14 +56,14 @@ SwiftPM v1/v2/v3 pins, and NuGet records whose configured feeds do not establish
 per-package sources. Missing locators remain unknown rather than becoming
 explicit source claims. SwiftPM pin lists do not supply dependency edges.
 
-A six-row interaction design covers all 48 two-factor value pairs across npm
-graph topology, source choice, nested project layout, version multiplicity and
-manifest freshness. Additional contracts cover Workspace links, equal-coordinate
-source records, mixed ecosystems, installed/declaration source boundaries, and
-explicit empty inventories. A nine-row uv design adds all 37 value pairs across
-root scope, marker type, source kind and version forks, with factor-to-input
-checks. Poetry contracts check literal version selection and named root scopes.
-See the coverage inventory for the exact boundaries.
+Four bounded interaction models now enumerate every complete assignment:
+48 npm, 36 uv, 72 Maven and 48 NuGet cases. Their axes are recorded in
+[interaction-models.json](interaction-models.json). Data validation rejects a
+missing or duplicate assignment, and checks factor labels against actual inputs
+and expectations. This exhausts the selected models, not each format's entire
+specification. Additional contracts cover Workspace links, equal-coordinate
+source records, mixed ecosystems, pinned root scopes and empty inventories.
+See the coverage inventory for exact boundaries.
 
 These are small first-party fixtures with fictional package names and reserved
 locators. Source expressions are metadata samples and must not be evaluated.
@@ -110,6 +110,7 @@ python3 -m venv .venv
 . .venv/bin/activate
 python3 -m pip install -r requirements-dev.txt
 python3 tools/validate.py
+python3 tools/validate_interactions.py
 python3 -m unittest discover -s tests -v
 ```
 
@@ -130,7 +131,7 @@ Repository-authored material is available under [MIT](LICENSE). Referenced image
 and software retain their respective upstream licenses. Provenance records do not
 redistribute or relicense those images.
 
-Maven declaration contracts add a bounded nine-row interaction design and a
+Maven declaration contracts include a bounded complete interaction design and a
 management/order-invariance pair. They assert local version/scope defaults and
 unknown external parent/BOM information without executing Maven or pretending
 that direct declarations are a selected transitive graph.

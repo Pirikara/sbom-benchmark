@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "coverage": "full-factorial",
+  "models": {
+    "npm": {
+      "axes": {
+        "topology": [
+          "diamond",
+          "cycle",
+          "missing"
+        ],
+        "source": [
+          "shared",
+          "split"
+        ],
+        "layout": [
+          "single",
+          "nested"
+        ],
+        "versions": [
+          "same",
+          "two"
+        ],
+        "manifest": [
+          "fresh",
+          "stale"
+        ]
+      },
+      "case_glob": "npm-interactions-*-contract"
+    },
+    "uv": {
+      "axes": {
+        "scope": [
+          "base",
+          "extra",
+          "group"
+        ],
+        "marker": [
+          "python",
+          "platform"
+        ],
+        "source": [
+          "registry",
+          "git",
+          "url"
+        ],
+        "fork": [
+          "single",
+          "split"
+        ]
+      },
+      "case_glob": "uv-interactions-*-contract"
+    },
+    "maven": {
+      "axes": {
+        "version": [
+          "explicit",
+          "managed",
+          "imported"
+        ],
+        "properties": [
+          "literal",
+          "chained"
+        ],
+        "scope": [
+          "compile",
+          "runtime",
+          "test"
+        ],
+        "layout": [
+          "single",
+          "nested"
+        ],
+        "parent": [
+          "none",
+          "external"
+        ]
+      },
+      "case_glob": "maven-interactions-*-contract"
+    },
+    "nuget": {
+      "axes": {
+        "format": [
+          "lock",
+          "assets"
+        ],
+        "targets": [
+          "single",
+          "dual-shared",
+          "dual-split"
+        ],
+        "project": [
+          "absent",
+          "present"
+        ],
+        "graph": [
+          "chain",
+          "diamond"
+        ],
+        "feeds": [
+          "single",
+          "mapped"
+        ]
+      },
+      "case_glob": "nuget-interactions-*-contract"
+    }
+  },
+  "scope": "All assignments are literal metadata contracts, not installability, host activation, complete format specifications or a random real-world sample."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "benchmark-app",
+  "version": "0.1.0",
+  "dependencies": {
+    "benchmark-left": "1.0.0",
+    "benchmark-right": "1.0.0"
+  }
+}

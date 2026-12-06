@@ -670,6 +670,866 @@
       "id": "nuget-assets-rid-project-contract",
       "path": "cases/nuget-assets-rid-project-contract/case.json",
       "sha256": "8ca4f28973f0e01ca5d88a7f51f349ad41c22c377ca345643e8dd2c865c88ab1"
+    },
+    {
+      "id": "maven-interactions-10-contract",
+      "path": "cases/maven-interactions-10-contract/case.json",
+      "sha256": "fdbd4cdbf297b9d174eb7a914ae328e968eeaef73705cac905ca71f32684a4b1"
+    },
+    {
+      "id": "maven-interactions-11-contract",
+      "path": "cases/maven-interactions-11-contract/case.json",
+      "sha256": "747f1fe2c2bfe3bd3f4bc00054c03e16d041464bca526233df3138c6585de11b"
+    },
+    {
+      "id": "maven-interactions-12-contract",
+      "path": "cases/maven-interactions-12-contract/case.json",
+      "sha256": "a95ab7eab9e6d95c4fea55b4803b31a4c15e0c2ec940a46165f85cfc8434314d"
+    },
+    {
+      "id": "maven-interactions-13-contract",
+      "path": "cases/maven-interactions-13-contract/case.json",
+      "sha256": "9ec38bd381ba090f2746272af02d54631e6214e29bb69f691da24dcd4224615e"
+    },
+    {
+      "id": "maven-interactions-14-contract",
+      "path": "cases/maven-interactions-14-contract/case.json",
+      "sha256": "740ee6cdd02a0ce6c9c34873c86cf96a944608180a3d17ab3d3041e4756aa078"
+    },
+    {
+      "id": "maven-interactions-15-contract",
+      "path": "cases/maven-interactions-15-contract/case.json",
+      "sha256": "87a53229a001bff3e0cfa71a3953940e939806f5554315066c8458436e5a73f8"
+    },
+    {
+      "id": "maven-interactions-16-contract",
+      "path": "cases/maven-interactions-16-contract/case.json",
+      "sha256": "eedd2b7a6e9f81f8ed43f83d11304cf55ea7fc00b23db30de3be356074a5fdf3"
+    },
+    {
+      "id": "maven-interactions-17-contract",
+      "path": "cases/maven-interactions-17-contract/case.json",
+      "sha256": "9dff4067eee3cec948c253ca28043030ddf0aefa8438facb203a1a45c1c559b3"
+    },
+    {
+      "id": "maven-interactions-18-contract",
+      "path": "cases/maven-interactions-18-contract/case.json",
+      "sha256": "9d538cb80bc3794dd0c5861c1c652a1da6bf7cb9400771237e01e915e53944c3"
+    },
+    {
+      "id": "maven-interactions-19-contract",
+      "path": "cases/maven-interactions-19-contract/case.json",
+      "sha256": "04d9cada9f9fde2100abea395403bf47d69b43e2cc68616b482e3cc7a62b0a95"
+    },
+    {
+      "id": "maven-interactions-20-contract",
+      "path": "cases/maven-interactions-20-contract/case.json",
+      "sha256": "83aa42f953b33a61c2079cbe3f0f886d0a976f6d18b368a1fe3dee0b62d6f79a"
+    },
+    {
+      "id": "maven-interactions-21-contract",
+      "path": "cases/maven-interactions-21-contract/case.json",
+      "sha256": "9fb81e8c5f764b6be89c7980efe137d336f88bd70e3c349ba49a0ebd0380a5c9"
+    },
+    {
+      "id": "maven-interactions-22-contract",
+      "path": "cases/maven-interactions-22-contract/case.json",
+      "sha256": "53b952c2e2bef648d32fc35cf7285a9cc44cc8b234abcb1fb6d42f9f3b1e796c"
+    },
+    {
+      "id": "maven-interactions-23-contract",
+      "path": "cases/maven-interactions-23-contract/case.json",
+      "sha256": "a6c0d79b31f34f186fd8613ae9382fab1bf67e1a66690a38692eff2e693271e8"
+    },
+    {
+      "id": "maven-interactions-24-contract",
+      "path": "cases/maven-interactions-24-contract/case.json",
+      "sha256": "3474417bde8975bac405a4d3c2cd0cf35669b189a65ea733f8711f95ba7a71db"
+    },
+    {
+      "id": "maven-interactions-25-contract",
+      "path": "cases/maven-interactions-25-contract/case.json",
+      "sha256": "632469d6019d31a92f0611a39047d6acd6e49f60f25a6f1b41b19fc5078d0d15"
+    },
+    {
+      "id": "maven-interactions-26-contract",
+      "path": "cases/maven-interactions-26-contract/case.json",
+      "sha256": "78539ae827d1e82797e2ffc2055543c1a4d1b30e8fbe8932b73c803c1ca47a06"
+    },
+    {
+      "id": "maven-interactions-27-contract",
+      "path": "cases/maven-interactions-27-contract/case.json",
+      "sha256": "23d184a067e3b14df069d0b51412c6016d2e748e5cb3112772d06be00a22e8ad"
+    },
+    {
+      "id": "maven-interactions-28-contract",
+      "path": "cases/maven-interactions-28-contract/case.json",
+      "sha256": "8cf6e355091bf6bb6e893015e17fe8e2f1780dec46d327f58dc7741fc7854b4a"
+    },
+    {
+      "id": "maven-interactions-29-contract",
+      "path": "cases/maven-interactions-29-contract/case.json",
+      "sha256": "01c396d932a1214ed213285bf20f44363a4725fba928859167c14a089dd584d4"
+    },
+    {
+      "id": "maven-interactions-30-contract",
+      "path": "cases/maven-interactions-30-contract/case.json",
+      "sha256": "22bed6f0d2e32971b36f7ac6cb6b0c96f66fb5ac24562804bc0872abf986e1ea"
+    },
+    {
+      "id": "maven-interactions-31-contract",
+      "path": "cases/maven-interactions-31-contract/case.json",
+      "sha256": "b62f02b6a5fc68120003e405b044e4599909915678189eccc9d037b6c9330729"
+    },
+    {
+      "id": "maven-interactions-32-contract",
+      "path": "cases/maven-interactions-32-contract/case.json",
+      "sha256": "659d3adf331a51c2d6b901dcb56ba0d1890f2f16a2f0402952ec29d07ae75142"
+    },
+    {
+      "id": "maven-interactions-33-contract",
+      "path": "cases/maven-interactions-33-contract/case.json",
+      "sha256": "c491e68ff4333920407f8695f35557716aaf131884c6df4aa5cf9e3da1d1c055"
+    },
+    {
+      "id": "maven-interactions-34-contract",
+      "path": "cases/maven-interactions-34-contract/case.json",
+      "sha256": "f5639f546998b7ebb41bec6b7994ce0877150eeb75c7edf428496211e0e2f577"
+    },
+    {
+      "id": "maven-interactions-35-contract",
+      "path": "cases/maven-interactions-35-contract/case.json",
+      "sha256": "e8951cb4a8df91511b78e670b58d2d18091fd2d30e987da2c177c1eed6fbbe8b"
+    },
+    {
+      "id": "maven-interactions-36-contract",
+      "path": "cases/maven-interactions-36-contract/case.json",
+      "sha256": "1f596492916defc04cb65462f9088b316480d4efd755e45fbd759c7b44aa7a1c"
+    },
+    {
+      "id": "maven-interactions-37-contract",
+      "path": "cases/maven-interactions-37-contract/case.json",
+      "sha256": "df9adb4746ade9397a48150803cd5a773f5c6499e961a3161631aa6fdde98067"
+    },
+    {
+      "id": "maven-interactions-38-contract",
+      "path": "cases/maven-interactions-38-contract/case.json",
+      "sha256": "6db18cd9de9b58b2e0af9265275408337ab3561288aa32d3f4df51a79977084e"
+    },
+    {
+      "id": "maven-interactions-39-contract",
+      "path": "cases/maven-interactions-39-contract/case.json",
+      "sha256": "ab5934b1a85dcca73472b93835ec5bdedbf4e36067bc44c4bfef6c23451b8598"
+    },
+    {
+      "id": "maven-interactions-40-contract",
+      "path": "cases/maven-interactions-40-contract/case.json",
+      "sha256": "cd7378f7b62c1f9e47aa7613bbf5d796e163dac384b1d68cf2518ed3ed529d71"
+    },
+    {
+      "id": "maven-interactions-41-contract",
+      "path": "cases/maven-interactions-41-contract/case.json",
+      "sha256": "44212e655d624e21884a04237908f0f1adc1f236d3e3ca263becb486b16f6bb3"
+    },
+    {
+      "id": "maven-interactions-42-contract",
+      "path": "cases/maven-interactions-42-contract/case.json",
+      "sha256": "2424f377bffc0202f4007369c7b01f78daeb613989a298e626496f4e6284b232"
+    },
+    {
+      "id": "maven-interactions-43-contract",
+      "path": "cases/maven-interactions-43-contract/case.json",
+      "sha256": "8caac6833e9d678a43578455713de0656adebea67855b61ebed6c18d3478b897"
+    },
+    {
+      "id": "maven-interactions-44-contract",
+      "path": "cases/maven-interactions-44-contract/case.json",
+      "sha256": "72babc0427bf63b06e6dd53231b514c7e7141c08d27fd344fa8731d476f482f8"
+    },
+    {
+      "id": "maven-interactions-45-contract",
+      "path": "cases/maven-interactions-45-contract/case.json",
+      "sha256": "9493d4ed9ceb8a2939b8bf0b7023218e4fc274f756753f630917bd8fbd187f30"
+    },
+    {
+      "id": "maven-interactions-46-contract",
+      "path": "cases/maven-interactions-46-contract/case.json",
+      "sha256": "c6e23c557b558406d778cbfcbb34b1201258183c5e1e29168b08d5de9a730dc3"
+    },
+    {
+      "id": "maven-interactions-47-contract",
+      "path": "cases/maven-interactions-47-contract/case.json",
+      "sha256": "e9c282567a088800fb4cc8672a749044de104d540f1b80382937a14cb51f2783"
+    },
+    {
+      "id": "maven-interactions-48-contract",
+      "path": "cases/maven-interactions-48-contract/case.json",
+      "sha256": "8cfb38f1272ccf110ecadfbb34242c770d65a3e107d5c9129b846f1ad3790588"
+    },
+    {
+      "id": "maven-interactions-49-contract",
+      "path": "cases/maven-interactions-49-contract/case.json",
+      "sha256": "fb43d3441166a839680f771f80f12ee60fc293e0e04b5f976696ecd43979d6b4"
+    },
+    {
+      "id": "maven-interactions-50-contract",
+      "path": "cases/maven-interactions-50-contract/case.json",
+      "sha256": "7830fb22a9857a42efaf6c8a4d69f79662a3fb36f01114ae5c17dba38bd2ebfe"
+    },
+    {
+      "id": "maven-interactions-51-contract",
+      "path": "cases/maven-interactions-51-contract/case.json",
+      "sha256": "b01ba6af570f247321bab4151fdfd24366c8c38d37869f1b25b5decb997d54b7"
+    },
+    {
+      "id": "maven-interactions-52-contract",
+      "path": "cases/maven-interactions-52-contract/case.json",
+      "sha256": "41f34012437416c7aca801256e7bc08d53a17e4b8b8518b121e5bff36702d2d6"
+    },
+    {
+      "id": "maven-interactions-53-contract",
+      "path": "cases/maven-interactions-53-contract/case.json",
+      "sha256": "b6ef4304287bf84e27af6170683cb2b631408f0932f7e1a88d67676f7f13928d"
+    },
+    {
+      "id": "maven-interactions-54-contract",
+      "path": "cases/maven-interactions-54-contract/case.json",
+      "sha256": "596908bc6232dc98fbb092a70d079c7e1b203c7424bfad918e2d0db889f3b5ab"
+    },
+    {
+      "id": "maven-interactions-55-contract",
+      "path": "cases/maven-interactions-55-contract/case.json",
+      "sha256": "56809b941d18100cddd7cee5649f37461e2ef5955e7aadb406c6107d95e6bdce"
+    },
+    {
+      "id": "maven-interactions-56-contract",
+      "path": "cases/maven-interactions-56-contract/case.json",
+      "sha256": "f60494a941dac8cd1c1e3f37817988844c2e5b66ad587b59718e0a52dd7bb06a"
+    },
+    {
+      "id": "maven-interactions-57-contract",
+      "path": "cases/maven-interactions-57-contract/case.json",
+      "sha256": "8bc8b3b34c97a2c60d95c368fa02380fd52284d9c80a18c1fc035b90a54dd6da"
+    },
+    {
+      "id": "maven-interactions-58-contract",
+      "path": "cases/maven-interactions-58-contract/case.json",
+      "sha256": "671e44529fa40517f1386b47cfe5d9771c1ee013ac6722469d6aae35e140c7c5"
+    },
+    {
+      "id": "maven-interactions-59-contract",
+      "path": "cases/maven-interactions-59-contract/case.json",
+      "sha256": "0fe317f604c8fb6dc948aca2d69b83cafd592fbdf6a98b8954105aabbe0bab8a"
+    },
+    {
+      "id": "maven-interactions-60-contract",
+      "path": "cases/maven-interactions-60-contract/case.json",
+      "sha256": "65ca9a91be7ade79c8c493b02942104c01bd80138f879d57638217e46f65523d"
+    },
+    {
+      "id": "maven-interactions-61-contract",
+      "path": "cases/maven-interactions-61-contract/case.json",
+      "sha256": "d94880563e55047d0fce854e4e122208f6675788464d829ecb2b7e96d1d5e9cb"
+    },
+    {
+      "id": "maven-interactions-62-contract",
+      "path": "cases/maven-interactions-62-contract/case.json",
+      "sha256": "9bd6d4d86735ca68057a1dea7297b57c136807a881a9c61aa8dc0feacbebaa92"
+    },
+    {
+      "id": "maven-interactions-63-contract",
+      "path": "cases/maven-interactions-63-contract/case.json",
+      "sha256": "2df199e26d97fb7ec7573601d4ae2811a1cdb1909a226a961d84a886b151d217"
+    },
+    {
+      "id": "maven-interactions-64-contract",
+      "path": "cases/maven-interactions-64-contract/case.json",
+      "sha256": "6066b72e91e67cef7d5d9aeef19af1b8e1d0bd6f51828eededeaca1194d1f110"
+    },
+    {
+      "id": "maven-interactions-65-contract",
+      "path": "cases/maven-interactions-65-contract/case.json",
+      "sha256": "5188f5fe73075c5b07a8a959b326283b115d9da0bcc08cb804588f97ced03c21"
+    },
+    {
+      "id": "maven-interactions-66-contract",
+      "path": "cases/maven-interactions-66-contract/case.json",
+      "sha256": "9fc978f47b2eb2c59cc36ab71b849859a9adff44e767d82c6b7bd09eaf5e8602"
+    },
+    {
+      "id": "maven-interactions-67-contract",
+      "path": "cases/maven-interactions-67-contract/case.json",
+      "sha256": "1ba35f9938b91241cba1bb66d536c0cdb376e6a155a3bd7d0f5cdce80903cb3f"
+    },
+    {
+      "id": "maven-interactions-68-contract",
+      "path": "cases/maven-interactions-68-contract/case.json",
+      "sha256": "023cae59e670fd87c16e6ccb25d4b679f33c86e55eb078dd713eeed1cec9b6c4"
+    },
+    {
+      "id": "maven-interactions-69-contract",
+      "path": "cases/maven-interactions-69-contract/case.json",
+      "sha256": "698342ccff937ac8e63031e9cbd104282184a0fa0d35b0224ead4279d6de00f7"
+    },
+    {
+      "id": "maven-interactions-70-contract",
+      "path": "cases/maven-interactions-70-contract/case.json",
+      "sha256": "8d41aafb39934eac9706654824088d45c40ae8202bc3a864092ad17945f7a5e5"
+    },
+    {
+      "id": "maven-interactions-71-contract",
+      "path": "cases/maven-interactions-71-contract/case.json",
+      "sha256": "6656d1e2aae7065e538a69bfbe2133560e763b3cd1e06975ee1a00d67f80eea8"
+    },
+    {
+      "id": "maven-interactions-72-contract",
+      "path": "cases/maven-interactions-72-contract/case.json",
+      "sha256": "295d59e0e850689b8114f7ff7b3c57f67ccf2748b7e666c092c9b458fbc33605"
+    },
+    {
+      "id": "npm-interactions-07-contract",
+      "path": "cases/npm-interactions-07-contract/case.json",
+      "sha256": "003d2f719bb7094290f44b16acd261e0a07093fd2b162154263a705a8806101a"
+    },
+    {
+      "id": "npm-interactions-08-contract",
+      "path": "cases/npm-interactions-08-contract/case.json",
+      "sha256": "58d47caa24280af26d0d7e3b32b83735dd7367462885e48380ea44482b917e84"
+    },
+    {
+      "id": "npm-interactions-09-contract",
+      "path": "cases/npm-interactions-09-contract/case.json",
+      "sha256": "3b9bab1ac01088ca6338884086c0456a215a469aa056cfda0999e27e272ad511"
+    },
+    {
+      "id": "npm-interactions-10-contract",
+      "path": "cases/npm-interactions-10-contract/case.json",
+      "sha256": "d663830c6e81680f7c344d270bf6a0a9611996e7366e3f96fbd78a07a40afe28"
+    },
+    {
+      "id": "npm-interactions-11-contract",
+      "path": "cases/npm-interactions-11-contract/case.json",
+      "sha256": "ed5ca0082cd159b8b414758c6190521e0bcc47b042036ede93836f02ed0e8c18"
+    },
+    {
+      "id": "npm-interactions-12-contract",
+      "path": "cases/npm-interactions-12-contract/case.json",
+      "sha256": "a6d5330b40c0e65e2c5ce722a148a5f8cc002b13b21597fccde2ef16b7f04ac3"
+    },
+    {
+      "id": "npm-interactions-13-contract",
+      "path": "cases/npm-interactions-13-contract/case.json",
+      "sha256": "d6e600d433ae90aa448aba583d01dcdab12742772cbd7120c1ff55d6871b7bfc"
+    },
+    {
+      "id": "npm-interactions-14-contract",
+      "path": "cases/npm-interactions-14-contract/case.json",
+      "sha256": "68a557e1077a9d5b2662265624a7f2572fcef859c6a122c9c74854c92c3976ad"
+    },
+    {
+      "id": "npm-interactions-15-contract",
+      "path": "cases/npm-interactions-15-contract/case.json",
+      "sha256": "ab9f1f30e349787ed27d7fc84faa91e102a62818a3ccd1aad7bbba073b60c4ec"
+    },
+    {
+      "id": "npm-interactions-16-contract",
+      "path": "cases/npm-interactions-16-contract/case.json",
+      "sha256": "eb7fad6cd7cf98c7405d34ba74a81484b5132bbcd7131eb430ee7a308658ea6e"
+    },
+    {
+      "id": "npm-interactions-17-contract",
+      "path": "cases/npm-interactions-17-contract/case.json",
+      "sha256": "b929bf0159beb0e2dcab5de138d5042f9f875b9261923342cbe874fcc93cf247"
+    },
+    {
+      "id": "npm-interactions-18-contract",
+      "path": "cases/npm-interactions-18-contract/case.json",
+      "sha256": "a0a8d51685726ba6c44b2747213a243951f7abe293e09d67bcfc179be893a9d2"
+    },
+    {
+      "id": "npm-interactions-19-contract",
+      "path": "cases/npm-interactions-19-contract/case.json",
+      "sha256": "0bddbe1d5bdbe6cf8978a388ffd60051430108d34931ef4708938db007a1e77f"
+    },
+    {
+      "id": "npm-interactions-20-contract",
+      "path": "cases/npm-interactions-20-contract/case.json",
+      "sha256": "3bd9348f45cc6d14054bf509342755206f85d0056f7cf68a5fb113af259137fa"
+    },
+    {
+      "id": "npm-interactions-21-contract",
+      "path": "cases/npm-interactions-21-contract/case.json",
+      "sha256": "38bf8626aff2c8e8dfe439c2e46289c3b0032562540f5d49ad58364b3acd9545"
+    },
+    {
+      "id": "npm-interactions-22-contract",
+      "path": "cases/npm-interactions-22-contract/case.json",
+      "sha256": "683ad68b742900f2d01d284969a5323994e2cc8fda371a0225363f8efe236b87"
+    },
+    {
+      "id": "npm-interactions-23-contract",
+      "path": "cases/npm-interactions-23-contract/case.json",
+      "sha256": "8761a0df096c5793be050e431308b2da0312db63cb4994ce662dc7c2073c2196"
+    },
+    {
+      "id": "npm-interactions-24-contract",
+      "path": "cases/npm-interactions-24-contract/case.json",
+      "sha256": "7901c3fec895e0c6db73c399dc55baa7be4672dfadf98f49552b5cb18b6988f2"
+    },
+    {
+      "id": "npm-interactions-25-contract",
+      "path": "cases/npm-interactions-25-contract/case.json",
+      "sha256": "8ae1c9eeaf4bf76aa3ce3e4c5cedbedd11d86e27cfc5a2294942b6348a6485bf"
+    },
+    {
+      "id": "npm-interactions-26-contract",
+      "path": "cases/npm-interactions-26-contract/case.json",
+      "sha256": "14c3a6a6ddd7ae11e9d771dffdcbea712872bea744e6a954d0e8729db0b7b93e"
+    },
+    {
+      "id": "npm-interactions-27-contract",
+      "path": "cases/npm-interactions-27-contract/case.json",
+      "sha256": "02eea55cc0b683815dff6ded375b2142a2a938b501a831d7371c1cf89ab47bd0"
+    },
+    {
+      "id": "npm-interactions-28-contract",
+      "path": "cases/npm-interactions-28-contract/case.json",
+      "sha256": "b0a9124c7b5cb4d0c3439ba3b7c20e29ec83893787bea685be69215144e16f08"
+    },
+    {
+      "id": "npm-interactions-29-contract",
+      "path": "cases/npm-interactions-29-contract/case.json",
+      "sha256": "dc868fc6937792441a24acb90a75ce211cdc33e1d2834f2a0d633f0e6e16be82"
+    },
+    {
+      "id": "npm-interactions-30-contract",
+      "path": "cases/npm-interactions-30-contract/case.json",
+      "sha256": "28746acacb3d59926136861fa031455a4f36894207cfd166d03d9e4f6ad3ea0c"
+    },
+    {
+      "id": "npm-interactions-31-contract",
+      "path": "cases/npm-interactions-31-contract/case.json",
+      "sha256": "0287ba50a1daeaa0c5fe0028b0fe9437d41b13b147fbfc6c7bbef4e43740c307"
+    },
+    {
+      "id": "npm-interactions-32-contract",
+      "path": "cases/npm-interactions-32-contract/case.json",
+      "sha256": "38605e1bdd4a2248b599b800f976aa718e3f8cbdf67d62a348ee17869812f57c"
+    },
+    {
+      "id": "npm-interactions-33-contract",
+      "path": "cases/npm-interactions-33-contract/case.json",
+      "sha256": "bd5454644de54e8659f04030ec2353e4c8c6c266318609f6ade8a555ed1b0007"
+    },
+    {
+      "id": "npm-interactions-34-contract",
+      "path": "cases/npm-interactions-34-contract/case.json",
+      "sha256": "1097a144401630ba07b30bd841cf45532e3d4e5d0d56352c629804150480ccc3"
+    },
+    {
+      "id": "npm-interactions-35-contract",
+      "path": "cases/npm-interactions-35-contract/case.json",
+      "sha256": "02822f65abecb35118a19d76b63aba41826ea1f45e4bf615962c9493e1162c99"
+    },
+    {
+      "id": "npm-interactions-36-contract",
+      "path": "cases/npm-interactions-36-contract/case.json",
+      "sha256": "c0654cfe24b7785d377b84fce653fb779eb0c548626d5909bf26f0600f5c55e6"
+    },
+    {
+      "id": "npm-interactions-37-contract",
+      "path": "cases/npm-interactions-37-contract/case.json",
+      "sha256": "ebc06805cc1d6b346a0f8aa1f8bb3b024e17793916d474b08b322fa6dc38e482"
+    },
+    {
+      "id": "npm-interactions-38-contract",
+      "path": "cases/npm-interactions-38-contract/case.json",
+      "sha256": "e56a81d1590230efe51a281f7aef96cdf9537524bd3ab7d6de053ac41989c3c2"
+    },
+    {
+      "id": "npm-interactions-39-contract",
+      "path": "cases/npm-interactions-39-contract/case.json",
+      "sha256": "7d3a964fd292756080dd789b237be5763cb54d4880fb6d5552caa6646387a844"
+    },
+    {
+      "id": "npm-interactions-40-contract",
+      "path": "cases/npm-interactions-40-contract/case.json",
+      "sha256": "51da7dac6dc1c8265ba795042a99cc27c10847ff5c0de524c1b67f1e44812f64"
+    },
+    {
+      "id": "npm-interactions-41-contract",
+      "path": "cases/npm-interactions-41-contract/case.json",
+      "sha256": "f1bf1497960312004c6bed0b0b8f61c82e061c3abb34a50a8237196e825a5dae"
+    },
+    {
+      "id": "npm-interactions-42-contract",
+      "path": "cases/npm-interactions-42-contract/case.json",
+      "sha256": "ff1bb640c734b6c43462d409c3e253d518b75c7d00e2ee248c0f6b7aae20575f"
+    },
+    {
+      "id": "npm-interactions-43-contract",
+      "path": "cases/npm-interactions-43-contract/case.json",
+      "sha256": "a7aabbd81b2580b9ca693422379dca57cb906ee5155474a2213759e44a1392bb"
+    },
+    {
+      "id": "npm-interactions-44-contract",
+      "path": "cases/npm-interactions-44-contract/case.json",
+      "sha256": "6efb51f04c62a96f4645907ce1fd1499fe5883e63f07d2fcb153c21a4fc62cc2"
+    },
+    {
+      "id": "npm-interactions-45-contract",
+      "path": "cases/npm-interactions-45-contract/case.json",
+      "sha256": "4a8db02c32cb5ed3b3ffa4a7a7e67ce01e05bc8ca6ae75b62c33eb8ff353a2aa"
+    },
+    {
+      "id": "npm-interactions-46-contract",
+      "path": "cases/npm-interactions-46-contract/case.json",
+      "sha256": "58b3282c02b93b568a99f96d14d818c7a08127130e03c67f5b90bd209abfab35"
+    },
+    {
+      "id": "npm-interactions-47-contract",
+      "path": "cases/npm-interactions-47-contract/case.json",
+      "sha256": "d666941ffccb98d9a5688fdf1e69b1aef2606fe03b2ad64e76eddc7a733d8b33"
+    },
+    {
+      "id": "npm-interactions-48-contract",
+      "path": "cases/npm-interactions-48-contract/case.json",
+      "sha256": "126702dc9e361abae5d9e7ed16a2a007f5f66511766a647fa8b86c505f93513b"
+    },
+    {
+      "id": "nuget-interactions-09-contract",
+      "path": "cases/nuget-interactions-09-contract/case.json",
+      "sha256": "71bdc974ac445f961b637f22714484dd27cc3131baa5d302d8857e5d9f8e3748"
+    },
+    {
+      "id": "nuget-interactions-10-contract",
+      "path": "cases/nuget-interactions-10-contract/case.json",
+      "sha256": "29e33cd75f4517fc34e5b18ff624bc9f428e96ab13642ba96cff6d977539c3b1"
+    },
+    {
+      "id": "nuget-interactions-11-contract",
+      "path": "cases/nuget-interactions-11-contract/case.json",
+      "sha256": "bd813ef58e8a1ba83739c9197bae6d706e8bdb1dd8321d2c380486b898ca6491"
+    },
+    {
+      "id": "nuget-interactions-12-contract",
+      "path": "cases/nuget-interactions-12-contract/case.json",
+      "sha256": "935d63e04f81eadd901c06f2a0c7cb029a6fa3de3c1fe916c380ffd626dd9e15"
+    },
+    {
+      "id": "nuget-interactions-13-contract",
+      "path": "cases/nuget-interactions-13-contract/case.json",
+      "sha256": "7c5d87f541458049fa7d571190d2b35b5566145d6a5329c18b114903372b638a"
+    },
+    {
+      "id": "nuget-interactions-14-contract",
+      "path": "cases/nuget-interactions-14-contract/case.json",
+      "sha256": "49a67f73d36cd840417cefca1ed5becb055ebfa53fe762d9d4d16077491a8192"
+    },
+    {
+      "id": "nuget-interactions-15-contract",
+      "path": "cases/nuget-interactions-15-contract/case.json",
+      "sha256": "5712b4e07f7ff591e381c0d3ece024dac959dbdb167aa979d4d2e0d15a39083f"
+    },
+    {
+      "id": "nuget-interactions-16-contract",
+      "path": "cases/nuget-interactions-16-contract/case.json",
+      "sha256": "35c6b0fbda940720253f5afbec5a72f45c094ed77a6f365449fd07e78d3c1e61"
+    },
+    {
+      "id": "nuget-interactions-17-contract",
+      "path": "cases/nuget-interactions-17-contract/case.json",
+      "sha256": "8a7cb697d26c23a99776bdccf99f4fb40de4c40a58c1176c1eadde57e25c9955"
+    },
+    {
+      "id": "nuget-interactions-18-contract",
+      "path": "cases/nuget-interactions-18-contract/case.json",
+      "sha256": "f5c086bb3cefc669a52009fbb8a4d0421e8120e814f8757ab3171f2bdee0b40c"
+    },
+    {
+      "id": "nuget-interactions-19-contract",
+      "path": "cases/nuget-interactions-19-contract/case.json",
+      "sha256": "a7d02a1c0155561a7dc7bd91e8f6211f08598ec5e86220d3063f6e767314da13"
+    },
+    {
+      "id": "nuget-interactions-20-contract",
+      "path": "cases/nuget-interactions-20-contract/case.json",
+      "sha256": "3969a65fd26d2dfa1aa02980d61b9d2d936c7207a0e9dbb80c19f4695bb1f355"
+    },
+    {
+      "id": "nuget-interactions-21-contract",
+      "path": "cases/nuget-interactions-21-contract/case.json",
+      "sha256": "0ee48851b484829e874b7fff2e241d11e17a28684574e466cea8b54d41b2ef4a"
+    },
+    {
+      "id": "nuget-interactions-22-contract",
+      "path": "cases/nuget-interactions-22-contract/case.json",
+      "sha256": "b1bebafb65bbaaae6ce918cc42d9ab0be04f6ba8b67cfbbe186be1847fe4bff3"
+    },
+    {
+      "id": "nuget-interactions-23-contract",
+      "path": "cases/nuget-interactions-23-contract/case.json",
+      "sha256": "13b56c8a5136bc4c5baac721804c0ba791b2df24c8ff354934af6a642339fb4a"
+    },
+    {
+      "id": "nuget-interactions-24-contract",
+      "path": "cases/nuget-interactions-24-contract/case.json",
+      "sha256": "e4a6264b88d9b462a996a0861953455722361c19058d6448bf37232c202e67a8"
+    },
+    {
+      "id": "nuget-interactions-25-contract",
+      "path": "cases/nuget-interactions-25-contract/case.json",
+      "sha256": "5f27d5b1dcc3de80f55ada39cdf5526772ed237c632ab826c1ef9859cc419fd1"
+    },
+    {
+      "id": "nuget-interactions-26-contract",
+      "path": "cases/nuget-interactions-26-contract/case.json",
+      "sha256": "f9b1edbb80ae99a11cfcadab980baa2bf96b5f503d105a07241d593b72227836"
+    },
+    {
+      "id": "nuget-interactions-27-contract",
+      "path": "cases/nuget-interactions-27-contract/case.json",
+      "sha256": "637a9023ea3b3d53c32193dd4c705f4e58e2a24521ac7059127e4ac183a2717f"
+    },
+    {
+      "id": "nuget-interactions-28-contract",
+      "path": "cases/nuget-interactions-28-contract/case.json",
+      "sha256": "b0eb131b854608a979c2d4a585923bc8598c2b53bd291ea1e48d8941ee06dde3"
+    },
+    {
+      "id": "nuget-interactions-29-contract",
+      "path": "cases/nuget-interactions-29-contract/case.json",
+      "sha256": "c0b7ecb3bb3667e56c7e5d9de0a4dce1fd3584a8464cf1b13d7c6ef81f9fd18a"
+    },
+    {
+      "id": "nuget-interactions-30-contract",
+      "path": "cases/nuget-interactions-30-contract/case.json",
+      "sha256": "167f36697ea91a1be33ba1accd11ee0cfc8e4254cf51b2b5fb48abb221895911"
+    },
+    {
+      "id": "nuget-interactions-31-contract",
+      "path": "cases/nuget-interactions-31-contract/case.json",
+      "sha256": "c1eafc491f3f35c7059c75f82b64f3c6caf6ee0a17b2bff9016443cc2db42206"
+    },
+    {
+      "id": "nuget-interactions-32-contract",
+      "path": "cases/nuget-interactions-32-contract/case.json",
+      "sha256": "7488b9c5581863095f5d0235c7b398d5cdc57c12ac649cb357e2e49bbdb208c2"
+    },
+    {
+      "id": "nuget-interactions-33-contract",
+      "path": "cases/nuget-interactions-33-contract/case.json",
+      "sha256": "7437d4cbe847b104ac4653b0868ce83e47699c260cda4e8f47a3c4efece2e599"
+    },
+    {
+      "id": "nuget-interactions-34-contract",
+      "path": "cases/nuget-interactions-34-contract/case.json",
+      "sha256": "64d0c20ef214aa306bce0620ba36edac546c99e28ccb906f48b5b08c46918d07"
+    },
+    {
+      "id": "nuget-interactions-35-contract",
+      "path": "cases/nuget-interactions-35-contract/case.json",
+      "sha256": "c377fa4b49ca83abeed90c7f9937e287bd4673a424889442e5dc71fefac60ac1"
+    },
+    {
+      "id": "nuget-interactions-36-contract",
+      "path": "cases/nuget-interactions-36-contract/case.json",
+      "sha256": "c14632a24a53bd948d492e4b379f616eb9a8a7dbbbedd07545e601d95acc21b5"
+    },
+    {
+      "id": "nuget-interactions-37-contract",
+      "path": "cases/nuget-interactions-37-contract/case.json",
+      "sha256": "a668d1a4a838bdf87fd137db02010ba91207f771ad690b623db3366c7171136a"
+    },
+    {
+      "id": "nuget-interactions-38-contract",
+      "path": "cases/nuget-interactions-38-contract/case.json",
+      "sha256": "3ee388c0197883a0b3a23f826ebdedbeed1550554bc659d9e904113e8f2ced3d"
+    },
+    {
+      "id": "nuget-interactions-39-contract",
+      "path": "cases/nuget-interactions-39-contract/case.json",
+      "sha256": "08d7584e5855c9699b40ae45691ebc21e29e9c57bc11ab5570c2b212a9ba56b5"
+    },
+    {
+      "id": "nuget-interactions-40-contract",
+      "path": "cases/nuget-interactions-40-contract/case.json",
+      "sha256": "ca20fbbaa64817f03c74045f7fd93270afb682baac16692cb4d05c5153769f1a"
+    },
+    {
+      "id": "nuget-interactions-41-contract",
+      "path": "cases/nuget-interactions-41-contract/case.json",
+      "sha256": "c364a87cfde93c0e164a8a54911e80893506241ce8501026e32d39308e6b728a"
+    },
+    {
+      "id": "nuget-interactions-42-contract",
+      "path": "cases/nuget-interactions-42-contract/case.json",
+      "sha256": "d5e0d95ee6ddea4d90f87db1e75a3b978e8ba9d07f1ff48d72b464f6ac0d8acc"
+    },
+    {
+      "id": "nuget-interactions-43-contract",
+      "path": "cases/nuget-interactions-43-contract/case.json",
+      "sha256": "a65e598a9475766b3a5b08cd56431fe79d475b2bd87c09daec24024f39ac99c9"
+    },
+    {
+      "id": "nuget-interactions-44-contract",
+      "path": "cases/nuget-interactions-44-contract/case.json",
+      "sha256": "f4653bbbd39c245fe886d39ada0de6e7b76b9305e8e957343f6379dfa028d212"
+    },
+    {
+      "id": "nuget-interactions-45-contract",
+      "path": "cases/nuget-interactions-45-contract/case.json",
+      "sha256": "2547d50bb216a2f44c39ebd139f0581d2352c8470a7fa2b5bbd5897c7107b10f"
+    },
+    {
+      "id": "nuget-interactions-46-contract",
+      "path": "cases/nuget-interactions-46-contract/case.json",
+      "sha256": "d3d36a6333f12c8b9a9a3b48c47820f7e88cac5b0f14698e24bff8aa5dbb02fa"
+    },
+    {
+      "id": "nuget-interactions-47-contract",
+      "path": "cases/nuget-interactions-47-contract/case.json",
+      "sha256": "27c6cfbd22a5616778fb35608448a412a95ee1996ad98dd2f5a3e08a6e560971"
+    },
+    {
+      "id": "nuget-interactions-48-contract",
+      "path": "cases/nuget-interactions-48-contract/case.json",
+      "sha256": "dbcedb135c5bbbbd6bca27693576fa2842d63ab441f91e8166aa9c39044a7782"
+    },
+    {
+      "id": "uv-interactions-10-contract",
+      "path": "cases/uv-interactions-10-contract/case.json",
+      "sha256": "047b27b93875c401ae6174a1f3c54c227fd2cb6eec9c776608da8a83b7d468ca"
+    },
+    {
+      "id": "uv-interactions-11-contract",
+      "path": "cases/uv-interactions-11-contract/case.json",
+      "sha256": "25713133e6e5252d940cbd3f1d49392f5b0ca7032acfe9b4af8027de14c6924b"
+    },
+    {
+      "id": "uv-interactions-12-contract",
+      "path": "cases/uv-interactions-12-contract/case.json",
+      "sha256": "dbc71660baee0583566f3f3b5ab3daf8dc8978d84efa13ec51223e43dd172333"
+    },
+    {
+      "id": "uv-interactions-13-contract",
+      "path": "cases/uv-interactions-13-contract/case.json",
+      "sha256": "b65f952d03552545c4a1c3e749284c70ccc71aeaf6e300797294e5a02ed41798"
+    },
+    {
+      "id": "uv-interactions-14-contract",
+      "path": "cases/uv-interactions-14-contract/case.json",
+      "sha256": "9a59c48ce224ca9ba7a28020e51514027b48c0b0a79ad8c0d1b1a42859739ce1"
+    },
+    {
+      "id": "uv-interactions-15-contract",
+      "path": "cases/uv-interactions-15-contract/case.json",
+      "sha256": "e3b4de52932810f198bb8f23fcc090f7a769d9330203751864e790c78dc926b4"
+    },
+    {
+      "id": "uv-interactions-16-contract",
+      "path": "cases/uv-interactions-16-contract/case.json",
+      "sha256": "3abd0462eda5718cfaadc733be1f03b4d5a3c7df5784030adbce7e2dcd66401c"
+    },
+    {
+      "id": "uv-interactions-17-contract",
+      "path": "cases/uv-interactions-17-contract/case.json",
+      "sha256": "1bd56b9cc2ab746da2a48af5d6fef9d3b0a2e1f368ecc3f0edee9ff127aeca6a"
+    },
+    {
+      "id": "uv-interactions-18-contract",
+      "path": "cases/uv-interactions-18-contract/case.json",
+      "sha256": "d16144e273467d08ec9eba313bf5c456a9d4a348830d2e2b96495e79a47ccde2"
+    },
+    {
+      "id": "uv-interactions-19-contract",
+      "path": "cases/uv-interactions-19-contract/case.json",
+      "sha256": "c7fe8cde7008bdcc3906f1a396187b793ea1ca2f3a3ba5bb0c2471567e72697f"
+    },
+    {
+      "id": "uv-interactions-20-contract",
+      "path": "cases/uv-interactions-20-contract/case.json",
+      "sha256": "d637ff20c24c49e066552458ba6c4f1c1bad9bdf43502472652628082e4b53e6"
+    },
+    {
+      "id": "uv-interactions-21-contract",
+      "path": "cases/uv-interactions-21-contract/case.json",
+      "sha256": "7bf258e2649bf81325538e1c5b02cb473fd6d0b561348dab47c10596718b691c"
+    },
+    {
+      "id": "uv-interactions-22-contract",
+      "path": "cases/uv-interactions-22-contract/case.json",
+      "sha256": "f815e87cbf2e2ba48215def599a02e2ce85070921927dee3d258af37ca523bf0"
+    },
+    {
+      "id": "uv-interactions-23-contract",
+      "path": "cases/uv-interactions-23-contract/case.json",
+      "sha256": "65b233d32468998a432c74a63d1cb84539949a1d1aefbd639d0f8eeac45e1891"
+    },
+    {
+      "id": "uv-interactions-24-contract",
+      "path": "cases/uv-interactions-24-contract/case.json",
+      "sha256": "ee96063c28b0062c81f2d31fb9f964fe9ae9b4ded20b8453ecd2d7218be1f245"
+    },
+    {
+      "id": "uv-interactions-25-contract",
+      "path": "cases/uv-interactions-25-contract/case.json",
+      "sha256": "65f8465fb5877dab21c5be0e63be72a39f8118810943fe3c07786fa5a65e4c2e"
+    },
+    {
+      "id": "uv-interactions-26-contract",
+      "path": "cases/uv-interactions-26-contract/case.json",
+      "sha256": "c24142c0aabdbc3e79ea8750f6443db23e6a94df1ccb54a712bbe42debbe3d9d"
+    },
+    {
+      "id": "uv-interactions-27-contract",
+      "path": "cases/uv-interactions-27-contract/case.json",
+      "sha256": "3188f84b74dbe252842d2dc63509b5905157099d2410b6c4686bb33c2f17261c"
+    },
+    {
+      "id": "uv-interactions-28-contract",
+      "path": "cases/uv-interactions-28-contract/case.json",
+      "sha256": "fd36f3e70e0aa1c655d532795ef5c238817b33e40614a44a49ae673aa4c68999"
+    },
+    {
+      "id": "uv-interactions-29-contract",
+      "path": "cases/uv-interactions-29-contract/case.json",
+      "sha256": "4c1021e0497e1cbdb369a9d776391eb7f076ef6367a34188ea9ea64f55ec2980"
+    },
+    {
+      "id": "uv-interactions-30-contract",
+      "path": "cases/uv-interactions-30-contract/case.json",
+      "sha256": "3a8d2a58915a0d997de7db1adc7a52abb7ccc9fd5dd4913ec324f58d9d67d229"
+    },
+    {
+      "id": "uv-interactions-31-contract",
+      "path": "cases/uv-interactions-31-contract/case.json",
+      "sha256": "6d7bfcdc88248bf495d39d5518f158338c6f06d5efea294682a004688aee3186"
+    },
+    {
+      "id": "uv-interactions-32-contract",
+      "path": "cases/uv-interactions-32-contract/case.json",
+      "sha256": "d40cd3676851cec25dc50fd0b52683a536a025603b7b31e8e77bad09b187ba25"
+    },
+    {
+      "id": "uv-interactions-33-contract",
+      "path": "cases/uv-interactions-33-contract/case.json",
+      "sha256": "ffe948a9e9dff7a3f62d2169025f9e98e80efb0137b59184012cb2fc357ab3a3"
+    },
+    {
+      "id": "uv-interactions-34-contract",
+      "path": "cases/uv-interactions-34-contract/case.json",
+      "sha256": "ac3b1ae989afed483204afd6f879f19979bcf6c2b8a3f5c6213c8d4be5a195ca"
+    },
+    {
+      "id": "uv-interactions-35-contract",
+      "path": "cases/uv-interactions-35-contract/case.json",
+      "sha256": "0e39cdaca980cde7d9ca41f872dfa3091e5f592c70ecbbda59c15e39cb94ee0e"
+    },
+    {
+      "id": "uv-interactions-36-contract",
+      "path": "cases/uv-interactions-36-contract/case.json",
+      "sha256": "72c736ea728620931c0da420175835d451dd846a323a20a6b3c60410062ff5e8"
     }
   ]
 }

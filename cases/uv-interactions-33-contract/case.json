@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "uv-interactions-33-contract",
+  "title": "uv finite-model assignment 33: group, platform, registry, split",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pyproject.toml",
+        "sha256": "ba5a8c7b5ccf521aa83e6a6e9a06e3bec21ed2c26214d0688a0113f724b72f47"
+      },
+      {
+        "path": "input/uv.lock",
+        "sha256": "3f8e08bc2c16ff4e483874b44393e77dbbec28a84efd1e2fd4c81871de38020a"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "e0da1c3a0db6b10bc0f6a833256417ced0c7847865a652965877832b08ae0de1"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata, not copied projects, upstream fixtures or SBOM output. Expected identities, scopes and locators follow literal input records.",
+    "specifications": [
+      "https://packaging.python.org/en/latest/specifications/dependency-specifiers/",
+      "https://packaging.python.org/en/latest/specifications/dependency-groups/",
+      "https://docs.astral.sh/uv/concepts/resolution/",
+      "https://docs.astral.sh/uv/concepts/projects/dependencies/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pyproject.toml",
+      "sha256": "ba5a8c7b5ccf521aa83e6a6e9a06e3bec21ed2c26214d0688a0113f724b72f47",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "input/uv.lock",
+      "sha256": "3f8e08bc2c16ff4e483874b44393e77dbbec28a84efd1e2fd4c81871de38020a",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "926236f2a86072a9542c0626218cd460728c646c6f5433d556c1866e5c6e4421",
+      "method": "authored finite-model assignment",
+      "claim": "Data-only validation checks the factor row against decoded inputs and expectations."
+    }
+  ],
+  "limitations": [
+    "All locked forks remain in inventory; no current-host installation or marker activation is asserted.",
+    "Root scope assertions compare potential declarations, not Boolean marker equivalence, physical graph placements or execution.",
+    "Only explicitly requested metrics are scored. The factor model is bounded, not complete Python format coverage."
+  ]
+}

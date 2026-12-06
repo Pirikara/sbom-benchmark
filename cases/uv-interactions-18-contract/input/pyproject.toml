@@ -1,0 +1,13 @@
+[project]
+name = "benchmark-app"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["benchmark-core==1.0.0; sys_platform == 'win32'", "benchmark-core==2.0.0; sys_platform != 'win32'"]
+
+[[tool.uv.index]]
+name = "private"
+url = "https://packages.example.invalid/simple"
+default = true
+
+[tool.uv.sources]
+benchmark-core = [ { url = "https://files.example.invalid/benchmark_core-1.0.0-py3-none-any.whl", marker = "sys_platform == 'win32'" }, { url = "https://files.example.invalid/benchmark_core-2.0.0-py3-none-any.whl", marker = "sys_platform != 'win32'" } ]

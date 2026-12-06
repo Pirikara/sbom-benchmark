@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "maven-interactions-38-contract",
+  "title": "maven finite-model assignment 38: managed, literal, test, single, none",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pom.xml",
+        "sha256": "c25e9e9f7afab096d1b3a8907e300115a0bf0e608c56446d984dfc81a10b3c3e"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "bc796ed1b5cad73f4e773a9f9ab174615b8c843d39fbdaf9d7984a08cb763e9b"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional POM metadata; no real project, upstream fixture or SBOM output is used as gold.",
+    "specifications": [
+      "https://maven.apache.org/pom.html",
+      "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pom.xml",
+      "sha256": "c25e9e9f7afab096d1b3a8907e300115a0bf0e608c56446d984dfc81a10b3c3e",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "c04d413284447e3c1e480daf271adf7ce06cbf9a555ba8f5cc23db58d30b00d7",
+      "method": "authored finite-model assignment",
+      "claim": "Data-only validation checks the factor row against decoded inputs and expectations."
+    }
+  ],
+  "limitations": [
+    "Literal direct declarations, not resolved installation or a complete effective POM.",
+    "External parent/BOM files are deliberately absent. Parent coordinates may establish group/version, not inherited properties or dependencies.",
+    "No local-parent model inheritance, local BOM imports, profiles, transitive mediation, module graph, source authentication or physical placement is asserted.",
+    "Maven scopes are declaration scopes, not evaluated runtime reachability. Empty package edges prohibit invented edges between unrelated direct dependencies."
+  ]
+}

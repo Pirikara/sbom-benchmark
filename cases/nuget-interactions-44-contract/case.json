@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "nuget-interactions-44-contract",
+  "title": "nuget finite-model assignment 44: assets, dual-split, absent, diamond, mapped",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/NuGet.Config",
+        "sha256": "c04fd075922706dc1afae487d8ba4f0b14ae28db7f270f74c40b2d6af66039c4"
+      },
+      {
+        "path": "input/app.csproj",
+        "sha256": "bbc565ffd1f482f974417310a53dbe2a1ed241dde552167fda7afc4cfaa5eb7a"
+      },
+      {
+        "path": "input/project.assets.json",
+        "sha256": "05f89614140525fa64f721d12c62a33979847691dbab700055e1dba2c9db4efc"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "225170b0bc48ccd8c6f87f0f1f35ac3659b97e4e2845b940c4f34681984908bd"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata, not real projects, copied upstream fixtures or producer output.",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files",
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/package-source-mapping",
+      "https://github.com/NuGet/NuGet.Client"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/NuGet.Config",
+      "sha256": "c04fd075922706dc1afae487d8ba4f0b14ae28db7f270f74c40b2d6af66039c4",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "input/app.csproj",
+      "sha256": "bbc565ffd1f482f974417310a53dbe2a1ed241dde552167fda7afc4cfaa5eb7a",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "input/project.assets.json",
+      "sha256": "05f89614140525fa64f721d12c62a33979847691dbab700055e1dba2c9db4efc",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "017cf61e4aeb9b9b7741aa58746e7b7dff72ebf8007f364112158f848666c8bf",
+      "method": "authored finite-model assignment",
+      "claim": "Data-only validation checks the factor row against decoded inputs and expectations."
+    }
+  ],
+  "limitations": [
+    "Multiple versions occur across distinct TFM records, never multiple selected versions of an ID within a TFM.",
+    "Source mappings configure eligible endpoints; no .nupkg.metadata, downloaded bytes or actual acquisition is supplied.",
+    "Scopes are literal target-record names, not host selection, Boolean activation or occurrence/project-identity graph assertions.",
+    "No MSBuild evaluation, restore execution, private-assets flow, central package management or binary runtime inventory is asserted."
+  ]
+}

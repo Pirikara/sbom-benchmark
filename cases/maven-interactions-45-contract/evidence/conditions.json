@@ -1,0 +1,7 @@
+{
+  "version": "managed",
+  "properties": "chained",
+  "scope": "runtime",
+  "layout": "single",
+  "parent": "external"
+}

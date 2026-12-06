@@ -56,6 +56,19 @@ class InteractionTests(unittest.TestCase):
         expected_root = {(('benchmark-core',v),scope,'' if scope=='base' else 'feature' if scope=='extra' else 'dev') for v in versions}
         self.assertEqual({(ids[e['to']],e['scope'],e['name']) for e in pop['root_dependencies']}, expected_root)
         self.assertEqual({r['pointer'] for r in pop['source_records']}, {f'/package/{i}' for i in range(1,len(lock['package']))})
+        self.assertEqual({(ids[e['from']], ids[e['to']]) for e in pop['dependencies']},
+                         {(('benchmark-core',v), ('benchmark-leaf',v)) for v in versions})
+        for record in pop['source_records']:
+            entry=lock['package'][int(record['pointer'].rsplit('/',1)[1])]
+            source=entry['source']
+            if 'registry' in source:
+                origins=[{'kind':'declared_registry','url':source['registry']}]
+            elif 'url' in source:
+                origins=[{'kind':'download_url','url':source['url']}]
+            else:
+                url,revision=source['git'].rsplit('#',1)
+                origins=[{'kind':'vcs','url':url,'revision':revision}]
+            self.assertEqual(record['declared_origins'],origins)
 
     def test_uv_factor_rows_cover_all_pairs_and_match_input_semantics(self):
         axes = {'scope':['base','extra','group'],'marker':['python','platform'],
@@ -83,6 +96,9 @@ class InteractionTests(unittest.TestCase):
         for home in sorted((ROOT/'cases').glob('npm-interactions-*-contract')):
             row=read(home/'evidence/conditions.json')
             locks=sorted((home/'input').rglob('package-lock.json'))
+            pop=read(home/'expected.json')['populations'][0]
+            ids={p['id']:(p['name'],p['version']) for p in pop['packages']}
+            coordinates=set();edges=set();records=set()
             self.assertEqual(len(locks),1 if row['layout']=='single' else 2)
             for path in locks:
                 entries=read(path)['packages'];root=entries[''];manifest=read(path.with_name('package.json'))
@@ -95,6 +111,20 @@ class InteractionTests(unittest.TestCase):
                 cycle='benchmark-right' in left['dependencies'] and 'benchmark-left' in right['dependencies']
                 self.assertEqual(cycle,row['topology']=='cycle')
                 self.assertEqual('benchmark-absent' in left['dependencies'],row['topology']=='missing')
+                for key,entry in entries.items():
+                    if not key:continue
+                    coordinate=(key.rsplit('node_modules/',1)[1],entry['version'])
+                    coordinates.add(coordinate)
+                    records.add((path.relative_to(home).as_posix(),'/packages/'+key.replace('/','~1'),coordinate,entry['resolved']))
+                    for dependency in entry.get('dependencies',{}):
+                        child=key+'/node_modules/'+dependency
+                        if child not in entries:child='node_modules/'+dependency
+                        if child in entries:
+                            edges.add((coordinate,(dependency,entries[child]['version'])))
+            self.assertEqual(set(ids.values()),coordinates)
+            self.assertEqual({(ids[e['from']],ids[e['to']]) for e in pop['dependencies']},edges)
+            self.assertEqual({(r['input'],r['pointer'],ids[r['package']],r['declared_origins'][0]['url']) for r in pop['source_records']},records)
+            self.assertTrue(all(r['declared_origins']==[{'kind':'download_url','url':r['declared_origins'][0]['url']}] for r in pop['source_records']))
 
     def test_poetry_pins_and_scopes_match_declared_forks(self):
         for scope in ['base','extra','group']:

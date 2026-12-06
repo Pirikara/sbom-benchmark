@@ -1,0 +1,7 @@
+{
+  "format": "lock",
+  "targets": "single",
+  "project": "present",
+  "graph": "diamond",
+  "feeds": "mapped"
+}

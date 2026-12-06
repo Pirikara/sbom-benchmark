@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "maven-declarations",
+      "ecosystem": "maven",
+      "lifecycle": "declared",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges",
+        "root_dependencies"
+      ],
+      "coverage": "All direct dependency declarations in these POMs, with locally supplied management defaults. Imported BOM content and inherited parent dependencies are unavailable, not inferred. Nested POMs are independent projects, not reactor modules.",
+      "evidence": [
+        "input/pom.xml",
+        "evidence/conditions.json"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "org.benchmark:benchmark-core",
+          "version": null,
+          "declared_origins": [],
+          "version_status": "unknown"
+        },
+        {
+          "id": "p2",
+          "name": "org.benchmark:benchmark-tools",
+          "version": "3.1.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [],
+      "root_dependencies": [
+        {
+          "to": "p1",
+          "scope": "maven",
+          "name": "test"
+        },
+        {
+          "to": "p2",
+          "scope": "maven",
+          "name": "compile"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "format": "assets",
+  "targets": "single",
+  "project": "absent",
+  "graph": "diamond",
+  "feeds": "mapped"
+}

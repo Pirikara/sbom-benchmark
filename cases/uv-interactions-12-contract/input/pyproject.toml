@@ -1,0 +1,13 @@
+[project]
+name = "benchmark-app"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["benchmark-core==1.0.0; python_full_version < '3.12'", "benchmark-core==2.0.0; python_full_version >= '3.12'"]
+
+[[tool.uv.index]]
+name = "private"
+url = "https://packages.example.invalid/simple"
+default = true
+
+[tool.uv.sources]
+benchmark-core = [ { git = "https://code.example.invalid/benchmark-core.git", rev = "1111111111111111111111111111111111111111", marker = "python_full_version < '3.12'" }, { git = "https://code.example.invalid/benchmark-core.git", rev = "2222222222222222222222222222222222222222", marker = "python_full_version >= '3.12'" } ]

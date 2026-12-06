@@ -1,0 +1,7 @@
+{
+  "version": "explicit",
+  "properties": "chained",
+  "scope": "test",
+  "layout": "nested",
+  "parent": "none"
+}

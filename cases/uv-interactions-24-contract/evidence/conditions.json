@@ -1,0 +1,6 @@
+{
+  "scope": "extra",
+  "marker": "platform",
+  "source": "git",
+  "fork": "single"
+}

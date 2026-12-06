@@ -1,0 +1,7 @@
+{
+  "format": "lock",
+  "targets": "dual-split",
+  "project": "present",
+  "graph": "diamond",
+  "feeds": "single"
+}

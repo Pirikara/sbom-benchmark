@@ -1,0 +1,40 @@
+version = 1
+revision = 1
+requires-python = ">=3.10"
+resolution-markers = ["python_full_version < '3.12'", "python_full_version >= '3.12'"]
+
+[[package]]
+name = "benchmark-app"
+version = "0.1.0"
+source = { virtual = "." }
+[package.dev-dependencies]
+dev = [
+  { name = "benchmark-core", version = "1.0.0", marker = "python_full_version < '3.12'" },
+  { name = "benchmark-core", version = "2.0.0", marker = "python_full_version >= '3.12'" },
+]
+
+[[package]]
+name = "benchmark-core"
+version = "1.0.0"
+source = { git = "https://code.example.invalid/benchmark-core.git#1111111111111111111111111111111111111111" }
+resolution-markers = ["python_full_version < '3.12'"]
+dependencies = [ { name = "benchmark-leaf", version = "1.0.0" } ]
+
+[[package]]
+name = "benchmark-leaf"
+version = "1.0.0"
+source = { registry = "https://packages.example.invalid/simple" }
+resolution-markers = ["python_full_version < '3.12'"]
+
+[[package]]
+name = "benchmark-core"
+version = "2.0.0"
+source = { git = "https://code.example.invalid/benchmark-core.git#2222222222222222222222222222222222222222" }
+resolution-markers = ["python_full_version >= '3.12'"]
+dependencies = [ { name = "benchmark-leaf", version = "2.0.0" } ]
+
+[[package]]
+name = "benchmark-leaf"
+version = "2.0.0"
+source = { registry = "https://packages.example.invalid/simple" }
+resolution-markers = ["python_full_version >= '3.12'"]

@@ -1,0 +1,7 @@
+{
+  "format": "lock",
+  "targets": "dual-shared",
+  "project": "absent",
+  "graph": "diamond",
+  "feeds": "single"
+}

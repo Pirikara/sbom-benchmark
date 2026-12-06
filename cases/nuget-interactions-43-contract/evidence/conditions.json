@@ -1,0 +1,7 @@
+{
+  "format": "assets",
+  "targets": "dual-split",
+  "project": "absent",
+  "graph": "diamond",
+  "feeds": "single"
+}

@@ -1,0 +1,7 @@
+{
+  "format": "assets",
+  "targets": "dual-split",
+  "project": "present",
+  "graph": "chain",
+  "feeds": "mapped"
+}

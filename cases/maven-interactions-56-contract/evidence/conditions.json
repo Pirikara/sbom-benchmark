@@ -1,0 +1,7 @@
+{
+  "version": "imported",
+  "properties": "literal",
+  "scope": "runtime",
+  "layout": "single",
+  "parent": "external"
+}

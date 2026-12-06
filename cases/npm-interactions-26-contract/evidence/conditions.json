@@ -1,0 +1,7 @@
+{
+  "topology": "cycle",
+  "source": "shared",
+  "layout": "nested",
+  "versions": "two",
+  "manifest": "fresh"
+}

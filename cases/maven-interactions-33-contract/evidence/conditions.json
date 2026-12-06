@@ -1,0 +1,7 @@
+{
+  "version": "managed",
+  "properties": "literal",
+  "scope": "compile",
+  "layout": "nested",
+  "parent": "none"
+}

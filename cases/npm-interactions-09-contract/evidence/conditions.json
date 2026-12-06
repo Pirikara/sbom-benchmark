@@ -1,0 +1,7 @@
+{
+  "topology": "diamond",
+  "source": "shared",
+  "layout": "single",
+  "versions": "two",
+  "manifest": "stale"
+}

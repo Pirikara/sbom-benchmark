@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "python-records",
+      "ecosystem": "pypi",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "source_records",
+        "root_dependencies"
+      ],
+      "coverage": "All external candidates in one project lock, plus potential root-to-package declarations by base/extra/group scope. Runtime marker evaluation and lock freshness are unscored.",
+      "evidence": [
+        "input/pyproject.toml",
+        "input/uv.lock",
+        "evidence/conditions.json"
+      ],
+      "packages": [
+        {
+          "id": "core1",
+          "name": "benchmark-core",
+          "version": "1.0.0",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://packages.example.invalid/simple"
+            }
+          ]
+        },
+        {
+          "id": "leaf1",
+          "name": "benchmark-leaf",
+          "version": "1.0.0",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://packages.example.invalid/simple"
+            }
+          ]
+        },
+        {
+          "id": "core2",
+          "name": "benchmark-core",
+          "version": "2.0.0",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://packages.example.invalid/simple"
+            }
+          ]
+        },
+        {
+          "id": "leaf2",
+          "name": "benchmark-leaf",
+          "version": "2.0.0",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://packages.example.invalid/simple"
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "core1",
+          "to": "leaf1",
+          "relationship": "depends_on"
+        },
+        {
+          "from": "core2",
+          "to": "leaf2",
+          "relationship": "depends_on"
+        }
+      ],
+      "source_records": [
+        {
+          "package": "core1",
+          "input": "input/uv.lock",
+          "pointer": "/package/1",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://packages.example.invalid/simple"
+            }
+          ]
+        },
+        {
+          "package": "leaf1",
+          "input": "input/uv.lock",
+          "pointer": "/package/2",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://packages.example.invalid/simple"
+            }
+          ]
+        },
+        {
+          "package": "core2",
+          "input": "input/uv.lock",
+          "pointer": "/package/3",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://packages.example.invalid/simple"
+            }
+          ]
+        },
+        {
+          "package": "leaf2",
+          "input": "input/uv.lock",
+          "pointer": "/package/4",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://packages.example.invalid/simple"
+            }
+          ]
+        }
+      ],
+      "root_dependencies": [
+        {
+          "to": "core1",
+          "scope": "extra",
+          "name": "feature"
+        },
+        {
+          "to": "core2",
+          "scope": "extra",
+          "name": "feature"
+        }
+      ]
+    }
+  ]
+}
