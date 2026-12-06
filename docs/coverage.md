@@ -837,8 +837,8 @@ Literal members and literal package versions are supplied. Workspace inheritance
 glob membership, inherited dependencies, patch/replace resolution, selected
 features and occurrence-level member graphs remain outside these contracts.
 
-The six fixed models now contain 324 full assignments and 640 three-factor
-tuples. The new Go/Cargo models add 120 assignments; vendor contributes three
+The Go/Cargo expansion brought the six models to 324 full assignments and 640
+three-factor tuples. Those Go/Cargo models added 120 assignments; vendor contributes three
 focused cases outside the factorial model. These authored additions are not
 independent random project samples or a statistical accuracy guarantee.
 

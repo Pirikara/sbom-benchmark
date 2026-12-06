@@ -1,14 +1,16 @@
 __metadata:
   version: 10
   cacheKey: 10c0
-benchmark-root@workspace:.:
+
+"benchmark-root@workspace:.":
   version: 0.0.0-use.local
   resolution: benchmark-root@workspace:.
   dependencies: {}
   dependenciesMeta: {}
   languageName: unknown
   linkType: soft
-benchmark-app-a@workspace:packages/a:
+
+"benchmark-app-a@workspace:packages/a":
   version: 0.0.0-use.local
   resolution: benchmark-app-a@workspace:packages/a
   dependencies:
@@ -18,7 +20,8 @@ benchmark-app-a@workspace:packages/a:
       optional: true
   languageName: unknown
   linkType: soft
-benchmark-app-b@workspace:packages/b:
+
+"benchmark-app-b@workspace:packages/b":
   version: 0.0.0-use.local
   resolution: benchmark-app-b@workspace:packages/b
   dependencies:
@@ -28,21 +31,24 @@ benchmark-app-b@workspace:packages/b:
       optional: true
   languageName: unknown
   linkType: soft
-benchmark-core@https://archives.example.invalid/benchmark-core-1.2.3.tgz:
+
+"benchmark-core@https://archives.example.invalid/benchmark-core-1.2.3.tgz":
   version: 1.2.3
   resolution: benchmark-core@https://archives.example.invalid/benchmark-core-1.2.3.tgz
   dependencies:
     benchmark-leaf: npm:1.4.0
   languageName: node
   linkType: hard
-benchmark-core@npm:1.2.3:
+
+"benchmark-core@npm:1.2.3":
   version: 1.2.3
   resolution: benchmark-core@npm:1.2.3
   dependencies:
     benchmark-leaf: npm:1.4.0
   languageName: node
   linkType: hard
-benchmark-sidecar@npm:1.0.0:
+
+"benchmark-sidecar@npm:1.0.0":
   version: 1.0.0
   resolution: benchmark-sidecar@npm:1.0.0
   dependencies:
@@ -50,12 +56,14 @@ benchmark-sidecar@npm:1.0.0:
     benchmark-leaf: npm:2.1.0
   languageName: node
   linkType: hard
-benchmark-leaf@npm:1.4.0:
+
+"benchmark-leaf@npm:1.4.0":
   version: 1.4.0
   resolution: benchmark-leaf@npm:1.4.0
   languageName: node
   linkType: hard
-benchmark-leaf@npm:2.1.0:
+
+"benchmark-leaf@npm:2.1.0":
   version: 2.1.0
   resolution: benchmark-leaf@npm:2.1.0
   languageName: node
