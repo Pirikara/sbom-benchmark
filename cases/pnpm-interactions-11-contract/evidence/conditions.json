@@ -1,0 +1,7 @@
+{
+  "layout": "single",
+  "peers": "single",
+  "scope": "optional",
+  "alias": "renamed",
+  "override": "absent"
+}

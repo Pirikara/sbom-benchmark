@@ -1,0 +1,6 @@
+{
+  "protocol": "npm",
+  "layout": "single",
+  "versions": "two",
+  "scope": "prod"
+}

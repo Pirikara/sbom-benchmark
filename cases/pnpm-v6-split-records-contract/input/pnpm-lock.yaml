@@ -1,0 +1,46 @@
+lockfileVersion: '6.0'
+importers:
+  .:
+    dependencies:
+      benchmark-left:
+        specifier: 1.0.0
+        version: 1.0.0
+      benchmark-right:
+        specifier: 1.0.0
+        version: 1.0.0
+packages:
+  /benchmark-left@1.0.0:
+    resolution:
+      tarball: https://archives.example.invalid/benchmark-left-1.0.0.tgz
+    dependencies:
+      benchmark-core: 1.0.0(benchmark-peer@1.0.0)
+      benchmark-peer: 1.0.0
+  /benchmark-right@1.0.0:
+    resolution:
+      tarball: https://archives.example.invalid/benchmark-right-1.0.0.tgz
+    dependencies:
+      benchmark-core: 1.0.0(benchmark-peer@2.0.0)
+      benchmark-peer: 2.0.0
+  /benchmark-core@1.0.0(benchmark-peer@1.0.0):
+    resolution: &id001
+      tarball: https://archives.example.invalid/benchmark-core-1.0.0.tgz
+    peerDependencies: &id002
+      benchmark-peer: '*'
+    dependencies:
+      benchmark-peer: 1.0.0
+      benchmark-leaf: 1.0.0
+  /benchmark-core@1.0.0(benchmark-peer@2.0.0):
+    resolution: *id001
+    peerDependencies: *id002
+    dependencies:
+      benchmark-peer: 2.0.0
+      benchmark-leaf: 1.0.0
+  /benchmark-peer@1.0.0:
+    resolution:
+      tarball: https://archives.example.invalid/benchmark-peer-1.0.0.tgz
+  /benchmark-peer@2.0.0:
+    resolution:
+      tarball: https://archives.example.invalid/benchmark-peer-2.0.0.tgz
+  /benchmark-leaf@1.0.0:
+    resolution:
+      tarball: https://archives.example.invalid/benchmark-leaf-1.0.0.tgz

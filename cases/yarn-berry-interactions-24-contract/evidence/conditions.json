@@ -1,0 +1,6 @@
+{
+  "protocol": "url",
+  "layout": "workspace",
+  "versions": "two",
+  "scope": "optional"
+}

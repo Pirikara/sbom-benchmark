@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "yarn-classic-interactions-22-contract",
+  "title": "yarn-classic literal interactions: union, workspace, two, prod",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package.json",
+        "sha256": "aa6eb00ea798014f34da50f8fdff5f290ce808355561a6e7ef4ade3e603e53b6"
+      },
+      {
+        "path": "input/packages/a/package.json",
+        "sha256": "f83917ba53934939484d8f6ce223d65e88aab4e6872b7511f7398852affa26d7"
+      },
+      {
+        "path": "input/packages/b/package.json",
+        "sha256": "b696ca0fecec61086a88ac970360ea753ec6471573f9d05bb3e5aa477135db59"
+      },
+      {
+        "path": "input/yarn.lock",
+        "sha256": "f09f992d2d3cc63d73e3432b838f91eadb96df9d1b4f692c2ea69c025475f665"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "5379133c3b6f730b3e1989d5cfe5b06548b9d9c69f6ba16b45a9b1303af71b16"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata; no copied project, upstream fixture or SBOM producer output supplies gold.",
+    "specifications": [
+      "https://classic.yarnpkg.com/lang/en/docs/yarn-lock/",
+      "https://classic.yarnpkg.com/lang/en/docs/workspaces/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package.json",
+      "sha256": "aa6eb00ea798014f34da50f8fdff5f290ce808355561a6e7ef4ade3e603e53b6",
+      "method": "authored metadata contract",
+      "claim": "Literal locked candidates, record links and project declarations, not a measured installation."
+    },
+    {
+      "path": "input/packages/a/package.json",
+      "sha256": "f83917ba53934939484d8f6ce223d65e88aab4e6872b7511f7398852affa26d7",
+      "method": "authored metadata contract",
+      "claim": "Literal locked candidates, record links and project declarations, not a measured installation."
+    },
+    {
+      "path": "input/packages/b/package.json",
+      "sha256": "b696ca0fecec61086a88ac970360ea753ec6471573f9d05bb3e5aa477135db59",
+      "method": "authored metadata contract",
+      "claim": "Literal locked candidates, record links and project declarations, not a measured installation."
+    },
+    {
+      "path": "input/yarn.lock",
+      "sha256": "f09f992d2d3cc63d73e3432b838f91eadb96df9d1b4f692c2ea69c025475f665",
+      "method": "authored metadata contract",
+      "claim": "Literal locked candidates, record links and project declarations, not a measured installation."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "8fff91a1516018df11572945a98f3d06b5ec44e1915dffe3995f9a699cc91178",
+      "method": "authored factor assignment",
+      "claim": "Data checks decode input factors and compare expected records, edges, locators and scope."
+    }
+  ],
+  "limitations": [
+    "Inventory is scoped to listed external locked records; workspaces are projects. No host/platform activation, physical installation, file ownership or source authenticity is asserted.",
+    "Record dependencies preserve logical lock-entry endpoints, not physical occurrence edges or evaluated peer resolution.",
+    "Berry virtual packages are not serialized in yarn.lock and are not fabricated as lock entries. Patch bytes/hashes are fictional metadata, not authenticated upstream content."
+  ]
+}

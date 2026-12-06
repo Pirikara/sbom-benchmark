@@ -1,0 +1,7 @@
+{
+  "layout": "workspace",
+  "peers": "single",
+  "scope": "optional",
+  "alias": "renamed",
+  "override": "absent"
+}

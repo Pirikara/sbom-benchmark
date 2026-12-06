@@ -156,6 +156,77 @@
         ]
       },
       "case_glob": "cargo-interactions-*-contract"
+    },
+    "pnpm": {
+      "axes": {
+        "layout": [
+          "single",
+          "workspace"
+        ],
+        "peers": [
+          "single",
+          "split"
+        ],
+        "scope": [
+          "prod",
+          "dev",
+          "optional"
+        ],
+        "alias": [
+          "canonical",
+          "renamed"
+        ],
+        "override": [
+          "absent",
+          "applied"
+        ]
+      },
+      "case_glob": "pnpm-interactions-*-contract"
+    },
+    "yarn-berry": {
+      "axes": {
+        "protocol": [
+          "npm",
+          "url",
+          "patch"
+        ],
+        "layout": [
+          "single",
+          "workspace"
+        ],
+        "versions": [
+          "single",
+          "two"
+        ],
+        "scope": [
+          "prod",
+          "dev",
+          "optional"
+        ]
+      },
+      "case_glob": "yarn-berry-interactions-*-contract"
+    },
+    "yarn-classic": {
+      "axes": {
+        "selectors": [
+          "single",
+          "union"
+        ],
+        "layout": [
+          "single",
+          "workspace"
+        ],
+        "versions": [
+          "single",
+          "two"
+        ],
+        "scope": [
+          "prod",
+          "dev",
+          "optional"
+        ]
+      },
+      "case_glob": "yarn-classic-interactions-*-contract"
     }
   },
   "scope": "All assignments are literal metadata contracts, not installability, host activation, complete format specifications or a random real-world sample."

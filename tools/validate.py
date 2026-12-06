@@ -225,7 +225,7 @@ def validate(root):
         require(isinstance(populations, list) and populations, 'missing populations')
         population_ids = set()
         for pop in populations:
-            keys(pop, {'id','ecosystem','lifecycle','identity_fields','comparison','closed_world','metrics','coverage','evidence','packages','dependencies','forbidden_packages','source_records','root_dependencies','replacements'})
+            keys(pop, {'id','ecosystem','lifecycle','identity_fields','comparison','closed_world','metrics','coverage','evidence','packages','dependencies','forbidden_packages','source_records','root_dependencies','replacements','record_dependencies'})
             pid = pop.get('id')
             require(text(pid) and pid not in population_ids, 'duplicate/invalid population id')
             population_ids.add(pid)
@@ -234,7 +234,7 @@ def validate(root):
             require(pop.get('identity_fields') == ['name', 'version'] and pop.get('comparison') == 'distinct-coordinates', 'undefined comparison')
             require(isinstance(pop.get('closed_world'), bool) and text(pop.get('coverage')), 'missing population boundary')
             metrics = pop.get('metrics', [])
-            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','recorded_origins','forbidden_packages','source_records','empty_inventory','root_dependencies','go_replacements'}, 'invalid metrics')
+            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','recorded_origins','forbidden_packages','source_records','empty_inventory','root_dependencies','go_replacements','record_dependencies'}, 'invalid metrics')
             require('recorded_origins' not in metrics or pop.get('lifecycle') in {'installed','installed-metadata'}, 'recorded origins require installed metadata')
             require('coordinate_precision' not in metrics or pop['closed_world'], 'precision on an open population')
             require(case['category'] != 'observed-image' or not pop['closed_world'], 'observed populations are open in schema v1')
@@ -299,9 +299,9 @@ def validate(root):
                     seen_records.add(selector)
                     require(re.fullmatch(r'(?:/(?:[^~]|~[01])*)+', record['pointer']), 'invalid JSON pointer')
                     path = relative(home, record['input'])
-                    require(path.suffix in {'.json','.lock'}, 'unsupported source-record format')
+                    require(path.suffix in {'.json','.lock','.yaml'}, 'unsupported source-record format')
                     try:
-                        value = load(path) if path.suffix == '.json' else tomllib.loads(path.read_text())
+                        value = list(yaml.safe_load_all(path.read_text())) if path.suffix == '.yaml' or path.name == 'yarn.lock' else load(path) if path.suffix == '.json' else tomllib.loads(path.read_text())
                         for token in record['pointer'].split('/')[1:]:
                             token = token.replace('~1','/').replace('~0','~')
                             value = value[int(token)] if isinstance(value,list) else value[token]
@@ -310,13 +310,23 @@ def validate(root):
                         name = value.get('name')
                         if name is None and pop['ecosystem'] == 'npm' and 'node_modules/' in token:
                             name = token.rsplit('node_modules/',1)[1]
+                        version = value.get('version')
+                        if pop['ecosystem'] == 'npm' and path.name == 'pnpm-lock.yaml':
+                            base = token.lstrip('/').split('(',1)[0]
+                            name, separator, version = base.rpartition('@')
+                            require(bool(separator), 'invalid pnpm record identity')
+                        elif pop['ecosystem'] == 'npm' and path.name == 'yarn.lock':
+                            resolution = value.get('resolution','')
+                            at = resolution.find('@',1 if resolution.startswith('@') else 0)
+                            require(at > 0, 'invalid Yarn record identity')
+                            name = resolution[:at]
                         if pop['ecosystem'] == 'pypi' and isinstance(name,str):
                             name = re.sub(r'[-_.]+','-',name).lower()
-                        require(name == package['name'] and value.get('version') == package['version'],
+                        require(name == package['name'] and version == package['version'],
                                 'source record identity differs from referenced package')
                     except InvalidCorpus:
                         raise
-                    except (KeyError,IndexError,ValueError,TypeError,tomllib.TOMLDecodeError) as error:
+                    except (KeyError,IndexError,ValueError,TypeError,tomllib.TOMLDecodeError,yaml.YAMLError) as error:
                         raise InvalidCorpus('source-record pointer does not resolve') from error
                     require('declared_origins' in by_id[record['package']], 'source record lacks package origin union')
                     require(all(origin in by_id[record['package']]['declared_origins'] for origin in record['declared_origins']),
@@ -327,16 +337,33 @@ def validate(root):
                                 if r['package'] == package['id'] for o in r['declared_origins']}
                     require(observed == {json.dumps(o, sort_keys=True) for o in package['declared_origins']},
                             'source-record origins do not equal package origin union')
+            if 'record_dependencies' in metrics:
+                require(pop['closed_world'] and 'source_records' in metrics and isinstance(pop.get('record_dependencies'),list), 'record dependencies require explicit source records')
+                seen_edges = set()
+                for edge in pop['record_dependencies']:
+                    keys(edge, {'from','to','relationship'}, {'from','to','relationship'})
+                    endpoints = []
+                    for field in ['from','to']:
+                        keys(edge[field], {'input','pointer'}, {'input','pointer'})
+                        selector = edge[field]['input'], edge[field]['pointer']
+                        require(selector in seen_records, 'dangling record dependency')
+                        endpoints.append(selector)
+                    require(edge['relationship'] == 'depends_on', 'invalid record relationship')
+                    key = tuple(endpoints)
+                    require(key not in seen_edges, 'duplicate record dependency')
+                    seen_edges.add(key)
             if 'root_dependencies' in metrics:
                 require(pop['closed_world'] and isinstance(pop.get('root_dependencies'),list), 'root dependencies require a closed explicit set')
                 seen_roots = set()
                 for edge in pop['root_dependencies']:
                     require(edge['to'] in pkg_ids, 'dangling root dependency')
-                    require(edge['scope'] in {'base','extra','group','maven','nuget','go','cargo'} and (edge['name'] == '' if edge['scope'] == 'base' else text(edge['name'])), 'invalid root scope')
+                    require(edge['scope'] in {'base','extra','group','maven','nuget','go','cargo','node'} and (edge['name'] == '' if edge['scope'] == 'base' else text(edge['name'])), 'invalid root scope')
                     require((edge['scope'] == 'maven') == (pop['ecosystem'] == 'maven'), 'root scope ecosystem mismatch')
                     require((edge['scope'] == 'nuget') == (pop['ecosystem'] == 'nuget'), 'root scope ecosystem mismatch')
                     require((edge['scope'] == 'go') == (pop['ecosystem'] == 'golang'), 'root scope ecosystem mismatch')
                     require((edge['scope'] == 'cargo') == (pop['ecosystem'] == 'cargo'), 'root scope ecosystem mismatch')
+                    require((edge['scope'] == 'node') == (pop['ecosystem'] == 'npm'), 'root scope ecosystem mismatch')
+                    require(edge['scope'] != 'node' or edge['name'] in {'prod','dev','optional'}, 'invalid Node root scope')
                     require(edge['scope'] != 'go' or edge['name'] == 'direct', 'invalid Go root scope')
                     require(edge['scope'] != 'nuget' or re.fullmatch(r'[A-Za-z0-9._,+=/\-]+',edge['name']), 'invalid NuGet target scope')
                     require(edge['scope'] != 'maven' or edge['name'] in {'compile','runtime','test','provided','system'}, 'invalid Maven root scope')

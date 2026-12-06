@@ -1,0 +1,6 @@
+{
+  "selectors": "union",
+  "layout": "single",
+  "versions": "single",
+  "scope": "optional"
+}

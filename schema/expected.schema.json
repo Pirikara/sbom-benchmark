@@ -78,7 +78,8 @@
                 "source_records",
                 "empty_inventory",
                 "root_dependencies",
-                "go_replacements"
+                "go_replacements",
+                "record_dependencies"
               ]
             }
           },
@@ -275,7 +276,8 @@
                     "maven",
                     "nuget",
                     "go",
-                    "cargo"
+                    "cargo",
+                    "node"
                   ]
                 },
                 "name": {
@@ -326,6 +328,61 @@
                 "kind",
                 "target",
                 "version"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "record_dependencies": {
+            "type": "array",
+            "maxItems": 256,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "object",
+                  "properties": {
+                    "input": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "pointer": {
+                      "type": "string",
+                      "pattern": "^/"
+                    }
+                  },
+                  "required": [
+                    "input",
+                    "pointer"
+                  ],
+                  "additionalProperties": false
+                },
+                "to": {
+                  "type": "object",
+                  "properties": {
+                    "input": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "pointer": {
+                      "type": "string",
+                      "pattern": "^/"
+                    }
+                  },
+                  "required": [
+                    "input",
+                    "pointer"
+                  ],
+                  "additionalProperties": false
+                },
+                "relationship": {
+                  "const": "depends_on"
+                }
+              },
+              "required": [
+                "from",
+                "to",
+                "relationship"
               ],
               "additionalProperties": false
             }
@@ -512,6 +569,32 @@
                 },
                 "closed_world": {
                   "const": true
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "metrics": {
+                  "contains": {
+                    "const": "record_dependencies"
+                  }
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "record_dependencies"
+              ],
+              "properties": {
+                "closed_world": {
+                  "const": true
+                },
+                "metrics": {
+                  "contains": {
+                    "const": "source_records"
+                  }
                 }
               }
             }

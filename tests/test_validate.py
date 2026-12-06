@@ -16,6 +16,22 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CorpusTests(unittest.TestCase):
+    def test_record_dependencies_require_registered_unique_endpoints(self):
+        for mode in ['dangling', 'duplicate', 'missing-source-metric']:
+            self.reset_case('pnpm-interactions-01-contract')
+            def mutate(data):
+                pop=data['populations'][0]
+                if mode=='dangling':pop['record_dependencies'][0]['to']['pointer']='/0/snapshots/missing'
+                elif mode=='duplicate':pop['record_dependencies'].append(copy.deepcopy(pop['record_dependencies'][0]))
+                else:pop['metrics'].remove('source_records')
+            self.change_expected(mutate)
+            with self.assertRaises(corpus.InvalidCorpus):corpus.validate(self.root)
+
+    def test_yaml_source_selector_must_resolve_to_its_identity(self):
+        self.reset_case('yarn-berry-interactions-01-contract')
+        self.change_expected(lambda d:d['populations'][0]['source_records'][0].update(pointer='/0/missing'))
+        with self.assertRaises(corpus.InvalidCorpus):corpus.validate(self.root)
+
     def test_go_replacements_require_declared_targets_and_correct_version_kind(self):
         for patch in [{'package':'missing'}, {'kind':'local'}, {'version':None}, {'target':'https://example.invalid/fork'}, {'target':'../fork'}]:
             self.reset_case('go-interactions-25-contract')

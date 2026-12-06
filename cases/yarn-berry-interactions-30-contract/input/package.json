@@ -1,0 +1,9 @@
+{
+  "name": "benchmark-root",
+  "version": "0.1.0",
+  "private": true,
+  "optionalDependencies": {
+    "benchmark-core": "patch:benchmark-core@npm%3A1.2.3#./patches/core.patch",
+    "benchmark-sidecar": "1.0.0"
+  }
+}

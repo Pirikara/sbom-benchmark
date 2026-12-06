@@ -1,0 +1,7 @@
+{
+  "layout": "single",
+  "peers": "split",
+  "scope": "optional",
+  "alias": "canonical",
+  "override": "applied"
+}

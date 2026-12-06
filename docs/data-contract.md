@@ -133,13 +133,24 @@ Only evaluate metrics listed in a population's `metrics`.
 - `source_records`: exact logical declaration records, separate from distinct
   coordinates. Each `source_records` entry references a population-local package,
   a registered input file and a JSON Pointer selecting its record in the decoded
-  JSON/TOML data model. Its `declared_origins` belong to that record, not every
+  JSON/TOML data model, or YAML document stream (a list indexed by document number). Its `declared_origins` belong to that record, not every
   occurrence of the coordinate. Compare both the record set and its explicitly
   declared locator set; missing, extra, collapsed or misattributed records fail.
   A record's origins must be included in the package-level origin union, and
   every expected package must have a record. The current contracts use npm v3
-  `packages` and Cargo, uv, and Poetry `package` entries. This does not assert actual installed
+  `packages`, Cargo/uv/Poetry `package` entries, pnpm v6 package/v9 snapshot
+  entries and Yarn Berry entries. YAML mapping keys use RFC 6901 escaping;
+  `/0/snapshots/foo` addresses document zero. Yarn Classic is not a YAML source
+  record format. This does not assert actual installed
   placement, source authenticity, or occurrence-level dependency edges.
+- `record_dependencies`: exact directed links between logical source selectors.
+  Each `from` and `to` object contains `input` and `pointer` and must reference
+  one of this population's `source_records`; `relationship` is `depends_on`.
+  A closed population and the source-record metric are required. Compare the
+  exact endpoint pairs, preserving context even when coordinates coincide.
+  Missing, extra or ambiguously collapsed endpoints fail. Do not construct a
+  Cartesian graph from merged coordinate records. This is a lock-record graph,
+  not physical placement, effective peer resolution or runtime reachability.
 - `empty_inventory`: an explicit closed negative population with `packages: []`
   and no other metrics. No package may be emitted inside that population.
   Unclassified package records prevent a pass. Recall and precision are not
@@ -148,12 +159,15 @@ Only evaluate metrics listed in a population's `metrics`.
   populations still require at least one expected package.
 - `root_dependencies`: exact potential project-to-package targets, separately
   from package-to-package `dependency_edges`. Each entry references a package
-  with `to`, plus `scope: base|extra|group|maven|nuget|go|cargo` and `name` (empty for base, canonical
+  with `to`, plus `scope: base|extra|group|maven|nuget|go|cargo|node` and `name` (empty for base, canonical
   PEP-style extra/group name otherwise; for `maven`, one of compile, runtime, test, provided or system). Compare distinct coordinate/scope/name
   tuples. Missing, extra or unclassified scopes fail. These declarations do not
   assert current marker activation, Boolean equivalence, installation, per-project
   occurrence counts or physical graph placements. The initial contracts cover
-  Python uv/Poetry, Maven declarations and NuGet restore targets. Multiple root records with the same target and scope
+  Python uv/Poetry, Maven declarations, NuGet restore targets, Go/Cargo and Node declarations.
+  `node` is restricted to npm populations and literal `prod`, `dev` or `optional`
+  groups. Workspace projects contribute their own potential targets without
+  inventing a dependency from the repository root to each member. Multiple root records with the same target and scope
   collapse under this metric, just as coordinate inventory collapses placement.
 
 Image observations are open populations in version 1. They permit recall only.

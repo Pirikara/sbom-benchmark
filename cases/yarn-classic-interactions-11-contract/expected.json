@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "npm-records",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies"
+      ],
+      "coverage": "External locked records and potential project declaration groups; no host activation, physical installation or evaluated resolver is asserted.",
+      "packages": [
+        {
+          "id": "core",
+          "name": "benchmark-core",
+          "version": "1.2.3",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://archives.example.invalid/benchmark-core-1.2.3.tgz"
+            }
+          ]
+        },
+        {
+          "id": "sidecar",
+          "name": "benchmark-sidecar",
+          "version": "1.0.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://archives.example.invalid/benchmark-sidecar-1.0.0.tgz"
+            }
+          ]
+        },
+        {
+          "id": "leaf1",
+          "name": "benchmark-leaf",
+          "version": "1.4.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://archives.example.invalid/benchmark-leaf-1.4.0.tgz"
+            }
+          ]
+        },
+        {
+          "id": "leaf2",
+          "name": "benchmark-leaf",
+          "version": "2.1.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://archives.example.invalid/benchmark-leaf-2.1.0.tgz"
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "core",
+          "to": "leaf1",
+          "relationship": "depends_on"
+        },
+        {
+          "from": "sidecar",
+          "to": "core",
+          "relationship": "depends_on"
+        },
+        {
+          "from": "sidecar",
+          "to": "leaf2",
+          "relationship": "depends_on"
+        }
+      ],
+      "root_dependencies": [
+        {
+          "to": "core",
+          "scope": "node",
+          "name": "dev"
+        },
+        {
+          "to": "sidecar",
+          "scope": "node",
+          "name": "dev"
+        }
+      ],
+      "evidence": [
+        "input/package.json",
+        "input/packages/a/package.json",
+        "input/packages/b/package.json",
+        "input/yarn.lock",
+        "evidence/conditions.json"
+      ]
+    }
+  ]
+}

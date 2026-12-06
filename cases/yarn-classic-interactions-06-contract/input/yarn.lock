@@ -1,0 +1,22 @@
+# yarn lockfile v1
+
+benchmark-core@^1.0.0:
+  version "1.2.3"
+  resolved "https://archives.example.invalid/benchmark-core-1.2.3.tgz"
+  dependencies:
+    benchmark-leaf "^1.0.0"
+
+benchmark-sidecar@^1.0.0:
+  version "1.0.0"
+  resolved "https://archives.example.invalid/benchmark-sidecar-1.0.0.tgz"
+  dependencies:
+    benchmark-core "^1.0.0"
+    benchmark-leaf "^2.0.0"
+
+benchmark-leaf@^1.0.0:
+  version "1.4.0"
+  resolved "https://archives.example.invalid/benchmark-leaf-1.4.0.tgz"
+
+benchmark-leaf@^2.0.0:
+  version "2.1.0"
+  resolved "https://archives.example.invalid/benchmark-leaf-2.1.0.tgz"

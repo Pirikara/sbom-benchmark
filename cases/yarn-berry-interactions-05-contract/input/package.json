@@ -1,0 +1,9 @@
+{
+  "name": "benchmark-root",
+  "version": "0.1.0",
+  "private": true,
+  "devDependencies": {
+    "benchmark-core": "npm:1.2.3",
+    "benchmark-sidecar": "1.0.0"
+  }
+}

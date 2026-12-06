@@ -1,0 +1,6 @@
+{
+  "protocol": "patch",
+  "layout": "workspace",
+  "versions": "two",
+  "scope": "prod"
+}

@@ -1,0 +1,49 @@
+lockfileVersion: '9.0'
+overrides:
+  benchmark-leaf: 2.0.0
+  benchmark-unused: 7.0.0
+importers:
+  .: {}
+  packages/a:
+    dependencies:
+      benchmark-left:
+        specifier: 1.0.0
+        version: 1.0.0
+  packages/b:
+    dependencies:
+      benchmark-right:
+        specifier: 1.0.0
+        version: 1.0.0
+packages:
+  benchmark-left@1.0.0:
+    resolution:
+      tarball: https://archives.example.invalid/benchmark-left-1.0.0.tgz
+  benchmark-right@1.0.0:
+    resolution:
+      tarball: https://archives.example.invalid/benchmark-right-1.0.0.tgz
+  benchmark-core@1.0.0:
+    resolution:
+      tarball: https://archives.example.invalid/benchmark-core-1.0.0.tgz
+    peerDependencies:
+      benchmark-peer: '*'
+  benchmark-peer@1.0.0:
+    resolution:
+      tarball: https://archives.example.invalid/benchmark-peer-1.0.0.tgz
+  benchmark-leaf@2.0.0:
+    resolution:
+      tarball: https://archives.example.invalid/benchmark-leaf-2.0.0.tgz
+snapshots:
+  benchmark-left@1.0.0:
+    dependencies:
+      benchmark-core: 1.0.0(benchmark-peer@1.0.0)
+      benchmark-peer: 1.0.0
+  benchmark-right@1.0.0:
+    dependencies:
+      benchmark-core: 1.0.0(benchmark-peer@1.0.0)
+      benchmark-peer: 1.0.0
+  benchmark-core@1.0.0(benchmark-peer@1.0.0):
+    dependencies:
+      benchmark-peer: 1.0.0
+      benchmark-leaf: 2.0.0
+  benchmark-peer@1.0.0: {}
+  benchmark-leaf@2.0.0: {}

@@ -1,0 +1,7 @@
+{
+  "name": "benchmark-app-a",
+  "version": "0.1.0",
+  "devDependencies": {
+    "benchmark-core": "^1.0.0"
+  }
+}
