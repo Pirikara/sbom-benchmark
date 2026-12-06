@@ -403,7 +403,7 @@ these five axes (including all 48 pairs, 104 triples and 112 four-factor tuples)
 
 | Axis | Values |
 | --- | --- |
-| Topology | Coordinate-level shared leaf (diamond), explicit cycle, missing target |
+| Topology | Two branches with a shared leaf name (`diamond` label), explicit cross-branch cycle, missing target |
 | Source | Shared archive host, occurrence-specific archive hosts |
 | Layout | One project, two independent nested projects |
 | Versions | Equal versions, two versions of the shared dependency |
@@ -414,7 +414,9 @@ Each case includes `evidence/conditions.json`; data validation checks that all
 missing-target locks are not asserted to be installable. A stale manifest does
 not authorize silently replacing literal locked versions with declared ranges.
 Workspace links have a separate contract and are not conflated with nested
-independent projects. The `source_records` assertions check each record's input
+independent projects. The `diamond` label describes the shared-name branch
+shape: choosing two leaf versions splits its coordinate-level convergence.
+This is not a second assertion that the coordinate graph is always a diamond. The `source_records` assertions check each record's input
 file, decoded record pointer, coordinate and own declared sources. They do not
 collapse equal-coordinate source facts into a single undifferentiated URL union.
 
