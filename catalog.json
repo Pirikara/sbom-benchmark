@@ -1530,6 +1530,621 @@
       "id": "uv-interactions-36-contract",
       "path": "cases/uv-interactions-36-contract/case.json",
       "sha256": "72c736ea728620931c0da420175835d451dd846a323a20a6b3c60410062ff5e8"
+    },
+    {
+      "id": "go-interactions-01-contract",
+      "path": "cases/go-interactions-01-contract/case.json",
+      "sha256": "cc25ee09b428cae749a1fceeabaa7cdf9f9d30cc69eed9d334c86c4fffdccafd"
+    },
+    {
+      "id": "go-interactions-02-contract",
+      "path": "cases/go-interactions-02-contract/case.json",
+      "sha256": "fffc51143ea586ae429e4f2688d115112068243c150c4db006e3e9fc5ddad217"
+    },
+    {
+      "id": "go-interactions-03-contract",
+      "path": "cases/go-interactions-03-contract/case.json",
+      "sha256": "49ccdb1bd54b456d390bcc2a7d9a05d20376fa03c272e5b26c6bb91fdfc78174"
+    },
+    {
+      "id": "go-interactions-04-contract",
+      "path": "cases/go-interactions-04-contract/case.json",
+      "sha256": "1ec3d1f4505acc076d98b4df8e708eaf91e2a303f17719d3910e7f4b68e781af"
+    },
+    {
+      "id": "go-interactions-05-contract",
+      "path": "cases/go-interactions-05-contract/case.json",
+      "sha256": "3808a7cd8024d60db29ed1cae1ac61133c879300f4df78a145a9671280c23298"
+    },
+    {
+      "id": "go-interactions-06-contract",
+      "path": "cases/go-interactions-06-contract/case.json",
+      "sha256": "04ccfb08403ff577974a37eb484189e265b8a5bae380e8f8bada631a52c09f28"
+    },
+    {
+      "id": "go-interactions-07-contract",
+      "path": "cases/go-interactions-07-contract/case.json",
+      "sha256": "11df9e965a3be6727ad733fca341fa514fe2aca9a8e8d6c0e550ad248cec5f95"
+    },
+    {
+      "id": "go-interactions-08-contract",
+      "path": "cases/go-interactions-08-contract/case.json",
+      "sha256": "607265f03695796942c837ad4dd4cc73252bd20c389b79a100d39815d6f571d0"
+    },
+    {
+      "id": "go-interactions-09-contract",
+      "path": "cases/go-interactions-09-contract/case.json",
+      "sha256": "e0ace12e4f7902427739490a6ecf5f6d8468262e6aafb7fcd97f720e95ca8baf"
+    },
+    {
+      "id": "go-interactions-10-contract",
+      "path": "cases/go-interactions-10-contract/case.json",
+      "sha256": "c829f46b66cded04876f3e490e9a8ab2db901ea4faadf237d563777fd8f90c90"
+    },
+    {
+      "id": "go-interactions-11-contract",
+      "path": "cases/go-interactions-11-contract/case.json",
+      "sha256": "088e514c1389956c83406fc94f31f1cff0a91e780f43817415dba9278d80d3db"
+    },
+    {
+      "id": "go-interactions-12-contract",
+      "path": "cases/go-interactions-12-contract/case.json",
+      "sha256": "817200e013d8058316886cbb8cb461c3613e76fd57409f0cc7b109485b996257"
+    },
+    {
+      "id": "go-interactions-13-contract",
+      "path": "cases/go-interactions-13-contract/case.json",
+      "sha256": "cbd254346ac6784fd77567bb46eaa7c28d1fd560ccbeebe508fc3d5afbc5c28c"
+    },
+    {
+      "id": "go-interactions-14-contract",
+      "path": "cases/go-interactions-14-contract/case.json",
+      "sha256": "63816b98bf95cf931011f679a6b1e0f80adc5f3801afdb12edbc88d87f860da0"
+    },
+    {
+      "id": "go-interactions-15-contract",
+      "path": "cases/go-interactions-15-contract/case.json",
+      "sha256": "ce0c94633be128b2cdb111b9840c12fc1f55f4223683c5f491f4aa5015ea6f7d"
+    },
+    {
+      "id": "go-interactions-16-contract",
+      "path": "cases/go-interactions-16-contract/case.json",
+      "sha256": "57321129aa913549f48ec5f37f49104d20510ee8607151ed817d7504a3d03261"
+    },
+    {
+      "id": "go-interactions-17-contract",
+      "path": "cases/go-interactions-17-contract/case.json",
+      "sha256": "4bf6b4ba0b7509960e2c2de42575dd631b15e8201a89467c7500ac3466e65e0d"
+    },
+    {
+      "id": "go-interactions-18-contract",
+      "path": "cases/go-interactions-18-contract/case.json",
+      "sha256": "09b936da7db0b74719f21789c8a375b4db41b4364ee695475fbf26c306cfacd7"
+    },
+    {
+      "id": "go-interactions-19-contract",
+      "path": "cases/go-interactions-19-contract/case.json",
+      "sha256": "6c48ae111735abca66d8f0cdb5ee0de043f481d26ff8bc072ff3d92c4bb7cc1c"
+    },
+    {
+      "id": "go-interactions-20-contract",
+      "path": "cases/go-interactions-20-contract/case.json",
+      "sha256": "07c4a902991122e1b168dc10b33030395091fba95a9911253d94a30abee6221f"
+    },
+    {
+      "id": "go-interactions-21-contract",
+      "path": "cases/go-interactions-21-contract/case.json",
+      "sha256": "d358fb1e45e409307a78d67bf4d3b3060a1d15513da2f39b04f3d505312b4efe"
+    },
+    {
+      "id": "go-interactions-22-contract",
+      "path": "cases/go-interactions-22-contract/case.json",
+      "sha256": "6897b9f8b70f22c4f60ccbc4f8c491893796b60d2ae170c03c1bca0f79078ad5"
+    },
+    {
+      "id": "go-interactions-23-contract",
+      "path": "cases/go-interactions-23-contract/case.json",
+      "sha256": "f20b0fc31be1b8662ce2a149e3ee8fe2a193c1373b59d3af84ce84cfd77669df"
+    },
+    {
+      "id": "go-interactions-24-contract",
+      "path": "cases/go-interactions-24-contract/case.json",
+      "sha256": "084a80d9e202d6e5b321459760f6a2173c42dda60baf7cf73755d8076b617ae2"
+    },
+    {
+      "id": "go-interactions-25-contract",
+      "path": "cases/go-interactions-25-contract/case.json",
+      "sha256": "ec5e20df9d395495dfa125b7a8b18870efa8f06f0c8a516509e1be7f12ea5be0"
+    },
+    {
+      "id": "go-interactions-26-contract",
+      "path": "cases/go-interactions-26-contract/case.json",
+      "sha256": "ecc34252bd5327d431554290234f22355e3cf7338acd3073b0b48b3d5a2a4a35"
+    },
+    {
+      "id": "go-interactions-27-contract",
+      "path": "cases/go-interactions-27-contract/case.json",
+      "sha256": "a67d70cb27c91e6df152146d9165cb49a261e9ea5211a5c71f834b74150b5f3c"
+    },
+    {
+      "id": "go-interactions-28-contract",
+      "path": "cases/go-interactions-28-contract/case.json",
+      "sha256": "0b9fbb956f10544b3e8629d6239d0a9db167ef1864d7051017ee93819f1acb56"
+    },
+    {
+      "id": "go-interactions-29-contract",
+      "path": "cases/go-interactions-29-contract/case.json",
+      "sha256": "df9131aa48c7f17d4a789a281139dd1f30b542676e7a70d12f4a542b86753f60"
+    },
+    {
+      "id": "go-interactions-30-contract",
+      "path": "cases/go-interactions-30-contract/case.json",
+      "sha256": "d560d8d1d396bbbfe82c25d3ada188cd786b420ac7d042f7a29e9c49d18cb0b9"
+    },
+    {
+      "id": "go-interactions-31-contract",
+      "path": "cases/go-interactions-31-contract/case.json",
+      "sha256": "885ea6ce72fa0ae6017cdafc40e05ac95a6b3d308da8b9b75c265c5944161e51"
+    },
+    {
+      "id": "go-interactions-32-contract",
+      "path": "cases/go-interactions-32-contract/case.json",
+      "sha256": "dafceabd23e391877aa2fd6afbd212fdce80ee1b573f18ae79882a757a0786cb"
+    },
+    {
+      "id": "go-interactions-33-contract",
+      "path": "cases/go-interactions-33-contract/case.json",
+      "sha256": "7f6458e512668ab1b833e252e9655530f320b48fcd32a42e7dec30d0dc00721a"
+    },
+    {
+      "id": "go-interactions-34-contract",
+      "path": "cases/go-interactions-34-contract/case.json",
+      "sha256": "1740339ed7810688916d9dc56df69520a2aa0767f811b0d9da6065f9241c616d"
+    },
+    {
+      "id": "go-interactions-35-contract",
+      "path": "cases/go-interactions-35-contract/case.json",
+      "sha256": "e91f91c0a4473f696cec6e493cbcd4ab879b25c1d668335042ed308df0ef25a9"
+    },
+    {
+      "id": "go-interactions-36-contract",
+      "path": "cases/go-interactions-36-contract/case.json",
+      "sha256": "8cd0b7572b8c98b5bb3e28d12474a7a314d4f373e0e0d8bd6e8b4d755be10577"
+    },
+    {
+      "id": "go-interactions-37-contract",
+      "path": "cases/go-interactions-37-contract/case.json",
+      "sha256": "385d71e901b7d34ed54a949818a8d4439c53f8c524693da8295404cafdf3022e"
+    },
+    {
+      "id": "go-interactions-38-contract",
+      "path": "cases/go-interactions-38-contract/case.json",
+      "sha256": "4ee3a23dcea0d17f9b32acf4eb1192b8bf13d74b0c94757349ae3473a57cd3ab"
+    },
+    {
+      "id": "go-interactions-39-contract",
+      "path": "cases/go-interactions-39-contract/case.json",
+      "sha256": "d0ed5d68bb27f4695e30f54035c3c5ada82c37eb30976d9c06112efe74826c22"
+    },
+    {
+      "id": "go-interactions-40-contract",
+      "path": "cases/go-interactions-40-contract/case.json",
+      "sha256": "7fbeffa7b007f4d135748f75a5d90cf71f1e0ae1d09da1a46ef2c7fa34739f63"
+    },
+    {
+      "id": "go-interactions-41-contract",
+      "path": "cases/go-interactions-41-contract/case.json",
+      "sha256": "1f489ce62931cc6a0bcc644da4cd0a9a39083eded0cb4059b1f0dd974fd12fa1"
+    },
+    {
+      "id": "go-interactions-42-contract",
+      "path": "cases/go-interactions-42-contract/case.json",
+      "sha256": "11063efc2407d87942291f449ec7e94d6777e587b65faa185cc520a5a132e6f9"
+    },
+    {
+      "id": "go-interactions-43-contract",
+      "path": "cases/go-interactions-43-contract/case.json",
+      "sha256": "57b6f3676c9f048017af0ed77a58989d86f066c127f870f4fd34dd75002c1700"
+    },
+    {
+      "id": "go-interactions-44-contract",
+      "path": "cases/go-interactions-44-contract/case.json",
+      "sha256": "c3ffcc17fa37a23bbbe16037f8df44295a5f4159bf225018e872609089aa3579"
+    },
+    {
+      "id": "go-interactions-45-contract",
+      "path": "cases/go-interactions-45-contract/case.json",
+      "sha256": "f63a29416ca20a6df1d8372f42f89e52b23e18e4fae780271a8df5888761abe6"
+    },
+    {
+      "id": "go-interactions-46-contract",
+      "path": "cases/go-interactions-46-contract/case.json",
+      "sha256": "c9f36aa7f25779733b29f2976a444e52edd8d880c12e9c57a65f98498f6f23c5"
+    },
+    {
+      "id": "go-interactions-47-contract",
+      "path": "cases/go-interactions-47-contract/case.json",
+      "sha256": "9149da6e580a07ef6e8f4e8c75ab7227e250a143c180742906d889e8e7948b9e"
+    },
+    {
+      "id": "go-interactions-48-contract",
+      "path": "cases/go-interactions-48-contract/case.json",
+      "sha256": "75a9620ed78ae1b24ac17c9e0b5a73c7564cdf0bc4836f5cb71a82193fce3451"
+    },
+    {
+      "id": "go-interactions-49-contract",
+      "path": "cases/go-interactions-49-contract/case.json",
+      "sha256": "8722f33c87404fffd626f75d48b856a86785ff6493a135e79ab30adfe7604a12"
+    },
+    {
+      "id": "go-interactions-50-contract",
+      "path": "cases/go-interactions-50-contract/case.json",
+      "sha256": "051a2dbfaaa1f3448271ef15a18f34f09a6178c05d3f80a053a009c9ab85a8bc"
+    },
+    {
+      "id": "go-interactions-51-contract",
+      "path": "cases/go-interactions-51-contract/case.json",
+      "sha256": "0e8fb8ee1434593eca197857f7be231f4b088c25e402d0f6998b4ad30c2a65d0"
+    },
+    {
+      "id": "go-interactions-52-contract",
+      "path": "cases/go-interactions-52-contract/case.json",
+      "sha256": "f35dbc80c2508a374035fc7bcd64949b8a88c5f5942411439c79cf8673e7470e"
+    },
+    {
+      "id": "go-interactions-53-contract",
+      "path": "cases/go-interactions-53-contract/case.json",
+      "sha256": "66a42242d149eef7d4bf4fd9db08fbb11931c7ed6a593a55a2a7c35ef8208736"
+    },
+    {
+      "id": "go-interactions-54-contract",
+      "path": "cases/go-interactions-54-contract/case.json",
+      "sha256": "81195586a584687b706fafe42bfd46358842da15f39f429a55a6ccfdc585962b"
+    },
+    {
+      "id": "go-interactions-55-contract",
+      "path": "cases/go-interactions-55-contract/case.json",
+      "sha256": "219ddd056f786cf9a783acd609e3119750afa9fb81b21a29b0274bbb3ff1d6c6"
+    },
+    {
+      "id": "go-interactions-56-contract",
+      "path": "cases/go-interactions-56-contract/case.json",
+      "sha256": "39885b5d7f1341a90c0a2624fe7ec8c1a1d0ae9b068f9dacedd86d63f115e960"
+    },
+    {
+      "id": "go-interactions-57-contract",
+      "path": "cases/go-interactions-57-contract/case.json",
+      "sha256": "fbf6c4e16a82055ed137d0f542f1d7ecd6815d054652f8c74a3f7a4d110ab3d3"
+    },
+    {
+      "id": "go-interactions-58-contract",
+      "path": "cases/go-interactions-58-contract/case.json",
+      "sha256": "c826f890a0c65625037d20869af2ef914b35bc4a2a144e75f96b1090908b639e"
+    },
+    {
+      "id": "go-interactions-59-contract",
+      "path": "cases/go-interactions-59-contract/case.json",
+      "sha256": "2278c824cb92ad21995de62c9f57d26000dc8e1fe7775557d7d3a83ec0764cc3"
+    },
+    {
+      "id": "go-interactions-60-contract",
+      "path": "cases/go-interactions-60-contract/case.json",
+      "sha256": "8498e71aa2040be1d264f9173293d33e41df854e1ba457f351e4f6afdbb40456"
+    },
+    {
+      "id": "go-interactions-61-contract",
+      "path": "cases/go-interactions-61-contract/case.json",
+      "sha256": "2f1eb1153efa470e7d0bd54690c536cbff2d5715401e288b481c3b1efd661b9c"
+    },
+    {
+      "id": "go-interactions-62-contract",
+      "path": "cases/go-interactions-62-contract/case.json",
+      "sha256": "bd924af97b70c4768d8918cb2aab66379f2c184110626567629b623ff1430258"
+    },
+    {
+      "id": "go-interactions-63-contract",
+      "path": "cases/go-interactions-63-contract/case.json",
+      "sha256": "4757fed0f34cef9edfbe06599061a6ebc9f104119ccffc7dc24f5c4e569ffbd1"
+    },
+    {
+      "id": "go-interactions-64-contract",
+      "path": "cases/go-interactions-64-contract/case.json",
+      "sha256": "7667c40bc3adeab2a20178fb62bd3b9600ea7497952319d316d7457df61a5730"
+    },
+    {
+      "id": "go-interactions-65-contract",
+      "path": "cases/go-interactions-65-contract/case.json",
+      "sha256": "4090b2ebd0665d067705b140a502af23b214ed25ed1a3b84cd6835bf69ad0a54"
+    },
+    {
+      "id": "go-interactions-66-contract",
+      "path": "cases/go-interactions-66-contract/case.json",
+      "sha256": "2bb34e334d1dbf4066d133d03f0f89c18e2bbbe45a384b7f3ee6eeac4a3f60c8"
+    },
+    {
+      "id": "go-interactions-67-contract",
+      "path": "cases/go-interactions-67-contract/case.json",
+      "sha256": "ac2c68a4a8a56b115976a6c4ef828d569d03b38ed2346fde364af9f7ec249b0e"
+    },
+    {
+      "id": "go-interactions-68-contract",
+      "path": "cases/go-interactions-68-contract/case.json",
+      "sha256": "772ec67ce2face2a9f897eaebfd27a447383a33990080a90b07d17aeb6a1001d"
+    },
+    {
+      "id": "go-interactions-69-contract",
+      "path": "cases/go-interactions-69-contract/case.json",
+      "sha256": "7982aace348cee0685cbc2dd9b32dc8e6a50fe2d6d14a32edc2d902211e88d3c"
+    },
+    {
+      "id": "go-interactions-70-contract",
+      "path": "cases/go-interactions-70-contract/case.json",
+      "sha256": "7fa1d1826a7b2b2ef175d81f20e8710e78688ba1a5150fbcebde180f923be6c0"
+    },
+    {
+      "id": "go-interactions-71-contract",
+      "path": "cases/go-interactions-71-contract/case.json",
+      "sha256": "6dd7b789cacdeca52211bffd1f2715b1ca75514e030b00c07d13dd5a544f07fe"
+    },
+    {
+      "id": "go-interactions-72-contract",
+      "path": "cases/go-interactions-72-contract/case.json",
+      "sha256": "2d9dff9656ad4f74c0323a95d24f0fbb97a53609ac1267f6047abe7911e50621"
+    },
+    {
+      "id": "cargo-interactions-01-contract",
+      "path": "cases/cargo-interactions-01-contract/case.json",
+      "sha256": "3439086c1c72dc05aca747f1aea1cbe89586c316d8f5dce4aa8816094a406d18"
+    },
+    {
+      "id": "cargo-interactions-02-contract",
+      "path": "cases/cargo-interactions-02-contract/case.json",
+      "sha256": "f5b46925195d8c5d6c0f76eb1d91b73ba8e11d54482fc3707db16ce8db7692d7"
+    },
+    {
+      "id": "cargo-interactions-03-contract",
+      "path": "cases/cargo-interactions-03-contract/case.json",
+      "sha256": "d3a968de01f261cfd5a112d404f6b6a386df5dea009689ef42c30cafd765a1a3"
+    },
+    {
+      "id": "cargo-interactions-04-contract",
+      "path": "cases/cargo-interactions-04-contract/case.json",
+      "sha256": "9a38ea7cad843ffffc7132285a24a7e6af1cadd90cde8ff9d3f4e8b00cedd898"
+    },
+    {
+      "id": "cargo-interactions-05-contract",
+      "path": "cases/cargo-interactions-05-contract/case.json",
+      "sha256": "616bdbb69d878ec9716fabb91d1438ebe60b19fad6542dc4a9a38d985a5483bb"
+    },
+    {
+      "id": "cargo-interactions-06-contract",
+      "path": "cases/cargo-interactions-06-contract/case.json",
+      "sha256": "3a6118a5013385f5c849fa3036fc85467ee1e785e5c22ad0ce15b28688a6bd51"
+    },
+    {
+      "id": "cargo-interactions-07-contract",
+      "path": "cases/cargo-interactions-07-contract/case.json",
+      "sha256": "ce39c54bb19ac4278874448855ac32a3f1cd3b35b55db90234dc430e84bacf52"
+    },
+    {
+      "id": "cargo-interactions-08-contract",
+      "path": "cases/cargo-interactions-08-contract/case.json",
+      "sha256": "90ec5bd3296bad98a12ded15cef3968c17f00fd67ea35a822bf8375479cc1719"
+    },
+    {
+      "id": "cargo-interactions-09-contract",
+      "path": "cases/cargo-interactions-09-contract/case.json",
+      "sha256": "4d11db75069c2bb93e56287fd01f7a6f9d5e2ee2749873251030582dc26f6964"
+    },
+    {
+      "id": "cargo-interactions-10-contract",
+      "path": "cases/cargo-interactions-10-contract/case.json",
+      "sha256": "5d58ed3a726e42f6caec075804587c45cf8cd1fffa247243d2e88ec79b3e457a"
+    },
+    {
+      "id": "cargo-interactions-11-contract",
+      "path": "cases/cargo-interactions-11-contract/case.json",
+      "sha256": "a59197facf39cd23bba3fac0861b2e3e78e0d87d16540a27c6aee9cdd285391d"
+    },
+    {
+      "id": "cargo-interactions-12-contract",
+      "path": "cases/cargo-interactions-12-contract/case.json",
+      "sha256": "1af7dedd138c8700f85cb19d39db46cc9b176e9e6727e1f365a67423b64f51a4"
+    },
+    {
+      "id": "cargo-interactions-13-contract",
+      "path": "cases/cargo-interactions-13-contract/case.json",
+      "sha256": "326375e6db490e377a8fed0e5e139813e4a61f3e223637c0912396d72555780e"
+    },
+    {
+      "id": "cargo-interactions-14-contract",
+      "path": "cases/cargo-interactions-14-contract/case.json",
+      "sha256": "722fee438829d6a90a784dd513f5b31b91995a270d35c2dee930e498ea47872b"
+    },
+    {
+      "id": "cargo-interactions-15-contract",
+      "path": "cases/cargo-interactions-15-contract/case.json",
+      "sha256": "4aab1847286666533804a58545c9e29cbb59fcb938fa4fb0684494edd773b358"
+    },
+    {
+      "id": "cargo-interactions-16-contract",
+      "path": "cases/cargo-interactions-16-contract/case.json",
+      "sha256": "8c856a591d5c841aa5a39b6d7e0f88cfa2d3a2d0fa76848c6440cdadab5ff921"
+    },
+    {
+      "id": "cargo-interactions-17-contract",
+      "path": "cases/cargo-interactions-17-contract/case.json",
+      "sha256": "d365abe9db881f05f546ea51f84180b44329b13bade5af6f3ed79e4aedaef1d5"
+    },
+    {
+      "id": "cargo-interactions-18-contract",
+      "path": "cases/cargo-interactions-18-contract/case.json",
+      "sha256": "d81630351eb50164d519671d91ff1f9a88881dddb9c32ce0c2a3e845d8580f71"
+    },
+    {
+      "id": "cargo-interactions-19-contract",
+      "path": "cases/cargo-interactions-19-contract/case.json",
+      "sha256": "16dbc272e5d568a064900075c357a389da8359d18904d8d27e71db3af075b85d"
+    },
+    {
+      "id": "cargo-interactions-20-contract",
+      "path": "cases/cargo-interactions-20-contract/case.json",
+      "sha256": "f0a82f74cac400ce28fa9abc88d265208962525271058f1c937f91f4aa9c0b8e"
+    },
+    {
+      "id": "cargo-interactions-21-contract",
+      "path": "cases/cargo-interactions-21-contract/case.json",
+      "sha256": "cb3b7faa3e429083b18ca8ba84f93da426de3a9f7b78d143a7001eb5931c7c3a"
+    },
+    {
+      "id": "cargo-interactions-22-contract",
+      "path": "cases/cargo-interactions-22-contract/case.json",
+      "sha256": "7b40d07657018e490edc91483dd6629a65d81a447ffc1f045b8dfefa01ec2909"
+    },
+    {
+      "id": "cargo-interactions-23-contract",
+      "path": "cases/cargo-interactions-23-contract/case.json",
+      "sha256": "e0071e048db04401f5c2e17b9d224dde811b660bb9fdae02af98aec566c592e2"
+    },
+    {
+      "id": "cargo-interactions-24-contract",
+      "path": "cases/cargo-interactions-24-contract/case.json",
+      "sha256": "c485fff59c8dcd3902dd50b8c876b473d09e9420ea46c6edcf7b650ff31bd667"
+    },
+    {
+      "id": "cargo-interactions-25-contract",
+      "path": "cases/cargo-interactions-25-contract/case.json",
+      "sha256": "c05f7756810c4371128d17d3f6c13929adc6e642636c364235048ee6b1f80666"
+    },
+    {
+      "id": "cargo-interactions-26-contract",
+      "path": "cases/cargo-interactions-26-contract/case.json",
+      "sha256": "100010fd07dad1e8be0f66dac20d4f43256bc79ddfb119bbc2fb473f1558962a"
+    },
+    {
+      "id": "cargo-interactions-27-contract",
+      "path": "cases/cargo-interactions-27-contract/case.json",
+      "sha256": "ee22d54fa14b3396adbabc3f546edf673d022380911983ccddd179c8bbe354c8"
+    },
+    {
+      "id": "cargo-interactions-28-contract",
+      "path": "cases/cargo-interactions-28-contract/case.json",
+      "sha256": "4a9548b384f6fbbf45742896796bccb48cec4d34207eec01ae65359f0c06ff95"
+    },
+    {
+      "id": "cargo-interactions-29-contract",
+      "path": "cases/cargo-interactions-29-contract/case.json",
+      "sha256": "5918d645dd255a1ffd53063f9ea5119582d709a7ad6bcf3060647846922d89fd"
+    },
+    {
+      "id": "cargo-interactions-30-contract",
+      "path": "cases/cargo-interactions-30-contract/case.json",
+      "sha256": "2e52f20e139d58f7e72426bd90537c90a90f66e409574480e566b77962e83b86"
+    },
+    {
+      "id": "cargo-interactions-31-contract",
+      "path": "cases/cargo-interactions-31-contract/case.json",
+      "sha256": "ccaaa5610d5bc037a9f44617343b837d4e4d3247e813262d15722108e0c2ad24"
+    },
+    {
+      "id": "cargo-interactions-32-contract",
+      "path": "cases/cargo-interactions-32-contract/case.json",
+      "sha256": "b0282ff58bdeb146f5493eb444b8d52a9d6cdaa3b91687fdfc164665cb1b80f6"
+    },
+    {
+      "id": "cargo-interactions-33-contract",
+      "path": "cases/cargo-interactions-33-contract/case.json",
+      "sha256": "227a2e409b430f77fcb20bc761729089030957363580733fb98634c6293ca084"
+    },
+    {
+      "id": "cargo-interactions-34-contract",
+      "path": "cases/cargo-interactions-34-contract/case.json",
+      "sha256": "020a274eab8b792ec5d31971a06a17c72fde0641e4599fbdaac7b4d5d755fd64"
+    },
+    {
+      "id": "cargo-interactions-35-contract",
+      "path": "cases/cargo-interactions-35-contract/case.json",
+      "sha256": "247ce484d715214c20c2eea6c5492b065290fdcaba75fbf6a0101b6704d73238"
+    },
+    {
+      "id": "cargo-interactions-36-contract",
+      "path": "cases/cargo-interactions-36-contract/case.json",
+      "sha256": "23ced961d81ce82e04d0637d3e1cabdf1e48e725eda577848a4ec98a8e9f93da"
+    },
+    {
+      "id": "cargo-interactions-37-contract",
+      "path": "cases/cargo-interactions-37-contract/case.json",
+      "sha256": "5f7ef7e6ebd10168b95a9904724711c931360924fb4746c2b0e448bd64d73d8b"
+    },
+    {
+      "id": "cargo-interactions-38-contract",
+      "path": "cases/cargo-interactions-38-contract/case.json",
+      "sha256": "0c05dfb139232346c1f4ddd409e7980a620eb45e5175e20f949aaefe2a98c13b"
+    },
+    {
+      "id": "cargo-interactions-39-contract",
+      "path": "cases/cargo-interactions-39-contract/case.json",
+      "sha256": "b1504e4ec8c996d749326dddf344dae740367623bc5cb4a3264f5e71a85f0450"
+    },
+    {
+      "id": "cargo-interactions-40-contract",
+      "path": "cases/cargo-interactions-40-contract/case.json",
+      "sha256": "0d0e87aac0bf62a07a0e71aca3071ea41e77b666dcbe9cfce7f39cddccd9e773"
+    },
+    {
+      "id": "cargo-interactions-41-contract",
+      "path": "cases/cargo-interactions-41-contract/case.json",
+      "sha256": "c217df4d9214f52b957b178be4b28f34aa7146ba65edce504ec27d20d6b07d11"
+    },
+    {
+      "id": "cargo-interactions-42-contract",
+      "path": "cases/cargo-interactions-42-contract/case.json",
+      "sha256": "6b5fc42d8b389e95a5c07492f54de4dd570ca51a196b2751ed02d45864a00045"
+    },
+    {
+      "id": "cargo-interactions-43-contract",
+      "path": "cases/cargo-interactions-43-contract/case.json",
+      "sha256": "b94a0ba90639a9e250610f26d9a5e0c39455fc150fccea43b41b31c0aa9decc6"
+    },
+    {
+      "id": "cargo-interactions-44-contract",
+      "path": "cases/cargo-interactions-44-contract/case.json",
+      "sha256": "80725f120cac0b07f74520439f97e4f395efa6c06d4319610d4e0b764ec97efe"
+    },
+    {
+      "id": "cargo-interactions-45-contract",
+      "path": "cases/cargo-interactions-45-contract/case.json",
+      "sha256": "9d7c527f0b58c6517a961a2f7c4f727911f7d277985dc9dad68a867ec1c36ded"
+    },
+    {
+      "id": "cargo-interactions-46-contract",
+      "path": "cases/cargo-interactions-46-contract/case.json",
+      "sha256": "380b045682e449889ff46d667ceea32917cc6f0410c57315e2c17df47f7aa2e7"
+    },
+    {
+      "id": "cargo-interactions-47-contract",
+      "path": "cases/cargo-interactions-47-contract/case.json",
+      "sha256": "c5eac90046abf0d5cf40919c375e4dcbc03758808f8d726cd922024e4eb03d2f"
+    },
+    {
+      "id": "cargo-interactions-48-contract",
+      "path": "cases/cargo-interactions-48-contract/case.json",
+      "sha256": "45e893f7d6fd77b32b337657e5c2cbd6f19d7945a5ef16b5557cb14c9aeb95f8"
+    },
+    {
+      "id": "go-vendor-none-contract",
+      "path": "cases/go-vendor-none-contract/case.json",
+      "sha256": "2a2d59d981cbac905cf527ea5b52050415ae29fe11516f70d31072e2ba12ca9c"
+    },
+    {
+      "id": "go-vendor-module-contract",
+      "path": "cases/go-vendor-module-contract/case.json",
+      "sha256": "2084aca96469ecadf3b33cacf0aa13a42bf9b93f07eb942a1183592625897e9b"
+    },
+    {
+      "id": "go-vendor-local-contract",
+      "path": "cases/go-vendor-local-contract/case.json",
+      "sha256": "74e21e71f9f2e8ab614e0d91aeade1c85df54283bcf90159c788fef6e90c908d"
     }
   ]
 }

@@ -1,0 +1,23 @@
+version = 4
+
+[[package]]
+name = "benchmark-app"
+version = "0.1.0"
+dependencies = ["benchmark-core", "benchmark-sidecar"]
+
+[[package]]
+name = "benchmark-core"
+version = "1.0.0"
+source = "git+https://code.example.invalid/benchmark-core.git#1111111111111111111111111111111111111111"
+dependencies = ["benchmark-leaf 1.0.0"]
+
+[[package]]
+name = "benchmark-sidecar"
+version = "1.0.0"
+source = "registry+https://index.example.invalid/crates"
+dependencies = ["benchmark-leaf 1.0.0"]
+
+[[package]]
+name = "benchmark-leaf"
+version = "1.0.0"
+source = "registry+https://index.example.invalid/crates"

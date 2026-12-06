@@ -1,0 +1,2 @@
+[registries.private]
+index = "https://index.example.invalid/crates"

@@ -1,0 +1,7 @@
+{
+  "source": "registry",
+  "versions": "split",
+  "layout": "single",
+  "alias": "renamed",
+  "activation": "target"
+}

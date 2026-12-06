@@ -1,0 +1,7 @@
+{
+  "replacement": "module",
+  "layout": "workspace",
+  "scope": "direct",
+  "sum": "extra",
+  "exclude": "absent"
+}

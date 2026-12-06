@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "cargo-interactions-02-contract",
+  "title": "cargo interaction: registry, single, single, canonical, optional",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/.cargo/config.toml",
+        "sha256": "0e5e79241e1ff73d1267e3ee8001e344630fc28bc88daedf2c10e05834e4fe00"
+      },
+      {
+        "path": "input/Cargo.lock",
+        "sha256": "774e7cefe73357dfa99b6907fb23d5f8e16339200405917d9acbd4b3bcd70527"
+      },
+      {
+        "path": "input/Cargo.toml",
+        "sha256": "85f047a3a4e34966c2463b125fcc103df4adf4ac2a660af58fbd56f1006f3a2d"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "27182fabff6d92a25d6eb4944aed2a4be570015dc8991fc3b304d664b8d68a13"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata. No real project, copied fixture or producer output supplies expected answers.",
+    "specifications": [
+      "https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html",
+      "https://doc.rust-lang.org/cargo/reference/workspaces.html",
+      "https://doc.rust-lang.org/cargo/reference/features.html",
+      "https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/.cargo/config.toml",
+      "sha256": "0e5e79241e1ff73d1267e3ee8001e344630fc28bc88daedf2c10e05834e4fe00",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "input/Cargo.lock",
+      "sha256": "774e7cefe73357dfa99b6907fb23d5f8e16339200405917d9acbd4b3bcd70527",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "input/Cargo.toml",
+      "sha256": "85f047a3a4e34966c2463b125fcc103df4adf4ac2a660af58fbd56f1006f3a2d",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "26b46e77943aa774ca6d0c105fa9e54e1a209ba8be72ac6f880fee5ddea81aad",
+      "method": "authored condition design",
+      "claim": "Data checks decode input and expectations, not scanner output."
+    }
+  ],
+  "limitations": [
+    "Lock inventory is the union of recorded target/feature candidates, not a currently active build. Only literal member manifests are supplied; no inherited workspace dependencies, wildcard members, feature propagation or resolver execution is asserted.",
+    "Root conditions attach to canonical package identities even when the manifest key is renamed. Repeated member declarations collapse by coordinate/condition; per-member occurrence edges are not scored.",
+    "Source records identify external lock entries and their own declared locators. Local workspace members are projects, not registry distributions."
+  ]
+}

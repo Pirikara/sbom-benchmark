@@ -1,0 +1,10 @@
+[package]
+name = "benchmark-app-b"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+benchmark-sidecar = { version = "=1.0.0", registry = "private" }
+
+[target.'cfg(windows)'.dependencies]
+chosen_core = { package = "benchmark-core", version = "=1.0.0", git = "https://code.example.invalid/benchmark-core.git", rev = "1111111111111111111111111111111111111111" }

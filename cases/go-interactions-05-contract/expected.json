@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "go-records",
+      "ecosystem": "golang",
+      "lifecycle": "declared",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies",
+        "go_replacements",
+        "forbidden_packages"
+      ],
+      "coverage": "Literal metadata candidates and potential project declarations; not a selected build, active host environment or occurrence-level graph.",
+      "packages": [
+        {
+          "id": "core",
+          "name": "modules.example.invalid/benchmark-core",
+          "version": "v1.2.3",
+          "declared_origins": []
+        },
+        {
+          "id": "leaf",
+          "name": "modules.example.invalid/benchmark-leaf",
+          "version": "v1.4.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [],
+      "root_dependencies": [],
+      "replacements": [],
+      "forbidden_packages": [
+        {
+          "name": "modules.example.invalid/benchmark-unused",
+          "version": "v1.8.0"
+        },
+        {
+          "name": "modules.example.invalid/benchmark-core",
+          "version": "v1.0.0"
+        }
+      ],
+      "evidence": [
+        "input/go.mod",
+        "evidence/conditions.json"
+      ]
+    }
+  ]
+}

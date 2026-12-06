@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "go-vendor-module-contract",
+  "title": "go vendor metadata: module, single, direct, extra, unused",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/go.mod",
+        "sha256": "0fefad068f675c370561a4d660e3b722c9c3194f52887cd68e05f1f01d2f991a"
+      },
+      {
+        "path": "input/go.sum",
+        "sha256": "d12e4737c08566883abdff631ac2ef2ce10820a33e005b6b627adf3df436d9c3"
+      },
+      {
+        "path": "input/vendor/modules.example.invalid/benchmark-core/package.go",
+        "sha256": "7cc5f5a0b54944cf25e8a5e23aed281164612235dba8b05d5b524fa0d88f796f"
+      },
+      {
+        "path": "input/vendor/modules.example.invalid/benchmark-leaf/package.go",
+        "sha256": "7cc5f5a0b54944cf25e8a5e23aed281164612235dba8b05d5b524fa0d88f796f"
+      },
+      {
+        "path": "input/vendor/modules.txt",
+        "sha256": "935db2043a6f65f02a92eeb1b9379464ceadb99471e3255fdcd5ff2ee54d9977"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "c0e8d900ac6a82b1da1a9b52d3dafc92900976f0a652f33aee1fd722df190b50"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata. No real project, copied fixture or producer output supplies expected answers.",
+    "specifications": [
+      "https://go.dev/ref/mod#go-mod-file-require",
+      "https://go.dev/ref/mod#go-mod-file-replace",
+      "https://go.dev/ref/mod#go-mod-file-exclude",
+      "https://go.dev/ref/mod#go-sum-files",
+      "https://go.dev/ref/mod#vendoring"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/go.mod",
+      "sha256": "0fefad068f675c370561a4d660e3b722c9c3194f52887cd68e05f1f01d2f991a",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "input/go.sum",
+      "sha256": "d12e4737c08566883abdff631ac2ef2ce10820a33e005b6b627adf3df436d9c3",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "input/vendor/modules.example.invalid/benchmark-core/package.go",
+      "sha256": "7cc5f5a0b54944cf25e8a5e23aed281164612235dba8b05d5b524fa0d88f796f",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "input/vendor/modules.example.invalid/benchmark-leaf/package.go",
+      "sha256": "7cc5f5a0b54944cf25e8a5e23aed281164612235dba8b05d5b524fa0d88f796f",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "input/vendor/modules.txt",
+      "sha256": "935db2043a6f65f02a92eeb1b9379464ceadb99471e3255fdcd5ff2ee54d9977",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "f5418011129880b37a814a7742285c2bf5a1b9bd767f381a0cb5a122492f3ab0",
+      "method": "authored condition design",
+      "claim": "Data checks decode input and expectations, not scanner output."
+    }
+  ],
+  "limitations": [
+    "Declared module coordinates retain the required path/version. Replacements are separate declarations, not an inferred registry, download or fork version substituted for the module identity.",
+    "An unused exclude version and checksum-only module do not add require records. Workspace mode inventories member manifests independently, not an effective go.work replacement graph or selected MVS build list.",
+    "Vendor contracts inventory records with listed source packages. Package-to-package edges are unavailable; exact empty edges forbid invented transitive links."
+  ]
+}

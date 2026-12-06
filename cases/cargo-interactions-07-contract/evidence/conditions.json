@@ -1,0 +1,7 @@
+{
+  "source": "registry",
+  "versions": "single",
+  "layout": "workspace",
+  "alias": "canonical",
+  "activation": "normal"
+}

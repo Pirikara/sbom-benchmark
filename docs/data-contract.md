@@ -148,7 +148,7 @@ Only evaluate metrics listed in a population's `metrics`.
   populations still require at least one expected package.
 - `root_dependencies`: exact potential project-to-package targets, separately
   from package-to-package `dependency_edges`. Each entry references a package
-  with `to`, plus `scope: base|extra|group|maven|nuget` and `name` (empty for base, canonical
+  with `to`, plus `scope: base|extra|group|maven|nuget|go|cargo` and `name` (empty for base, canonical
   PEP-style extra/group name otherwise; for `maven`, one of compile, runtime, test, provided or system). Compare distinct coordinate/scope/name
   tuples. Missing, extra or unclassified scopes fail. These declarations do not
   assert current marker activation, Boolean equivalence, installation, per-project
@@ -187,3 +187,20 @@ record (TFM or TFM/RID), preserving punctuation/case rather than applying Python
 name normalization. Potential project-to-package targets include outgoing
 project-reference links. They do not assert a root-to-project link absent from
 the lock, identify individual source projects, or select a host framework.
+
+
+`root_dependencies` also supports `scope: go`, `name: direct` for direct require
+declarations; indirect requirements remain inventory without an invented direct
+root edge. With `scope: cargo`, `name` preserves the literal potential condition
+(e.g. normal, optional, or target=cfg(windows)); it is not normalized as a Python
+extra name. Workspace member targets collapse by coordinate/condition; these
+assertions do not select an active build or retain per-member graph identity.
+
+`go_replacements` extends the version-1 contract for closed Go populations.
+`replacements` is an exact set of objects with `package` (expected package ID),
+`kind: module|local`, `target`, and `version`. A module replacement has a module
+path target and a literal version; a local replacement has a relative path and
+explicit null version. The original require coordinate is retained separately.
+An empty list forbids invented replacements. Compare only recorded declarations,
+not inferred URLs, downloaded sources, effective go.work overrides or installed
+artifact identities. This metric does not change the existing URL-origin metric.

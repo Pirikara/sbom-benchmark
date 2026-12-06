@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "go-interactions-09-contract",
+  "title": "go interaction: none, nested, direct, absent, absent",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/apps/a/go.mod",
+        "sha256": "61558ddffd943274b591e90659576c650d34c9290182c9ef98e61ddff96414da"
+      },
+      {
+        "path": "input/apps/b/go.mod",
+        "sha256": "1fd12ea2f4fc88aebd01ccd31eb80704f0fe5059f64031fd7993a0c45129a350"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "91a432dcad4022e47d1c943a6a5fe81d7b64d7f37f0bedb29e464b40fefe325d"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata. No real project, copied fixture or producer output supplies expected answers.",
+    "specifications": [
+      "https://go.dev/ref/mod#go-mod-file-require",
+      "https://go.dev/ref/mod#go-mod-file-replace",
+      "https://go.dev/ref/mod#go-mod-file-exclude",
+      "https://go.dev/ref/mod#go-sum-files",
+      "https://go.dev/ref/mod#vendoring"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/apps/a/go.mod",
+      "sha256": "61558ddffd943274b591e90659576c650d34c9290182c9ef98e61ddff96414da",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "input/apps/b/go.mod",
+      "sha256": "1fd12ea2f4fc88aebd01ccd31eb80704f0fe5059f64031fd7993a0c45129a350",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "bd592f3f66b13921ff6096bd75d1804b6e83b566c78ec4a60e833ead7a3a3daf",
+      "method": "authored condition design",
+      "claim": "Data checks decode input and expectations, not scanner output."
+    }
+  ],
+  "limitations": [
+    "Declared module coordinates retain the required path/version. Replacements are separate declarations, not an inferred registry, download or fork version substituted for the module identity.",
+    "An unused exclude version and checksum-only module do not add require records. Workspace mode inventories member manifests independently, not an effective go.work replacement graph or selected MVS build list.",
+    "Vendor contracts inventory records with listed source packages. Package-to-package edges are unavailable; exact empty edges forbid invented transitive links."
+  ]
+}

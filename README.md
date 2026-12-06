@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains seven immutable public container images with observed
-package-manager inventories, plus 299 independently authored, minimized metadata
-contracts across 40 input families. There are 306 cases in total.
+package-manager inventories, plus 422 independently authored, minimized metadata
+contracts across 41 input families. There are 429 cases in total.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
 contracts isolate individual formats and conditions; their count is not an
@@ -44,7 +44,7 @@ and third-party application source code are not vendored here.
 
 The [coverage inventory](docs/coverage.md) lists every authored case and its
 assertions. Inputs cover npm, pnpm, Yarn Classic/Berry, Bun text locks, Deno
-npm/JSR, uv, Poetry, Pipenv, PDM, PEP 621/735 declarations, requirements entrypoints and includes, Go modules, Cargo, Composer,
+npm/JSR, uv, Poetry, Pipenv, PDM, PEP 621/735 declarations, requirements entrypoints and includes, Go modules and vendor metadata, Cargo, Composer,
 Bundler, gemspec, NuGet, SwiftPM, Maven, APK, dpkg, renv, Conda, and Python
 installed metadata; Conan 1/2, Gradle locks, Dart Pub, Julia Manifest v1/v2,
 Elixir Mix/Rebar Hex/Git, CocoaPods, Cabal/Stack, RPM SQLite records, and
@@ -56,13 +56,16 @@ SwiftPM v1/v2/v3 pins, and NuGet records whose configured feeds do not establish
 per-package sources. Missing locators remain unknown rather than becoming
 explicit source claims. SwiftPM pin lists do not supply dependency edges.
 
-Four bounded interaction models now enumerate every complete assignment:
-48 npm, 36 uv, 72 Maven and 48 NuGet cases. Their axes are recorded in
+Six bounded interaction models now enumerate every complete assignment:
+48 npm, 36 uv, 72 Maven, 48 NuGet, 72 Go and 48 Cargo cases. Their axes are recorded in
 [interaction-models.json](interaction-models.json). Data validation rejects a
 missing or duplicate assignment, and checks factor labels against actual inputs
 and expectations. This exhausts the selected models, not each format's entire
 specification. Additional contracts cover Workspace links, equal-coordinate
 source records, mixed ecosystems, pinned root scopes and empty inventories.
+Go contracts separate requirement identities from local/module replacements,
+checksum-only history and unused exclusions. Cargo contracts check explicit
+Workspace members, renamed dependencies and potential optional/target scopes.
 See the coverage inventory for exact boundaries.
 
 These are small first-party fixtures with fictional package names and reserved

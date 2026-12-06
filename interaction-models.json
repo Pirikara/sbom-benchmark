@@ -103,6 +103,59 @@
         ]
       },
       "case_glob": "nuget-interactions-*-contract"
+    },
+    "go": {
+      "axes": {
+        "replacement": [
+          "none",
+          "module",
+          "local"
+        ],
+        "layout": [
+          "single",
+          "nested",
+          "workspace"
+        ],
+        "scope": [
+          "direct",
+          "indirect"
+        ],
+        "sum": [
+          "absent",
+          "extra"
+        ],
+        "exclude": [
+          "absent",
+          "unused"
+        ]
+      },
+      "case_glob": "go-interactions-*-contract"
+    },
+    "cargo": {
+      "axes": {
+        "source": [
+          "registry",
+          "git"
+        ],
+        "versions": [
+          "single",
+          "split"
+        ],
+        "layout": [
+          "single",
+          "workspace"
+        ],
+        "alias": [
+          "canonical",
+          "renamed"
+        ],
+        "activation": [
+          "normal",
+          "optional",
+          "target"
+        ]
+      },
+      "case_glob": "cargo-interactions-*-contract"
     }
   },
   "scope": "All assignments are literal metadata contracts, not installability, host activation, complete format specifications or a random real-world sample."

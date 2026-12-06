@@ -1,0 +1,7 @@
+{
+  "replacement": "none",
+  "layout": "single",
+  "scope": "direct",
+  "sum": "extra",
+  "exclude": "unused"
+}
