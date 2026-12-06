@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "yarn-berry-interactions-05-contract",
+  "title": "yarn-berry literal interactions: npm, single, two, dev",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package.json",
+        "sha256": "32d3ceaf5898f21d378795ad093aee92b816945c89145efc91a9d3fac6c72165"
+      },
+      {
+        "path": "input/yarn.lock",
+        "sha256": "35d1d9c7d8f3c007b94efb462f046b73f23910facc0173e0c3e654f4a49e702b"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "65c3f7ab0d52a851063955b18338ce86677faddb77b0254b54312b7b79d7acd7"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata; no copied project, upstream fixture or SBOM producer output supplies gold.",
+    "specifications": [
+      "https://yarnpkg.com/protocol/patch",
+      "https://yarnpkg.com/features/workspaces",
+      "https://yarnpkg.com/advanced/lexicon"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package.json",
+      "sha256": "32d3ceaf5898f21d378795ad093aee92b816945c89145efc91a9d3fac6c72165",
+      "method": "authored metadata contract",
+      "claim": "Literal locked candidates, record links and project declarations, not a measured installation."
+    },
+    {
+      "path": "input/yarn.lock",
+      "sha256": "35d1d9c7d8f3c007b94efb462f046b73f23910facc0173e0c3e654f4a49e702b",
+      "method": "authored metadata contract",
+      "claim": "Literal locked candidates, record links and project declarations, not a measured installation."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "2597f1ac8e0cba90efaab3a59d38ddffa66dcc59fde1df468cdec27c9fa74f39",
+      "method": "authored factor assignment",
+      "claim": "Data checks decode input factors and compare expected records, edges, locators and scope."
+    }
+  ],
+  "limitations": [
+    "Inventory is scoped to listed external locked records; workspaces are projects. No host/platform activation, physical installation, file ownership or source authenticity is asserted.",
+    "Record dependencies preserve logical lock-entry endpoints, not physical occurrence edges or evaluated peer resolution.",
+    "Berry virtual packages are not serialized in yarn.lock and are not fabricated as lock entries. Patch bytes/hashes are fictional metadata, not authenticated upstream content."
+  ]
+}

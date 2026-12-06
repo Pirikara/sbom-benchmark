@@ -1,0 +1,6 @@
+{
+  "selectors": "union",
+  "layout": "workspace",
+  "versions": "two",
+  "scope": "dev"
+}

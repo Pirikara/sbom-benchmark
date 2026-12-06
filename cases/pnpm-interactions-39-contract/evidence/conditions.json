@@ -1,0 +1,7 @@
+{
+  "layout": "workspace",
+  "peers": "split",
+  "scope": "prod",
+  "alias": "renamed",
+  "override": "absent"
+}

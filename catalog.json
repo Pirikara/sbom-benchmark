@@ -2145,6 +2145,556 @@
       "id": "go-vendor-local-contract",
       "path": "cases/go-vendor-local-contract/case.json",
       "sha256": "74e21e71f9f2e8ab614e0d91aeade1c85df54283bcf90159c788fef6e90c908d"
+    },
+    {
+      "id": "pnpm-interactions-01-contract",
+      "path": "cases/pnpm-interactions-01-contract/case.json",
+      "sha256": "5eb29e75d7937461a7e6b2fb1c1624032b5b8b53033b6bece1bbf737c87916d6"
+    },
+    {
+      "id": "pnpm-interactions-02-contract",
+      "path": "cases/pnpm-interactions-02-contract/case.json",
+      "sha256": "1b5ddfcf06e59f3e4bf67fc8c9191040308850fb1c0ae41946fcfabc6e473751"
+    },
+    {
+      "id": "pnpm-interactions-03-contract",
+      "path": "cases/pnpm-interactions-03-contract/case.json",
+      "sha256": "6f6ffff8db4a21c188cfdbd307722fab8fa4d5c717802bc050dcfb69b65446db"
+    },
+    {
+      "id": "pnpm-interactions-04-contract",
+      "path": "cases/pnpm-interactions-04-contract/case.json",
+      "sha256": "469ddb35f803a329c8c372ac3d1129d27febdbb31da5918e488e76dee31f5e59"
+    },
+    {
+      "id": "pnpm-interactions-05-contract",
+      "path": "cases/pnpm-interactions-05-contract/case.json",
+      "sha256": "5772757590f41b2d4a352e238b843451194d3dc84e811612c108721abbb45d6c"
+    },
+    {
+      "id": "pnpm-interactions-06-contract",
+      "path": "cases/pnpm-interactions-06-contract/case.json",
+      "sha256": "1b978e05a18588a852e98856764994d28d2ec55b0b14493d19d00028b43de384"
+    },
+    {
+      "id": "pnpm-interactions-07-contract",
+      "path": "cases/pnpm-interactions-07-contract/case.json",
+      "sha256": "7ef52ce1f036b805a27f9583c4e6a1d0690c157e9c21c3a58dda40e4e1cb94cf"
+    },
+    {
+      "id": "pnpm-interactions-08-contract",
+      "path": "cases/pnpm-interactions-08-contract/case.json",
+      "sha256": "55d103443a5fff3075174d24520ae3ee9fd0f11e31592548c478efe70381ff6b"
+    },
+    {
+      "id": "pnpm-interactions-09-contract",
+      "path": "cases/pnpm-interactions-09-contract/case.json",
+      "sha256": "4be8d713b60ceca35b6509be2065467bc858a88b883edf0cb5ef1ce88e686f12"
+    },
+    {
+      "id": "pnpm-interactions-10-contract",
+      "path": "cases/pnpm-interactions-10-contract/case.json",
+      "sha256": "52793b984a5b18495ad285e3841b11ac59995ec1247f91315590de060f65f777"
+    },
+    {
+      "id": "pnpm-interactions-11-contract",
+      "path": "cases/pnpm-interactions-11-contract/case.json",
+      "sha256": "c6538378b9c3cb3ffbbb58083fba358f23aee6cb692c47dae6ab108ca95d0702"
+    },
+    {
+      "id": "pnpm-interactions-12-contract",
+      "path": "cases/pnpm-interactions-12-contract/case.json",
+      "sha256": "1fd2decd84eb7b1d4d194eced5dc1592015fdda3fa00bd55fbec14ed0a494ce7"
+    },
+    {
+      "id": "pnpm-interactions-13-contract",
+      "path": "cases/pnpm-interactions-13-contract/case.json",
+      "sha256": "97b85374b0626256fe2b329122d86c55ecab8c8ad8a024970dc59838030d35e1"
+    },
+    {
+      "id": "pnpm-interactions-14-contract",
+      "path": "cases/pnpm-interactions-14-contract/case.json",
+      "sha256": "f21ab5c495a911ff50104bd57ef5abae08ada90e61907db65e53e3eafbd44e81"
+    },
+    {
+      "id": "pnpm-interactions-15-contract",
+      "path": "cases/pnpm-interactions-15-contract/case.json",
+      "sha256": "0750d8017c1779cb11e2560367920838bfc73256d3f1cbf63a5e70fc7425728d"
+    },
+    {
+      "id": "pnpm-interactions-16-contract",
+      "path": "cases/pnpm-interactions-16-contract/case.json",
+      "sha256": "dd04ac1f8289545c3ce02d1a26adfe04699f0579956a9e943ef7dc7b57365324"
+    },
+    {
+      "id": "pnpm-interactions-17-contract",
+      "path": "cases/pnpm-interactions-17-contract/case.json",
+      "sha256": "4857c426b6f75693df3fcd13dbedd68bf2bce23a99b2f1caa8bd47253578903e"
+    },
+    {
+      "id": "pnpm-interactions-18-contract",
+      "path": "cases/pnpm-interactions-18-contract/case.json",
+      "sha256": "28443ba43fe7fc1a18bac6f504681e6856adc4c9ae7d959f33e943909fa1ec4e"
+    },
+    {
+      "id": "pnpm-interactions-19-contract",
+      "path": "cases/pnpm-interactions-19-contract/case.json",
+      "sha256": "686b5d5416b4865f105dd0ff9f0a2712172970f771f0db8f58e89aabe7412cce"
+    },
+    {
+      "id": "pnpm-interactions-20-contract",
+      "path": "cases/pnpm-interactions-20-contract/case.json",
+      "sha256": "851798c8638cc7aa22d9c97870f4a1b53d3d9d16ac8414b83346b0794b6b126e"
+    },
+    {
+      "id": "pnpm-interactions-21-contract",
+      "path": "cases/pnpm-interactions-21-contract/case.json",
+      "sha256": "3e58350d3001626235065cfebcc03c0c69981bd3d7279f7dd262319bf783caf5"
+    },
+    {
+      "id": "pnpm-interactions-22-contract",
+      "path": "cases/pnpm-interactions-22-contract/case.json",
+      "sha256": "fc394bc55cc02be2e6e0969d8a51d4f340f8df4dd9127909c8e46dece373716a"
+    },
+    {
+      "id": "pnpm-interactions-23-contract",
+      "path": "cases/pnpm-interactions-23-contract/case.json",
+      "sha256": "048511538c91b41eff7965f877f00f31310115d871578982e8a2dd1b5fc376eb"
+    },
+    {
+      "id": "pnpm-interactions-24-contract",
+      "path": "cases/pnpm-interactions-24-contract/case.json",
+      "sha256": "9d54f4d5079d03e732947f77c81857e553924ea401a65cde22003e6009df92da"
+    },
+    {
+      "id": "pnpm-interactions-25-contract",
+      "path": "cases/pnpm-interactions-25-contract/case.json",
+      "sha256": "03a0b8792894cefeb1ba0e77ed785bda1604cf71d8aecf0413a2b1a0d6cd9283"
+    },
+    {
+      "id": "pnpm-interactions-26-contract",
+      "path": "cases/pnpm-interactions-26-contract/case.json",
+      "sha256": "eac41db3820e770895aca489e88e7fce67ac8c5ece7b0fa5aac01f096c2073ca"
+    },
+    {
+      "id": "pnpm-interactions-27-contract",
+      "path": "cases/pnpm-interactions-27-contract/case.json",
+      "sha256": "b599cb2099887d6e568724d40d3161a2dc619bceeb5b692b4505f1099e131883"
+    },
+    {
+      "id": "pnpm-interactions-28-contract",
+      "path": "cases/pnpm-interactions-28-contract/case.json",
+      "sha256": "35be8f93aec9ad2cb1ea5f335d2fb1c4735a4c8d83d98364a93d9007fde87d76"
+    },
+    {
+      "id": "pnpm-interactions-29-contract",
+      "path": "cases/pnpm-interactions-29-contract/case.json",
+      "sha256": "72010ce4f44346efbc70e713220377e683ab495aa5fa3f907dd3bdd13130ea97"
+    },
+    {
+      "id": "pnpm-interactions-30-contract",
+      "path": "cases/pnpm-interactions-30-contract/case.json",
+      "sha256": "9860124588158e93e82e8c41d6fc18e5a997b4c86edd4fc58c95593a5c4fd977"
+    },
+    {
+      "id": "pnpm-interactions-31-contract",
+      "path": "cases/pnpm-interactions-31-contract/case.json",
+      "sha256": "e08da0cf2143b5dcb7ca5beee26df65a718d1126c588cba08293fc8f3319daad"
+    },
+    {
+      "id": "pnpm-interactions-32-contract",
+      "path": "cases/pnpm-interactions-32-contract/case.json",
+      "sha256": "1454ff53b3305ffe9167b72c2a3df08c2195f3cf0069beff49f7622dfc128405"
+    },
+    {
+      "id": "pnpm-interactions-33-contract",
+      "path": "cases/pnpm-interactions-33-contract/case.json",
+      "sha256": "92175aad489c2af51b6bdade8090d56b4dfe9563724518d790df60893a9fe786"
+    },
+    {
+      "id": "pnpm-interactions-34-contract",
+      "path": "cases/pnpm-interactions-34-contract/case.json",
+      "sha256": "02fe303d0adf0ebd801023da16bccfdbb1d6edacc4fe7bd30f2671024003db04"
+    },
+    {
+      "id": "pnpm-interactions-35-contract",
+      "path": "cases/pnpm-interactions-35-contract/case.json",
+      "sha256": "14c1e9ba4824427763795fede07bdd155ca51081b0342b2ad8c18c3bb5cfb0a3"
+    },
+    {
+      "id": "pnpm-interactions-36-contract",
+      "path": "cases/pnpm-interactions-36-contract/case.json",
+      "sha256": "ffa6f8a289e387d77a0f4ca88a5abfecb1827aeb44ae8c6209522777797d3295"
+    },
+    {
+      "id": "pnpm-interactions-37-contract",
+      "path": "cases/pnpm-interactions-37-contract/case.json",
+      "sha256": "f72ca74177dd543a4da5410f9385aa4b376c3d7e3d9db94dd88259feb3c8806d"
+    },
+    {
+      "id": "pnpm-interactions-38-contract",
+      "path": "cases/pnpm-interactions-38-contract/case.json",
+      "sha256": "40a735f356a637726ccc1e472bf39f8b9838194100de0a4c1caec63b9781c1a4"
+    },
+    {
+      "id": "pnpm-interactions-39-contract",
+      "path": "cases/pnpm-interactions-39-contract/case.json",
+      "sha256": "0335de1faa86689513252bb6c5d567bc2b7e1c00b03ecb9a30a3b021fddca7fa"
+    },
+    {
+      "id": "pnpm-interactions-40-contract",
+      "path": "cases/pnpm-interactions-40-contract/case.json",
+      "sha256": "316d291766dc803f77dcd1daa4c30892ece23c671fc289e819a8d0422fe71c43"
+    },
+    {
+      "id": "pnpm-interactions-41-contract",
+      "path": "cases/pnpm-interactions-41-contract/case.json",
+      "sha256": "bffe3c6583b9d001126339443aaf77db8389fe10afecbd1b68b26098c5fd65dc"
+    },
+    {
+      "id": "pnpm-interactions-42-contract",
+      "path": "cases/pnpm-interactions-42-contract/case.json",
+      "sha256": "ba7cb2ad4079f83308f777c180bb59d5dd01b8e36b6e951be07d144b11ed06c4"
+    },
+    {
+      "id": "pnpm-interactions-43-contract",
+      "path": "cases/pnpm-interactions-43-contract/case.json",
+      "sha256": "bdeef4cc05ec5c3569932fb43dc82a08c86cbab12d1147ccece74308e40334b0"
+    },
+    {
+      "id": "pnpm-interactions-44-contract",
+      "path": "cases/pnpm-interactions-44-contract/case.json",
+      "sha256": "76e9742843a8532e465788088d31bf5c81ffb9d2d713421a82af240a7d8fde3e"
+    },
+    {
+      "id": "pnpm-interactions-45-contract",
+      "path": "cases/pnpm-interactions-45-contract/case.json",
+      "sha256": "67b0a9cce4bb7a6e3586d578d5d5ce5d10c81226314123646216a8c600b07267"
+    },
+    {
+      "id": "pnpm-interactions-46-contract",
+      "path": "cases/pnpm-interactions-46-contract/case.json",
+      "sha256": "b6d8196a04fb9877298db54a0f8e744f4cd5ccd9e5f56ab74499ccc39523b5d1"
+    },
+    {
+      "id": "pnpm-interactions-47-contract",
+      "path": "cases/pnpm-interactions-47-contract/case.json",
+      "sha256": "436e1970dc3a0ab2ef3063fc9e6b01a8b3affbe1e36358e6f4570de9d99126cc"
+    },
+    {
+      "id": "pnpm-interactions-48-contract",
+      "path": "cases/pnpm-interactions-48-contract/case.json",
+      "sha256": "9215ad1de1e0629ac767f5f7b838e37155ed85c6d14da53a5420826f86aeb93d"
+    },
+    {
+      "id": "yarn-berry-interactions-01-contract",
+      "path": "cases/yarn-berry-interactions-01-contract/case.json",
+      "sha256": "e9f81e7148cb825b4369ec98519b4849798184bbaef084aca7405648feb492a3"
+    },
+    {
+      "id": "yarn-berry-interactions-02-contract",
+      "path": "cases/yarn-berry-interactions-02-contract/case.json",
+      "sha256": "e6c954d285cc1976205007afbf3429b1a6711e9ad412a2162ff84a8a72a9cfef"
+    },
+    {
+      "id": "yarn-berry-interactions-03-contract",
+      "path": "cases/yarn-berry-interactions-03-contract/case.json",
+      "sha256": "f628c3fd78bd2f06223d10e4118831a9f7128d516a5d1e4cbf10b36ebcf5103d"
+    },
+    {
+      "id": "yarn-berry-interactions-04-contract",
+      "path": "cases/yarn-berry-interactions-04-contract/case.json",
+      "sha256": "8ce697e8ba896abf57cd41ceb7a669943ada39878c81242de02f1d328ef11ca6"
+    },
+    {
+      "id": "yarn-berry-interactions-05-contract",
+      "path": "cases/yarn-berry-interactions-05-contract/case.json",
+      "sha256": "2c604aaa814d0dbdfb06e3de14e00071cf241b24a621744934cce999249b93f0"
+    },
+    {
+      "id": "yarn-berry-interactions-06-contract",
+      "path": "cases/yarn-berry-interactions-06-contract/case.json",
+      "sha256": "5aa58a373a9235313a6a31e2f474b369f2bea56df3f96efc6c03ed3adb770d08"
+    },
+    {
+      "id": "yarn-berry-interactions-07-contract",
+      "path": "cases/yarn-berry-interactions-07-contract/case.json",
+      "sha256": "3b0ae516c637a4c0e549a5d3c35c38a7cc652d03e1de972b3a4333736446951b"
+    },
+    {
+      "id": "yarn-berry-interactions-08-contract",
+      "path": "cases/yarn-berry-interactions-08-contract/case.json",
+      "sha256": "432b36bbbc473ae465085a1ba33a0a48b4eca594364394f6c506c72cc77f3bac"
+    },
+    {
+      "id": "yarn-berry-interactions-09-contract",
+      "path": "cases/yarn-berry-interactions-09-contract/case.json",
+      "sha256": "0e2b5775bfe79bf02d31b1ef4be81edcdd45bac4919fa5165ff071d1ef0ca691"
+    },
+    {
+      "id": "yarn-berry-interactions-10-contract",
+      "path": "cases/yarn-berry-interactions-10-contract/case.json",
+      "sha256": "f7986b79314cbd28d74eb9950f9f342a9d18392f02c4496ba037dd24f53668a3"
+    },
+    {
+      "id": "yarn-berry-interactions-11-contract",
+      "path": "cases/yarn-berry-interactions-11-contract/case.json",
+      "sha256": "e4d5ed0f60a8e0695d74d2372d4888c891003553d9b6c38203c89d964be98f04"
+    },
+    {
+      "id": "yarn-berry-interactions-12-contract",
+      "path": "cases/yarn-berry-interactions-12-contract/case.json",
+      "sha256": "05261a5e58f6aaab46a5559abf4b461fffd199dad236610a71ee46a819074cdc"
+    },
+    {
+      "id": "yarn-berry-interactions-13-contract",
+      "path": "cases/yarn-berry-interactions-13-contract/case.json",
+      "sha256": "bf160cc2e2c13d740502ed245104ddc7ef393baed8f53615bad623a3c38d9659"
+    },
+    {
+      "id": "yarn-berry-interactions-14-contract",
+      "path": "cases/yarn-berry-interactions-14-contract/case.json",
+      "sha256": "80282d58aced29982c824f9e9e5bb2a1f6c398611084d639c207e5de2c1a49a1"
+    },
+    {
+      "id": "yarn-berry-interactions-15-contract",
+      "path": "cases/yarn-berry-interactions-15-contract/case.json",
+      "sha256": "a77dded01d420a459430dbda3b2f2f2ac6a1bd7af3dfb9579f1cc8a885bc27bb"
+    },
+    {
+      "id": "yarn-berry-interactions-16-contract",
+      "path": "cases/yarn-berry-interactions-16-contract/case.json",
+      "sha256": "8f03b8d4770f804ac4f53dc76f319bba7cc04819af2852676fac56da433d2495"
+    },
+    {
+      "id": "yarn-berry-interactions-17-contract",
+      "path": "cases/yarn-berry-interactions-17-contract/case.json",
+      "sha256": "5ce3fdb83e7c7d79619fbf3fb4670275869d536627925a3050bcf5239890d028"
+    },
+    {
+      "id": "yarn-berry-interactions-18-contract",
+      "path": "cases/yarn-berry-interactions-18-contract/case.json",
+      "sha256": "e15d87d22859553eb36ca74c845e67316b384879d52061bdf62321e2d81263ba"
+    },
+    {
+      "id": "yarn-berry-interactions-19-contract",
+      "path": "cases/yarn-berry-interactions-19-contract/case.json",
+      "sha256": "d8130737ad144c0d4a416b5511eff24c5ee8f6fe6e7f5803f0cc830dae6b168e"
+    },
+    {
+      "id": "yarn-berry-interactions-20-contract",
+      "path": "cases/yarn-berry-interactions-20-contract/case.json",
+      "sha256": "7baf171b4606ec10d67a33b10e5bb586d98f6b6c9e80100d67adef4fe745b479"
+    },
+    {
+      "id": "yarn-berry-interactions-21-contract",
+      "path": "cases/yarn-berry-interactions-21-contract/case.json",
+      "sha256": "2c771ead7bb311df55cd78dfb5fdec540c8cff14c49cb0fbd758ea3dde15db97"
+    },
+    {
+      "id": "yarn-berry-interactions-22-contract",
+      "path": "cases/yarn-berry-interactions-22-contract/case.json",
+      "sha256": "12b4b2aaf6a4ab238d1bae6b0790bc5d0c4a14873ac29d0c01af1d7fcef24ce9"
+    },
+    {
+      "id": "yarn-berry-interactions-23-contract",
+      "path": "cases/yarn-berry-interactions-23-contract/case.json",
+      "sha256": "4ee3fa0d6c7b878d570d09cc6d2e86e829dd6bdda0d373d20852c1f2f8d0f068"
+    },
+    {
+      "id": "yarn-berry-interactions-24-contract",
+      "path": "cases/yarn-berry-interactions-24-contract/case.json",
+      "sha256": "9ceb092f34b967f302f14f3a87a9a2f794e46faef4c3c1a8646374e0d2f718ef"
+    },
+    {
+      "id": "yarn-berry-interactions-25-contract",
+      "path": "cases/yarn-berry-interactions-25-contract/case.json",
+      "sha256": "3bfdb28b2a50e6dd7446814cc52415d4e4f9bc256e269cb4b5be9b075032cd69"
+    },
+    {
+      "id": "yarn-berry-interactions-26-contract",
+      "path": "cases/yarn-berry-interactions-26-contract/case.json",
+      "sha256": "9753f919c3cf9482cc4ba96089048dd4e670db8f77127d046c12d54d1715759f"
+    },
+    {
+      "id": "yarn-berry-interactions-27-contract",
+      "path": "cases/yarn-berry-interactions-27-contract/case.json",
+      "sha256": "9555d0c408b528709e2352a67dcf28f7fd7a52f764972d9e0b39bda533c88d5b"
+    },
+    {
+      "id": "yarn-berry-interactions-28-contract",
+      "path": "cases/yarn-berry-interactions-28-contract/case.json",
+      "sha256": "08e9f4d8f1d63f54e37f55127600d20c8e0671eb44f9e63e889247dfd0e100c8"
+    },
+    {
+      "id": "yarn-berry-interactions-29-contract",
+      "path": "cases/yarn-berry-interactions-29-contract/case.json",
+      "sha256": "d6c89faabefc4bfcdb53bbe9bfea71c847c38ac0cc1414dfb683cf106f31145a"
+    },
+    {
+      "id": "yarn-berry-interactions-30-contract",
+      "path": "cases/yarn-berry-interactions-30-contract/case.json",
+      "sha256": "4cd454bb0875d5714979cb8bd1e837fb53563f89479e7cc24f459921a7478be0"
+    },
+    {
+      "id": "yarn-berry-interactions-31-contract",
+      "path": "cases/yarn-berry-interactions-31-contract/case.json",
+      "sha256": "9e410b5078f725cc9ebc3b83488a5ad9ebc1266739aba09d6e2c37ccea36e0ac"
+    },
+    {
+      "id": "yarn-berry-interactions-32-contract",
+      "path": "cases/yarn-berry-interactions-32-contract/case.json",
+      "sha256": "86d366f6b3d5e91024de3dc442349f197a1d6410f4c2b4569d9e236eac89976d"
+    },
+    {
+      "id": "yarn-berry-interactions-33-contract",
+      "path": "cases/yarn-berry-interactions-33-contract/case.json",
+      "sha256": "8d830002fd3f528cba415609296c82e6e241f2ece7973ef396e8b82d08c9d4e0"
+    },
+    {
+      "id": "yarn-berry-interactions-34-contract",
+      "path": "cases/yarn-berry-interactions-34-contract/case.json",
+      "sha256": "aaaa3b91f8be66c7fc6a967563cd243e16a6f9cc9e00efc31d97c19340aceeda"
+    },
+    {
+      "id": "yarn-berry-interactions-35-contract",
+      "path": "cases/yarn-berry-interactions-35-contract/case.json",
+      "sha256": "4b93a2ad4db7f4145fefd1587c141d0dc9a27bb28cae9649771c1cdf553948d2"
+    },
+    {
+      "id": "yarn-berry-interactions-36-contract",
+      "path": "cases/yarn-berry-interactions-36-contract/case.json",
+      "sha256": "08bfad7486e2e5e6049f1d0465bd68a78f19e3d2dfb7e20820eff19b0350bee6"
+    },
+    {
+      "id": "yarn-classic-interactions-01-contract",
+      "path": "cases/yarn-classic-interactions-01-contract/case.json",
+      "sha256": "264402e5a6c9addcddd466f7d67338d159d7fd8f9b8ae99433c734022eb9f262"
+    },
+    {
+      "id": "yarn-classic-interactions-02-contract",
+      "path": "cases/yarn-classic-interactions-02-contract/case.json",
+      "sha256": "1463e6ea434611a04cfa0829fff97ee7b004db70e808f265f428c2e3a4a30a7f"
+    },
+    {
+      "id": "yarn-classic-interactions-03-contract",
+      "path": "cases/yarn-classic-interactions-03-contract/case.json",
+      "sha256": "ebfe7b6d09de110f889816c09aafba865f1bfea5da0c277d9624b3e0d726faa3"
+    },
+    {
+      "id": "yarn-classic-interactions-04-contract",
+      "path": "cases/yarn-classic-interactions-04-contract/case.json",
+      "sha256": "cfb9162d503488a00697ab4090f8e5fc84b51c5f30ca3ac7261be63971b707f1"
+    },
+    {
+      "id": "yarn-classic-interactions-05-contract",
+      "path": "cases/yarn-classic-interactions-05-contract/case.json",
+      "sha256": "28ca3929a1fabd4cacc09d357e23f24c902d72f28b70f507badf052dce253911"
+    },
+    {
+      "id": "yarn-classic-interactions-06-contract",
+      "path": "cases/yarn-classic-interactions-06-contract/case.json",
+      "sha256": "25f4cc143a73d0a79516dc54e9fc396f9d19d7a8cbe83b6daa84a3fbc56c547d"
+    },
+    {
+      "id": "yarn-classic-interactions-07-contract",
+      "path": "cases/yarn-classic-interactions-07-contract/case.json",
+      "sha256": "232c797a66a89348f9f8e34bcf99d31287d85a3d1fe82e53b487fedabfc976c1"
+    },
+    {
+      "id": "yarn-classic-interactions-08-contract",
+      "path": "cases/yarn-classic-interactions-08-contract/case.json",
+      "sha256": "e5463d08f579d519107859e2dc2769f7a863eccc3656afb6397e6db883dccf1a"
+    },
+    {
+      "id": "yarn-classic-interactions-09-contract",
+      "path": "cases/yarn-classic-interactions-09-contract/case.json",
+      "sha256": "65a412cffba3f5f17bfa50dd3758174b4464e0851620fcade526220453928324"
+    },
+    {
+      "id": "yarn-classic-interactions-10-contract",
+      "path": "cases/yarn-classic-interactions-10-contract/case.json",
+      "sha256": "52ff573eb9417b9918b09ee9249bebda5bae43efb43e8e456fb5b0884b6f91cc"
+    },
+    {
+      "id": "yarn-classic-interactions-11-contract",
+      "path": "cases/yarn-classic-interactions-11-contract/case.json",
+      "sha256": "3597a22b81ec6f3a12f1f8e4bad2be65bb44cd785623eecf29abdfe47ac8cb66"
+    },
+    {
+      "id": "yarn-classic-interactions-12-contract",
+      "path": "cases/yarn-classic-interactions-12-contract/case.json",
+      "sha256": "53b60225d0b3245fe5a0a43bd73a2c574fa332013ce28a21be1785bd62af9b2e"
+    },
+    {
+      "id": "yarn-classic-interactions-13-contract",
+      "path": "cases/yarn-classic-interactions-13-contract/case.json",
+      "sha256": "0646bfd450592348c8642250ab6e371cfb605790bd84e14675a8485222c59cb0"
+    },
+    {
+      "id": "yarn-classic-interactions-14-contract",
+      "path": "cases/yarn-classic-interactions-14-contract/case.json",
+      "sha256": "7d8ae3f2a42370f108bf1ec4683c38a19ced299b460e8829dfe229fdd2c68900"
+    },
+    {
+      "id": "yarn-classic-interactions-15-contract",
+      "path": "cases/yarn-classic-interactions-15-contract/case.json",
+      "sha256": "82f359713d521ea4e488c64e143a1ca760ec204278b0f6c023191392f8ef96fb"
+    },
+    {
+      "id": "yarn-classic-interactions-16-contract",
+      "path": "cases/yarn-classic-interactions-16-contract/case.json",
+      "sha256": "05c9ba8da6cbd5cdb19e2aa838a07a0d4c6070922e03b2f124aa09d4a63efce7"
+    },
+    {
+      "id": "yarn-classic-interactions-17-contract",
+      "path": "cases/yarn-classic-interactions-17-contract/case.json",
+      "sha256": "e15c660739b643e80adf7857fe70ae96b0ee1354b3a6e77364434a777f07ef76"
+    },
+    {
+      "id": "yarn-classic-interactions-18-contract",
+      "path": "cases/yarn-classic-interactions-18-contract/case.json",
+      "sha256": "5dbdc9f5880e8ccb0a100172444cb03f57a4ff9f7bdd05ef24930389c5fc39b0"
+    },
+    {
+      "id": "yarn-classic-interactions-19-contract",
+      "path": "cases/yarn-classic-interactions-19-contract/case.json",
+      "sha256": "12c67292c68943222629210872b308cdfe89b07c834141fb61df00876da19470"
+    },
+    {
+      "id": "yarn-classic-interactions-20-contract",
+      "path": "cases/yarn-classic-interactions-20-contract/case.json",
+      "sha256": "09a4528a49bbe38e6c6d9a92c92884c114bca1a785ba670a0d7e62b0efa55215"
+    },
+    {
+      "id": "yarn-classic-interactions-21-contract",
+      "path": "cases/yarn-classic-interactions-21-contract/case.json",
+      "sha256": "15c8dc035fd080a43b6d6a3d2df3fff7765ef061782ae4c5ea5316a7207014a3"
+    },
+    {
+      "id": "yarn-classic-interactions-22-contract",
+      "path": "cases/yarn-classic-interactions-22-contract/case.json",
+      "sha256": "d4835eee025ff47d2bbc4fc0d8f7ae0cd41d4a9d794c843018ea18c7d70ad500"
+    },
+    {
+      "id": "yarn-classic-interactions-23-contract",
+      "path": "cases/yarn-classic-interactions-23-contract/case.json",
+      "sha256": "709af49b283317a3e8a4f8be9382df67ab7d131b319aa1c7de0e4e0572458a98"
+    },
+    {
+      "id": "yarn-classic-interactions-24-contract",
+      "path": "cases/yarn-classic-interactions-24-contract/case.json",
+      "sha256": "d476c84df9e61b84a1aa4bd86795b9201bf2eb950831d342b21bb43ed3d2dbbd"
+    },
+    {
+      "id": "pnpm-v6-single-records-contract",
+      "path": "cases/pnpm-v6-single-records-contract/case.json",
+      "sha256": "1a7d5f8eb3a5e3cf9495fe9530a2905afdf7556cc7752b11c986cb9eca72a0c5"
+    },
+    {
+      "id": "pnpm-v6-split-records-contract",
+      "path": "cases/pnpm-v6-split-records-contract/case.json",
+      "sha256": "e15ea34028abf4286a8636f9ee957ed10f303edbf202243a686a105ec0ab00ae"
     }
   ]
 }

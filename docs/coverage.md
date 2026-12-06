@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 422 cases are minimized first-party metadata fixtures, not real projects.
+These 532 cases are minimized first-party metadata fixtures, not real projects.
 The seven observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -438,34 +438,145 @@ unscored unless a population explicitly defines them.
 | go-vendor | go vendor metadata: module, single, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-vendor-module-contract](../cases/go-vendor-module-contract/case.json) |
 | go-vendor | go vendor metadata: local, single, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-vendor-local-contract](../cases/go-vendor-local-contract/case.json) |
 
+| pnpm | pnpm literal interactions: single, single, prod, canonical, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-01-contract](../cases/pnpm-interactions-01-contract/case.json) |
+| pnpm | pnpm literal interactions: single, single, prod, canonical, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-02-contract](../cases/pnpm-interactions-02-contract/case.json) |
+| pnpm | pnpm literal interactions: single, single, prod, renamed, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-03-contract](../cases/pnpm-interactions-03-contract/case.json) |
+| pnpm | pnpm literal interactions: single, single, prod, renamed, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-04-contract](../cases/pnpm-interactions-04-contract/case.json) |
+| pnpm | pnpm literal interactions: single, single, dev, canonical, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-05-contract](../cases/pnpm-interactions-05-contract/case.json) |
+| pnpm | pnpm literal interactions: single, single, dev, canonical, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-06-contract](../cases/pnpm-interactions-06-contract/case.json) |
+| pnpm | pnpm literal interactions: single, single, dev, renamed, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-07-contract](../cases/pnpm-interactions-07-contract/case.json) |
+| pnpm | pnpm literal interactions: single, single, dev, renamed, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-08-contract](../cases/pnpm-interactions-08-contract/case.json) |
+| pnpm | pnpm literal interactions: single, single, optional, canonical, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-09-contract](../cases/pnpm-interactions-09-contract/case.json) |
+| pnpm | pnpm literal interactions: single, single, optional, canonical, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-10-contract](../cases/pnpm-interactions-10-contract/case.json) |
+| pnpm | pnpm literal interactions: single, single, optional, renamed, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-11-contract](../cases/pnpm-interactions-11-contract/case.json) |
+| pnpm | pnpm literal interactions: single, single, optional, renamed, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-12-contract](../cases/pnpm-interactions-12-contract/case.json) |
+| pnpm | pnpm literal interactions: single, split, prod, canonical, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-13-contract](../cases/pnpm-interactions-13-contract/case.json) |
+| pnpm | pnpm literal interactions: single, split, prod, canonical, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-14-contract](../cases/pnpm-interactions-14-contract/case.json) |
+| pnpm | pnpm literal interactions: single, split, prod, renamed, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-15-contract](../cases/pnpm-interactions-15-contract/case.json) |
+| pnpm | pnpm literal interactions: single, split, prod, renamed, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-16-contract](../cases/pnpm-interactions-16-contract/case.json) |
+| pnpm | pnpm literal interactions: single, split, dev, canonical, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-17-contract](../cases/pnpm-interactions-17-contract/case.json) |
+| pnpm | pnpm literal interactions: single, split, dev, canonical, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-18-contract](../cases/pnpm-interactions-18-contract/case.json) |
+| pnpm | pnpm literal interactions: single, split, dev, renamed, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-19-contract](../cases/pnpm-interactions-19-contract/case.json) |
+| pnpm | pnpm literal interactions: single, split, dev, renamed, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-20-contract](../cases/pnpm-interactions-20-contract/case.json) |
+| pnpm | pnpm literal interactions: single, split, optional, canonical, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-21-contract](../cases/pnpm-interactions-21-contract/case.json) |
+| pnpm | pnpm literal interactions: single, split, optional, canonical, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-22-contract](../cases/pnpm-interactions-22-contract/case.json) |
+| pnpm | pnpm literal interactions: single, split, optional, renamed, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-23-contract](../cases/pnpm-interactions-23-contract/case.json) |
+| pnpm | pnpm literal interactions: single, split, optional, renamed, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-24-contract](../cases/pnpm-interactions-24-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, single, prod, canonical, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-25-contract](../cases/pnpm-interactions-25-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, single, prod, canonical, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-26-contract](../cases/pnpm-interactions-26-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, single, prod, renamed, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-27-contract](../cases/pnpm-interactions-27-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, single, prod, renamed, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-28-contract](../cases/pnpm-interactions-28-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, single, dev, canonical, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-29-contract](../cases/pnpm-interactions-29-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, single, dev, canonical, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-30-contract](../cases/pnpm-interactions-30-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, single, dev, renamed, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-31-contract](../cases/pnpm-interactions-31-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, single, dev, renamed, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-32-contract](../cases/pnpm-interactions-32-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, single, optional, canonical, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-33-contract](../cases/pnpm-interactions-33-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, single, optional, canonical, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-34-contract](../cases/pnpm-interactions-34-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, single, optional, renamed, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-35-contract](../cases/pnpm-interactions-35-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, single, optional, renamed, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-36-contract](../cases/pnpm-interactions-36-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, split, prod, canonical, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-37-contract](../cases/pnpm-interactions-37-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, split, prod, canonical, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-38-contract](../cases/pnpm-interactions-38-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, split, prod, renamed, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-39-contract](../cases/pnpm-interactions-39-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, split, prod, renamed, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-40-contract](../cases/pnpm-interactions-40-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, split, dev, canonical, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-41-contract](../cases/pnpm-interactions-41-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, split, dev, canonical, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-42-contract](../cases/pnpm-interactions-42-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, split, dev, renamed, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-43-contract](../cases/pnpm-interactions-43-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, split, dev, renamed, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-44-contract](../cases/pnpm-interactions-44-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, split, optional, canonical, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-45-contract](../cases/pnpm-interactions-45-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, split, optional, canonical, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-46-contract](../cases/pnpm-interactions-46-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, split, optional, renamed, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-47-contract](../cases/pnpm-interactions-47-contract/case.json) |
+| pnpm | pnpm literal interactions: workspace, split, optional, renamed, applied | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-interactions-48-contract](../cases/pnpm-interactions-48-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: npm, single, single, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-01-contract](../cases/yarn-berry-interactions-01-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: npm, single, single, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-02-contract](../cases/yarn-berry-interactions-02-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: npm, single, single, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-03-contract](../cases/yarn-berry-interactions-03-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: npm, single, two, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-04-contract](../cases/yarn-berry-interactions-04-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: npm, single, two, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-05-contract](../cases/yarn-berry-interactions-05-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: npm, single, two, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-06-contract](../cases/yarn-berry-interactions-06-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: npm, workspace, single, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-07-contract](../cases/yarn-berry-interactions-07-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: npm, workspace, single, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-08-contract](../cases/yarn-berry-interactions-08-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: npm, workspace, single, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-09-contract](../cases/yarn-berry-interactions-09-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: npm, workspace, two, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-10-contract](../cases/yarn-berry-interactions-10-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: npm, workspace, two, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-11-contract](../cases/yarn-berry-interactions-11-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: npm, workspace, two, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-12-contract](../cases/yarn-berry-interactions-12-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: url, single, single, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-13-contract](../cases/yarn-berry-interactions-13-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: url, single, single, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-14-contract](../cases/yarn-berry-interactions-14-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: url, single, single, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-15-contract](../cases/yarn-berry-interactions-15-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: url, single, two, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-16-contract](../cases/yarn-berry-interactions-16-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: url, single, two, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-17-contract](../cases/yarn-berry-interactions-17-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: url, single, two, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-18-contract](../cases/yarn-berry-interactions-18-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: url, workspace, single, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-19-contract](../cases/yarn-berry-interactions-19-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: url, workspace, single, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-20-contract](../cases/yarn-berry-interactions-20-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: url, workspace, single, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-21-contract](../cases/yarn-berry-interactions-21-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: url, workspace, two, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-22-contract](../cases/yarn-berry-interactions-22-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: url, workspace, two, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-23-contract](../cases/yarn-berry-interactions-23-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: url, workspace, two, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-24-contract](../cases/yarn-berry-interactions-24-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: patch, single, single, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-25-contract](../cases/yarn-berry-interactions-25-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: patch, single, single, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-26-contract](../cases/yarn-berry-interactions-26-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: patch, single, single, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-27-contract](../cases/yarn-berry-interactions-27-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: patch, single, two, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-28-contract](../cases/yarn-berry-interactions-28-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: patch, single, two, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-29-contract](../cases/yarn-berry-interactions-29-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: patch, single, two, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-30-contract](../cases/yarn-berry-interactions-30-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: patch, workspace, single, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-31-contract](../cases/yarn-berry-interactions-31-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: patch, workspace, single, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-32-contract](../cases/yarn-berry-interactions-32-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: patch, workspace, single, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-33-contract](../cases/yarn-berry-interactions-33-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: patch, workspace, two, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-34-contract](../cases/yarn-berry-interactions-34-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: patch, workspace, two, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-35-contract](../cases/yarn-berry-interactions-35-contract/case.json) |
+| yarn-berry | yarn-berry literal interactions: patch, workspace, two, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-interactions-36-contract](../cases/yarn-berry-interactions-36-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: single, single, single, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-01-contract](../cases/yarn-classic-interactions-01-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: single, single, single, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-02-contract](../cases/yarn-classic-interactions-02-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: single, single, single, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-03-contract](../cases/yarn-classic-interactions-03-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: single, single, two, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-04-contract](../cases/yarn-classic-interactions-04-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: single, single, two, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-05-contract](../cases/yarn-classic-interactions-05-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: single, single, two, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-06-contract](../cases/yarn-classic-interactions-06-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: single, workspace, single, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-07-contract](../cases/yarn-classic-interactions-07-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: single, workspace, single, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-08-contract](../cases/yarn-classic-interactions-08-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: single, workspace, single, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-09-contract](../cases/yarn-classic-interactions-09-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: single, workspace, two, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-10-contract](../cases/yarn-classic-interactions-10-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: single, workspace, two, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-11-contract](../cases/yarn-classic-interactions-11-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: single, workspace, two, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-12-contract](../cases/yarn-classic-interactions-12-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: union, single, single, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-13-contract](../cases/yarn-classic-interactions-13-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: union, single, single, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-14-contract](../cases/yarn-classic-interactions-14-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: union, single, single, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-15-contract](../cases/yarn-classic-interactions-15-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: union, single, two, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-16-contract](../cases/yarn-classic-interactions-16-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: union, single, two, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-17-contract](../cases/yarn-classic-interactions-17-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: union, single, two, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-18-contract](../cases/yarn-classic-interactions-18-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: union, workspace, single, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-19-contract](../cases/yarn-classic-interactions-19-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: union, workspace, single, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-20-contract](../cases/yarn-classic-interactions-20-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: union, workspace, single, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-21-contract](../cases/yarn-classic-interactions-21-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: union, workspace, two, prod | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-22-contract](../cases/yarn-classic-interactions-22-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: union, workspace, two, dev | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-23-contract](../cases/yarn-classic-interactions-23-contract/case.json) |
+| yarn-classic | yarn-classic literal interactions: union, workspace, two, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-24-contract](../cases/yarn-classic-interactions-24-contract/case.json) |
+| pnpm | pnpm literal interactions: single, single, prod, canonical, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-v6-single-records-contract](../cases/pnpm-v6-single-records-contract/case.json) |
+| pnpm | pnpm literal interactions: single, split, prod, canonical, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-v6-split-records-contract](../cases/pnpm-v6-split-records-contract/case.json) |
+
 ## Scored fields by ecosystem
 
 Counts are scoped populations, not independent project samples or accuracy
 scores. Declared and installation-recorded source assertions are kept separate.
 
-| Ecosystem | Coordinates | Package edges | Root declarations | Declared origins | Recorded origins | Source records | Empty inventories | Go replacements |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| apk | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cargo | 53 | 53 | 48 | 51 | 0 | 49 | 0 | 0 |
-| cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
-| composer | 3 | 2 | 0 | 1 | 1 | 0 | 0 | 0 |
-| conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
-| conda | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
-| deb | 6 | 2 | 0 | 1 | 0 | 0 | 0 | 0 |
-| gem | 4 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
-| golang | 77 | 75 | 75 | 75 | 0 | 0 | 0 | 75 |
-| hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
-| hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 |
-| jsr | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
-| maven | 79 | 75 | 74 | 77 | 0 | 0 | 0 | 0 |
-| npm | 68 | 58 | 0 | 52 | 0 | 49 | 2 | 0 |
-| nuget | 56 | 53 | 50 | 54 | 0 | 0 | 0 | 0 |
-| pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
-| pypi | 64 | 45 | 39 | 49 | 1 | 39 | 1 | 0 |
-| r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
-| swift | 4 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| Ecosystem | Coordinates | Package edges | Root declarations | Declared origins | Recorded origins | Source records | Empty inventories | Go replacements | Record edges |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| apk | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cargo | 53 | 53 | 48 | 51 | 0 | 49 | 0 | 0 | 0 |
+| cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| composer | 3 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| conda | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| deb | 6 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| gem | 4 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| golang | 77 | 75 | 75 | 75 | 0 | 0 | 0 | 75 | 0 |
+| hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
+| jsr | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| maven | 79 | 75 | 74 | 77 | 0 | 0 | 0 | 0 | 0 |
+| npm | 178 | 168 | 110 | 162 | 0 | 135 | 2 | 0 | 86 |
+| nuget | 56 | 53 | 50 | 54 | 0 | 0 | 0 | 0 | 0 |
+| pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| pypi | 64 | 45 | 39 | 49 | 1 | 39 | 1 | 0 | 0 |
+| r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| swift | 4 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 
 NuGet origin assertions currently reject unsupported feed attribution; they do
 not test positive installation provenance. SwiftPM pins do not establish
@@ -478,7 +589,7 @@ Conan 2 populations inventory locked candidates, not selected installations.
 ## Deliberate gaps
 
 This corpus does not currently establish complete ecosystem coverage, physical
-placement counts, context-preserving peer graphs, evaluated platform markers,
+placement counts, physical peer graphs, evaluated platform markers,
 runtime reachability, artifact-content verification, or universal precision.
 It contains authored format contracts and recorded installed populations, not
 a substitute for independently measured large-scale software-project samples.
@@ -642,7 +753,7 @@ flow, framework activation and installed package-cache sources remain gaps.
 [interaction-models.json](../interaction-models.json) is declarative data, not a
 fixture generator or scanner runner. `tools/validate_interactions.py` checks its
 Cartesian assignments against catalogued condition records. Existing data tests
-also decode the JSON/TOML/XML and compare factor claims, identities, origin
+also decode the JSON/TOML/XML/YAML and compare factor claims, identities, origin
 records and asserted graph/root sets. Removing or duplicating one assignment
 fails validation. All original 32 interaction rows remain unchanged.
 
@@ -654,7 +765,10 @@ fails validation. All original 32 interaction rows remain unchanged.
 | NuGet | 8 | 40 | 48 | 104/104 |
 | Go | 0 | 72 | 72 | 134/134 |
 | Cargo | 0 | 48 | 48 | 104/104 |
-| Total | 32 | 292 | 324 | 640/640 |
+| pnpm | 0 | 48 | 48 | 104/104 |
+| Yarn Berry | 0 | 36 | 36 | 60/60 |
+| Yarn Classic | 0 | 24 | 24 | 44/44 |
+| Total | 32 | 400 | 432 | 848/848 |
 
 These counts are exhaustive for the fixed axes and values above. No claim of
 integer-programming optimality is needed: the added rows are exactly the missing
@@ -727,3 +841,33 @@ The six fixed models now contain 324 full assignments and 640 three-factor
 tuples. The new Go/Cargo models add 120 assignments; vendor contributes three
 focused cases outside the factorial model. These authored additions are not
 independent random project samples or a statistical accuracy guarantee.
+
+
+## pnpm and Yarn declaration interactions
+
+The 48 pnpm v9 rows exhaust project layout (single/workspace), peer context
+(single/split), declaration group (prod/dev/optional), dependency key
+(canonical/renamed), and overrides (absent/applied). Two focused v6 rows cover
+the older package-record layout. Snapshot links preserve distinct peer contexts
+when coordinates coincide. Overrides are already reflected in locked versions;
+unused override rules do not introduce packages. No resolver is executed.
+
+The 36 Yarn Berry rows exhaust npm/URL/relative-patch descriptors, single/member
+layouts, one/two leaf versions, and prod/dev/optional declarations. A relative
+patch descriptor is bound to its parent's locator. A sidecar makes the unpatched
+npm record independently reachable; URL/patch and npm records may have equal
+coordinates but different sources. Berry virtual packages are derived in memory
+by Yarn and are not serialized as invented lock entries. The 24 Classic rows
+exhaust single/combined selectors, single/member layouts, one/two versions and
+prod/dev/optional groups. Classic is a separate grammar, not parsed as YAML.
+
+`source_records` selects decoded YAML mapping entries. `record_dependencies`
+checks their exact directed links for pnpm and Berry; it does not establish
+physical installation, effective peer resolution or occurrence-level graphs.
+Root scopes describe potential manifest/importer groups, not an active install.
+Yarn registry defaults do not supply explicit source URLs. Patch hashes/bytes
+are fictional metadata; content authenticity is not evaluated.
+
+Data tests independently decode all 110 inputs, compare group/selector/source
+and graph expectations, and reject swapped peer endpoints that coordinate
+unions would conceal. These additions leave all prior 429 cases unchanged.

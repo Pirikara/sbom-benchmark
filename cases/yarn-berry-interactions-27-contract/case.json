@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "yarn-berry-interactions-27-contract",
+  "title": "yarn-berry literal interactions: patch, single, single, optional",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package.json",
+        "sha256": "8c679b12291209d1374725e9808b851d2f8ad24c367f15c7aa04a5f1174843b3"
+      },
+      {
+        "path": "input/patches/core.patch",
+        "sha256": "0634742875abfd0131b6eed515a2a37e1047fbd6b1dee1eba3c55eb679f5fa9c"
+      },
+      {
+        "path": "input/yarn.lock",
+        "sha256": "5a90ef57139679f8ab2b9ee6b17e31b2f820805b2bc0037b9a087676d90ce0d9"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "e6273ca3add4eca7282aaf1d0b3b22153edf0d0d833fcdc0937e3a5ae6a70b88"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata; no copied project, upstream fixture or SBOM producer output supplies gold.",
+    "specifications": [
+      "https://yarnpkg.com/protocol/patch",
+      "https://yarnpkg.com/features/workspaces",
+      "https://yarnpkg.com/advanced/lexicon"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package.json",
+      "sha256": "8c679b12291209d1374725e9808b851d2f8ad24c367f15c7aa04a5f1174843b3",
+      "method": "authored metadata contract",
+      "claim": "Literal locked candidates, record links and project declarations, not a measured installation."
+    },
+    {
+      "path": "input/patches/core.patch",
+      "sha256": "0634742875abfd0131b6eed515a2a37e1047fbd6b1dee1eba3c55eb679f5fa9c",
+      "method": "authored metadata contract",
+      "claim": "Literal locked candidates, record links and project declarations, not a measured installation."
+    },
+    {
+      "path": "input/yarn.lock",
+      "sha256": "5a90ef57139679f8ab2b9ee6b17e31b2f820805b2bc0037b9a087676d90ce0d9",
+      "method": "authored metadata contract",
+      "claim": "Literal locked candidates, record links and project declarations, not a measured installation."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "a25af876d5cdfb7fd38f8b1f2dd8011df2dfcb6bfde3d13dfb55811feb67760e",
+      "method": "authored factor assignment",
+      "claim": "Data checks decode input factors and compare expected records, edges, locators and scope."
+    }
+  ],
+  "limitations": [
+    "Inventory is scoped to listed external locked records; workspaces are projects. No host/platform activation, physical installation, file ownership or source authenticity is asserted.",
+    "Record dependencies preserve logical lock-entry endpoints, not physical occurrence edges or evaluated peer resolution.",
+    "Berry virtual packages are not serialized in yarn.lock and are not fabricated as lock entries. Patch bytes/hashes are fictional metadata, not authenticated upstream content."
+  ]
+}

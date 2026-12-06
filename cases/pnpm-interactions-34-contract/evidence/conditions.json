@@ -1,0 +1,7 @@
+{
+  "layout": "workspace",
+  "peers": "single",
+  "scope": "optional",
+  "alias": "canonical",
+  "override": "applied"
+}

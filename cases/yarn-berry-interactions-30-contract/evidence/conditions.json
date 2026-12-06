@@ -1,0 +1,6 @@
+{
+  "protocol": "patch",
+  "layout": "single",
+  "versions": "two",
+  "scope": "optional"
+}

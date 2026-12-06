@@ -1,0 +1,6 @@
+{
+  "protocol": "url",
+  "layout": "single",
+  "versions": "two",
+  "scope": "optional"
+}

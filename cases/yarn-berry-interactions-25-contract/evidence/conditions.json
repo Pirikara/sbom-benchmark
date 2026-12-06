@@ -1,0 +1,6 @@
+{
+  "protocol": "patch",
+  "layout": "single",
+  "versions": "single",
+  "scope": "prod"
+}

@@ -1,0 +1,6 @@
+{
+  "protocol": "npm",
+  "layout": "workspace",
+  "versions": "single",
+  "scope": "dev"
+}

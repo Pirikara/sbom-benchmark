@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "pnpm-interactions-16-contract",
+  "title": "pnpm literal interactions: single, split, prod, renamed, applied",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package.json",
+        "sha256": "37eba6cea17f1fff26dfc4b0f0ae1253bb2eaf725ed3a09bf531c8010267e83a"
+      },
+      {
+        "path": "input/pnpm-lock.yaml",
+        "sha256": "6764b306712279414e76825a8d0437a5a6c1dba39a81024732a8fff584059079"
+      },
+      {
+        "path": "input/pnpm-workspace.yaml",
+        "sha256": "ba54fb35e7ef03fca401eaf410bcdeacba9785b36858465c90d47a845da4e87e"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "143a26ade954eb91530a5cd0354c57d72bbc305ed2d20f72ec549af824fcf375"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata; no copied project, upstream fixture or SBOM producer output supplies gold.",
+    "specifications": [
+      "https://pnpm.io/how-peers-are-resolved",
+      "https://pnpm.io/workspaces",
+      "https://pnpm.io/settings#overrides"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package.json",
+      "sha256": "37eba6cea17f1fff26dfc4b0f0ae1253bb2eaf725ed3a09bf531c8010267e83a",
+      "method": "authored metadata contract",
+      "claim": "Literal locked candidates, record links and project declarations, not a measured installation."
+    },
+    {
+      "path": "input/pnpm-lock.yaml",
+      "sha256": "6764b306712279414e76825a8d0437a5a6c1dba39a81024732a8fff584059079",
+      "method": "authored metadata contract",
+      "claim": "Literal locked candidates, record links and project declarations, not a measured installation."
+    },
+    {
+      "path": "input/pnpm-workspace.yaml",
+      "sha256": "ba54fb35e7ef03fca401eaf410bcdeacba9785b36858465c90d47a845da4e87e",
+      "method": "authored metadata contract",
+      "claim": "Literal locked candidates, record links and project declarations, not a measured installation."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "c417d74f30b1e61b3313efe54668c16ce3f3e71d07715b86651034807718d492",
+      "method": "authored factor assignment",
+      "claim": "Data checks decode input factors and compare expected records, edges, locators and scope."
+    }
+  ],
+  "limitations": [
+    "Inventory is scoped to listed external locked records; workspaces are projects. No host/platform activation, physical installation, file ownership or source authenticity is asserted.",
+    "Record dependencies preserve logical lock-entry endpoints, not physical occurrence edges or evaluated peer resolution.",
+    "Berry virtual packages are not serialized in yarn.lock and are not fabricated as lock entries. Patch bytes/hashes are fictional metadata, not authenticated upstream content."
+  ]
+}

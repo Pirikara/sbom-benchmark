@@ -1,0 +1,7 @@
+{
+  "name": "benchmark-app-a",
+  "version": "0.1.0",
+  "dependencies": {
+    "benchmark-core": "patch:benchmark-core@npm%3A1.2.3#../../patches/core.patch"
+  }
+}

@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains seven immutable public container images with observed
-package-manager inventories, plus 422 independently authored, minimized metadata
-contracts across 41 input families. There are 429 cases in total.
+package-manager inventories, plus 532 independently authored, minimized metadata
+contracts across 41 input families. There are 539 cases in total.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
 contracts isolate individual formats and conditions; their count is not an
@@ -56,8 +56,9 @@ SwiftPM v1/v2/v3 pins, and NuGet records whose configured feeds do not establish
 per-package sources. Missing locators remain unknown rather than becoming
 explicit source claims. SwiftPM pin lists do not supply dependency edges.
 
-Six bounded interaction models now enumerate every complete assignment:
-48 npm, 36 uv, 72 Maven, 48 NuGet, 72 Go and 48 Cargo cases. Their axes are recorded in
+Nine bounded interaction models now enumerate every complete assignment:
+48 npm, 36 uv, 72 Maven, 48 NuGet, 72 Go, 48 Cargo, 48 pnpm,
+36 Yarn Berry and 24 Yarn Classic cases. Their axes are recorded in
 [interaction-models.json](interaction-models.json). Data validation rejects a
 missing or duplicate assignment, and checks factor labels against actual inputs
 and expectations. This exhausts the selected models, not each format's entire
