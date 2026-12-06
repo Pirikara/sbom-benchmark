@@ -225,7 +225,7 @@ def validate(root):
         require(isinstance(populations, list) and populations, 'missing populations')
         population_ids = set()
         for pop in populations:
-            keys(pop, {'id','ecosystem','lifecycle','identity_fields','comparison','closed_world','metrics','coverage','evidence','packages','dependencies','forbidden_packages','source_records','root_dependencies'})
+            keys(pop, {'id','ecosystem','lifecycle','identity_fields','comparison','closed_world','metrics','coverage','evidence','packages','dependencies','forbidden_packages','source_records','root_dependencies','replacements'})
             pid = pop.get('id')
             require(text(pid) and pid not in population_ids, 'duplicate/invalid population id')
             population_ids.add(pid)
@@ -234,7 +234,7 @@ def validate(root):
             require(pop.get('identity_fields') == ['name', 'version'] and pop.get('comparison') == 'distinct-coordinates', 'undefined comparison')
             require(isinstance(pop.get('closed_world'), bool) and text(pop.get('coverage')), 'missing population boundary')
             metrics = pop.get('metrics', [])
-            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','recorded_origins','forbidden_packages','source_records','empty_inventory','root_dependencies'}, 'invalid metrics')
+            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','recorded_origins','forbidden_packages','source_records','empty_inventory','root_dependencies','go_replacements'}, 'invalid metrics')
             require('recorded_origins' not in metrics or pop.get('lifecycle') in {'installed','installed-metadata'}, 'recorded origins require installed metadata')
             require('coordinate_precision' not in metrics or pop['closed_world'], 'precision on an open population')
             require(case['category'] != 'observed-image' or not pop['closed_world'], 'observed populations are open in schema v1')
@@ -332,16 +332,34 @@ def validate(root):
                 seen_roots = set()
                 for edge in pop['root_dependencies']:
                     require(edge['to'] in pkg_ids, 'dangling root dependency')
-                    require(edge['scope'] in {'base','extra','group','maven','nuget'} and (edge['name'] == '' if edge['scope'] == 'base' else text(edge['name'])), 'invalid root scope')
+                    require(edge['scope'] in {'base','extra','group','maven','nuget','go','cargo'} and (edge['name'] == '' if edge['scope'] == 'base' else text(edge['name'])), 'invalid root scope')
                     require((edge['scope'] == 'maven') == (pop['ecosystem'] == 'maven'), 'root scope ecosystem mismatch')
                     require((edge['scope'] == 'nuget') == (pop['ecosystem'] == 'nuget'), 'root scope ecosystem mismatch')
+                    require((edge['scope'] == 'go') == (pop['ecosystem'] == 'golang'), 'root scope ecosystem mismatch')
+                    require((edge['scope'] == 'cargo') == (pop['ecosystem'] == 'cargo'), 'root scope ecosystem mismatch')
+                    require(edge['scope'] != 'go' or edge['name'] == 'direct', 'invalid Go root scope')
                     require(edge['scope'] != 'nuget' or re.fullmatch(r'[A-Za-z0-9._,+=/\-]+',edge['name']), 'invalid NuGet target scope')
                     require(edge['scope'] != 'maven' or edge['name'] in {'compile','runtime','test','provided','system'}, 'invalid Maven root scope')
                     normalized = re.sub(r'[-_.]+','-',edge['name']).lower()
-                    require(edge['scope'] == 'nuget' or edge['name'] == normalized, 'noncanonical root scope name')
-                    key = edge['to'], edge['scope'], edge['name'] if edge['scope']=='nuget' else normalized
+                    require(edge['scope'] in {'nuget','cargo'} or edge['name'] == normalized, 'noncanonical root scope name')
+                    key = edge['to'], edge['scope'], edge['name'] if edge['scope'] in {'nuget','cargo'} else normalized
                     require(key not in seen_roots, 'duplicate root dependency')
                     seen_roots.add(key)
+            if 'go_replacements' in metrics:
+                require(pop['ecosystem'] == 'golang' and pop['closed_world'] and isinstance(pop.get('replacements'),list), 'Go replacements require a closed Go population')
+                seen_replacements = set()
+                for replacement in pop['replacements']:
+                    keys(replacement, {'package','kind','target','version'}, {'package','kind','target','version'})
+                    require(replacement['package'] in pkg_ids, 'dangling Go replacement')
+                    target, version = replacement['target'], replacement['version']
+                    require(text(target) and not re.search(r'[\\\s]',target), 'invalid Go replacement target')
+                    if replacement['kind'] == 'local':
+                        require(target.startswith(('./','../')) and version is None, 'local Go replacement has a module version or nonlocal target')
+                    else:
+                        require(replacement['kind'] == 'module' and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._~+!/-]*',target) and not target.startswith(('./','../')) and isinstance(version,str) and re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+[A-Za-z0-9.+-]*',version), 'invalid module Go replacement')
+                    key = replacement['package'], replacement['kind'], target, version
+                    require(key not in seen_replacements, 'duplicate Go replacement')
+                    seen_replacements.add(key)
             for edge in pop.get('dependencies', []):
                 keys(edge, {'from','to','relationship'})
                 require(edge.get('from') in pkg_ids and edge.get('to') in pkg_ids and edge.get('relationship') == 'depends_on', 'dangling dependency edge')

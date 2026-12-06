@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "go-interactions-30-contract",
+  "title": "go interaction: module, single, indirect, absent, unused",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/go.mod",
+        "sha256": "b414791fd00c6051f6d29ae33ae08e69fdb0dd7f81f57aeec96b7b3299b8b1c8"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "d07bcc991c7dd9dc6026c05e1001168601a44e548f9143c778ccaf9872fbd4e9"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata. No real project, copied fixture or producer output supplies expected answers.",
+    "specifications": [
+      "https://go.dev/ref/mod#go-mod-file-require",
+      "https://go.dev/ref/mod#go-mod-file-replace",
+      "https://go.dev/ref/mod#go-mod-file-exclude",
+      "https://go.dev/ref/mod#go-sum-files",
+      "https://go.dev/ref/mod#vendoring"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/go.mod",
+      "sha256": "b414791fd00c6051f6d29ae33ae08e69fdb0dd7f81f57aeec96b7b3299b8b1c8",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "09fd1f77367476e127b45b67fb5f5979579ab8e5b165ae12b241c825b1a25957",
+      "method": "authored condition design",
+      "claim": "Data checks decode input and expectations, not scanner output."
+    }
+  ],
+  "limitations": [
+    "Declared module coordinates retain the required path/version. Replacements are separate declarations, not an inferred registry, download or fork version substituted for the module identity.",
+    "An unused exclude version and checksum-only module do not add require records. Workspace mode inventories member manifests independently, not an effective go.work replacement graph or selected MVS build list.",
+    "Vendor contracts inventory records with listed source packages. Package-to-package edges are unavailable; exact empty edges forbid invented transitive links."
+  ]
+}

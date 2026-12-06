@@ -77,7 +77,8 @@
                 "recorded_origins",
                 "source_records",
                 "empty_inventory",
-                "root_dependencies"
+                "root_dependencies",
+                "go_replacements"
               ]
             }
           },
@@ -272,7 +273,9 @@
                     "extra",
                     "group",
                     "maven",
-                    "nuget"
+                    "nuget",
+                    "go",
+                    "cargo"
                   ]
                 },
                 "name": {
@@ -284,6 +287,45 @@
                 "to",
                 "scope",
                 "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "replacements": {
+            "type": "array",
+            "maxItems": 64,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "package": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "enum": [
+                    "module",
+                    "local"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "version": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "package",
+                "kind",
+                "target",
+                "version"
               ],
               "additionalProperties": false
             }
@@ -444,6 +486,30 @@
                 "root_dependencies"
               ],
               "properties": {
+                "closed_world": {
+                  "const": true
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "metrics": {
+                  "contains": {
+                    "const": "go_replacements"
+                  }
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "replacements"
+              ],
+              "properties": {
+                "ecosystem": {
+                  "const": "golang"
+                },
                 "closed_world": {
                   "const": true
                 }

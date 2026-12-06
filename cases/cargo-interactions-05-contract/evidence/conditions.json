@@ -1,0 +1,7 @@
+{
+  "source": "registry",
+  "versions": "single",
+  "layout": "single",
+  "alias": "renamed",
+  "activation": "optional"
+}

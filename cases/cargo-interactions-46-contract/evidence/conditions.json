@@ -1,0 +1,7 @@
+{
+  "source": "git",
+  "versions": "split",
+  "layout": "workspace",
+  "alias": "renamed",
+  "activation": "normal"
+}

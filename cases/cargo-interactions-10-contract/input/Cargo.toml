@@ -1,0 +1,3 @@
+[workspace]
+resolver = "2"
+members = ["benchmark-app-a", "benchmark-app-b"]

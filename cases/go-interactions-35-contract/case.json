@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "go-interactions-35-contract",
+  "title": "go interaction: module, nested, direct, extra, absent",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/apps/a/go.mod",
+        "sha256": "f60825880e93201ccb768bfe33f3ec3e5896353524f06c118e5e0012f77ac8cd"
+      },
+      {
+        "path": "input/apps/a/go.sum",
+        "sha256": "d12e4737c08566883abdff631ac2ef2ce10820a33e005b6b627adf3df436d9c3"
+      },
+      {
+        "path": "input/apps/b/go.mod",
+        "sha256": "a4b7fdf077227a7be78275aa226721f622e60e7a84fc3565ec16e1d48b0f07d5"
+      },
+      {
+        "path": "input/apps/b/go.sum",
+        "sha256": "d12e4737c08566883abdff631ac2ef2ce10820a33e005b6b627adf3df436d9c3"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "0b57ce9effc94d6d9eedac5d828549795c7d38c36b4595c871ec6786db8ec2f6"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata. No real project, copied fixture or producer output supplies expected answers.",
+    "specifications": [
+      "https://go.dev/ref/mod#go-mod-file-require",
+      "https://go.dev/ref/mod#go-mod-file-replace",
+      "https://go.dev/ref/mod#go-mod-file-exclude",
+      "https://go.dev/ref/mod#go-sum-files",
+      "https://go.dev/ref/mod#vendoring"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/apps/a/go.mod",
+      "sha256": "f60825880e93201ccb768bfe33f3ec3e5896353524f06c118e5e0012f77ac8cd",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "input/apps/a/go.sum",
+      "sha256": "d12e4737c08566883abdff631ac2ef2ce10820a33e005b6b627adf3df436d9c3",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "input/apps/b/go.mod",
+      "sha256": "a4b7fdf077227a7be78275aa226721f622e60e7a84fc3565ec16e1d48b0f07d5",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "input/apps/b/go.sum",
+      "sha256": "d12e4737c08566883abdff631ac2ef2ce10820a33e005b6b627adf3df436d9c3",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "e18cc32ed2339f847d8f6c5ad155539e5dc06ca4f3a69afb8655a5c74e523d1c",
+      "method": "authored condition design",
+      "claim": "Data checks decode input and expectations, not scanner output."
+    }
+  ],
+  "limitations": [
+    "Declared module coordinates retain the required path/version. Replacements are separate declarations, not an inferred registry, download or fork version substituted for the module identity.",
+    "An unused exclude version and checksum-only module do not add require records. Workspace mode inventories member manifests independently, not an effective go.work replacement graph or selected MVS build list.",
+    "Vendor contracts inventory records with listed source packages. Package-to-package edges are unavailable; exact empty edges forbid invented transitive links."
+  ]
+}

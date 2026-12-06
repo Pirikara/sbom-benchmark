@@ -1,0 +1,7 @@
+{
+  "source": "registry",
+  "versions": "split",
+  "layout": "workspace",
+  "alias": "canonical",
+  "activation": "target"
+}

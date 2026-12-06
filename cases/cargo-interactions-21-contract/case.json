@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "cargo-interactions-21-contract",
+  "title": "cargo interaction: registry, split, workspace, canonical, target",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/.cargo/config.toml",
+        "sha256": "0e5e79241e1ff73d1267e3ee8001e344630fc28bc88daedf2c10e05834e4fe00"
+      },
+      {
+        "path": "input/Cargo.lock",
+        "sha256": "e3b5dd469e3f50c417ebb91ad0067ddccbde87756ddfc5c1c90c3e120f1f2537"
+      },
+      {
+        "path": "input/Cargo.toml",
+        "sha256": "744e4c7dd009616690ed37206a24356b792b2d4afa4c90c5063e8d8012f651c4"
+      },
+      {
+        "path": "input/benchmark-app-a/Cargo.toml",
+        "sha256": "4f4bcb018bf58a4f451b84af0e9d3a0c9341c4980ce7ceb1467badb98426cdd3"
+      },
+      {
+        "path": "input/benchmark-app-b/Cargo.toml",
+        "sha256": "0ddb4c221f5fae32c01bfdba9c3bac361079d728dc07faa4ef6704a05bdbbe55"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "f47a4b6a5b7a6c99df55bf775d14c99a9e4ae2f87f713ae50c4f83344009a248"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata. No real project, copied fixture or producer output supplies expected answers.",
+    "specifications": [
+      "https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html",
+      "https://doc.rust-lang.org/cargo/reference/workspaces.html",
+      "https://doc.rust-lang.org/cargo/reference/features.html",
+      "https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/.cargo/config.toml",
+      "sha256": "0e5e79241e1ff73d1267e3ee8001e344630fc28bc88daedf2c10e05834e4fe00",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "input/Cargo.lock",
+      "sha256": "e3b5dd469e3f50c417ebb91ad0067ddccbde87756ddfc5c1c90c3e120f1f2537",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "input/Cargo.toml",
+      "sha256": "744e4c7dd009616690ed37206a24356b792b2d4afa4c90c5063e8d8012f651c4",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "input/benchmark-app-a/Cargo.toml",
+      "sha256": "4f4bcb018bf58a4f451b84af0e9d3a0c9341c4980ce7ceb1467badb98426cdd3",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "input/benchmark-app-b/Cargo.toml",
+      "sha256": "0ddb4c221f5fae32c01bfdba9c3bac361079d728dc07faa4ef6704a05bdbbe55",
+      "method": "authored literal metadata",
+      "claim": "Coordinates, source locators and potential declarations are specified before any SBOM producer is run."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "806cd51499f80a3a1552104c6006693f36412c03147211cf13ba8de5c6e1f2a4",
+      "method": "authored condition design",
+      "claim": "Data checks decode input and expectations, not scanner output."
+    }
+  ],
+  "limitations": [
+    "Lock inventory is the union of recorded target/feature candidates, not a currently active build. Only literal member manifests are supplied; no inherited workspace dependencies, wildcard members, feature propagation or resolver execution is asserted.",
+    "Root conditions attach to canonical package identities even when the manifest key is renamed. Repeated member declarations collapse by coordinate/condition; per-member occurrence edges are not scored.",
+    "Source records identify external lock entries and their own declared locators. Local workspace members are projects, not registry distributions."
+  ]
+}

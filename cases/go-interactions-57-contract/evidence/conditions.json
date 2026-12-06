@@ -1,0 +1,7 @@
+{
+  "replacement": "local",
+  "layout": "nested",
+  "scope": "direct",
+  "sum": "absent",
+  "exclude": "absent"
+}

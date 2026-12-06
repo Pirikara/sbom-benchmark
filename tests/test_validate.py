@@ -16,6 +16,22 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CorpusTests(unittest.TestCase):
+    def test_go_replacements_require_declared_targets_and_correct_version_kind(self):
+        for patch in [{'package':'missing'}, {'kind':'local'}, {'version':None}, {'target':'https://example.invalid/fork'}, {'target':'../fork'}]:
+            self.reset_case('go-interactions-25-contract')
+            self.change_expected(lambda d:d['populations'][0]['replacements'][0].update(patch))
+            with self.assertRaises(corpus.InvalidCorpus):corpus.validate(self.root)
+        self.reset_case('go-interactions-49-contract')
+        self.change_expected(lambda d:d['populations'][0]['replacements'][0].update(version='v1.0.0'))
+        with self.assertRaises(corpus.InvalidCorpus):corpus.validate(self.root)
+
+    def test_go_and_cargo_scopes_cannot_be_assigned_to_other_ecosystems(self):
+        for name,patch in [('go-interactions-01-contract',{'scope':'base','name':''}),
+                           ('cargo-interactions-01-contract',{'scope':'go','name':'direct'})]:
+            self.reset_case(name)
+            self.change_expected(lambda d:d['populations'][0]['root_dependencies'][0].update(patch))
+            with self.assertRaises(corpus.InvalidCorpus):corpus.validate(self.root)
+
     def test_nuget_root_scopes_preserve_literal_targets(self):
         for patch in [{'scope':'base','name':''},{'name':'net8.0\nnet9.0'}]:
             self.reset_case('nuget-interactions-01-contract')

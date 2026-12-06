@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 299 cases are minimized first-party metadata fixtures, not real projects.
+These 422 cases are minimized first-party metadata fixtures, not real projects.
 The seven observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -314,35 +314,158 @@ unscored unless a population explicitly defines them.
 | nuget | nuget finite-model assignment 46: assets, dual-split, present, chain, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-46-contract](../cases/nuget-interactions-46-contract/case.json) |
 | nuget | nuget finite-model assignment 47: assets, dual-split, present, diamond, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-47-contract](../cases/nuget-interactions-47-contract/case.json) |
 | nuget | nuget finite-model assignment 48: assets, dual-split, present, diamond, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-48-contract](../cases/nuget-interactions-48-contract/case.json) |
+| go | go interaction: none, single, direct, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-01-contract](../cases/go-interactions-01-contract/case.json) |
+| go | go interaction: none, single, direct, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-02-contract](../cases/go-interactions-02-contract/case.json) |
+| go | go interaction: none, single, direct, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-03-contract](../cases/go-interactions-03-contract/case.json) |
+| go | go interaction: none, single, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-04-contract](../cases/go-interactions-04-contract/case.json) |
+| go | go interaction: none, single, indirect, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-05-contract](../cases/go-interactions-05-contract/case.json) |
+| go | go interaction: none, single, indirect, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-06-contract](../cases/go-interactions-06-contract/case.json) |
+| go | go interaction: none, single, indirect, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-07-contract](../cases/go-interactions-07-contract/case.json) |
+| go | go interaction: none, single, indirect, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-08-contract](../cases/go-interactions-08-contract/case.json) |
+| go | go interaction: none, nested, direct, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-09-contract](../cases/go-interactions-09-contract/case.json) |
+| go | go interaction: none, nested, direct, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-10-contract](../cases/go-interactions-10-contract/case.json) |
+| go | go interaction: none, nested, direct, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-11-contract](../cases/go-interactions-11-contract/case.json) |
+| go | go interaction: none, nested, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-12-contract](../cases/go-interactions-12-contract/case.json) |
+| go | go interaction: none, nested, indirect, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-13-contract](../cases/go-interactions-13-contract/case.json) |
+| go | go interaction: none, nested, indirect, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-14-contract](../cases/go-interactions-14-contract/case.json) |
+| go | go interaction: none, nested, indirect, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-15-contract](../cases/go-interactions-15-contract/case.json) |
+| go | go interaction: none, nested, indirect, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-16-contract](../cases/go-interactions-16-contract/case.json) |
+| go | go interaction: none, workspace, direct, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-17-contract](../cases/go-interactions-17-contract/case.json) |
+| go | go interaction: none, workspace, direct, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-18-contract](../cases/go-interactions-18-contract/case.json) |
+| go | go interaction: none, workspace, direct, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-19-contract](../cases/go-interactions-19-contract/case.json) |
+| go | go interaction: none, workspace, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-20-contract](../cases/go-interactions-20-contract/case.json) |
+| go | go interaction: none, workspace, indirect, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-21-contract](../cases/go-interactions-21-contract/case.json) |
+| go | go interaction: none, workspace, indirect, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-22-contract](../cases/go-interactions-22-contract/case.json) |
+| go | go interaction: none, workspace, indirect, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-23-contract](../cases/go-interactions-23-contract/case.json) |
+| go | go interaction: none, workspace, indirect, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-24-contract](../cases/go-interactions-24-contract/case.json) |
+| go | go interaction: module, single, direct, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-25-contract](../cases/go-interactions-25-contract/case.json) |
+| go | go interaction: module, single, direct, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-26-contract](../cases/go-interactions-26-contract/case.json) |
+| go | go interaction: module, single, direct, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-27-contract](../cases/go-interactions-27-contract/case.json) |
+| go | go interaction: module, single, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-28-contract](../cases/go-interactions-28-contract/case.json) |
+| go | go interaction: module, single, indirect, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-29-contract](../cases/go-interactions-29-contract/case.json) |
+| go | go interaction: module, single, indirect, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-30-contract](../cases/go-interactions-30-contract/case.json) |
+| go | go interaction: module, single, indirect, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-31-contract](../cases/go-interactions-31-contract/case.json) |
+| go | go interaction: module, single, indirect, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-32-contract](../cases/go-interactions-32-contract/case.json) |
+| go | go interaction: module, nested, direct, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-33-contract](../cases/go-interactions-33-contract/case.json) |
+| go | go interaction: module, nested, direct, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-34-contract](../cases/go-interactions-34-contract/case.json) |
+| go | go interaction: module, nested, direct, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-35-contract](../cases/go-interactions-35-contract/case.json) |
+| go | go interaction: module, nested, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-36-contract](../cases/go-interactions-36-contract/case.json) |
+| go | go interaction: module, nested, indirect, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-37-contract](../cases/go-interactions-37-contract/case.json) |
+| go | go interaction: module, nested, indirect, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-38-contract](../cases/go-interactions-38-contract/case.json) |
+| go | go interaction: module, nested, indirect, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-39-contract](../cases/go-interactions-39-contract/case.json) |
+| go | go interaction: module, nested, indirect, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-40-contract](../cases/go-interactions-40-contract/case.json) |
+| go | go interaction: module, workspace, direct, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-41-contract](../cases/go-interactions-41-contract/case.json) |
+| go | go interaction: module, workspace, direct, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-42-contract](../cases/go-interactions-42-contract/case.json) |
+| go | go interaction: module, workspace, direct, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-43-contract](../cases/go-interactions-43-contract/case.json) |
+| go | go interaction: module, workspace, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-44-contract](../cases/go-interactions-44-contract/case.json) |
+| go | go interaction: module, workspace, indirect, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-45-contract](../cases/go-interactions-45-contract/case.json) |
+| go | go interaction: module, workspace, indirect, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-46-contract](../cases/go-interactions-46-contract/case.json) |
+| go | go interaction: module, workspace, indirect, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-47-contract](../cases/go-interactions-47-contract/case.json) |
+| go | go interaction: module, workspace, indirect, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-48-contract](../cases/go-interactions-48-contract/case.json) |
+| go | go interaction: local, single, direct, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-49-contract](../cases/go-interactions-49-contract/case.json) |
+| go | go interaction: local, single, direct, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-50-contract](../cases/go-interactions-50-contract/case.json) |
+| go | go interaction: local, single, direct, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-51-contract](../cases/go-interactions-51-contract/case.json) |
+| go | go interaction: local, single, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-52-contract](../cases/go-interactions-52-contract/case.json) |
+| go | go interaction: local, single, indirect, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-53-contract](../cases/go-interactions-53-contract/case.json) |
+| go | go interaction: local, single, indirect, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-54-contract](../cases/go-interactions-54-contract/case.json) |
+| go | go interaction: local, single, indirect, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-55-contract](../cases/go-interactions-55-contract/case.json) |
+| go | go interaction: local, single, indirect, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-56-contract](../cases/go-interactions-56-contract/case.json) |
+| go | go interaction: local, nested, direct, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-57-contract](../cases/go-interactions-57-contract/case.json) |
+| go | go interaction: local, nested, direct, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-58-contract](../cases/go-interactions-58-contract/case.json) |
+| go | go interaction: local, nested, direct, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-59-contract](../cases/go-interactions-59-contract/case.json) |
+| go | go interaction: local, nested, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-60-contract](../cases/go-interactions-60-contract/case.json) |
+| go | go interaction: local, nested, indirect, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-61-contract](../cases/go-interactions-61-contract/case.json) |
+| go | go interaction: local, nested, indirect, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-62-contract](../cases/go-interactions-62-contract/case.json) |
+| go | go interaction: local, nested, indirect, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-63-contract](../cases/go-interactions-63-contract/case.json) |
+| go | go interaction: local, nested, indirect, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-64-contract](../cases/go-interactions-64-contract/case.json) |
+| go | go interaction: local, workspace, direct, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-65-contract](../cases/go-interactions-65-contract/case.json) |
+| go | go interaction: local, workspace, direct, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-66-contract](../cases/go-interactions-66-contract/case.json) |
+| go | go interaction: local, workspace, direct, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-67-contract](../cases/go-interactions-67-contract/case.json) |
+| go | go interaction: local, workspace, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-68-contract](../cases/go-interactions-68-contract/case.json) |
+| go | go interaction: local, workspace, indirect, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-69-contract](../cases/go-interactions-69-contract/case.json) |
+| go | go interaction: local, workspace, indirect, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-70-contract](../cases/go-interactions-70-contract/case.json) |
+| go | go interaction: local, workspace, indirect, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-71-contract](../cases/go-interactions-71-contract/case.json) |
+| go | go interaction: local, workspace, indirect, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-72-contract](../cases/go-interactions-72-contract/case.json) |
+| cargo | cargo interaction: registry, single, single, canonical, normal | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-01-contract](../cases/cargo-interactions-01-contract/case.json) |
+| cargo | cargo interaction: registry, single, single, canonical, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-02-contract](../cases/cargo-interactions-02-contract/case.json) |
+| cargo | cargo interaction: registry, single, single, canonical, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-03-contract](../cases/cargo-interactions-03-contract/case.json) |
+| cargo | cargo interaction: registry, single, single, renamed, normal | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-04-contract](../cases/cargo-interactions-04-contract/case.json) |
+| cargo | cargo interaction: registry, single, single, renamed, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-05-contract](../cases/cargo-interactions-05-contract/case.json) |
+| cargo | cargo interaction: registry, single, single, renamed, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-06-contract](../cases/cargo-interactions-06-contract/case.json) |
+| cargo | cargo interaction: registry, single, workspace, canonical, normal | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-07-contract](../cases/cargo-interactions-07-contract/case.json) |
+| cargo | cargo interaction: registry, single, workspace, canonical, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-08-contract](../cases/cargo-interactions-08-contract/case.json) |
+| cargo | cargo interaction: registry, single, workspace, canonical, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-09-contract](../cases/cargo-interactions-09-contract/case.json) |
+| cargo | cargo interaction: registry, single, workspace, renamed, normal | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-10-contract](../cases/cargo-interactions-10-contract/case.json) |
+| cargo | cargo interaction: registry, single, workspace, renamed, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-11-contract](../cases/cargo-interactions-11-contract/case.json) |
+| cargo | cargo interaction: registry, single, workspace, renamed, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-12-contract](../cases/cargo-interactions-12-contract/case.json) |
+| cargo | cargo interaction: registry, split, single, canonical, normal | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-13-contract](../cases/cargo-interactions-13-contract/case.json) |
+| cargo | cargo interaction: registry, split, single, canonical, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-14-contract](../cases/cargo-interactions-14-contract/case.json) |
+| cargo | cargo interaction: registry, split, single, canonical, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-15-contract](../cases/cargo-interactions-15-contract/case.json) |
+| cargo | cargo interaction: registry, split, single, renamed, normal | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-16-contract](../cases/cargo-interactions-16-contract/case.json) |
+| cargo | cargo interaction: registry, split, single, renamed, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-17-contract](../cases/cargo-interactions-17-contract/case.json) |
+| cargo | cargo interaction: registry, split, single, renamed, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-18-contract](../cases/cargo-interactions-18-contract/case.json) |
+| cargo | cargo interaction: registry, split, workspace, canonical, normal | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-19-contract](../cases/cargo-interactions-19-contract/case.json) |
+| cargo | cargo interaction: registry, split, workspace, canonical, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-20-contract](../cases/cargo-interactions-20-contract/case.json) |
+| cargo | cargo interaction: registry, split, workspace, canonical, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-21-contract](../cases/cargo-interactions-21-contract/case.json) |
+| cargo | cargo interaction: registry, split, workspace, renamed, normal | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-22-contract](../cases/cargo-interactions-22-contract/case.json) |
+| cargo | cargo interaction: registry, split, workspace, renamed, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-23-contract](../cases/cargo-interactions-23-contract/case.json) |
+| cargo | cargo interaction: registry, split, workspace, renamed, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-24-contract](../cases/cargo-interactions-24-contract/case.json) |
+| cargo | cargo interaction: git, single, single, canonical, normal | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-25-contract](../cases/cargo-interactions-25-contract/case.json) |
+| cargo | cargo interaction: git, single, single, canonical, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-26-contract](../cases/cargo-interactions-26-contract/case.json) |
+| cargo | cargo interaction: git, single, single, canonical, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-27-contract](../cases/cargo-interactions-27-contract/case.json) |
+| cargo | cargo interaction: git, single, single, renamed, normal | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-28-contract](../cases/cargo-interactions-28-contract/case.json) |
+| cargo | cargo interaction: git, single, single, renamed, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-29-contract](../cases/cargo-interactions-29-contract/case.json) |
+| cargo | cargo interaction: git, single, single, renamed, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-30-contract](../cases/cargo-interactions-30-contract/case.json) |
+| cargo | cargo interaction: git, single, workspace, canonical, normal | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-31-contract](../cases/cargo-interactions-31-contract/case.json) |
+| cargo | cargo interaction: git, single, workspace, canonical, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-32-contract](../cases/cargo-interactions-32-contract/case.json) |
+| cargo | cargo interaction: git, single, workspace, canonical, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-33-contract](../cases/cargo-interactions-33-contract/case.json) |
+| cargo | cargo interaction: git, single, workspace, renamed, normal | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-34-contract](../cases/cargo-interactions-34-contract/case.json) |
+| cargo | cargo interaction: git, single, workspace, renamed, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-35-contract](../cases/cargo-interactions-35-contract/case.json) |
+| cargo | cargo interaction: git, single, workspace, renamed, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-36-contract](../cases/cargo-interactions-36-contract/case.json) |
+| cargo | cargo interaction: git, split, single, canonical, normal | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-37-contract](../cases/cargo-interactions-37-contract/case.json) |
+| cargo | cargo interaction: git, split, single, canonical, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-38-contract](../cases/cargo-interactions-38-contract/case.json) |
+| cargo | cargo interaction: git, split, single, canonical, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-39-contract](../cases/cargo-interactions-39-contract/case.json) |
+| cargo | cargo interaction: git, split, single, renamed, normal | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-40-contract](../cases/cargo-interactions-40-contract/case.json) |
+| cargo | cargo interaction: git, split, single, renamed, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-41-contract](../cases/cargo-interactions-41-contract/case.json) |
+| cargo | cargo interaction: git, split, single, renamed, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-42-contract](../cases/cargo-interactions-42-contract/case.json) |
+| cargo | cargo interaction: git, split, workspace, canonical, normal | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-43-contract](../cases/cargo-interactions-43-contract/case.json) |
+| cargo | cargo interaction: git, split, workspace, canonical, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-44-contract](../cases/cargo-interactions-44-contract/case.json) |
+| cargo | cargo interaction: git, split, workspace, canonical, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-45-contract](../cases/cargo-interactions-45-contract/case.json) |
+| cargo | cargo interaction: git, split, workspace, renamed, normal | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-46-contract](../cases/cargo-interactions-46-contract/case.json) |
+| cargo | cargo interaction: git, split, workspace, renamed, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-47-contract](../cases/cargo-interactions-47-contract/case.json) |
+| cargo | cargo interaction: git, split, workspace, renamed, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-48-contract](../cases/cargo-interactions-48-contract/case.json) |
+| go-vendor | go vendor metadata: none, single, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-vendor-none-contract](../cases/go-vendor-none-contract/case.json) |
+| go-vendor | go vendor metadata: module, single, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-vendor-module-contract](../cases/go-vendor-module-contract/case.json) |
+| go-vendor | go vendor metadata: local, single, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-vendor-local-contract](../cases/go-vendor-local-contract/case.json) |
 
 ## Scored fields by ecosystem
 
 Counts are scoped populations, not independent project samples or accuracy
 scores. Declared and installation-recorded source assertions are kept separate.
 
-| Ecosystem | Coordinates | Package edges | Root declarations | Declared origins | Recorded origins | Source records | Empty inventories |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| apk | 4 | 1 | 0 | 0 | 0 | 0 | 0 |
-| cargo | 5 | 5 | 0 | 3 | 0 | 1 | 0 |
-| cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 |
-| composer | 3 | 2 | 0 | 1 | 1 | 0 | 0 |
-| conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
-| conda | 1 | 1 | 0 | 0 | 1 | 0 | 0 |
-| deb | 6 | 2 | 0 | 1 | 0 | 0 | 0 |
-| gem | 4 | 1 | 0 | 1 | 0 | 0 | 0 |
-| golang | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
-| hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 |
-| jsr | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
-| maven | 79 | 75 | 74 | 77 | 0 | 0 | 0 |
-| npm | 68 | 58 | 0 | 52 | 0 | 49 | 2 |
-| nuget | 56 | 53 | 50 | 54 | 0 | 0 | 0 |
-| pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
-| pypi | 64 | 45 | 39 | 49 | 1 | 39 | 1 |
-| r | 2 | 0 | 0 | 1 | 0 | 0 | 0 |
-| rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
-| swift | 4 | 0 | 0 | 3 | 0 | 0 | 0 |
+| Ecosystem | Coordinates | Package edges | Root declarations | Declared origins | Recorded origins | Source records | Empty inventories | Go replacements |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| apk | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cargo | 53 | 53 | 48 | 51 | 0 | 49 | 0 | 0 |
+| cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| composer | 3 | 2 | 0 | 1 | 1 | 0 | 0 | 0 |
+| conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| conda | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| deb | 6 | 2 | 0 | 1 | 0 | 0 | 0 | 0 |
+| gem | 4 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| golang | 77 | 75 | 75 | 75 | 0 | 0 | 0 | 75 |
+| hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 |
+| jsr | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| maven | 79 | 75 | 74 | 77 | 0 | 0 | 0 | 0 |
+| npm | 68 | 58 | 0 | 52 | 0 | 49 | 2 | 0 |
+| nuget | 56 | 53 | 50 | 54 | 0 | 0 | 0 | 0 |
+| pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| pypi | 64 | 45 | 39 | 49 | 1 | 39 | 1 | 0 |
+| r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| swift | 4 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 
 NuGet origin assertions currently reject unsupported feed attribution; they do
 not test positive installation provenance. SwiftPM pins do not establish
@@ -371,7 +494,7 @@ current cases does not close these gaps.
 | --- | --- |
 | Crystal | Shards lockfiles |
 | Java / Scala | sbt locks |
-| Go | Vendoring and compiled build metadata |
+| Go | Compiled build metadata |
 | CI dependencies | GitHub Actions workflows |
 | Conda projects | conda-lock and Pixi locks |
 | OS database variants | RPM Berkeley DB and NDB |
@@ -529,7 +652,9 @@ fails validation. All original 32 interaction rows remain unchanged.
 | uv | 9 | 27 | 36 | 60/60 |
 | Maven | 9 | 63 | 72 | 134/134 |
 | NuGet | 8 | 40 | 48 | 104/104 |
-| Total | 32 | 172 | 204 | 402/402 |
+| Go | 0 | 72 | 72 | 134/134 |
+| Cargo | 0 | 48 | 48 | 104/104 |
+| Total | 32 | 292 | 324 | 640/640 |
 
 These counts are exhaustive for the fixed axes and values above. No claim of
 integer-programming optimality is needed: the added rows are exactly the missing
@@ -544,3 +669,61 @@ holdout policy. A quota such as 1,000 cases alone supplies none of these. No
 statistical evaluation corpus or independent third-party oracle review is claimed
 by this increment. The deliberate gaps and unrepresented input families above
 remain open.
+
+
+## Go declaration interactions
+
+The 72 `go-interactions-*` cases exhaust these five axes:
+
+| Axis | Values |
+| --- | --- |
+| Replacement | None, another module/version, local directory |
+| Layout | Single module, two nested independent modules, two go.work members |
+| Requirement | Direct, indirect |
+| Checksum history | Absent, extra checksum-only module |
+| Exclusion | Absent, an unused version exclusion |
+
+Coordinates describe `go.mod` requirements, not a selected MVS build list or
+replacement distribution identity. `go_replacements` checks explicit module
+path/version or local-path replacement declarations separately. Local and
+module replacements are not registry URLs. An unused exclusion and a checksum
+record must not introduce dependencies. No package-to-package edges can be
+proven from these manifests; root assertions cover only direct require records.
+Workspace members are inventoried independently, without interpreting an
+effective go.work replacement graph. External resolutions are not run.
+
+Three focused vendor contracts add `vendor/modules.txt`, corresponding tiny
+first-party Go package stubs and adjacent go.mod/go.sum metadata, for no/module/
+local replacement. Listed source-package records are the vendor inventory;
+trailing replacement-only headers do not add modules. The locked declaration
+coordinate and its replacement annotation remain distinct. No package import
+graph, compiled identity or proof of a buildable source tree is asserted.
+
+## Cargo declaration interactions
+
+The 48 `cargo-interactions-*` cases exhaust these five axes:
+
+| Axis | Values |
+| --- | --- |
+| Primary source | Explicit alternate registry, immutable Git revision |
+| Leaf versions | One version, two versions selected by different package records |
+| Layout | One package, explicit members of a virtual workspace |
+| Dependency key | Canonical name, renamed key with an explicit package name |
+| Potential activation | Ordinary dependency, optional feature dependency, cfg(windows) target dependency |
+
+Each project declares both the primary package and a sidecar. Their recorded
+leaf dependencies differ when two versions are present. Cargo.lock candidate
+coordinates, package edges, per-record sources and potential project conditions
+are all asserted. Source-less lock records matching literal member manifests
+are projects outside the registry-distribution population. The manifest key is
+not a substitute for the canonical package identity. No current target/feature
+selection or feature propagation is evaluated.
+
+Literal members and literal package versions are supplied. Workspace inheritance,
+glob membership, inherited dependencies, patch/replace resolution, selected
+features and occurrence-level member graphs remain outside these contracts.
+
+The six fixed models now contain 324 full assignments and 640 three-factor
+tuples. The new Go/Cargo models add 120 assignments; vendor contributes three
+focused cases outside the factorial model. These authored additions are not
+independent random project samples or a statistical accuracy guarantee.

@@ -1,0 +1,8 @@
+[package]
+name = "benchmark-app-a"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+benchmark-sidecar = { version = "=1.0.0", registry = "private" }
+chosen_core = { package = "benchmark-core", version = "=1.0.0", registry = "private" }

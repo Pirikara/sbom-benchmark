@@ -1,0 +1,7 @@
+{
+  "replacement": "module",
+  "layout": "single",
+  "scope": "direct",
+  "sum": "absent",
+  "exclude": "unused"
+}
