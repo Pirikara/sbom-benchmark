@@ -1,0 +1,23 @@
+version = 1
+revision = 1
+requires-python = ">=3.10"
+
+[[package]]
+name = "benchmark-app"
+version = "0.1.0"
+source = { virtual = "." }
+[package.dev-dependencies]
+dev = [
+  { name = "benchmark-core", version = "1.0.0", marker = "sys_platform == 'win32'" },
+]
+
+[[package]]
+name = "benchmark-core"
+version = "1.0.0"
+source = { registry = "https://packages.example.invalid/simple" }
+dependencies = [ { name = "benchmark-leaf", version = "1.0.0" } ]
+
+[[package]]
+name = "benchmark-leaf"
+version = "1.0.0"
+source = { registry = "https://packages.example.invalid/simple" }

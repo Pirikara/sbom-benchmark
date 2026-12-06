@@ -1,0 +1,7 @@
+{
+  "version": "explicit",
+  "properties": "literal",
+  "scope": "runtime",
+  "layout": "single",
+  "parent": "external"
+}

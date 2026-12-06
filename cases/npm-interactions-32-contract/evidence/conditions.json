@@ -1,0 +1,7 @@
+{
+  "topology": "cycle",
+  "source": "split",
+  "layout": "nested",
+  "versions": "same",
+  "manifest": "stale"
+}

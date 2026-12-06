@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "npm-interactions-26-contract",
+  "title": "npm finite-model assignment 26: cycle, shared, nested, two, fresh",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/apps/a/package-lock.json",
+        "sha256": "10c8db759cd86fd7a67b4f5dab4f070083aaaf44d1640645f0acce853c64e92f"
+      },
+      {
+        "path": "input/apps/a/package.json",
+        "sha256": "a5ef94513a0a7a4c551fcc6629f805a25071373c8572c1832d05938c3d18055d"
+      },
+      {
+        "path": "input/apps/b/package-lock.json",
+        "sha256": "10c8db759cd86fd7a67b4f5dab4f070083aaaf44d1640645f0acce853c64e92f"
+      },
+      {
+        "path": "input/apps/b/package.json",
+        "sha256": "a5ef94513a0a7a4c551fcc6629f805a25071373c8572c1832d05938c3d18055d"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "47fd9971bacf8a8dbb192a4783b89e5935d8453e65e992b369afa8e50802961e"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored metadata. Fictional names and reserved locators, not copied projects or producer output.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/",
+      "https://www.rfc-editor.org/rfc/rfc6901"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/apps/a/package-lock.json",
+      "sha256": "10c8db759cd86fd7a67b4f5dab4f070083aaaf44d1640645f0acce853c64e92f",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "input/apps/a/package.json",
+      "sha256": "a5ef94513a0a7a4c551fcc6629f805a25071373c8572c1832d05938c3d18055d",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "input/apps/b/package-lock.json",
+      "sha256": "10c8db759cd86fd7a67b4f5dab4f070083aaaf44d1640645f0acce853c64e92f",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "input/apps/b/package.json",
+      "sha256": "a5ef94513a0a7a4c551fcc6629f805a25071373c8572c1832d05938c3d18055d",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "4620d64b323900ee386f35d23c9789674bbbcf3a27344647e07f03ec120c1f6b",
+      "method": "authored finite-model assignment",
+      "claim": "Data-only validation checks the factor row against decoded inputs and expectations."
+    }
+  ],
+  "limitations": [
+    "Metadata interpretation contract, not an observed installation or a claim that stale/incomplete input is installable.",
+    "Only listed metrics are scored. Source records are logical declarations, not physical installed files or runtime activation.",
+    "Distinct coordinates collapse placement; source_records separately preserve input record locators and their explicit origins."
+  ]
+}

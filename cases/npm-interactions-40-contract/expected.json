@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "npm-resolved-declaration",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges",
+        "source_records"
+      ],
+      "coverage": "All external records in this minimized metadata input; project roots and runtime activation are outside this population.",
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-left",
+          "version": "1.0.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror-a.example.invalid/benchmark-left-1.0.0.tgz"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "name": "benchmark-right",
+          "version": "1.0.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror-a.example.invalid/benchmark-right-1.0.0.tgz"
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "name": "benchmark-shared",
+          "version": "1.0.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror-a.example.invalid/benchmark-shared-1.0.0.tgz"
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "name": "benchmark-shared",
+          "version": "2.0.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror-a.example.invalid/benchmark-shared-2.0.0.tgz"
+            }
+          ]
+        }
+      ],
+      "source_records": [
+        {
+          "package": "p1",
+          "input": "input/apps/a/package-lock.json",
+          "pointer": "/packages/node_modules~1benchmark-left",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror-a.example.invalid/benchmark-left-1.0.0.tgz"
+            }
+          ]
+        },
+        {
+          "package": "p2",
+          "input": "input/apps/a/package-lock.json",
+          "pointer": "/packages/node_modules~1benchmark-right",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror-a.example.invalid/benchmark-right-1.0.0.tgz"
+            }
+          ]
+        },
+        {
+          "package": "p3",
+          "input": "input/apps/a/package-lock.json",
+          "pointer": "/packages/node_modules~1benchmark-left~1node_modules~1benchmark-shared",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror-a.example.invalid/benchmark-shared-1.0.0.tgz"
+            }
+          ]
+        },
+        {
+          "package": "p4",
+          "input": "input/apps/a/package-lock.json",
+          "pointer": "/packages/node_modules~1benchmark-right~1node_modules~1benchmark-shared",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror-a.example.invalid/benchmark-shared-2.0.0.tgz"
+            }
+          ]
+        },
+        {
+          "package": "p1",
+          "input": "input/apps/b/package-lock.json",
+          "pointer": "/packages/node_modules~1benchmark-left",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror-a.example.invalid/benchmark-left-1.0.0.tgz"
+            }
+          ]
+        },
+        {
+          "package": "p2",
+          "input": "input/apps/b/package-lock.json",
+          "pointer": "/packages/node_modules~1benchmark-right",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror-a.example.invalid/benchmark-right-1.0.0.tgz"
+            }
+          ]
+        },
+        {
+          "package": "p3",
+          "input": "input/apps/b/package-lock.json",
+          "pointer": "/packages/node_modules~1benchmark-left~1node_modules~1benchmark-shared",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror-a.example.invalid/benchmark-shared-1.0.0.tgz"
+            }
+          ]
+        },
+        {
+          "package": "p4",
+          "input": "input/apps/b/package-lock.json",
+          "pointer": "/packages/node_modules~1benchmark-right~1node_modules~1benchmark-shared",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror-a.example.invalid/benchmark-shared-2.0.0.tgz"
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "p1",
+          "to": "p3",
+          "relationship": "depends_on"
+        },
+        {
+          "from": "p2",
+          "to": "p4",
+          "relationship": "depends_on"
+        }
+      ],
+      "evidence": [
+        "input/apps/a/package-lock.json",
+        "input/apps/a/package.json",
+        "input/apps/b/package-lock.json",
+        "input/apps/b/package.json",
+        "evidence/conditions.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "nuget-interactions-27-contract",
+  "title": "nuget finite-model assignment 27: lock, dual-split, present, diamond, mapped",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/NuGet.Config",
+        "sha256": "c04fd075922706dc1afae487d8ba4f0b14ae28db7f270f74c40b2d6af66039c4"
+      },
+      {
+        "path": "input/app.csproj",
+        "sha256": "88d07dac14e122bdebb5fee43d35f71a246508bf89e39f6db67c39565970a664"
+      },
+      {
+        "path": "input/bridge/Bridge.csproj",
+        "sha256": "2703f8faf4efbbec52c5a797cb9a405fee289453461ae4e5606117ba8739b39a"
+      },
+      {
+        "path": "input/packages.lock.json",
+        "sha256": "d60b54dbdb58818e55805175a456deedc0016b1637198f49523b0d4bc8d5fbaf"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "4ab84527879ca32e005d9559b0abe243aa5281208b02818a1814a696424463e0"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata, not real projects, copied upstream fixtures or producer output.",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files",
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/package-source-mapping",
+      "https://github.com/NuGet/NuGet.Client"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/NuGet.Config",
+      "sha256": "c04fd075922706dc1afae487d8ba4f0b14ae28db7f270f74c40b2d6af66039c4",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "input/app.csproj",
+      "sha256": "88d07dac14e122bdebb5fee43d35f71a246508bf89e39f6db67c39565970a664",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "input/bridge/Bridge.csproj",
+      "sha256": "2703f8faf4efbbec52c5a797cb9a405fee289453461ae4e5606117ba8739b39a",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "input/packages.lock.json",
+      "sha256": "d60b54dbdb58818e55805175a456deedc0016b1637198f49523b0d4bc8d5fbaf",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "e84d2902a254dadccaeb6665b99978e42fc3fa6fc8cfdc6c886371f0aa93c0be",
+      "method": "authored finite-model assignment",
+      "claim": "Data-only validation checks the factor row against decoded inputs and expectations."
+    }
+  ],
+  "limitations": [
+    "Multiple versions occur across distinct TFM records, never multiple selected versions of an ID within a TFM.",
+    "Source mappings configure eligible endpoints; no .nupkg.metadata, downloaded bytes or actual acquisition is supplied.",
+    "Scopes are literal target-record names, not host selection, Boolean activation or occurrence/project-identity graph assertions.",
+    "No MSBuild evaluation, restore execution, private-assets flow, central package management or binary runtime inventory is asserted."
+  ]
+}

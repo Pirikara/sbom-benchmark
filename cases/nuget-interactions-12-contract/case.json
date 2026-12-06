@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "nuget-interactions-12-contract",
+  "title": "nuget finite-model assignment 12: lock, single, present, chain, single",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/NuGet.Config",
+        "sha256": "f3b25bfb51c4bbfdb63373c57e63df23da6c54b0bb6a6ed602746680f4a5ddaa"
+      },
+      {
+        "path": "input/app.csproj",
+        "sha256": "91c153045cf0d86ae773725b56c4c0a5b5ea92c9c3cc49f33ad63bec710e552c"
+      },
+      {
+        "path": "input/bridge/Bridge.csproj",
+        "sha256": "858b4c3c74b180886b8f979c7b9cf5b4242b31b06cdff4ec1169f154b7bce146"
+      },
+      {
+        "path": "input/packages.lock.json",
+        "sha256": "46d90dd325212f8050bf7c925ef0e500e1dd86077a4c9ada4b1cbba3b4cac8a2"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "db969268935e5506d8345aa78334587c8248ececd37565e902b5955d36365bde"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata, not real projects, copied upstream fixtures or producer output.",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files",
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/package-source-mapping",
+      "https://github.com/NuGet/NuGet.Client"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/NuGet.Config",
+      "sha256": "f3b25bfb51c4bbfdb63373c57e63df23da6c54b0bb6a6ed602746680f4a5ddaa",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "input/app.csproj",
+      "sha256": "91c153045cf0d86ae773725b56c4c0a5b5ea92c9c3cc49f33ad63bec710e552c",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "input/bridge/Bridge.csproj",
+      "sha256": "858b4c3c74b180886b8f979c7b9cf5b4242b31b06cdff4ec1169f154b7bce146",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "input/packages.lock.json",
+      "sha256": "46d90dd325212f8050bf7c925ef0e500e1dd86077a4c9ada4b1cbba3b4cac8a2",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "2f19af083c57e635b17da73bf520d6882b7e782435fc91a99af1e48da529e6ad",
+      "method": "authored finite-model assignment",
+      "claim": "Data-only validation checks the factor row against decoded inputs and expectations."
+    }
+  ],
+  "limitations": [
+    "Multiple versions occur across distinct TFM records, never multiple selected versions of an ID within a TFM.",
+    "Source mappings configure eligible endpoints; no .nupkg.metadata, downloaded bytes or actual acquisition is supplied.",
+    "Scopes are literal target-record names, not host selection, Boolean activation or occurrence/project-identity graph assertions.",
+    "No MSBuild evaluation, restore execution, private-assets flow, central package management or binary runtime inventory is asserted."
+  ]
+}

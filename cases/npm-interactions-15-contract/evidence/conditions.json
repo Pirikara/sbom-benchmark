@@ -1,0 +1,7 @@
+{
+  "topology": "diamond",
+  "source": "split",
+  "layout": "single",
+  "versions": "same",
+  "manifest": "stale"
+}

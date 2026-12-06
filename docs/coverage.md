@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 127 cases are minimized first-party metadata fixtures, not real projects.
+These 299 cases are minimized first-party metadata fixtures, not real projects.
 The seven observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -142,6 +142,178 @@ unscored unless a population explicitly defines them.
 | nuget | nuget interactions 06 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-06-contract](../cases/nuget-interactions-06-contract/case.json) |
 | nuget | nuget interactions 07 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-07-contract](../cases/nuget-interactions-07-contract/case.json) |
 | nuget | nuget interactions 08 | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-08-contract](../cases/nuget-interactions-08-contract/case.json) |
+| npm | npm finite-model assignment 7: diamond, shared, single, same, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-07-contract](../cases/npm-interactions-07-contract/case.json) |
+| npm | npm finite-model assignment 8: diamond, shared, single, two, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-08-contract](../cases/npm-interactions-08-contract/case.json) |
+| npm | npm finite-model assignment 9: diamond, shared, single, two, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-09-contract](../cases/npm-interactions-09-contract/case.json) |
+| npm | npm finite-model assignment 10: diamond, shared, nested, same, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-10-contract](../cases/npm-interactions-10-contract/case.json) |
+| npm | npm finite-model assignment 11: diamond, shared, nested, same, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-11-contract](../cases/npm-interactions-11-contract/case.json) |
+| npm | npm finite-model assignment 12: diamond, shared, nested, two, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-12-contract](../cases/npm-interactions-12-contract/case.json) |
+| npm | npm finite-model assignment 13: diamond, shared, nested, two, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-13-contract](../cases/npm-interactions-13-contract/case.json) |
+| npm | npm finite-model assignment 14: diamond, split, single, same, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-14-contract](../cases/npm-interactions-14-contract/case.json) |
+| npm | npm finite-model assignment 15: diamond, split, single, same, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-15-contract](../cases/npm-interactions-15-contract/case.json) |
+| npm | npm finite-model assignment 16: diamond, split, single, two, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-16-contract](../cases/npm-interactions-16-contract/case.json) |
+| npm | npm finite-model assignment 17: diamond, split, single, two, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-17-contract](../cases/npm-interactions-17-contract/case.json) |
+| npm | npm finite-model assignment 18: diamond, split, nested, same, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-18-contract](../cases/npm-interactions-18-contract/case.json) |
+| npm | npm finite-model assignment 19: diamond, split, nested, same, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-19-contract](../cases/npm-interactions-19-contract/case.json) |
+| npm | npm finite-model assignment 20: diamond, split, nested, two, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-20-contract](../cases/npm-interactions-20-contract/case.json) |
+| npm | npm finite-model assignment 21: cycle, shared, single, same, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-21-contract](../cases/npm-interactions-21-contract/case.json) |
+| npm | npm finite-model assignment 22: cycle, shared, single, same, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-22-contract](../cases/npm-interactions-22-contract/case.json) |
+| npm | npm finite-model assignment 23: cycle, shared, single, two, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-23-contract](../cases/npm-interactions-23-contract/case.json) |
+| npm | npm finite-model assignment 24: cycle, shared, nested, same, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-24-contract](../cases/npm-interactions-24-contract/case.json) |
+| npm | npm finite-model assignment 25: cycle, shared, nested, same, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-25-contract](../cases/npm-interactions-25-contract/case.json) |
+| npm | npm finite-model assignment 26: cycle, shared, nested, two, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-26-contract](../cases/npm-interactions-26-contract/case.json) |
+| npm | npm finite-model assignment 27: cycle, shared, nested, two, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-27-contract](../cases/npm-interactions-27-contract/case.json) |
+| npm | npm finite-model assignment 28: cycle, split, single, same, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-28-contract](../cases/npm-interactions-28-contract/case.json) |
+| npm | npm finite-model assignment 29: cycle, split, single, same, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-29-contract](../cases/npm-interactions-29-contract/case.json) |
+| npm | npm finite-model assignment 30: cycle, split, single, two, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-30-contract](../cases/npm-interactions-30-contract/case.json) |
+| npm | npm finite-model assignment 31: cycle, split, single, two, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-31-contract](../cases/npm-interactions-31-contract/case.json) |
+| npm | npm finite-model assignment 32: cycle, split, nested, same, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-32-contract](../cases/npm-interactions-32-contract/case.json) |
+| npm | npm finite-model assignment 33: cycle, split, nested, two, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-33-contract](../cases/npm-interactions-33-contract/case.json) |
+| npm | npm finite-model assignment 34: cycle, split, nested, two, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-34-contract](../cases/npm-interactions-34-contract/case.json) |
+| npm | npm finite-model assignment 35: missing, shared, single, same, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-35-contract](../cases/npm-interactions-35-contract/case.json) |
+| npm | npm finite-model assignment 36: missing, shared, single, same, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-36-contract](../cases/npm-interactions-36-contract/case.json) |
+| npm | npm finite-model assignment 37: missing, shared, single, two, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-37-contract](../cases/npm-interactions-37-contract/case.json) |
+| npm | npm finite-model assignment 38: missing, shared, single, two, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-38-contract](../cases/npm-interactions-38-contract/case.json) |
+| npm | npm finite-model assignment 39: missing, shared, nested, same, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-39-contract](../cases/npm-interactions-39-contract/case.json) |
+| npm | npm finite-model assignment 40: missing, shared, nested, two, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-40-contract](../cases/npm-interactions-40-contract/case.json) |
+| npm | npm finite-model assignment 41: missing, shared, nested, two, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-41-contract](../cases/npm-interactions-41-contract/case.json) |
+| npm | npm finite-model assignment 42: missing, split, single, same, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-42-contract](../cases/npm-interactions-42-contract/case.json) |
+| npm | npm finite-model assignment 43: missing, split, single, same, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-43-contract](../cases/npm-interactions-43-contract/case.json) |
+| npm | npm finite-model assignment 44: missing, split, single, two, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-44-contract](../cases/npm-interactions-44-contract/case.json) |
+| npm | npm finite-model assignment 45: missing, split, nested, same, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-45-contract](../cases/npm-interactions-45-contract/case.json) |
+| npm | npm finite-model assignment 46: missing, split, nested, same, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-46-contract](../cases/npm-interactions-46-contract/case.json) |
+| npm | npm finite-model assignment 47: missing, split, nested, two, fresh | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-47-contract](../cases/npm-interactions-47-contract/case.json) |
+| npm | npm finite-model assignment 48: missing, split, nested, two, stale | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records | [npm-interactions-48-contract](../cases/npm-interactions-48-contract/case.json) |
+| python | uv finite-model assignment 10: base, python, registry, split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-10-contract](../cases/uv-interactions-10-contract/case.json) |
+| python | uv finite-model assignment 11: base, python, git, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-11-contract](../cases/uv-interactions-11-contract/case.json) |
+| python | uv finite-model assignment 12: base, python, git, split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-12-contract](../cases/uv-interactions-12-contract/case.json) |
+| python | uv finite-model assignment 13: base, python, url, split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-13-contract](../cases/uv-interactions-13-contract/case.json) |
+| python | uv finite-model assignment 14: base, platform, registry, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-14-contract](../cases/uv-interactions-14-contract/case.json) |
+| python | uv finite-model assignment 15: base, platform, registry, split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-15-contract](../cases/uv-interactions-15-contract/case.json) |
+| python | uv finite-model assignment 16: base, platform, git, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-16-contract](../cases/uv-interactions-16-contract/case.json) |
+| python | uv finite-model assignment 17: base, platform, url, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-17-contract](../cases/uv-interactions-17-contract/case.json) |
+| python | uv finite-model assignment 18: base, platform, url, split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-18-contract](../cases/uv-interactions-18-contract/case.json) |
+| python | uv finite-model assignment 19: extra, python, registry, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-19-contract](../cases/uv-interactions-19-contract/case.json) |
+| python | uv finite-model assignment 20: extra, python, registry, split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-20-contract](../cases/uv-interactions-20-contract/case.json) |
+| python | uv finite-model assignment 21: extra, python, git, split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-21-contract](../cases/uv-interactions-21-contract/case.json) |
+| python | uv finite-model assignment 22: extra, python, url, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-22-contract](../cases/uv-interactions-22-contract/case.json) |
+| python | uv finite-model assignment 23: extra, platform, registry, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-23-contract](../cases/uv-interactions-23-contract/case.json) |
+| python | uv finite-model assignment 24: extra, platform, git, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-24-contract](../cases/uv-interactions-24-contract/case.json) |
+| python | uv finite-model assignment 25: extra, platform, git, split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-25-contract](../cases/uv-interactions-25-contract/case.json) |
+| python | uv finite-model assignment 26: extra, platform, url, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-26-contract](../cases/uv-interactions-26-contract/case.json) |
+| python | uv finite-model assignment 27: extra, platform, url, split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-27-contract](../cases/uv-interactions-27-contract/case.json) |
+| python | uv finite-model assignment 28: group, python, registry, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-28-contract](../cases/uv-interactions-28-contract/case.json) |
+| python | uv finite-model assignment 29: group, python, git, split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-29-contract](../cases/uv-interactions-29-contract/case.json) |
+| python | uv finite-model assignment 30: group, python, url, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-30-contract](../cases/uv-interactions-30-contract/case.json) |
+| python | uv finite-model assignment 31: group, python, url, split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-31-contract](../cases/uv-interactions-31-contract/case.json) |
+| python | uv finite-model assignment 32: group, platform, registry, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-32-contract](../cases/uv-interactions-32-contract/case.json) |
+| python | uv finite-model assignment 33: group, platform, registry, split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-33-contract](../cases/uv-interactions-33-contract/case.json) |
+| python | uv finite-model assignment 34: group, platform, git, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-34-contract](../cases/uv-interactions-34-contract/case.json) |
+| python | uv finite-model assignment 35: group, platform, git, split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-35-contract](../cases/uv-interactions-35-contract/case.json) |
+| python | uv finite-model assignment 36: group, platform, url, split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-interactions-36-contract](../cases/uv-interactions-36-contract/case.json) |
+| maven | maven finite-model assignment 10: explicit, literal, compile, single, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-10-contract](../cases/maven-interactions-10-contract/case.json) |
+| maven | maven finite-model assignment 11: explicit, literal, compile, nested, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-11-contract](../cases/maven-interactions-11-contract/case.json) |
+| maven | maven finite-model assignment 12: explicit, literal, compile, nested, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-12-contract](../cases/maven-interactions-12-contract/case.json) |
+| maven | maven finite-model assignment 13: explicit, literal, runtime, single, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-13-contract](../cases/maven-interactions-13-contract/case.json) |
+| maven | maven finite-model assignment 14: explicit, literal, runtime, single, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-14-contract](../cases/maven-interactions-14-contract/case.json) |
+| maven | maven finite-model assignment 15: explicit, literal, runtime, nested, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-15-contract](../cases/maven-interactions-15-contract/case.json) |
+| maven | maven finite-model assignment 16: explicit, literal, runtime, nested, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-16-contract](../cases/maven-interactions-16-contract/case.json) |
+| maven | maven finite-model assignment 17: explicit, literal, test, single, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-17-contract](../cases/maven-interactions-17-contract/case.json) |
+| maven | maven finite-model assignment 18: explicit, literal, test, nested, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-18-contract](../cases/maven-interactions-18-contract/case.json) |
+| maven | maven finite-model assignment 19: explicit, literal, test, nested, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-19-contract](../cases/maven-interactions-19-contract/case.json) |
+| maven | maven finite-model assignment 20: explicit, chained, compile, single, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-20-contract](../cases/maven-interactions-20-contract/case.json) |
+| maven | maven finite-model assignment 21: explicit, chained, compile, single, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-21-contract](../cases/maven-interactions-21-contract/case.json) |
+| maven | maven finite-model assignment 22: explicit, chained, compile, nested, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-22-contract](../cases/maven-interactions-22-contract/case.json) |
+| maven | maven finite-model assignment 23: explicit, chained, compile, nested, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-23-contract](../cases/maven-interactions-23-contract/case.json) |
+| maven | maven finite-model assignment 24: explicit, chained, runtime, single, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-24-contract](../cases/maven-interactions-24-contract/case.json) |
+| maven | maven finite-model assignment 25: explicit, chained, runtime, single, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-25-contract](../cases/maven-interactions-25-contract/case.json) |
+| maven | maven finite-model assignment 26: explicit, chained, runtime, nested, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-26-contract](../cases/maven-interactions-26-contract/case.json) |
+| maven | maven finite-model assignment 27: explicit, chained, test, single, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-27-contract](../cases/maven-interactions-27-contract/case.json) |
+| maven | maven finite-model assignment 28: explicit, chained, test, single, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-28-contract](../cases/maven-interactions-28-contract/case.json) |
+| maven | maven finite-model assignment 29: explicit, chained, test, nested, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-29-contract](../cases/maven-interactions-29-contract/case.json) |
+| maven | maven finite-model assignment 30: explicit, chained, test, nested, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-30-contract](../cases/maven-interactions-30-contract/case.json) |
+| maven | maven finite-model assignment 31: managed, literal, compile, single, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-31-contract](../cases/maven-interactions-31-contract/case.json) |
+| maven | maven finite-model assignment 32: managed, literal, compile, single, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-32-contract](../cases/maven-interactions-32-contract/case.json) |
+| maven | maven finite-model assignment 33: managed, literal, compile, nested, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-33-contract](../cases/maven-interactions-33-contract/case.json) |
+| maven | maven finite-model assignment 34: managed, literal, compile, nested, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-34-contract](../cases/maven-interactions-34-contract/case.json) |
+| maven | maven finite-model assignment 35: managed, literal, runtime, single, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-35-contract](../cases/maven-interactions-35-contract/case.json) |
+| maven | maven finite-model assignment 36: managed, literal, runtime, single, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-36-contract](../cases/maven-interactions-36-contract/case.json) |
+| maven | maven finite-model assignment 37: managed, literal, runtime, nested, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-37-contract](../cases/maven-interactions-37-contract/case.json) |
+| maven | maven finite-model assignment 38: managed, literal, test, single, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-38-contract](../cases/maven-interactions-38-contract/case.json) |
+| maven | maven finite-model assignment 39: managed, literal, test, nested, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-39-contract](../cases/maven-interactions-39-contract/case.json) |
+| maven | maven finite-model assignment 40: managed, literal, test, nested, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-40-contract](../cases/maven-interactions-40-contract/case.json) |
+| maven | maven finite-model assignment 41: managed, chained, compile, single, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-41-contract](../cases/maven-interactions-41-contract/case.json) |
+| maven | maven finite-model assignment 42: managed, chained, compile, single, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-42-contract](../cases/maven-interactions-42-contract/case.json) |
+| maven | maven finite-model assignment 43: managed, chained, compile, nested, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-43-contract](../cases/maven-interactions-43-contract/case.json) |
+| maven | maven finite-model assignment 44: managed, chained, runtime, single, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-44-contract](../cases/maven-interactions-44-contract/case.json) |
+| maven | maven finite-model assignment 45: managed, chained, runtime, single, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-45-contract](../cases/maven-interactions-45-contract/case.json) |
+| maven | maven finite-model assignment 46: managed, chained, runtime, nested, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-46-contract](../cases/maven-interactions-46-contract/case.json) |
+| maven | maven finite-model assignment 47: managed, chained, runtime, nested, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-47-contract](../cases/maven-interactions-47-contract/case.json) |
+| maven | maven finite-model assignment 48: managed, chained, test, single, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-48-contract](../cases/maven-interactions-48-contract/case.json) |
+| maven | maven finite-model assignment 49: managed, chained, test, single, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-49-contract](../cases/maven-interactions-49-contract/case.json) |
+| maven | maven finite-model assignment 50: managed, chained, test, nested, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-50-contract](../cases/maven-interactions-50-contract/case.json) |
+| maven | maven finite-model assignment 51: managed, chained, test, nested, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-51-contract](../cases/maven-interactions-51-contract/case.json) |
+| maven | maven finite-model assignment 52: imported, literal, compile, single, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-52-contract](../cases/maven-interactions-52-contract/case.json) |
+| maven | maven finite-model assignment 53: imported, literal, compile, single, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-53-contract](../cases/maven-interactions-53-contract/case.json) |
+| maven | maven finite-model assignment 54: imported, literal, compile, nested, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-54-contract](../cases/maven-interactions-54-contract/case.json) |
+| maven | maven finite-model assignment 55: imported, literal, compile, nested, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-55-contract](../cases/maven-interactions-55-contract/case.json) |
+| maven | maven finite-model assignment 56: imported, literal, runtime, single, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-56-contract](../cases/maven-interactions-56-contract/case.json) |
+| maven | maven finite-model assignment 57: imported, literal, runtime, nested, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-57-contract](../cases/maven-interactions-57-contract/case.json) |
+| maven | maven finite-model assignment 58: imported, literal, runtime, nested, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-58-contract](../cases/maven-interactions-58-contract/case.json) |
+| maven | maven finite-model assignment 59: imported, literal, test, single, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-59-contract](../cases/maven-interactions-59-contract/case.json) |
+| maven | maven finite-model assignment 60: imported, literal, test, single, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-60-contract](../cases/maven-interactions-60-contract/case.json) |
+| maven | maven finite-model assignment 61: imported, literal, test, nested, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-61-contract](../cases/maven-interactions-61-contract/case.json) |
+| maven | maven finite-model assignment 62: imported, literal, test, nested, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-62-contract](../cases/maven-interactions-62-contract/case.json) |
+| maven | maven finite-model assignment 63: imported, chained, compile, single, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-63-contract](../cases/maven-interactions-63-contract/case.json) |
+| maven | maven finite-model assignment 64: imported, chained, compile, nested, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-64-contract](../cases/maven-interactions-64-contract/case.json) |
+| maven | maven finite-model assignment 65: imported, chained, compile, nested, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-65-contract](../cases/maven-interactions-65-contract/case.json) |
+| maven | maven finite-model assignment 66: imported, chained, runtime, single, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-66-contract](../cases/maven-interactions-66-contract/case.json) |
+| maven | maven finite-model assignment 67: imported, chained, runtime, single, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-67-contract](../cases/maven-interactions-67-contract/case.json) |
+| maven | maven finite-model assignment 68: imported, chained, runtime, nested, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-68-contract](../cases/maven-interactions-68-contract/case.json) |
+| maven | maven finite-model assignment 69: imported, chained, runtime, nested, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-69-contract](../cases/maven-interactions-69-contract/case.json) |
+| maven | maven finite-model assignment 70: imported, chained, test, single, none | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-70-contract](../cases/maven-interactions-70-contract/case.json) |
+| maven | maven finite-model assignment 71: imported, chained, test, single, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-71-contract](../cases/maven-interactions-71-contract/case.json) |
+| maven | maven finite-model assignment 72: imported, chained, test, nested, external | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-interactions-72-contract](../cases/maven-interactions-72-contract/case.json) |
+| nuget | nuget finite-model assignment 9: lock, single, absent, chain, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-09-contract](../cases/nuget-interactions-09-contract/case.json) |
+| nuget | nuget finite-model assignment 10: lock, single, absent, diamond, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-10-contract](../cases/nuget-interactions-10-contract/case.json) |
+| nuget | nuget finite-model assignment 11: lock, single, absent, diamond, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-11-contract](../cases/nuget-interactions-11-contract/case.json) |
+| nuget | nuget finite-model assignment 12: lock, single, present, chain, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-12-contract](../cases/nuget-interactions-12-contract/case.json) |
+| nuget | nuget finite-model assignment 13: lock, single, present, diamond, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-13-contract](../cases/nuget-interactions-13-contract/case.json) |
+| nuget | nuget finite-model assignment 14: lock, single, present, diamond, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-14-contract](../cases/nuget-interactions-14-contract/case.json) |
+| nuget | nuget finite-model assignment 15: lock, dual-shared, absent, chain, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-15-contract](../cases/nuget-interactions-15-contract/case.json) |
+| nuget | nuget finite-model assignment 16: lock, dual-shared, absent, chain, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-16-contract](../cases/nuget-interactions-16-contract/case.json) |
+| nuget | nuget finite-model assignment 17: lock, dual-shared, absent, diamond, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-17-contract](../cases/nuget-interactions-17-contract/case.json) |
+| nuget | nuget finite-model assignment 18: lock, dual-shared, absent, diamond, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-18-contract](../cases/nuget-interactions-18-contract/case.json) |
+| nuget | nuget finite-model assignment 19: lock, dual-shared, present, chain, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-19-contract](../cases/nuget-interactions-19-contract/case.json) |
+| nuget | nuget finite-model assignment 20: lock, dual-shared, present, chain, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-20-contract](../cases/nuget-interactions-20-contract/case.json) |
+| nuget | nuget finite-model assignment 21: lock, dual-shared, present, diamond, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-21-contract](../cases/nuget-interactions-21-contract/case.json) |
+| nuget | nuget finite-model assignment 22: lock, dual-split, absent, chain, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-22-contract](../cases/nuget-interactions-22-contract/case.json) |
+| nuget | nuget finite-model assignment 23: lock, dual-split, absent, chain, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-23-contract](../cases/nuget-interactions-23-contract/case.json) |
+| nuget | nuget finite-model assignment 24: lock, dual-split, absent, diamond, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-24-contract](../cases/nuget-interactions-24-contract/case.json) |
+| nuget | nuget finite-model assignment 25: lock, dual-split, present, chain, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-25-contract](../cases/nuget-interactions-25-contract/case.json) |
+| nuget | nuget finite-model assignment 26: lock, dual-split, present, diamond, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-26-contract](../cases/nuget-interactions-26-contract/case.json) |
+| nuget | nuget finite-model assignment 27: lock, dual-split, present, diamond, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-27-contract](../cases/nuget-interactions-27-contract/case.json) |
+| nuget | nuget finite-model assignment 28: assets, single, absent, chain, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-28-contract](../cases/nuget-interactions-28-contract/case.json) |
+| nuget | nuget finite-model assignment 29: assets, single, absent, chain, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-29-contract](../cases/nuget-interactions-29-contract/case.json) |
+| nuget | nuget finite-model assignment 30: assets, single, absent, diamond, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-30-contract](../cases/nuget-interactions-30-contract/case.json) |
+| nuget | nuget finite-model assignment 31: assets, single, absent, diamond, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-31-contract](../cases/nuget-interactions-31-contract/case.json) |
+| nuget | nuget finite-model assignment 32: assets, single, present, chain, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-32-contract](../cases/nuget-interactions-32-contract/case.json) |
+| nuget | nuget finite-model assignment 33: assets, single, present, chain, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-33-contract](../cases/nuget-interactions-33-contract/case.json) |
+| nuget | nuget finite-model assignment 34: assets, single, present, diamond, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-34-contract](../cases/nuget-interactions-34-contract/case.json) |
+| nuget | nuget finite-model assignment 35: assets, dual-shared, absent, chain, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-35-contract](../cases/nuget-interactions-35-contract/case.json) |
+| nuget | nuget finite-model assignment 36: assets, dual-shared, absent, diamond, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-36-contract](../cases/nuget-interactions-36-contract/case.json) |
+| nuget | nuget finite-model assignment 37: assets, dual-shared, absent, diamond, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-37-contract](../cases/nuget-interactions-37-contract/case.json) |
+| nuget | nuget finite-model assignment 38: assets, dual-shared, present, chain, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-38-contract](../cases/nuget-interactions-38-contract/case.json) |
+| nuget | nuget finite-model assignment 39: assets, dual-shared, present, chain, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-39-contract](../cases/nuget-interactions-39-contract/case.json) |
+| nuget | nuget finite-model assignment 40: assets, dual-shared, present, diamond, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-40-contract](../cases/nuget-interactions-40-contract/case.json) |
+| nuget | nuget finite-model assignment 41: assets, dual-shared, present, diamond, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-41-contract](../cases/nuget-interactions-41-contract/case.json) |
+| nuget | nuget finite-model assignment 42: assets, dual-split, absent, chain, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-42-contract](../cases/nuget-interactions-42-contract/case.json) |
+| nuget | nuget finite-model assignment 43: assets, dual-split, absent, diamond, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-43-contract](../cases/nuget-interactions-43-contract/case.json) |
+| nuget | nuget finite-model assignment 44: assets, dual-split, absent, diamond, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-44-contract](../cases/nuget-interactions-44-contract/case.json) |
+| nuget | nuget finite-model assignment 45: assets, dual-split, present, chain, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-45-contract](../cases/nuget-interactions-45-contract/case.json) |
+| nuget | nuget finite-model assignment 46: assets, dual-split, present, chain, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-46-contract](../cases/nuget-interactions-46-contract/case.json) |
+| nuget | nuget finite-model assignment 47: assets, dual-split, present, diamond, single | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-47-contract](../cases/nuget-interactions-47-contract/case.json) |
+| nuget | nuget finite-model assignment 48: assets, dual-split, present, diamond, mapped | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-interactions-48-contract](../cases/nuget-interactions-48-contract/case.json) |
 
 ## Scored fields by ecosystem
 
@@ -163,11 +335,11 @@ scores. Declared and installation-recorded source assertions are kept separate.
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 |
 | jsr | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
-| maven | 16 | 12 | 11 | 14 | 0 | 0 | 0 |
-| npm | 26 | 16 | 0 | 10 | 0 | 7 | 2 |
-| nuget | 16 | 13 | 10 | 14 | 0 | 0 | 0 |
+| maven | 79 | 75 | 74 | 77 | 0 | 0 | 0 |
+| npm | 68 | 58 | 0 | 52 | 0 | 49 | 2 |
+| nuget | 56 | 53 | 50 | 54 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
-| pypi | 37 | 18 | 12 | 22 | 1 | 12 | 1 |
+| pypi | 64 | 45 | 39 | 49 | 1 | 39 | 1 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 |
 | rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 |
 | swift | 4 | 0 | 0 | 3 | 0 | 0 | 0 |
@@ -224,31 +396,33 @@ Archive variants, executable contents, signature verification, package hash metr
 rich RPM requirements and file ownership links remain unscored.
 
 
-## Interaction design: bounded pair coverage
+## Interaction design: bounded complete assignments
 
-The six `npm-interactions-*` contracts cover every two-factor value pair in
-these five axes (48 pairs, drawn from 48 possible complete assignments):
+The 48 `npm-interactions-*` contracts cover every complete assignment of
+these five axes (including all 48 pairs, 104 triples and 112 four-factor tuples):
 
 | Axis | Values |
 | --- | --- |
-| Topology | Coordinate-level shared leaf (diamond), explicit cycle, missing target |
+| Topology | Two branches with a shared leaf name (`diamond` label), explicit cross-branch cycle, missing target |
 | Source | Shared archive host, occurrence-specific archive hosts |
 | Layout | One project, two independent nested projects |
 | Versions | Equal versions, two versions of the shared dependency |
 | Manifest | Matches the recorded lock, deliberately stale declaration |
 
-Each case includes `evidence/conditions.json`; data validation checks all 48
-pairs remain represented. Validity is scoped to metadata inventory: stale or
+Each case includes `evidence/conditions.json`; data validation checks that all
+48 full assignments remain represented exactly once. Validity is scoped to metadata inventory: stale or
 missing-target locks are not asserted to be installable. A stale manifest does
 not authorize silently replacing literal locked versions with declared ranges.
 Workspace links have a separate contract and are not conflated with nested
-independent projects. The `source_records` assertions check each record's input
+independent projects. The `diamond` label describes the shared-name branch
+shape: choosing two leaf versions splits its coordinate-level convergence.
+This is not a second assertion that the coordinate graph is always a diamond. The `source_records` assertions check each record's input
 file, decoded record pointer, coordinate and own declared sources. They do not
 collapse equal-coordinate source facts into a single undifferentiated URL union.
 
-This is complete pair coverage only for these explicitly selected npm factors,
-not complete format coverage or statistical accuracy. It does not cover all
-three-way interactions, cross-platform activation, malformed/unsupported input
+This is complete assignment coverage only for these explicitly selected npm
+factors, not complete format coverage or statistical accuracy. It does not cover
+additional factors such as cross-platform activation, malformed/unsupported input
 outcomes, arbitrary file-order permutations, occurrence-level graphs, package
 hashes or license normalization. Empty-inventory cases test dependency-free
 metadata and metadata-looking prose alongside a recognized empty project;
@@ -257,8 +431,8 @@ README-only rejection is not reinterpreted as a successful empty scan.
 
 ## Python interaction design
 
-Nine `uv-interactions-*` contracts cover all 37 two-factor value pairs among
-36 possible complete assignments of these four factors:
+The 36 `uv-interactions-*` contracts cover all complete assignments of these
+four factors, including all 37 pairs and 60 triples:
 
 | Axis | Values |
 | --- | --- |
@@ -278,14 +452,14 @@ and version-pinned package dependencies across two locked versions. The corpus
 requires all recorded forks and locators, without selecting a host environment.
 `root_dependencies` scores potential target/scope pairs; marker activation and
 Boolean equivalence remain unscored. This is neither full Python format coverage
-nor complete three-factor coverage, and the input checks are maintainer-authored,
+nor coverage of unspecified factors, and the input checks are maintainer-authored,
 not independent third-party review.
 
 
 ## Maven declaration interactions
 
-Nine `maven-interactions-*` rows cover all 57 two-factor value pairs among
-72 assignments of these five factors:
+The 72 `maven-interactions-*` rows cover all complete assignments of these five
+factors, including all 57 pairs, 134 triples and 156 four-factor tuples:
 
 | Axis | Values |
 | --- | --- |
@@ -307,13 +481,14 @@ The second reverses dependency, management and property order without changing
 semantics or expected coordinates/roots, providing one bounded metamorphic pair.
 These are static declarations, not proof of a buildable or resolved project.
 Local-parent inheritance, local BOM imports, profiles, actual reactor modules,
-transitive mediation, repository selection and three-factor coverage remain gaps.
+transitive mediation, repository selection and interactions with these additional
+factors remain gaps.
 
 
 ## NuGet restore-graph interactions
 
-Eight `nuget-interactions-*` contracts cover all 48 two-factor value pairs across
-48 assignments of these five factors. Target/version multiplicity is one factor
+The 48 `nuget-interactions-*` contracts cover all complete assignments of these
+five factors, including all 48 pairs, 104 triples and 112 four-factor tuples. Target/version multiplicity is one factor
 so the model never places two selected versions of an ID within the same TFM.
 
 | Axis | Values |
@@ -337,3 +512,35 @@ only restrict eligible endpoints: no per-package acquisition records are supplie
 Therefore the origin assertions are negative, not positive feed provenance.
 MSBuild evaluation, restore execution, central package management, private-assets
 flow, framework activation and installed package-cache sources remain gaps.
+
+
+## Finite-model coverage and statistical limits
+
+[interaction-models.json](../interaction-models.json) is declarative data, not a
+fixture generator or scanner runner. `tools/validate_interactions.py` checks its
+Cartesian assignments against catalogued condition records. Existing data tests
+also decode the JSON/TOML/XML and compare factor claims, identities, origin
+records and asserted graph/root sets. Removing or duplicating one assignment
+fails validation. All original 32 interaction rows remain unchanged.
+
+| Model | Original rows | Added rows | Full assignments | 3-way tuples |
+| --- | ---: | ---: | ---: | ---: |
+| npm | 6 | 42 | 48 | 104/104 |
+| uv | 9 | 27 | 36 | 60/60 |
+| Maven | 9 | 63 | 72 | 134/134 |
+| NuGet | 8 | 40 | 48 | 104/104 |
+| Total | 32 | 172 | 204 | 402/402 |
+
+These counts are exhaustive for the fixed axes and values above. No claim of
+integer-programming optimality is needed: the added rows are exactly the missing
+full assignments. Different assignments may have equal coordinate expectations;
+their inputs, graph, scope, source or declaration conditions can still differ.
+
+This finite suite is not an independent random sample of projects, formats or
+unknown interactions. Reusing its results does not justify a real-world accuracy
+confidence interval. A future generated statistical evaluation needs a defined
+input population, distribution, sampling unit, validated oracle and prospective
+holdout policy. A quota such as 1,000 cases alone supplies none of these. No
+statistical evaluation corpus or independent third-party oracle review is claimed
+by this increment. The deliberate gaps and unrepresented input families above
+remain open.

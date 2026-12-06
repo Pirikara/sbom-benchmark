@@ -1,0 +1,6 @@
+{
+  "scope": "group",
+  "marker": "platform",
+  "source": "registry",
+  "fork": "single"
+}

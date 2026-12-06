@@ -1,0 +1,7 @@
+{
+  "version": "managed",
+  "properties": "literal",
+  "scope": "runtime",
+  "layout": "nested",
+  "parent": "external"
+}

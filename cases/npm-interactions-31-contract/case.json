@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "npm-interactions-31-contract",
+  "title": "npm finite-model assignment 31: cycle, split, single, two, stale",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package-lock.json",
+        "sha256": "7f3f33e57a6df6ebab9249024167f131bf95326d4c856c58eb1426fe5d9a9abe"
+      },
+      {
+        "path": "input/package.json",
+        "sha256": "b2e52f471a26731998b9b993b1775e8018eb00b76911ffc2ef1d7be43450dc5d"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "711b3b95ad3950a18d2db495955ebca4f66a4526bb07d60e7f67d66a6a507436"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored metadata. Fictional names and reserved locators, not copied projects or producer output.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/",
+      "https://www.rfc-editor.org/rfc/rfc6901"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package-lock.json",
+      "sha256": "7f3f33e57a6df6ebab9249024167f131bf95326d4c856c58eb1426fe5d9a9abe",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "input/package.json",
+      "sha256": "b2e52f471a26731998b9b993b1775e8018eb00b76911ffc2ef1d7be43450dc5d",
+      "method": "independently authored metadata",
+      "claim": "Literal input records for this bounded factor assignment; no producer output supplies expected answers."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "a4f6c0cc3612fe017222e58e1009328f9420c11a0e38a8c740328752495f1869",
+      "method": "authored finite-model assignment",
+      "claim": "Data-only validation checks the factor row against decoded inputs and expectations."
+    }
+  ],
+  "limitations": [
+    "Metadata interpretation contract, not an observed installation or a claim that stale/incomplete input is installable.",
+    "Only listed metrics are scored. Source records are logical declarations, not physical installed files or runtime activation.",
+    "Distinct coordinates collapse placement; source_records separately preserve input record locators and their explicit origins."
+  ]
+}

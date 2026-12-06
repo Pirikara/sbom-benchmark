@@ -1,0 +1,7 @@
+{
+  "version": "managed",
+  "properties": "chained",
+  "scope": "runtime",
+  "layout": "nested",
+  "parent": "none"
+}

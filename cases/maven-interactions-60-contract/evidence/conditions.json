@@ -1,0 +1,7 @@
+{
+  "version": "imported",
+  "properties": "literal",
+  "scope": "test",
+  "layout": "single",
+  "parent": "external"
+}

@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net8.0": {
+      "Benchmark.Core": {
+        "type": "Direct",
+        "requested": "[1.0.0, )",
+        "resolved": "1.0.0",
+        "dependencies": {
+          "Benchmark.Left": "1.0.0",
+          "Benchmark.Right": "1.0.0"
+        }
+      },
+      "Benchmark.Left": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "dependencies": {
+          "Benchmark.Leaf": "1.0.0"
+        }
+      },
+      "Benchmark.Leaf": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "dependencies": {}
+      },
+      "Benchmark.Right": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "dependencies": {
+          "Benchmark.Leaf": "1.0.0"
+        }
+      }
+    }
+  }
+}

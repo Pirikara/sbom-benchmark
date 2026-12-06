@@ -1,0 +1,7 @@
+{
+  "format": "lock",
+  "targets": "dual-split",
+  "project": "absent",
+  "graph": "chain",
+  "feeds": "mapped"
+}

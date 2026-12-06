@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFrameworks>net8.0;net9.0</TargetFrameworks><PackageId>Benchmark.Bridge</PackageId><Version>0.1.0</Version></PropertyGroup><ItemGroup><PackageReference Include="Benchmark.Tools" Version="5.0.0"/></ItemGroup></Project>
