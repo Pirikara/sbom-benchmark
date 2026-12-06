@@ -22,7 +22,7 @@
       },
       {
         "path": "input/yarn.lock",
-        "sha256": "d1ae1059ad07cebd0b4ccf2b29e6da574844324ca61f84de85d6d4cb3d4a05c3"
+        "sha256": "69660c738a80da69ce74fe2c0cf95f2e6e00feb5423bbdc6cec39b9fd54f31f9"
       }
     ]
   },
@@ -60,7 +60,7 @@
     },
     {
       "path": "input/yarn.lock",
-      "sha256": "d1ae1059ad07cebd0b4ccf2b29e6da574844324ca61f84de85d6d4cb3d4a05c3",
+      "sha256": "69660c738a80da69ce74fe2c0cf95f2e6e00feb5423bbdc6cec39b9fd54f31f9",
       "method": "authored metadata contract",
       "claim": "Literal locked candidates, record links and project declarations, not a measured installation."
     },
