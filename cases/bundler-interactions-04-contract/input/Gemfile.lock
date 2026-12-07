@@ -1,0 +1,15 @@
+GEM
+  remote: https://gems.example.invalid/
+  specs:
+    benchmark-core (1.2.3)
+      benchmark-missing (= 9.9.9)
+    benchmark-leaf (2.4.0-x86_64-linux)
+
+PLATFORMS
+  x86_64-linux
+
+DEPENDENCIES
+  benchmark-core (= 1.2.3)
+
+BUNDLED WITH
+   4.0.20

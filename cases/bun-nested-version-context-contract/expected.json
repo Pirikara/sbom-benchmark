@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies"
+      ],
+      "coverage": "Fictional bun metadata records, explicit source declarations and potential root references; no installation or environment activation is asserted.",
+      "evidence": [
+        "input/bun.lock",
+        "input/package.json"
+      ],
+      "packages": [
+        {
+          "id": "core",
+          "name": "benchmark-core",
+          "version": "1.2.3",
+          "declared_origins": []
+        },
+        {
+          "id": "leaf",
+          "name": "benchmark-leaf",
+          "version": "2.4.0",
+          "declared_origins": []
+        },
+        {
+          "id": "devleaf",
+          "name": "benchmark-leaf",
+          "version": "3.0.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "core",
+          "to": "leaf",
+          "relationship": "depends_on"
+        }
+      ],
+      "root_dependencies": [
+        {
+          "to": "core",
+          "scope": "node",
+          "name": "prod"
+        },
+        {
+          "to": "devleaf",
+          "scope": "node",
+          "name": "dev"
+        }
+      ]
+    }
+  ]
+}

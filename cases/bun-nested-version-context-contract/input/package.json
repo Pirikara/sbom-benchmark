@@ -1,0 +1,9 @@
+{
+  "name": "benchmark-app",
+  "dependencies": {
+    "benchmark-core": "1.2.3"
+  },
+  "devDependencies": {
+    "benchmark-leaf": "3.0.0"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "bun-interactions-12-contract",
+  "title": "bun: format=v1, alias=renamed, scope=optional",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/bun.lock",
+        "sha256": "0c20a01231f6a61c7d6041f4954f213854f430c91518c74e87a78d19c4836b43"
+      },
+      {
+        "path": "input/package.json",
+        "sha256": "2ccb19a0b76d0f52856e5b643d4296de044451b318da61168bade73ccd808101"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "4670bce9a6eafaf8074111511aab564975314805e3218c08ba0cb28630b88e85"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://bun.com/docs/pm/lockfile",
+      "https://github.com/oven-sh/bun/blob/8b442ad85c8ca2ef6c6e60a50bd382849cd62d54/src/install/lockfile/bun.lock.rs"
+    ],
+    "basis": "Independently authored minimal metadata from the cited format semantics. Package names, reserved source locators, revisions and integrity placeholders are fictional. No real project, third-party fixture or SBOM producer output is copied or used as gold."
+  },
+  "evidence": [
+    {
+      "path": "input/bun.lock",
+      "sha256": "0c20a01231f6a61c7d6041f4954f213854f430c91518c74e87a78d19c4836b43",
+      "method": "authored fixture metadata",
+      "claim": "Fictional bun metadata records, explicit source declarations and potential root references; no installation or environment activation is asserted."
+    },
+    {
+      "path": "input/package.json",
+      "sha256": "2ccb19a0b76d0f52856e5b643d4296de044451b318da61168bade73ccd808101",
+      "method": "authored fixture metadata",
+      "claim": "Fictional bun metadata records, explicit source declarations and potential root references; no installation or environment activation is asserted."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "205e4016f3d90f4003f958aebb215ae2ac89e6ca2d0980b0be875aa840d6c78d",
+      "method": "authored factor assignment",
+      "claim": "Data tests check each factor against the actual input and expected relations."
+    }
+  ],
+  "limitations": [
+    "Static metadata contract, not a real project, measured installation or full format conformance suite.",
+    "Potential root and package references are scored without claiming activation, runtime reachability or an installed dependency graph.",
+    "Only explicit declared registry/download/VCS origins are compared. Local paths, inferred defaults and actual acquisition provenance are outside the origin metric.",
+    "Package hashes, licenses, PURL conformance, source authenticity and physical placement are unscored. Integrity fields and content hashes are placeholders."
+  ]
+}

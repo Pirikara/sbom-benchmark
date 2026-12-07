@@ -1,0 +1,20 @@
+GIT
+  remote: https://code.example.invalid/core.git
+  revision: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  specs:
+    benchmark-core (1.2.3)
+      benchmark-missing (= 9.9.9)
+
+GEM
+  remote: https://gems.example.invalid/
+  specs:
+    benchmark-leaf (2.4.0)
+
+PLATFORMS
+  ruby
+
+DEPENDENCIES
+  benchmark-core!
+
+BUNDLED WITH
+   4.0.20

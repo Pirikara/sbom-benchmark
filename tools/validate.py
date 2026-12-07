@@ -379,13 +379,15 @@ def validate(root):
                 seen_roots = set()
                 for edge in pop['root_dependencies']:
                     require(edge['to'] in pkg_ids, 'dangling root dependency')
-                    require(edge['scope'] in {'base','extra','group','maven','nuget','go','cargo','node'} and (edge['name'] == '' if edge['scope'] == 'base' else text(edge['name'])), 'invalid root scope')
-                    require((edge['scope'] == 'maven') == (pop['ecosystem'] == 'maven'), 'root scope ecosystem mismatch')
-                    require((edge['scope'] == 'nuget') == (pop['ecosystem'] == 'nuget'), 'root scope ecosystem mismatch')
-                    require((edge['scope'] == 'go') == (pop['ecosystem'] == 'golang'), 'root scope ecosystem mismatch')
-                    require((edge['scope'] == 'cargo') == (pop['ecosystem'] == 'cargo'), 'root scope ecosystem mismatch')
-                    require((edge['scope'] == 'node') == (pop['ecosystem'] == 'npm'), 'root scope ecosystem mismatch')
+                    scopes = {'pypi':{'base','extra','group'}, 'maven':{'maven'}, 'nuget':{'nuget'},
+                              'golang':{'go'}, 'cargo':{'cargo'}, 'npm':{'node','deno'},
+                              'jsr':{'deno'}, 'composer':{'composer'}, 'gem':{'bundler'}}
+                    require(edge['scope'] in scopes.get(pop['ecosystem'],set())
+                            and (edge['name'] == '' if edge['scope'] == 'base' else text(edge['name'])), 'root scope ecosystem mismatch')
                     require(edge['scope'] != 'node' or edge['name'] in {'prod','dev','optional'}, 'invalid Node root scope')
+                    require(edge['scope'] != 'deno' or edge['name'] == 'runtime', 'invalid Deno root scope')
+                    require(edge['scope'] != 'composer' or edge['name'] in {'prod','dev'}, 'invalid Composer root scope')
+                    require(edge['scope'] != 'bundler' or edge['name'] == 'declared', 'invalid Bundler root scope')
                     require(edge['scope'] != 'go' or edge['name'] == 'direct', 'invalid Go root scope')
                     require(edge['scope'] != 'nuget' or re.fullmatch(r'[A-Za-z0-9._,+=/\-]+',edge['name']), 'invalid NuGet target scope')
                     require(edge['scope'] != 'maven' or edge['name'] in {'compile','runtime','test','provided','system'}, 'invalid Maven root scope')

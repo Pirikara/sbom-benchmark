@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 559 cases are minimized first-party metadata fixtures, not real projects.
+These 629 cases are minimized first-party metadata fixtures, not real projects.
 The seven observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -575,6 +575,76 @@ unscored unless a population explicitly defines them.
 | poetry | scope=group, manifest=modern, source=git | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [poetry-interactions-10-contract](../cases/poetry-interactions-10-contract/case.json) |
 | poetry | scope=group, manifest=classic, source=registry | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [poetry-interactions-11-contract](../cases/poetry-interactions-11-contract/case.json) |
 | poetry | scope=group, manifest=classic, source=git | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [poetry-interactions-12-contract](../cases/poetry-interactions-12-contract/case.json) |
+| bun | empty-locked-inventory | empty_inventory | [bun-empty-locked-inventory-contract](../cases/bun-empty-locked-inventory-contract/case.json) |
+| bun | git-unknown-version | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-git-unknown-version-contract](../cases/bun-git-unknown-version-contract/case.json) |
+| bun | format=v0, alias=canonical, scope=prod | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-01-contract](../cases/bun-interactions-01-contract/case.json) |
+| bun | format=v0, alias=canonical, scope=dev | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-02-contract](../cases/bun-interactions-02-contract/case.json) |
+| bun | format=v0, alias=canonical, scope=optional | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-03-contract](../cases/bun-interactions-03-contract/case.json) |
+| bun | format=v0, alias=renamed, scope=prod | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-04-contract](../cases/bun-interactions-04-contract/case.json) |
+| bun | format=v0, alias=renamed, scope=dev | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-05-contract](../cases/bun-interactions-05-contract/case.json) |
+| bun | format=v0, alias=renamed, scope=optional | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-06-contract](../cases/bun-interactions-06-contract/case.json) |
+| bun | format=v1, alias=canonical, scope=prod | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-07-contract](../cases/bun-interactions-07-contract/case.json) |
+| bun | format=v1, alias=canonical, scope=dev | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-08-contract](../cases/bun-interactions-08-contract/case.json) |
+| bun | format=v1, alias=canonical, scope=optional | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-09-contract](../cases/bun-interactions-09-contract/case.json) |
+| bun | format=v1, alias=renamed, scope=prod | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-10-contract](../cases/bun-interactions-10-contract/case.json) |
+| bun | format=v1, alias=renamed, scope=dev | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-11-contract](../cases/bun-interactions-11-contract/case.json) |
+| bun | format=v1, alias=renamed, scope=optional | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-12-contract](../cases/bun-interactions-12-contract/case.json) |
+| bun | format=v2, alias=canonical, scope=prod | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-13-contract](../cases/bun-interactions-13-contract/case.json) |
+| bun | format=v2, alias=canonical, scope=dev | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-14-contract](../cases/bun-interactions-14-contract/case.json) |
+| bun | format=v2, alias=canonical, scope=optional | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-15-contract](../cases/bun-interactions-15-contract/case.json) |
+| bun | format=v2, alias=renamed, scope=prod | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-16-contract](../cases/bun-interactions-16-contract/case.json) |
+| bun | format=v2, alias=renamed, scope=dev | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-17-contract](../cases/bun-interactions-17-contract/case.json) |
+| bun | format=v2, alias=renamed, scope=optional | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-interactions-18-contract](../cases/bun-interactions-18-contract/case.json) |
+| bun | nested-version-context | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-nested-version-context-contract](../cases/bun-nested-version-context-contract/case.json) |
+| bun | url-unknown-version | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-url-unknown-version-contract](../cases/bun-url-unknown-version-contract/case.json) |
+| bundler | empty-lock | empty_inventory | [bundler-empty-lock-contract](../cases/bundler-empty-lock-contract/case.json) |
+| bundler | source=registry, platform=ruby, topology=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-interactions-01-contract](../cases/bundler-interactions-01-contract/case.json) |
+| bundler | source=registry, platform=ruby, topology=missing | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-interactions-02-contract](../cases/bundler-interactions-02-contract/case.json) |
+| bundler | source=registry, platform=native, topology=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-interactions-03-contract](../cases/bundler-interactions-03-contract/case.json) |
+| bundler | source=registry, platform=native, topology=missing | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-interactions-04-contract](../cases/bundler-interactions-04-contract/case.json) |
+| bundler | source=git, platform=ruby, topology=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-interactions-05-contract](../cases/bundler-interactions-05-contract/case.json) |
+| bundler | source=git, platform=ruby, topology=missing | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-interactions-06-contract](../cases/bundler-interactions-06-contract/case.json) |
+| bundler | source=git, platform=native, topology=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-interactions-07-contract](../cases/bundler-interactions-07-contract/case.json) |
+| bundler | source=git, platform=native, topology=missing | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-interactions-08-contract](../cases/bundler-interactions-08-contract/case.json) |
+| bundler | source=path, platform=ruby, topology=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-interactions-09-contract](../cases/bundler-interactions-09-contract/case.json) |
+| bundler | source=path, platform=ruby, topology=missing | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-interactions-10-contract](../cases/bundler-interactions-10-contract/case.json) |
+| bundler | source=path, platform=native, topology=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-interactions-11-contract](../cases/bundler-interactions-11-contract/case.json) |
+| bundler | source=path, platform=native, topology=missing | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-interactions-12-contract](../cases/bundler-interactions-12-contract/case.json) |
+| composer | conflicting-literal-pin | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-conflicting-literal-pin-contract](../cases/composer-conflicting-literal-pin-contract/case.json) |
+| composer | scope=prod, source=dist, graph=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-01-contract](../cases/composer-interactions-01-contract/case.json) |
+| composer | scope=prod, source=dist, graph=diamond | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-02-contract](../cases/composer-interactions-02-contract/case.json) |
+| composer | scope=prod, source=git, graph=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-03-contract](../cases/composer-interactions-03-contract/case.json) |
+| composer | scope=prod, source=git, graph=diamond | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-04-contract](../cases/composer-interactions-04-contract/case.json) |
+| composer | scope=prod, source=path, graph=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-05-contract](../cases/composer-interactions-05-contract/case.json) |
+| composer | scope=prod, source=path, graph=diamond | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-06-contract](../cases/composer-interactions-06-contract/case.json) |
+| composer | scope=dev, source=dist, graph=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-07-contract](../cases/composer-interactions-07-contract/case.json) |
+| composer | scope=dev, source=dist, graph=diamond | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-08-contract](../cases/composer-interactions-08-contract/case.json) |
+| composer | scope=dev, source=git, graph=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-09-contract](../cases/composer-interactions-09-contract/case.json) |
+| composer | scope=dev, source=git, graph=diamond | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-10-contract](../cases/composer-interactions-10-contract/case.json) |
+| composer | scope=dev, source=path, graph=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-11-contract](../cases/composer-interactions-11-contract/case.json) |
+| composer | scope=dev, source=path, graph=diamond | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-12-contract](../cases/composer-interactions-12-contract/case.json) |
+| deno | empty-lock | empty_inventory | [deno-empty-lock-contract](../cases/deno-empty-lock-contract/case.json) |
+| deno | format=v2, evidence=standalone, topology=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-interactions-01-contract](../cases/deno-interactions-01-contract/case.json) |
+| deno | format=v2, evidence=standalone, topology=cycle | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-interactions-02-contract](../cases/deno-interactions-02-contract/case.json) |
+| deno | format=v2, evidence=source, topology=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-interactions-03-contract](../cases/deno-interactions-03-contract/case.json) |
+| deno | format=v2, evidence=source, topology=cycle | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-interactions-04-contract](../cases/deno-interactions-04-contract/case.json) |
+| deno | format=v3, evidence=standalone, topology=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-interactions-05-contract](../cases/deno-interactions-05-contract/case.json) |
+| deno | format=v3, evidence=standalone, topology=cycle | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-interactions-06-contract](../cases/deno-interactions-06-contract/case.json) |
+| deno | format=v3, evidence=source, topology=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-interactions-07-contract](../cases/deno-interactions-07-contract/case.json) |
+| deno | format=v3, evidence=source, topology=cycle | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-interactions-08-contract](../cases/deno-interactions-08-contract/case.json) |
+| deno | format=v4, evidence=standalone, topology=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-interactions-09-contract](../cases/deno-interactions-09-contract/case.json) |
+| deno | format=v4, evidence=standalone, topology=cycle | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-interactions-10-contract](../cases/deno-interactions-10-contract/case.json) |
+| deno | format=v4, evidence=source, topology=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-interactions-11-contract](../cases/deno-interactions-11-contract/case.json) |
+| deno | format=v4, evidence=source, topology=cycle | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-interactions-12-contract](../cases/deno-interactions-12-contract/case.json) |
+| deno | format=v5, evidence=standalone, topology=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-interactions-13-contract](../cases/deno-interactions-13-contract/case.json) |
+| deno | format=v5, evidence=standalone, topology=cycle | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-interactions-14-contract](../cases/deno-interactions-14-contract/case.json) |
+| deno | format=v5, evidence=source, topology=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-interactions-15-contract](../cases/deno-interactions-15-contract/case.json) |
+| deno | format=v5, evidence=source, topology=cycle | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-interactions-16-contract](../cases/deno-interactions-16-contract/case.json) |
+| deno | jsr-v4-dependency | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-jsr-v4-dependency-contract](../cases/deno-jsr-v4-dependency-contract/case.json) |
+| deno | jsr-v5-dependency | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [deno-jsr-v5-dependency-contract](../cases/deno-jsr-v5-dependency-contract/case.json) |
+| bundler | contradictory literal pin cannot establish a selected dependency edge | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-conflicting-literal-pin-contract](../cases/bundler-conflicting-literal-pin-contract/case.json) |
+| composer | contradictory literal constraint | coordinate_precision, coordinate_recall, dependency_edges, recorded_origins | [composer-installed-conflicting-pin-contract](../cases/composer-installed-conflicting-pin-contract/case.json) |
+| composer | virtual capability version differs from provider release | coordinate_precision, coordinate_recall, dependency_edges, recorded_origins | [composer-installed-virtual-capability-contract](../cases/composer-installed-virtual-capability-contract/case.json) |
 
 ## Scored fields by ecosystem
 
@@ -586,18 +656,18 @@ scores. Declared and installation-recorded source assertions are kept separate.
 | apk | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | cargo | 53 | 53 | 48 | 51 | 0 | 49 | 0 | 0 | 0 | 0 |
 | cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| composer | 3 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| composer | 18 | 17 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 |
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conda | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | deb | 6 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| gem | 4 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gem | 18 | 14 | 13 | 14 | 0 | 0 | 1 | 0 | 0 | 0 |
 | golang | 77 | 75 | 75 | 75 | 0 | 0 | 0 | 75 | 0 | 0 |
 | hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| jsr | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| jsr | 4 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 94 | 89 | 74 | 91 | 0 | 0 | 1 | 0 | 0 | 14 |
-| npm | 180 | 168 | 110 | 162 | 0 | 135 | 2 | 0 | 86 | 0 |
+| npm | 219 | 205 | 147 | 199 | 0 | 135 | 4 | 0 | 86 | 0 |
 | nuget | 56 | 53 | 50 | 54 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pypi | 77 | 57 | 51 | 61 | 1 | 51 | 1 | 0 | 0 | 0 |
@@ -797,7 +867,11 @@ fails validation. All original 32 interaction rows remain unchanged.
 | Yarn Classic | 0 | 24 | 24 | 44/44 |
 | Gradle | 0 | 12 | 12 | 12/12 |
 | Poetry | 0 | 12 | 12 | 12/12 |
-| Total | 32 | 424 | 456 | 872/872 |
+| Bun | 0 | 18 | 18 | 18/18 |
+| Deno | 0 | 16 | 16 | 16/16 |
+| Composer | 0 | 12 | 12 | 12/12 |
+| Bundler | 0 | 12 | 12 | 12/12 |
+| Total | 32 | 482 | 514 | 930/930 |
 
 These counts are exhaustive for the fixed axes and values above. No claim of
 integer-programming optimality is needed: the added rows are exactly the missing
@@ -932,3 +1006,48 @@ The lock content-hash is deliberately a placeholder: this does not validate
 manifest freshness, solve dependencies, activate extras/markers, or verify an
 installation. Group includes, legacy lock categories and fork selection are
 outside the bounded model. Existing dedicated fork contracts remain unchanged.
+
+
+## Bun and Deno declaration interactions
+
+Bun covers all 18 assignments of text lock generation (0/1/2), dependency key
+(canonical/alias) and project scope (prod/dev/optional). Registry-silent pins do
+not establish explicit distribution URLs. Additional cases preserve nested
+version selection, Git/URL locators whose distribution version is unknown, and
+a valid empty inventory. Git records include the format's resolved tag field;
+that tag is not a distribution release version. Workspace selection, platform
+activation, peer contexts, overrides and binary bun.lockb files remain gaps.
+
+Deno covers all 16 assignments of lock version (2/3/4/5), evidence (standalone
+lock/literal runtime import) and package graph (chain/cycle). All modeled records
+belong to the package closure, so this is not a stale-record filtering benchmark.
+Standalone specifiers do not create application roots; actual source imports
+supply the potential runtime root. Dedicated v4/v5 JSR cases score package edges,
+and a valid empty v5 lock scores npm and JSR negative populations. Remote module
+resolution, mixed protocol edges, workspaces, peer activation and stale-record
+selection remain outside this model.
+
+## Composer and Bundler declaration interactions
+
+Composer covers all 12 assignments of project scope (prod/dev), source
+(distribution/Git/path) and package graph (chain/diamond). PHP/extensions are
+platform requirements, not additional package records. Path metadata does not
+establish an explicit registry URL. A conflicting literal pin must not become a
+selected edge; the same boundary is represented in installed metadata. A
+separate installed capability case distinguishes a provider's own release from
+the version of its virtual capability, without inventing a physical virtual
+package. General solver semantics, aliases, lock-based provide/replace selection
+and platform activation remain gaps.
+
+Bundler covers all 12 assignments of core source (registry/Git/path), leaf
+platform (ruby/native), and dependency target (present/missing). Native artifact
+platform suffixes are separate from the release version. The lock's direct
+dependencies are declared roots; Gemfile groups cannot be inferred from them.
+Separate cases distinguish valid empty lock state and a contradictory numeric
+pin. Multi-platform activation, ambiguous/multiple registry attribution, source
+record occurrence graphs, and full RubyGems prerelease semantics remain gaps.
+
+These models use independent fictional metadata, not real projects or producer
+outputs. Their minimized input shapes and labels are checked by data-only tests.
+Passing them does not prove installability, full specification conformance or
+accuracy on an independently sampled software population.

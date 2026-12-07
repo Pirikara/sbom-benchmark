@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "composer",
+      "lifecycle": "installed-metadata",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "recorded_origins"
+      ],
+      "coverage": "Installed metadata records identify core and leaf, but leaf 4.5.6 cannot satisfy the declared ==9.9.9 constraint. Source locators are installation-recorded declarations, not proof of acquisition or package contents.",
+      "evidence": [
+        "input/app/vendor/composer/installed.json"
+      ],
+      "packages": [
+        {
+          "id": "core",
+          "name": "benchmark/core",
+          "version": "1.2.3",
+          "recorded_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://packages.example.invalid/core-1.2.3.zip"
+            }
+          ]
+        },
+        {
+          "id": "leaf",
+          "name": "benchmark/leaf",
+          "version": "4.5.6",
+          "recorded_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://packages.example.invalid/leaf-4.5.6.zip"
+            }
+          ]
+        }
+      ],
+      "dependencies": []
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "empty_inventory"
+      ],
+      "coverage": "Fictional bun metadata records, explicit source declarations and potential root references; no installation or environment activation is asserted.",
+      "evidence": [
+        "input/bun.lock"
+      ],
+      "packages": []
+    }
+  ]
+}

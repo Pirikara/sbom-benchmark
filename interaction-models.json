@@ -263,6 +263,80 @@
         ]
       },
       "case_glob": "poetry-interactions-*-contract"
+    },
+    "bun": {
+      "axes": {
+        "format": [
+          "v0",
+          "v1",
+          "v2"
+        ],
+        "alias": [
+          "canonical",
+          "renamed"
+        ],
+        "scope": [
+          "prod",
+          "dev",
+          "optional"
+        ]
+      },
+      "case_glob": "bun-interactions-*-contract"
+    },
+    "deno": {
+      "axes": {
+        "format": [
+          "v2",
+          "v3",
+          "v4",
+          "v5"
+        ],
+        "evidence": [
+          "standalone",
+          "source"
+        ],
+        "topology": [
+          "chain",
+          "cycle"
+        ]
+      },
+      "case_glob": "deno-interactions-*-contract"
+    },
+    "composer": {
+      "axes": {
+        "scope": [
+          "prod",
+          "dev"
+        ],
+        "source": [
+          "dist",
+          "git",
+          "path"
+        ],
+        "graph": [
+          "chain",
+          "diamond"
+        ]
+      },
+      "case_glob": "composer-interactions-*-contract"
+    },
+    "bundler": {
+      "axes": {
+        "source": [
+          "registry",
+          "git",
+          "path"
+        ],
+        "platform": [
+          "ruby",
+          "native"
+        ],
+        "topology": [
+          "chain",
+          "missing"
+        ]
+      },
+      "case_glob": "bundler-interactions-*-contract"
     }
   },
   "scope": "All assignments are literal metadata contracts, not installability, host activation, complete format specifications or a random real-world sample."

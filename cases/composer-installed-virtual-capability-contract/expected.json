@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "composer",
+      "lifecycle": "installed-metadata",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "recorded_origins"
+      ],
+      "coverage": "The selected metadata contains core and provider, not a physical benchmark/api package. The provider release 9.0.0 differs from the declared virtual capability version 1.0.0; a conditional link is preserved without testing the requirement against the unrelated provider release.",
+      "evidence": [
+        "input/app/vendor/composer/installed.json"
+      ],
+      "packages": [
+        {
+          "id": "core",
+          "name": "benchmark/core",
+          "version": "1.2.3",
+          "recorded_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://packages.example.invalid/core-1.2.3.zip"
+            }
+          ]
+        },
+        {
+          "id": "provider",
+          "name": "benchmark/provider",
+          "version": "9.0.0",
+          "recorded_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://packages.example.invalid/provider-9.0.0.zip"
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "core",
+          "to": "provider",
+          "relationship": "depends_on"
+        }
+      ]
+    }
+  ]
+}

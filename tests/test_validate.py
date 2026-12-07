@@ -16,6 +16,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CorpusTests(unittest.TestCase):
+    def test_pm_root_scopes_match_their_ecosystem_and_known_names(self):
+        for case,patch in [('composer-interactions-01-contract',{'scope':'bundler','name':'declared'}),
+                           ('bundler-interactions-01-contract',{'name':'dev'}),
+                           ('deno-interactions-03-contract',{'scope':'node','name':'runtime'}),
+                           ('bun-interactions-01-contract',{'scope':'deno','name':'dev'})]:
+            self.reset_case(case)
+            self.change_expected(lambda d:d['populations'][0]['root_dependencies'][0].update(patch))
+            with self.assertRaises(corpus.InvalidCorpus):
+                corpus.validate(self.root)
+
     def test_configuration_memberships_require_registered_unique_scopes(self):
         for patch in [{'package':'missing'}, {'input':'input/unknown/gradle.lockfile'},
                       {'configurations':[]}, {'configurations':['compileClasspath','compileClasspath']},

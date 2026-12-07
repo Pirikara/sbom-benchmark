@@ -1,0 +1,6 @@
+{
+  "name": "benchmark-app",
+  "optionalDependencies": {
+    "benchmark-core": "1.2.3"
+  }
+}

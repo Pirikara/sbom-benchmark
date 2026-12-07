@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "composer-interactions-03-contract",
+  "title": "composer: scope=prod, source=git, graph=chain",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/composer.json",
+        "sha256": "307032073115b1159d2a6be8cdae4fed7687af28c1cc7b701fb1d5b9afaf9ee3"
+      },
+      {
+        "path": "input/composer.lock",
+        "sha256": "f3c5f0c4b4a41ba0e74ce87910a5d19fd48b948a50ca7aefbd5bb25c180a1a2a"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "17bbf91b62c00f3932c053e193b60bc03721bebf21cfddb2a420f8ac1518a213"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://getcomposer.org/doc/04-schema.md",
+      "https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies"
+    ],
+    "basis": "Independently authored minimal metadata from the cited format semantics. Package names, reserved source locators, revisions and integrity placeholders are fictional. No real project, third-party fixture or SBOM producer output is copied or used as gold."
+  },
+  "evidence": [
+    {
+      "path": "input/composer.json",
+      "sha256": "307032073115b1159d2a6be8cdae4fed7687af28c1cc7b701fb1d5b9afaf9ee3",
+      "method": "authored fixture metadata",
+      "claim": "Fictional composer metadata records, explicit source declarations and potential root references; no installation or environment activation is asserted."
+    },
+    {
+      "path": "input/composer.lock",
+      "sha256": "f3c5f0c4b4a41ba0e74ce87910a5d19fd48b948a50ca7aefbd5bb25c180a1a2a",
+      "method": "authored fixture metadata",
+      "claim": "Fictional composer metadata records, explicit source declarations and potential root references; no installation or environment activation is asserted."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "b8386642e628714d929e27671db1ec9f172f6df314e52d394ac66e75aaf8868a",
+      "method": "authored factor assignment",
+      "claim": "Data tests check each factor against the actual input and expected relations."
+    }
+  ],
+  "limitations": [
+    "Static metadata contract, not a real project, measured installation or full format conformance suite.",
+    "Potential root and package references are scored without claiming activation, runtime reachability or an installed dependency graph.",
+    "Only explicit declared registry/download/VCS origins are compared. Local paths, inferred defaults and actual acquisition provenance are outside the origin metric.",
+    "Package hashes, licenses, PURL conformance, source authenticity and physical placement are unscored. Integrity fields and content hashes are placeholders.",
+    "Virtual provide/replace selection, aliases, platform activation and general Composer solver semantics are outside this model. Contradictory literal pins in the dedicated boundary case must not become a valid selected edge."
+  ]
+}

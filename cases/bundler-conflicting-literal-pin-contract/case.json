@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "bundler-conflicting-literal-pin-contract",
+  "title": "Bundler: contradictory literal pin cannot establish a selected dependency edge",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Gemfile.lock",
+        "sha256": "7b3f4c5cc8b3e7145251eab04aea0624e84c17575a0c61cb5b6c4c41d3d19a75"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "845a544168ff07cf49dfb2b38393b58c860fb199e663e49e8d5283cd9066ce62"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://bundler.io/man/gemfile.5.html",
+      "https://github.com/rubygems/rubygems/blob/master/bundler/lib/bundler/lockfile_parser.rb"
+    ],
+    "basis": "Independently authored minimal metadata from the cited format semantics. Package names, reserved source locators, revisions and integrity placeholders are fictional. No real project, third-party fixture or SBOM producer output is copied or used as gold."
+  },
+  "evidence": [
+    {
+      "path": "input/Gemfile.lock",
+      "sha256": "7b3f4c5cc8b3e7145251eab04aea0624e84c17575a0c61cb5b6c4c41d3d19a75",
+      "method": "authored fixture metadata",
+      "claim": "Two literal gem records remain visible, but benchmark-leaf 2.4.0 cannot satisfy the declared = 9.9.9 requirement. No selected package edge is justified; the potential project root still names benchmark-core."
+    }
+  ],
+  "limitations": [
+    "Static metadata contract, not a real project, measured installation or full format conformance suite.",
+    "Potential root and package references are scored without claiming activation, runtime reachability or an installed dependency graph.",
+    "Only explicit declared registry/download/VCS origins are compared. Local paths, inferred defaults and actual acquisition provenance are outside the origin metric.",
+    "Package hashes, licenses, PURL conformance, source authenticity and physical placement are unscored. Integrity fields and content hashes are placeholders.",
+    "Gemfile.lock does not record Gemfile dependency groups. Root scope is declared, not runtime/dev; multi-platform activation, ambiguous registries and physical gem occurrences remain unscored."
+  ]
+}
