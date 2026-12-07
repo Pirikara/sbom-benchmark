@@ -2830,6 +2830,356 @@
       "id": "poetry-interactions-12-contract",
       "path": "cases/poetry-interactions-12-contract/case.json",
       "sha256": "07ca923fa860b8d76b7d59e4bf78648b4894ccdaacd49af82d00b7e138826ceb"
+    },
+    {
+      "id": "bun-empty-locked-inventory-contract",
+      "path": "cases/bun-empty-locked-inventory-contract/case.json",
+      "sha256": "a8b08d93d18cfbdc0dfb520bbac5689d74b62be05b10ed545ab568074ca05c80"
+    },
+    {
+      "id": "bun-git-unknown-version-contract",
+      "path": "cases/bun-git-unknown-version-contract/case.json",
+      "sha256": "8665f35892c63c3a33a27cf0dd022b46e95889cceda8f9d00f1238c765eed460"
+    },
+    {
+      "id": "bun-interactions-01-contract",
+      "path": "cases/bun-interactions-01-contract/case.json",
+      "sha256": "7b4ea82b87b167c1580347d7fd2d1bbe97c3468a5ce4c4bb37f8d93203a609ca"
+    },
+    {
+      "id": "bun-interactions-02-contract",
+      "path": "cases/bun-interactions-02-contract/case.json",
+      "sha256": "86974a107506fe1277ef62c2a52c61debbb32a3fb472cdef5b2fbd52bd2b76b6"
+    },
+    {
+      "id": "bun-interactions-03-contract",
+      "path": "cases/bun-interactions-03-contract/case.json",
+      "sha256": "0fe10b19280c1bd5dcebc3a13add1b739bc54f33a642eb853847be7c65456fe2"
+    },
+    {
+      "id": "bun-interactions-04-contract",
+      "path": "cases/bun-interactions-04-contract/case.json",
+      "sha256": "a2ee083d9185c10bfbc233d7c386f901972f1704facadd8d4f2d3dc386c6b2e8"
+    },
+    {
+      "id": "bun-interactions-05-contract",
+      "path": "cases/bun-interactions-05-contract/case.json",
+      "sha256": "cdd08887a1debad37d9bc352a959a05b44ffdd752adc7b2f0f343e29040d0b7f"
+    },
+    {
+      "id": "bun-interactions-06-contract",
+      "path": "cases/bun-interactions-06-contract/case.json",
+      "sha256": "707e67e781decf4a8cfe1ae0bb49a6dc079d1b58207a651c2fde78e018c0cf03"
+    },
+    {
+      "id": "bun-interactions-07-contract",
+      "path": "cases/bun-interactions-07-contract/case.json",
+      "sha256": "d5a98918b241ff6dd68484f2d5da284d299f0c9ea779d80741310656157eb808"
+    },
+    {
+      "id": "bun-interactions-08-contract",
+      "path": "cases/bun-interactions-08-contract/case.json",
+      "sha256": "9f7d5f9a1dd6a7b62324a8ef0eaf3e04575d58197bc39282fa2ba08546f4600e"
+    },
+    {
+      "id": "bun-interactions-09-contract",
+      "path": "cases/bun-interactions-09-contract/case.json",
+      "sha256": "92449a74c40a23d9c44b13effd2efb7ee104722ca15fc55d78bbe3ae2dd20c18"
+    },
+    {
+      "id": "bun-interactions-10-contract",
+      "path": "cases/bun-interactions-10-contract/case.json",
+      "sha256": "9b21c6ea07f46d5e4855eb0c68a2182fb5b0d3587f96ec498dc8f5da4a3347f4"
+    },
+    {
+      "id": "bun-interactions-11-contract",
+      "path": "cases/bun-interactions-11-contract/case.json",
+      "sha256": "b4d041287d684851769001b96655f916ae9bbb5385fb72a08741d03941a1c5b4"
+    },
+    {
+      "id": "bun-interactions-12-contract",
+      "path": "cases/bun-interactions-12-contract/case.json",
+      "sha256": "472566342dfedea3cb2fc919c3ccf1c0393906b625d9665754f6a407752b2758"
+    },
+    {
+      "id": "bun-interactions-13-contract",
+      "path": "cases/bun-interactions-13-contract/case.json",
+      "sha256": "7d0ddd5d844e406f0c6e46b62b5c7cbe76f9101b2e9e48d73448d4e7b03d1d27"
+    },
+    {
+      "id": "bun-interactions-14-contract",
+      "path": "cases/bun-interactions-14-contract/case.json",
+      "sha256": "7c752184a5e4df799fa6f3a17c7ff3995fb111ad2ba8410db4600e2fc07c3bc4"
+    },
+    {
+      "id": "bun-interactions-15-contract",
+      "path": "cases/bun-interactions-15-contract/case.json",
+      "sha256": "08a6bbcf4199de8b94639c5f3e5b2a2c8d58d7fe5c4cc24cfd9a4cbdd80fe455"
+    },
+    {
+      "id": "bun-interactions-16-contract",
+      "path": "cases/bun-interactions-16-contract/case.json",
+      "sha256": "cbbe19a95683b3eeb32e56afe9f5d83e40fa61d4a1219023252f5741c1550180"
+    },
+    {
+      "id": "bun-interactions-17-contract",
+      "path": "cases/bun-interactions-17-contract/case.json",
+      "sha256": "08ad1805e8eea08e7f349afa1cfbf293113575fcef98b2713fa83ed2f5af318c"
+    },
+    {
+      "id": "bun-interactions-18-contract",
+      "path": "cases/bun-interactions-18-contract/case.json",
+      "sha256": "a2cb020413cd8ea4f3bdbbebae9e1809e8608989d1f57ca9580ff6e07b2ef4b6"
+    },
+    {
+      "id": "bun-nested-version-context-contract",
+      "path": "cases/bun-nested-version-context-contract/case.json",
+      "sha256": "fbca0e7272ec770d0d7d2490ff89fb890627240f6aeb28799a3ce404ccb96c6a"
+    },
+    {
+      "id": "bun-url-unknown-version-contract",
+      "path": "cases/bun-url-unknown-version-contract/case.json",
+      "sha256": "c5304b3b476f9982bef76121c8af59815f02989ef6957371af7663835813b72d"
+    },
+    {
+      "id": "bundler-empty-lock-contract",
+      "path": "cases/bundler-empty-lock-contract/case.json",
+      "sha256": "c5010bd15fca4fd30e172ae1673a8b0b1ec74a2bd1526ac273d7c0d3652e386f"
+    },
+    {
+      "id": "bundler-interactions-01-contract",
+      "path": "cases/bundler-interactions-01-contract/case.json",
+      "sha256": "0b72462ef827fd6f4dfb1e9360c5e9174876dcc2b1a722401f1a9054e434ffd8"
+    },
+    {
+      "id": "bundler-interactions-02-contract",
+      "path": "cases/bundler-interactions-02-contract/case.json",
+      "sha256": "9d09727bef283db9357f38b854ff5df49538e532aa1ce103cc554898b50de4d0"
+    },
+    {
+      "id": "bundler-interactions-03-contract",
+      "path": "cases/bundler-interactions-03-contract/case.json",
+      "sha256": "42356f22a87abba71317c5c77e11548438fbe1fd19053a3f92f4104ba2697016"
+    },
+    {
+      "id": "bundler-interactions-04-contract",
+      "path": "cases/bundler-interactions-04-contract/case.json",
+      "sha256": "e038daa2d00e792cf3aa7370431b273fe53bfad4880344e040547abcd08264c1"
+    },
+    {
+      "id": "bundler-interactions-05-contract",
+      "path": "cases/bundler-interactions-05-contract/case.json",
+      "sha256": "151b340ec85decd7d03b99957cbbaf4e23c27608127aee8131de6b380a9aae56"
+    },
+    {
+      "id": "bundler-interactions-06-contract",
+      "path": "cases/bundler-interactions-06-contract/case.json",
+      "sha256": "997949f691c9672b8fd0ee9354845f3384e6352681227179c02fb41f092b1e8b"
+    },
+    {
+      "id": "bundler-interactions-07-contract",
+      "path": "cases/bundler-interactions-07-contract/case.json",
+      "sha256": "95057ff0d7f2d4ae2551d47d1d1c35f57580dc14a2622a223e8ccdbafa4a5926"
+    },
+    {
+      "id": "bundler-interactions-08-contract",
+      "path": "cases/bundler-interactions-08-contract/case.json",
+      "sha256": "d063e88164773d12c9528a04b0d48b12f896534be932230d6585ea64b34b1232"
+    },
+    {
+      "id": "bundler-interactions-09-contract",
+      "path": "cases/bundler-interactions-09-contract/case.json",
+      "sha256": "2b3c2d6b6390f4603b6fcd5cf8698f81de21dc12c883eeb74eac2f6c3ea672d3"
+    },
+    {
+      "id": "bundler-interactions-10-contract",
+      "path": "cases/bundler-interactions-10-contract/case.json",
+      "sha256": "812f898a67ecd5055bf4a7e7d3dbbdf023c064235b2ed0d33e2333a46c5a7c2d"
+    },
+    {
+      "id": "bundler-interactions-11-contract",
+      "path": "cases/bundler-interactions-11-contract/case.json",
+      "sha256": "c9e944a608e1283dd4d723d87719ea904b54868c27fbc93da2c12b9fd1ae1cf0"
+    },
+    {
+      "id": "bundler-interactions-12-contract",
+      "path": "cases/bundler-interactions-12-contract/case.json",
+      "sha256": "7b77cf66293cd9ebe9adb79341988c8dc5b1bdf35a6f99e17e90b781e57e2048"
+    },
+    {
+      "id": "composer-conflicting-literal-pin-contract",
+      "path": "cases/composer-conflicting-literal-pin-contract/case.json",
+      "sha256": "801ba32229c1acd7dcf0d64514576d9350b41780ff31bf7e9bde0d1ff9277a51"
+    },
+    {
+      "id": "composer-interactions-01-contract",
+      "path": "cases/composer-interactions-01-contract/case.json",
+      "sha256": "ccf8d0f8c9f6c8995f99d693ce8bfdf8db8ff00d274c1abed9221cb87dc7b509"
+    },
+    {
+      "id": "composer-interactions-02-contract",
+      "path": "cases/composer-interactions-02-contract/case.json",
+      "sha256": "16d6cd6e69d9bf82f6e5402936d942df6b93e8b83417f745c3c999f6707c24ef"
+    },
+    {
+      "id": "composer-interactions-03-contract",
+      "path": "cases/composer-interactions-03-contract/case.json",
+      "sha256": "b22264626a8b7f4e94c46abf21499f126f4ecf4d5f74f860c3b0fd60e4544940"
+    },
+    {
+      "id": "composer-interactions-04-contract",
+      "path": "cases/composer-interactions-04-contract/case.json",
+      "sha256": "1c8a59c303e2c875c15918ce3853bfd02f400030273d1a8f47d4341136de15c0"
+    },
+    {
+      "id": "composer-interactions-05-contract",
+      "path": "cases/composer-interactions-05-contract/case.json",
+      "sha256": "dfa14d2f8f5126e98f1dc03976694e2d4d473a54d3e9074fe3842c9991bb78f9"
+    },
+    {
+      "id": "composer-interactions-06-contract",
+      "path": "cases/composer-interactions-06-contract/case.json",
+      "sha256": "a0520d80111104bffebf08d9cd6ccfcf421b87cc90257de75f23301b42faf7c2"
+    },
+    {
+      "id": "composer-interactions-07-contract",
+      "path": "cases/composer-interactions-07-contract/case.json",
+      "sha256": "3334f142501980462bfb588392d53ae94108498d77d53bc9804a97e2e92899cc"
+    },
+    {
+      "id": "composer-interactions-08-contract",
+      "path": "cases/composer-interactions-08-contract/case.json",
+      "sha256": "283a1fda65ca785de9a1793aebb2421a657fa4da209d620960b6f32254e5dd05"
+    },
+    {
+      "id": "composer-interactions-09-contract",
+      "path": "cases/composer-interactions-09-contract/case.json",
+      "sha256": "5a63d20dfcad8d0c2ad5b2e8ff0f861b528d4796f2535fd66566ac291ad9eb01"
+    },
+    {
+      "id": "composer-interactions-10-contract",
+      "path": "cases/composer-interactions-10-contract/case.json",
+      "sha256": "395bc5da48724febfc183e3301c4b1730ed6bc27279e6ee4b1eeee27aa298b26"
+    },
+    {
+      "id": "composer-interactions-11-contract",
+      "path": "cases/composer-interactions-11-contract/case.json",
+      "sha256": "941c2eb71bc5737de4ad8540201d1331ffe217d6d4e3de6d1d827eba6ce5d04a"
+    },
+    {
+      "id": "composer-interactions-12-contract",
+      "path": "cases/composer-interactions-12-contract/case.json",
+      "sha256": "047907d2439bfc783e0b1f12331084bb5f51117fc827719b5e44980e58507ddf"
+    },
+    {
+      "id": "deno-empty-lock-contract",
+      "path": "cases/deno-empty-lock-contract/case.json",
+      "sha256": "bd9a94bbe15a2dca61f1723ff50eedeb2bb605114215b4ce9b1bfd2cac3b8b4c"
+    },
+    {
+      "id": "deno-interactions-01-contract",
+      "path": "cases/deno-interactions-01-contract/case.json",
+      "sha256": "c66a6d403d325ba2a864756c426ea046d41231fa16e0cc55745847630cad8e35"
+    },
+    {
+      "id": "deno-interactions-02-contract",
+      "path": "cases/deno-interactions-02-contract/case.json",
+      "sha256": "2aedf0aca1b5df4d78378c77a660ab3f71966094bab2bbd5b1f76b9c646efa34"
+    },
+    {
+      "id": "deno-interactions-03-contract",
+      "path": "cases/deno-interactions-03-contract/case.json",
+      "sha256": "9b857cc877ee07ad47a451aa3f5f4b73f610235bcce62ec28c21c61878a83558"
+    },
+    {
+      "id": "deno-interactions-04-contract",
+      "path": "cases/deno-interactions-04-contract/case.json",
+      "sha256": "a834a89d55e1b9c47bbc43f9d1756b3bc91eeb62ebac5e4cfe1b51281958d7ca"
+    },
+    {
+      "id": "deno-interactions-05-contract",
+      "path": "cases/deno-interactions-05-contract/case.json",
+      "sha256": "d578b438ca07b127888d98540987d5c1af5bf9222ab0ecad16c324b2372ea38e"
+    },
+    {
+      "id": "deno-interactions-06-contract",
+      "path": "cases/deno-interactions-06-contract/case.json",
+      "sha256": "13f442c0adfaedf29446b7ba12be512cb10f8f0be3f8eb91292d618006060884"
+    },
+    {
+      "id": "deno-interactions-07-contract",
+      "path": "cases/deno-interactions-07-contract/case.json",
+      "sha256": "70588155bd390c118a0af187a48382d3cccaefb042193c3616fd9ababeb61dae"
+    },
+    {
+      "id": "deno-interactions-08-contract",
+      "path": "cases/deno-interactions-08-contract/case.json",
+      "sha256": "363396aa750c1b0b5291198ada3d2b7404199548b03417cc30b1aecb5257520b"
+    },
+    {
+      "id": "deno-interactions-09-contract",
+      "path": "cases/deno-interactions-09-contract/case.json",
+      "sha256": "d9c5b4f23e24a90db27514729cb6a1ba4c0d2adf4a075ba03a42c58eb05cd509"
+    },
+    {
+      "id": "deno-interactions-10-contract",
+      "path": "cases/deno-interactions-10-contract/case.json",
+      "sha256": "a5fc12dc4a5590e9f9150bfd6c4333cb4f865cf2725375ad4334fb5a7dc0ba7f"
+    },
+    {
+      "id": "deno-interactions-11-contract",
+      "path": "cases/deno-interactions-11-contract/case.json",
+      "sha256": "a611b7eed356318ac3f180a0f4f50f80f86aca7849b4a9c2f95e5fb0b4e6a4f9"
+    },
+    {
+      "id": "deno-interactions-12-contract",
+      "path": "cases/deno-interactions-12-contract/case.json",
+      "sha256": "71d7295289949de878935aee8c882b16453b177f045ee5e037a31c53d09e33ef"
+    },
+    {
+      "id": "deno-interactions-13-contract",
+      "path": "cases/deno-interactions-13-contract/case.json",
+      "sha256": "0507f116f83a8acd7461ec63e1f21237cd1d55d9ef8a2ea468d4d0e4ddd406e7"
+    },
+    {
+      "id": "deno-interactions-14-contract",
+      "path": "cases/deno-interactions-14-contract/case.json",
+      "sha256": "06377d120ca2411922fe790a9ced56b4de9cf774fb486a6c878806528e64b48f"
+    },
+    {
+      "id": "deno-interactions-15-contract",
+      "path": "cases/deno-interactions-15-contract/case.json",
+      "sha256": "9b50ce82e17fbbb74464d8be898ca7553c4e8c8cfb8e175e6da1c14f665ad4fd"
+    },
+    {
+      "id": "deno-interactions-16-contract",
+      "path": "cases/deno-interactions-16-contract/case.json",
+      "sha256": "f2af2aa81b5e1aa61e42a76270ac1bd010438675ec6a7f288dde78146090a0ad"
+    },
+    {
+      "id": "deno-jsr-v4-dependency-contract",
+      "path": "cases/deno-jsr-v4-dependency-contract/case.json",
+      "sha256": "37ffe6866f84d0e66d5691bd34b5ed5b0a4bf36d399f2308d2ceb599b3bb8ffa"
+    },
+    {
+      "id": "deno-jsr-v5-dependency-contract",
+      "path": "cases/deno-jsr-v5-dependency-contract/case.json",
+      "sha256": "ce70602a04d89a70dc6043847b87bed45fc00d80a7f4e762e2c87d6c6026e334"
+    },
+    {
+      "id": "bundler-conflicting-literal-pin-contract",
+      "path": "cases/bundler-conflicting-literal-pin-contract/case.json",
+      "sha256": "5707a7c7ee7c1eb2096dbffc61a2336c94ea7228739429b4d3759cf4d05120d4"
+    },
+    {
+      "id": "composer-installed-conflicting-pin-contract",
+      "path": "cases/composer-installed-conflicting-pin-contract/case.json",
+      "sha256": "ec8c089f40bcf9e8f2a09db75dcc1d1cedc84e0c458da2db1a15900a99fbb08c"
+    },
+    {
+      "id": "composer-installed-virtual-capability-contract",
+      "path": "cases/composer-installed-virtual-capability-contract/case.json",
+      "sha256": "76eb9be679e0cb99c02714e08c7bb3bcabf2dc812079f973131ce01758c7cd3c"
     }
   ]
 }

@@ -173,14 +173,18 @@ Only evaluate metrics listed in a population's `metrics`.
   populations still require at least one expected package.
 - `root_dependencies`: exact potential project-to-package targets, separately
   from package-to-package `dependency_edges`. Each entry references a package
-  with `to`, plus `scope: base|extra|group|maven|nuget|go|cargo|node` and `name` (empty for base, canonical
+  with `to`, plus `scope: base|extra|group|maven|nuget|go|cargo|node|deno|composer|bundler` and `name` (empty for base, canonical
   PEP-style extra/group name otherwise; for `maven`, one of compile, runtime, test, provided or system). Compare distinct coordinate/scope/name
   tuples. Missing, extra or unclassified scopes fail. These declarations do not
   assert current marker activation, Boolean equivalence, installation, per-project
   occurrence counts or physical graph placements. The initial contracts cover
   Python uv/Poetry, Maven declarations, NuGet restore targets, Go/Cargo and Node declarations.
   `node` is restricted to npm populations and literal `prod`, `dev` or `optional`
-  groups. Workspace projects contribute their own potential targets without
+  groups. `deno` applies to npm/JSR populations with `name: runtime` and actual
+  literal runtime-import source evidence; an unrooted lock's specifier table does
+  not prove application roots. `composer` names potential `prod`/`dev` root
+  declarations. `bundler` uses `name: declared`: Gemfile.lock does not establish
+  the original Gemfile's development/test groups. Workspace projects contribute their own potential targets without
   inventing a dependency from the repository root to each member. Multiple root records with the same target and scope
   collapse under this metric, just as coordinate inventory collapses placement.
 

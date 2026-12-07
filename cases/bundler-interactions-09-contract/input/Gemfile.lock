@@ -1,0 +1,19 @@
+PATH
+  remote: ./packages/core
+  specs:
+    benchmark-core (1.2.3)
+      benchmark-leaf (= 2.4.0)
+
+GEM
+  remote: https://gems.example.invalid/
+  specs:
+    benchmark-leaf (2.4.0)
+
+PLATFORMS
+  ruby
+
+DEPENDENCIES
+  benchmark-core!
+
+BUNDLED WITH
+   4.0.20

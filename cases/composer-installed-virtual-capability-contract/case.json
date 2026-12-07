@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "composer-installed-virtual-capability-contract",
+  "title": "Composer installed metadata: virtual capability version differs from provider release",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "rootfs",
+    "files": [
+      {
+        "path": "input/app/vendor/composer/installed.json",
+        "sha256": "f4983882798cb38dcd75fa410bcf3f63f771e84c9d921286313081eb89fd0a0c"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "aabc9838fcda2cfccc5f82165f4ced9d54b0d1ea13e6e0c495e178a1cdd63326"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored composer contract: Composer v2 installed.json package records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation. The expectations additionally check existing source/dependency fields against their declarations; input bytes are unchanged.",
+    "specifications": [
+      "https://getcomposer.org/doc/01-basic-usage.md#installing-with-composer-lock"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/app/vendor/composer/installed.json",
+      "sha256": "f4983882798cb38dcd75fa410bcf3f63f771e84c9d921286313081eb89fd0a0c",
+      "method": "authored fixture metadata",
+      "claim": "The selected metadata contains core and provider, not a physical benchmark/api package. The provider release 9.0.0 differs from the declared virtual capability version 1.0.0; a conditional link is preserved without testing the requirement against the unrelated provider release."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

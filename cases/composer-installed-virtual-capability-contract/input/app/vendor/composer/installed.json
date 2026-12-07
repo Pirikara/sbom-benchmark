@@ -1,0 +1,34 @@
+{
+  "packages": [
+    {
+      "name": "benchmark/core",
+      "version": "v1.2.3",
+      "type": "library",
+      "require": {
+        "benchmark/api": "1.0.0"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://packages.example.invalid/core-1.2.3.zip",
+        "reference": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "shasum": ""
+      }
+    },
+    {
+      "name": "benchmark/provider",
+      "version": "9.0.0",
+      "type": "library",
+      "dist": {
+        "type": "zip",
+        "url": "https://packages.example.invalid/provider-9.0.0.zip",
+        "reference": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "shasum": ""
+      },
+      "provide": {
+        "benchmark/api": "1.0.0"
+      }
+    }
+  ],
+  "dev": false,
+  "dev-package-names": []
+}

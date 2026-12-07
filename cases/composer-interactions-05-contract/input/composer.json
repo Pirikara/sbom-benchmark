@@ -1,0 +1,7 @@
+{
+  "name": "benchmark/app",
+  "require": {
+    "benchmark/core": "1.2.3",
+    "php": ">=8.1"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "bundler-interactions-08-contract",
+  "title": "bundler: source=git, platform=native, topology=missing",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Gemfile.lock",
+        "sha256": "c3cecd6218812d7310c7177d278456f7acc26b5be57a489c873f8ca2c054e16f"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "beb7473d1f4826fef2405347c2334986cd034c58248d7f11f8a79d2c25ebc3b1"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://bundler.io/man/gemfile.5.html",
+      "https://github.com/rubygems/rubygems/blob/master/bundler/lib/bundler/lockfile_parser.rb"
+    ],
+    "basis": "Independently authored minimal metadata from the cited format semantics. Package names, reserved source locators, revisions and integrity placeholders are fictional. No real project, third-party fixture or SBOM producer output is copied or used as gold."
+  },
+  "evidence": [
+    {
+      "path": "input/Gemfile.lock",
+      "sha256": "c3cecd6218812d7310c7177d278456f7acc26b5be57a489c873f8ca2c054e16f",
+      "method": "authored fixture metadata",
+      "claim": "Fictional bundler metadata records, explicit source declarations and potential root references; no installation or environment activation is asserted."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "1957f17df1815a291868ddde2cf6e17f84454c744044f4abb57b2616324da95e",
+      "method": "authored factor assignment",
+      "claim": "Data tests check each factor against the actual input and expected relations."
+    }
+  ],
+  "limitations": [
+    "Static metadata contract, not a real project, measured installation or full format conformance suite.",
+    "Potential root and package references are scored without claiming activation, runtime reachability or an installed dependency graph.",
+    "Only explicit declared registry/download/VCS origins are compared. Local paths, inferred defaults and actual acquisition provenance are outside the origin metric.",
+    "Package hashes, licenses, PURL conformance, source authenticity and physical placement are unscored. Integrity fields and content hashes are placeholders.",
+    "Gemfile.lock does not record Gemfile dependency groups. Root scope is declared, not runtime/dev; multi-platform activation, ambiguous registries and physical gem occurrences remain unscored."
+  ]
+}

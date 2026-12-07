@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "composer-installed-conflicting-pin-contract",
+  "title": "Composer installed metadata: contradictory literal constraint",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "rootfs",
+    "files": [
+      {
+        "path": "input/app/vendor/composer/installed.json",
+        "sha256": "81dba670d60b976a12174996b5073cf84a785266ac0cdfd8db45bca44eb73d5f"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "9f530cbe55c8a699def80d307bb034cde61777a2966a45fd8e7322ab15f7cc7d"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored composer contract: Composer v2 installed.json package records. Package names and example.invalid locators are fictional. This is a metadata interpretation contract, not an observed project or installation. The expectations additionally check existing source/dependency fields against their declarations; input bytes are unchanged.",
+    "specifications": [
+      "https://getcomposer.org/doc/01-basic-usage.md#installing-with-composer-lock"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/app/vendor/composer/installed.json",
+      "sha256": "81dba670d60b976a12174996b5073cf84a785266ac0cdfd8db45bca44eb73d5f",
+      "method": "authored fixture metadata",
+      "claim": "Installed metadata records identify core and leaf, but leaf 4.5.6 cannot satisfy the declared ==9.9.9 constraint. Source locators are installation-recorded declarations, not proof of acquisition or package contents."
+    }
+  ],
+  "limitations": [
+    "Minimized first-party fixture, not a copied real project or an empirical sample.",
+    "Only metrics listed in the population are asserted. Distinct coordinates do not validate peer occurrences, placement counts, target activation, artifact bytes or unspecified origins.",
+    "Literal checksums, where a format needs them, are test declarations. They do not authenticate a real downloaded package."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "deno-interactions-01-contract",
+  "title": "deno: format=v2, evidence=standalone, topology=chain",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/deno.lock",
+        "sha256": "9fede8fa908b3f19cf1d54f9ab1fb2d47b9ab92704885bb6fa6fcc4a4c2ad1a3"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "ae8b4760d068f5fb3d76788d8d40289ffaebfdbcc984ba496620ab473a131518"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://docs.deno.com/runtime/fundamentals/modules/",
+      "https://github.com/denoland/deno_lockfile/blob/43ed4953fe91d630088134c7609bf3a0b5f48253/src/transforms.rs"
+    ],
+    "basis": "Independently authored minimal metadata from the cited format semantics. Package names, reserved source locators, revisions and integrity placeholders are fictional. No real project, third-party fixture or SBOM producer output is copied or used as gold."
+  },
+  "evidence": [
+    {
+      "path": "input/deno.lock",
+      "sha256": "9fede8fa908b3f19cf1d54f9ab1fb2d47b9ab92704885bb6fa6fcc4a4c2ad1a3",
+      "method": "authored fixture metadata",
+      "claim": "Fictional deno metadata records, explicit source declarations and potential root references; no installation or environment activation is asserted."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "946b522dbbbaf12fb193556c7119500e94c35b70f76805a9b71774ee3122f7bd",
+      "method": "authored factor assignment",
+      "claim": "Data tests check each factor against the actual input and expected relations."
+    }
+  ],
+  "limitations": [
+    "Static metadata contract, not a real project, measured installation or full format conformance suite.",
+    "Potential root and package references are scored without claiming activation, runtime reachability or an installed dependency graph.",
+    "Only explicit declared registry/download/VCS origins are compared. Local paths, inferred defaults and actual acquisition provenance are outside the origin metric.",
+    "Package hashes, licenses, PURL conformance, source authenticity and physical placement are unscored. Integrity fields and content hashes are placeholders.",
+    "All named lock records in the interaction model belong to the modeled package closure. Stale-record selection, remote module resolution, workspaces and evaluated peer contexts are outside this model. A standalone lock does not establish application roots."
+  ]
+}

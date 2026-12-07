@@ -1,0 +1,6 @@
+{
+  "name": "benchmark-app",
+  "dependencies": {
+    "chosen-core": "npm:benchmark-core@1.2.3"
+  }
+}

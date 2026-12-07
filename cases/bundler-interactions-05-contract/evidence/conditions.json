@@ -1,0 +1,5 @@
+{
+  "source": "git",
+  "platform": "ruby",
+  "topology": "chain"
+}

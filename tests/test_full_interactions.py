@@ -14,8 +14,8 @@ class FullInteractions(unittest.TestCase):
     def test_all_bounded_assignments_are_present(self):
         result = interactions.validate(ROOT)
         self.assertEqual({k: v['assignments'] for k, v in result.items()},
-                         {'npm': 48, 'uv': 36, 'maven': 72, 'nuget': 48, 'go': 72, 'cargo': 48, 'pnpm': 48, 'yarn-berry': 36, 'yarn-classic': 24, 'gradle': 12, 'poetry': 12})
-        self.assertEqual(sum(v['strengths']['3']['covered'] for v in result.values()), 872)
+                         {'npm': 48, 'uv': 36, 'maven': 72, 'nuget': 48, 'go': 72, 'cargo': 48, 'pnpm': 48, 'yarn-berry': 36, 'yarn-classic': 24, 'gradle': 12, 'poetry': 12, 'bun': 18, 'deno': 16, 'composer': 12, 'bundler': 12})
+        self.assertEqual(sum(v['strengths']['3']['covered'] for v in result.values()), 930)
 
     def test_missing_duplicate_or_mislabeled_assignment_fails(self):
         models = json.loads((ROOT/'interaction-models.json').read_text())['models']

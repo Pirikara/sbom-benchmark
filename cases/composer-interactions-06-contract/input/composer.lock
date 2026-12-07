@@ -1,0 +1,61 @@
+{
+  "_readme": [
+    "Independently authored metadata contract."
+  ],
+  "content-hash": "00000000000000000000000000000000",
+  "packages": [
+    {
+      "name": "benchmark/core",
+      "version": "v1.2.3",
+      "type": "library",
+      "require": {
+        "benchmark/left": "2.0.0",
+        "benchmark/right": "3.0.0",
+        "php": ">=8.1",
+        "ext-json": "*"
+      },
+      "dist": {
+        "type": "path",
+        "url": "./packages/core",
+        "reference": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "name": "benchmark/left",
+      "version": "2.0.0",
+      "type": "library",
+      "require": {
+        "benchmark/leaf": "4.5.6"
+      },
+      "dist": {
+        "type": "path",
+        "url": "./packages/left",
+        "reference": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "name": "benchmark/right",
+      "version": "3.0.0",
+      "type": "library",
+      "require": {
+        "benchmark/leaf": "4.5.6"
+      },
+      "dist": {
+        "type": "path",
+        "url": "./packages/right",
+        "reference": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "name": "benchmark/leaf",
+      "version": "4.5.6",
+      "type": "library",
+      "dist": {
+        "type": "path",
+        "url": "./packages/leaf",
+        "reference": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  ],
+  "packages-dev": []
+}

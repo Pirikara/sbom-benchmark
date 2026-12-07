@@ -1,0 +1,5 @@
+{
+  "scope": "prod",
+  "source": "dist",
+  "graph": "diamond"
+}

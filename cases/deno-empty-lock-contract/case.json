@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "deno-empty-lock-contract",
+  "title": "deno: empty-lock",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/deno.lock",
+        "sha256": "4f260d30894932190de447aac0acae1bf66641c76b0f62eea8860574e9a72bf0"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "1a64f17a1fe725e9093379749ad69d1151f6923728f51e8d38e6a948d97230a3"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://docs.deno.com/runtime/fundamentals/modules/",
+      "https://github.com/denoland/deno_lockfile/blob/43ed4953fe91d630088134c7609bf3a0b5f48253/src/transforms.rs"
+    ],
+    "basis": "Independently authored minimal metadata from the cited format semantics. Package names, reserved source locators, revisions and integrity placeholders are fictional. No real project, third-party fixture or SBOM producer output is copied or used as gold."
+  },
+  "evidence": [
+    {
+      "path": "input/deno.lock",
+      "sha256": "4f260d30894932190de447aac0acae1bf66641c76b0f62eea8860574e9a72bf0",
+      "method": "authored fixture metadata",
+      "claim": "Fictional deno metadata records, explicit source declarations and potential root references; no installation or environment activation is asserted."
+    }
+  ],
+  "limitations": [
+    "Static metadata contract, not a real project, measured installation or full format conformance suite.",
+    "Potential root and package references are scored without claiming activation, runtime reachability or an installed dependency graph.",
+    "Only explicit declared registry/download/VCS origins are compared. Local paths, inferred defaults and actual acquisition provenance are outside the origin metric.",
+    "Package hashes, licenses, PURL conformance, source authenticity and physical placement are unscored. Integrity fields and content hashes are placeholders.",
+    "All named lock records in the interaction model belong to the modeled package closure. Stale-record selection, remote module resolution, workspaces and evaluated peer contexts are outside this model. A standalone lock does not establish application roots."
+  ]
+}

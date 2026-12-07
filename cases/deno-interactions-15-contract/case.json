@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "deno-interactions-15-contract",
+  "title": "deno: format=v5, evidence=source, topology=chain",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/deno.lock",
+        "sha256": "eea8ae4c31fc85a898cf710cce19f2ea8554a7385b0a87cdba39d08bd2aed041"
+      },
+      {
+        "path": "input/main.ts",
+        "sha256": "5e90f12c38fa0c642a9645b5a6008085e95440a9cf0b02fdd85cb7a477c6682b"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "85af571b8fa73919341f3b7f3ed44bfcfd8c6e61663414f93ca139d24f190e7e"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://docs.deno.com/runtime/fundamentals/modules/",
+      "https://github.com/denoland/deno_lockfile/blob/43ed4953fe91d630088134c7609bf3a0b5f48253/src/transforms.rs"
+    ],
+    "basis": "Independently authored minimal metadata from the cited format semantics. Package names, reserved source locators, revisions and integrity placeholders are fictional. No real project, third-party fixture or SBOM producer output is copied or used as gold."
+  },
+  "evidence": [
+    {
+      "path": "input/deno.lock",
+      "sha256": "eea8ae4c31fc85a898cf710cce19f2ea8554a7385b0a87cdba39d08bd2aed041",
+      "method": "authored fixture metadata",
+      "claim": "Fictional deno metadata records, explicit source declarations and potential root references; no installation or environment activation is asserted."
+    },
+    {
+      "path": "input/main.ts",
+      "sha256": "5e90f12c38fa0c642a9645b5a6008085e95440a9cf0b02fdd85cb7a477c6682b",
+      "method": "authored fixture metadata",
+      "claim": "Fictional deno metadata records, explicit source declarations and potential root references; no installation or environment activation is asserted."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "1837a7059ce42d93fdfd86b170bf69eee3a0c165f811656ae4882d842bbd00ea",
+      "method": "authored factor assignment",
+      "claim": "Data tests check each factor against the actual input and expected relations."
+    }
+  ],
+  "limitations": [
+    "Static metadata contract, not a real project, measured installation or full format conformance suite.",
+    "Potential root and package references are scored without claiming activation, runtime reachability or an installed dependency graph.",
+    "Only explicit declared registry/download/VCS origins are compared. Local paths, inferred defaults and actual acquisition provenance are outside the origin metric.",
+    "Package hashes, licenses, PURL conformance, source authenticity and physical placement are unscored. Integrity fields and content hashes are placeholders.",
+    "All named lock records in the interaction model belong to the modeled package closure. Stale-record selection, remote module resolution, workspaces and evaluated peer contexts are outside this model. A standalone lock does not establish application roots."
+  ]
+}

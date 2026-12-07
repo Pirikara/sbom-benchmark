@@ -1,0 +1,61 @@
+{
+  "_readme": [
+    "Independently authored metadata contract."
+  ],
+  "content-hash": "00000000000000000000000000000000",
+  "packages": [],
+  "packages-dev": [
+    {
+      "name": "benchmark/core",
+      "version": "v1.2.3",
+      "type": "library",
+      "require": {
+        "benchmark/left": "2.0.0",
+        "benchmark/right": "3.0.0",
+        "php": ">=8.1",
+        "ext-json": "*"
+      },
+      "source": {
+        "type": "git",
+        "url": "https://code.example.invalid/core.git",
+        "reference": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "name": "benchmark/left",
+      "version": "2.0.0",
+      "type": "library",
+      "require": {
+        "benchmark/leaf": "4.5.6"
+      },
+      "source": {
+        "type": "git",
+        "url": "https://code.example.invalid/left.git",
+        "reference": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "name": "benchmark/right",
+      "version": "3.0.0",
+      "type": "library",
+      "require": {
+        "benchmark/leaf": "4.5.6"
+      },
+      "source": {
+        "type": "git",
+        "url": "https://code.example.invalid/right.git",
+        "reference": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "name": "benchmark/leaf",
+      "version": "4.5.6",
+      "type": "library",
+      "source": {
+        "type": "git",
+        "url": "https://code.example.invalid/leaf.git",
+        "reference": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  ]
+}

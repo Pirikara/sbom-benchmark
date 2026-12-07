@@ -1,0 +1,65 @@
+{
+  "_readme": [
+    "Independently authored metadata contract."
+  ],
+  "content-hash": "00000000000000000000000000000000",
+  "packages": [],
+  "packages-dev": [
+    {
+      "name": "benchmark/core",
+      "version": "v1.2.3",
+      "type": "library",
+      "require": {
+        "benchmark/left": "2.0.0",
+        "benchmark/right": "3.0.0",
+        "php": ">=8.1",
+        "ext-json": "*"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://packages.example.invalid/core-1.2.3.zip",
+        "reference": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "shasum": ""
+      }
+    },
+    {
+      "name": "benchmark/left",
+      "version": "2.0.0",
+      "type": "library",
+      "require": {
+        "benchmark/leaf": "4.5.6"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://packages.example.invalid/left-2.0.0.zip",
+        "reference": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "shasum": ""
+      }
+    },
+    {
+      "name": "benchmark/right",
+      "version": "3.0.0",
+      "type": "library",
+      "require": {
+        "benchmark/leaf": "4.5.6"
+      },
+      "dist": {
+        "type": "zip",
+        "url": "https://packages.example.invalid/right-3.0.0.zip",
+        "reference": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "shasum": ""
+      }
+    },
+    {
+      "name": "benchmark/leaf",
+      "version": "4.5.6",
+      "type": "library",
+      "dist": {
+        "type": "zip",
+        "url": "https://packages.example.invalid/leaf-4.5.6.zip",
+        "reference": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "shasum": ""
+      }
+    }
+  ]
+}

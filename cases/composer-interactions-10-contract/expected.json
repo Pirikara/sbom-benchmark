@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "composer",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies"
+      ],
+      "coverage": "Fictional composer metadata records, explicit source declarations and potential root references; no installation or environment activation is asserted.",
+      "evidence": [
+        "input/composer.json",
+        "input/composer.lock"
+      ],
+      "packages": [
+        {
+          "id": "core",
+          "name": "benchmark/core",
+          "version": "1.2.3",
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://code.example.invalid/core.git",
+              "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        },
+        {
+          "id": "left",
+          "name": "benchmark/left",
+          "version": "2.0.0",
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://code.example.invalid/left.git",
+              "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        },
+        {
+          "id": "right",
+          "name": "benchmark/right",
+          "version": "3.0.0",
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://code.example.invalid/right.git",
+              "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        },
+        {
+          "id": "leaf",
+          "name": "benchmark/leaf",
+          "version": "4.5.6",
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://code.example.invalid/leaf.git",
+              "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "core",
+          "to": "left",
+          "relationship": "depends_on"
+        },
+        {
+          "from": "core",
+          "to": "right",
+          "relationship": "depends_on"
+        },
+        {
+          "from": "left",
+          "to": "leaf",
+          "relationship": "depends_on"
+        },
+        {
+          "from": "right",
+          "to": "leaf",
+          "relationship": "depends_on"
+        }
+      ],
+      "root_dependencies": [
+        {
+          "to": "core",
+          "scope": "composer",
+          "name": "dev"
+        }
+      ]
+    }
+  ]
+}

@@ -278,7 +278,10 @@
                     "nuget",
                     "go",
                     "cargo",
-                    "node"
+                    "node",
+                    "deno",
+                    "composer",
+                    "bundler"
                   ]
                 },
                 "name": {
