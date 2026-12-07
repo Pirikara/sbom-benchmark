@@ -1,0 +1,7 @@
+[project]
+name="benchmark-app"
+version="0.1.0"
+requires-python=">=3.10"
+
+[project.optional-dependencies]
+feature=["benchmark-core @ git+https://code.example.invalid/core.git@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]

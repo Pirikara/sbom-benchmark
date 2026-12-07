@@ -1,0 +1,32 @@
+[[package]]
+name="benchmark-core"
+version="1.2.3"
+description="Authored fixture"
+python-versions=">=3.10"
+files=[]
+optional=false
+groups=["main"]
+[package.dependencies]
+benchmark-leaf="==4.5.6"
+[package.source]
+type="legacy"
+url="https://packages.example.invalid/simple"
+reference="private"
+
+[[package]]
+name="benchmark-leaf"
+version="4.5.6"
+description="Authored fixture"
+python-versions=">=3.10"
+files=[]
+optional=false
+groups=["main"]
+[package.source]
+type="legacy"
+url="https://packages.example.invalid/simple"
+reference="private"
+
+[metadata]
+lock-version="2.1"
+python-versions=">=3.10"
+content-hash="0000000000000000000000000000000000000000000000000000000000000000"

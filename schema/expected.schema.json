@@ -79,7 +79,8 @@
                 "empty_inventory",
                 "root_dependencies",
                 "go_replacements",
-                "record_dependencies"
+                "record_dependencies",
+                "configuration_memberships"
               ]
             }
           },
@@ -386,6 +387,42 @@
               ],
               "additionalProperties": false
             }
+          },
+          "configuration_memberships": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "package": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "input": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "configurations": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 32,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[^\\s,=]+$"
+                  }
+                }
+              },
+              "required": [
+                "package",
+                "input",
+                "configurations"
+              ],
+              "additionalProperties": false
+            }
           }
         },
         "required": [
@@ -595,6 +632,33 @@
                   "contains": {
                     "const": "source_records"
                   }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "metrics": {
+                  "contains": {
+                    "const": "configuration_memberships"
+                  }
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "configuration_memberships"
+              ],
+              "properties": {
+                "ecosystem": {
+                  "const": "maven"
+                },
+                "lifecycle": {
+                  "const": "resolved-declaration"
+                },
+                "closed_world": {
+                  "const": true
                 }
               }
             }

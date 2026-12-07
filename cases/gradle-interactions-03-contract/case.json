@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "gradle-interactions-03-contract",
+  "title": "Gradle: context=project, layout=nested, versions=shared",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/gradle.lockfile",
+        "sha256": "1ad9ee5faad0ab6e72ccc380f1301e655c7cc9d10932f2b83cf725a29c125a7f"
+      },
+      {
+        "path": "input/tools/cli/gradle.lockfile",
+        "sha256": "259274b955c54979c40cc7502d78dd633ce48978c53b35c0c825372ad1252686"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "0728c26e804e7bf611371c3e627bbf9567c15b97440c1ddfd989c1bd37c8ce15"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://docs.gradle.org/9.2.1/userguide/dependency_locking.html#lock_state_location_and_format",
+      "https://github.com/gradle/gradle/blob/v9.2.1/platforms/software/dependency-management/src/main/java/org/gradle/internal/locking/LockFileReaderWriter.java"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited specifications and upstream serialization source. Package names, UUIDs, revisions and reserved locators are fictional. No real project, third-party fixture or producer output is copied. Expected coordinates, edges and origins are set from input fields before running a producer."
+  },
+  "evidence": [
+    {
+      "path": "input/gradle.lockfile",
+      "sha256": "1ad9ee5faad0ab6e72ccc380f1301e655c7cc9d10932f2b83cf725a29c125a7f",
+      "method": "authored fixture metadata",
+      "claim": "Selected Gradle lock coordinates and per-input configuration memberships. Project and buildscript locks remain separate even for equal coordinates. Configuration lists are not dependency edges, direct-root declarations or acquisition URLs."
+    },
+    {
+      "path": "input/tools/cli/gradle.lockfile",
+      "sha256": "259274b955c54979c40cc7502d78dd633ce48978c53b35c0c825372ad1252686",
+      "method": "authored fixture metadata",
+      "claim": "Selected Gradle lock coordinates and per-input configuration memberships. Project and buildscript locks remain separate even for equal coordinates. Configuration lists are not dependency edges, direct-root declarations or acquisition URLs."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "2a459dea9fa107c46b3ba018e714f9925fa29d548767172eca73401056e53b9b",
+      "method": "authored factor assignment",
+      "claim": "Bounded input assignment, checked against actual lock records by corpus tests."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Coordinate identity collapses placement; configuration memberships retain the input file boundary.",
+    "Build scripts, settings, repositories and configuration activation are not evaluated. Legacy per-configuration locks, custom lock locations and settings-script locks remain outside this model.",
+    "Empty origins reject unsupported explicit acquisition URLs; separately labeled ecosystem inference is not acquisition evidence.",
+    "PURL correctness, package hashes, licenses, installed contents and runtime reachability are unscored."
+  ]
+}

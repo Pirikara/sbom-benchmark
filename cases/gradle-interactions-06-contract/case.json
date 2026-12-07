@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "gradle-interactions-06-contract",
+  "title": "Gradle: context=buildscript, layout=single, versions=split",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/buildscript-gradle.lockfile",
+        "sha256": "a54b514e2cd2f691b899c376a179eaa81dd2c1d4bde5ede6860e978a90d8eb09"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "0d65621eb9f46c209d3c3c775fea3f0b6700b5ae5b44a50fb06de8293c3f447e"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://docs.gradle.org/9.2.1/userguide/dependency_locking.html#lock_state_location_and_format",
+      "https://github.com/gradle/gradle/blob/v9.2.1/platforms/software/dependency-management/src/main/java/org/gradle/internal/locking/LockFileReaderWriter.java"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited specifications and upstream serialization source. Package names, UUIDs, revisions and reserved locators are fictional. No real project, third-party fixture or producer output is copied. Expected coordinates, edges and origins are set from input fields before running a producer."
+  },
+  "evidence": [
+    {
+      "path": "input/buildscript-gradle.lockfile",
+      "sha256": "a54b514e2cd2f691b899c376a179eaa81dd2c1d4bde5ede6860e978a90d8eb09",
+      "method": "authored fixture metadata",
+      "claim": "Selected Gradle lock coordinates and per-input configuration memberships. Project and buildscript locks remain separate even for equal coordinates. Configuration lists are not dependency edges, direct-root declarations or acquisition URLs."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "ca0be64778ffc92ba672e4c1e26d99097e7c0d5aa3dc27c90e0ee75a8b7e5418",
+      "method": "authored factor assignment",
+      "claim": "Bounded input assignment, checked against actual lock records by corpus tests."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Coordinate identity collapses placement; configuration memberships retain the input file boundary.",
+    "Build scripts, settings, repositories and configuration activation are not evaluated. Legacy per-configuration locks, custom lock locations and settings-script locks remain outside this model.",
+    "Empty origins reject unsupported explicit acquisition URLs; separately labeled ecosystem inference is not acquisition evidence.",
+    "PURL correctness, package hashes, licenses, installed contents and runtime reachability are unscored."
+  ]
+}

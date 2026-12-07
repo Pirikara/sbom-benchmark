@@ -225,7 +225,7 @@ def validate(root):
         require(isinstance(populations, list) and populations, 'missing populations')
         population_ids = set()
         for pop in populations:
-            keys(pop, {'id','ecosystem','lifecycle','identity_fields','comparison','closed_world','metrics','coverage','evidence','packages','dependencies','forbidden_packages','source_records','root_dependencies','replacements','record_dependencies'})
+            keys(pop, {'id','ecosystem','lifecycle','identity_fields','comparison','closed_world','metrics','coverage','evidence','packages','dependencies','forbidden_packages','source_records','root_dependencies','replacements','record_dependencies','configuration_memberships'})
             pid = pop.get('id')
             require(text(pid) and pid not in population_ids, 'duplicate/invalid population id')
             population_ids.add(pid)
@@ -234,7 +234,7 @@ def validate(root):
             require(pop.get('identity_fields') == ['name', 'version'] and pop.get('comparison') == 'distinct-coordinates', 'undefined comparison')
             require(isinstance(pop.get('closed_world'), bool) and text(pop.get('coverage')), 'missing population boundary')
             metrics = pop.get('metrics', [])
-            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','recorded_origins','forbidden_packages','source_records','empty_inventory','root_dependencies','go_replacements','record_dependencies'}, 'invalid metrics')
+            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','recorded_origins','forbidden_packages','source_records','empty_inventory','root_dependencies','go_replacements','record_dependencies','configuration_memberships'}, 'invalid metrics')
             require('recorded_origins' not in metrics or pop.get('lifecycle') in {'installed','installed-metadata'}, 'recorded origins require installed metadata')
             require('coordinate_precision' not in metrics or pop['closed_world'], 'precision on an open population')
             require(case['category'] != 'observed-image' or not pop['closed_world'], 'observed populations are open in schema v1')
@@ -287,6 +287,28 @@ def validate(root):
                         key = (origin['kind'], origin['url'], origin.get('revision',''), origin.get('subdirectory',''))
                         require(key not in seen_origins, 'duplicate expected origin')
                         seen_origins.add(key)
+            if 'configuration_memberships' in metrics:
+                require(pop['ecosystem'] == 'maven' and pop['lifecycle'] == 'resolved-declaration'
+                        and pop['closed_world'], 'configuration memberships require closed resolved JVM records')
+                memberships = pop.get('configuration_memberships')
+                require(isinstance(memberships, list) and 0 < len(memberships) <= 64,
+                        'undefined configuration memberships')
+                inputs = {r['path'] for r in case['target'].get('files', [])}
+                seen_memberships = set()
+                for membership in memberships:
+                    keys(membership, {'package','input','configurations'}, {'package','input','configurations'})
+                    require(membership['package'] in pkg_ids and membership['input'] in inputs
+                            and membership['input'] in pop['evidence'], 'unregistered configuration membership')
+                    require(PurePosixPath(membership['input']).name in {'gradle.lockfile','buildscript-gradle.lockfile'},
+                            'unsupported configuration input')
+                    names = membership['configurations']
+                    require(isinstance(names, list) and 0 < len(names) <= 32
+                            and all(text(n) and not re.search(r'[\s,=]', n) for n in names)
+                            and len(names) == len(set(names)), 'invalid configuration names')
+                    key = membership['package'], membership['input']
+                    require(key not in seen_memberships, 'duplicate configuration membership')
+                    seen_memberships.add(key)
+                require({m['package'] for m in memberships} == pkg_ids, 'configuration memberships omit packages')
             if 'source_records' in metrics:
                 require(pop['closed_world'] and pop.get('source_records'), 'source records require a closed explicit set')
                 by_id = {p['id']: p for p in packages}

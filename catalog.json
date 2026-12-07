@@ -2695,6 +2695,141 @@
       "id": "pnpm-v6-split-records-contract",
       "path": "cases/pnpm-v6-split-records-contract/case.json",
       "sha256": "e15ea34028abf4286a8636f9ee957ed10f303edbf202243a686a105ec0ab00ae"
+    },
+    {
+      "id": "gradle-empty-configurations-contract",
+      "path": "cases/gradle-empty-configurations-contract/case.json",
+      "sha256": "015215712d9eb21245d7a80d3015129912e5fc591bf723455787aa7c6f9b6bb8"
+    },
+    {
+      "id": "gradle-interactions-01-contract",
+      "path": "cases/gradle-interactions-01-contract/case.json",
+      "sha256": "bbb8b6d0055963f7aa87c70ba65107467ba5ea4da9fbdaac6dc1cada5182d55c"
+    },
+    {
+      "id": "gradle-interactions-02-contract",
+      "path": "cases/gradle-interactions-02-contract/case.json",
+      "sha256": "4b82f78bc5ad9598625f8a9d91d54e1e576e56fbb27374a1aa0e72e519e19f63"
+    },
+    {
+      "id": "gradle-interactions-03-contract",
+      "path": "cases/gradle-interactions-03-contract/case.json",
+      "sha256": "b43b629be28b416b526ec614d96e06bf7f530966931bcf2a9ba12cf19003d382"
+    },
+    {
+      "id": "gradle-interactions-04-contract",
+      "path": "cases/gradle-interactions-04-contract/case.json",
+      "sha256": "9fc3dc309533e9c1cb426d2cf380020b928f5a2f80c4043a5dda3d2e791370db"
+    },
+    {
+      "id": "gradle-interactions-05-contract",
+      "path": "cases/gradle-interactions-05-contract/case.json",
+      "sha256": "41d078cde272cc16275b91eb6db7c3291c06a6060b7b5f64f6069972c3b83d37"
+    },
+    {
+      "id": "gradle-interactions-06-contract",
+      "path": "cases/gradle-interactions-06-contract/case.json",
+      "sha256": "af4bbcf6b0aa2f76d45f8e52f70a5852021ed644917747302d8373fb6e0b3b93"
+    },
+    {
+      "id": "gradle-interactions-07-contract",
+      "path": "cases/gradle-interactions-07-contract/case.json",
+      "sha256": "128f663320e2c181c30322c75b70eeb4e6ec6e504957d354595ebd78176f9159"
+    },
+    {
+      "id": "gradle-interactions-08-contract",
+      "path": "cases/gradle-interactions-08-contract/case.json",
+      "sha256": "ffce839d9e577af32b7759432b8b73576631070416ba9d2753fcee796be9407a"
+    },
+    {
+      "id": "gradle-interactions-09-contract",
+      "path": "cases/gradle-interactions-09-contract/case.json",
+      "sha256": "ff3fff43f31110c36b444ff5a31f8fe63daf2428297473652da17342c2554059"
+    },
+    {
+      "id": "gradle-interactions-10-contract",
+      "path": "cases/gradle-interactions-10-contract/case.json",
+      "sha256": "a5f6db987bdf09dc959488085db23e896e4f08f732512b9b0e491076ced055df"
+    },
+    {
+      "id": "gradle-interactions-11-contract",
+      "path": "cases/gradle-interactions-11-contract/case.json",
+      "sha256": "733f4fed29662518178b4ad5a91291f1c5cbfc82bfeeb26cb346ccaa3639a75f"
+    },
+    {
+      "id": "gradle-interactions-12-contract",
+      "path": "cases/gradle-interactions-12-contract/case.json",
+      "sha256": "177e3f0bfe34b27a049729baecbe06a3f3137e856f5b014658dfe8b559c7d488"
+    },
+    {
+      "id": "gradle-ordered-contract",
+      "path": "cases/gradle-ordered-contract/case.json",
+      "sha256": "2fcd954da610b8d600415c7f1b98e612235c88ba7a489778bec8d1a03434474a"
+    },
+    {
+      "id": "gradle-reordered-contract",
+      "path": "cases/gradle-reordered-contract/case.json",
+      "sha256": "3ebdc9521e62979cb16df1194c5bca693b64675c543b2fefb73ed436ea58475e"
+    },
+    {
+      "id": "poetry-interactions-01-contract",
+      "path": "cases/poetry-interactions-01-contract/case.json",
+      "sha256": "85c8e364c70c281ec94176c6a139f4c7854f2613d680507ce9c97f6b503d9171"
+    },
+    {
+      "id": "poetry-interactions-02-contract",
+      "path": "cases/poetry-interactions-02-contract/case.json",
+      "sha256": "e4ab1a33720645e1f95454130976a247b860a3806a46a84d33b1f91bf0f70d42"
+    },
+    {
+      "id": "poetry-interactions-03-contract",
+      "path": "cases/poetry-interactions-03-contract/case.json",
+      "sha256": "a273fed7fce28ed1f499e110189b3097f39332bbe0feba26d7e70f1207b6adfd"
+    },
+    {
+      "id": "poetry-interactions-04-contract",
+      "path": "cases/poetry-interactions-04-contract/case.json",
+      "sha256": "ca7916c71a2966460a3f082eb09d6e4e2fbe0a6513a2afdca31d5414b228dabb"
+    },
+    {
+      "id": "poetry-interactions-05-contract",
+      "path": "cases/poetry-interactions-05-contract/case.json",
+      "sha256": "35b76f24bbd369c4f0c647d19abf713709bfa91dc280eeee100e45569bbef642"
+    },
+    {
+      "id": "poetry-interactions-06-contract",
+      "path": "cases/poetry-interactions-06-contract/case.json",
+      "sha256": "8085c9fef1624b1f06db600196a184e5ac00e1281cc2ae154f3f21106e531b44"
+    },
+    {
+      "id": "poetry-interactions-07-contract",
+      "path": "cases/poetry-interactions-07-contract/case.json",
+      "sha256": "f94763721d589482b391e70575a96f57a10cb9bf12114e9a8a0d98be25785642"
+    },
+    {
+      "id": "poetry-interactions-08-contract",
+      "path": "cases/poetry-interactions-08-contract/case.json",
+      "sha256": "f3082b40fbc2b10b8a81805034ca8f3c3d04c832ab80b488a7fdea511afb8aa4"
+    },
+    {
+      "id": "poetry-interactions-09-contract",
+      "path": "cases/poetry-interactions-09-contract/case.json",
+      "sha256": "5565198658bf40cca57b1d56bfeb15cf3f75be8c5c23727f864be1953b2af5b6"
+    },
+    {
+      "id": "poetry-interactions-10-contract",
+      "path": "cases/poetry-interactions-10-contract/case.json",
+      "sha256": "3304849cf32ef1dfccbfdedef1a1581a400453ef84502f9c1ed484eed0806c47"
+    },
+    {
+      "id": "poetry-interactions-11-contract",
+      "path": "cases/poetry-interactions-11-contract/case.json",
+      "sha256": "78c0316e331ce907abf0fee555e7c4fd0b141fb251dea81ea138f9208ae86ce0"
+    },
+    {
+      "id": "poetry-interactions-12-contract",
+      "path": "cases/poetry-interactions-12-contract/case.json",
+      "sha256": "07ca923fa860b8d76b7d59e4bf78648b4894ccdaacd49af82d00b7e138826ceb"
     }
   ]
 }

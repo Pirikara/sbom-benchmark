@@ -1,0 +1,15 @@
+[tool.poetry]
+name="benchmark-app"
+version="0.1.0"
+authors=[]
+
+[tool.poetry.dependencies]
+python=">=3.10"
+benchmark-core={version="==1.2.3",optional=true}
+[tool.poetry.extras]
+feature=["benchmark-core"]
+
+[[tool.poetry.source]]
+name="private"
+url="https://packages.example.invalid/simple"
+priority="primary"
