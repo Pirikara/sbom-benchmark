@@ -1,0 +1,7 @@
+[tool.poetry]
+name="benchmark-app"
+version="0.1.0"
+authors=[]
+
+[tool.poetry.group.dev.dependencies]
+benchmark-core={git="https://code.example.invalid/core.git",rev="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}

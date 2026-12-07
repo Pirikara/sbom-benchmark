@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 532 cases are minimized first-party metadata fixtures, not real projects.
+These 559 cases are minimized first-party metadata fixtures, not real projects.
 The seven observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -548,35 +548,62 @@ unscored unless a population explicitly defines them.
 | yarn-classic | yarn-classic literal interactions: union, workspace, two, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [yarn-classic-interactions-24-contract](../cases/yarn-classic-interactions-24-contract/case.json) |
 | pnpm | pnpm literal interactions: single, single, prod, canonical, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-v6-single-records-contract](../cases/pnpm-v6-single-records-contract/case.json) |
 | pnpm | pnpm literal interactions: single, split, prod, canonical, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies, forbidden_packages | [pnpm-v6-split-records-contract](../cases/pnpm-v6-split-records-contract/case.json) |
+| gradle | valid locked configurations with no modules | empty_inventory | [gradle-empty-configurations-contract](../cases/gradle-empty-configurations-contract/case.json) |
+| gradle | context=project, layout=single, versions=shared | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-interactions-01-contract](../cases/gradle-interactions-01-contract/case.json) |
+| gradle | context=project, layout=single, versions=split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-interactions-02-contract](../cases/gradle-interactions-02-contract/case.json) |
+| gradle | context=project, layout=nested, versions=shared | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-interactions-03-contract](../cases/gradle-interactions-03-contract/case.json) |
+| gradle | context=project, layout=nested, versions=split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-interactions-04-contract](../cases/gradle-interactions-04-contract/case.json) |
+| gradle | context=buildscript, layout=single, versions=shared | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-interactions-05-contract](../cases/gradle-interactions-05-contract/case.json) |
+| gradle | context=buildscript, layout=single, versions=split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-interactions-06-contract](../cases/gradle-interactions-06-contract/case.json) |
+| gradle | context=buildscript, layout=nested, versions=shared | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-interactions-07-contract](../cases/gradle-interactions-07-contract/case.json) |
+| gradle | context=buildscript, layout=nested, versions=split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-interactions-08-contract](../cases/gradle-interactions-08-contract/case.json) |
+| gradle | context=both, layout=single, versions=shared | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-interactions-09-contract](../cases/gradle-interactions-09-contract/case.json) |
+| gradle | context=both, layout=single, versions=split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-interactions-10-contract](../cases/gradle-interactions-10-contract/case.json) |
+| gradle | context=both, layout=nested, versions=shared | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-interactions-11-contract](../cases/gradle-interactions-11-contract/case.json) |
+| gradle | context=both, layout=nested, versions=split | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-interactions-12-contract](../cases/gradle-interactions-12-contract/case.json) |
+| gradle | equivalent ordering and line endings (ordered) | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-ordered-contract](../cases/gradle-ordered-contract/case.json) |
+| gradle | equivalent ordering and line endings (reordered) | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-reordered-contract](../cases/gradle-reordered-contract/case.json) |
+| poetry | scope=base, manifest=modern, source=registry | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [poetry-interactions-01-contract](../cases/poetry-interactions-01-contract/case.json) |
+| poetry | scope=base, manifest=modern, source=git | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [poetry-interactions-02-contract](../cases/poetry-interactions-02-contract/case.json) |
+| poetry | scope=base, manifest=classic, source=registry | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [poetry-interactions-03-contract](../cases/poetry-interactions-03-contract/case.json) |
+| poetry | scope=base, manifest=classic, source=git | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [poetry-interactions-04-contract](../cases/poetry-interactions-04-contract/case.json) |
+| poetry | scope=extra, manifest=modern, source=registry | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [poetry-interactions-05-contract](../cases/poetry-interactions-05-contract/case.json) |
+| poetry | scope=extra, manifest=modern, source=git | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [poetry-interactions-06-contract](../cases/poetry-interactions-06-contract/case.json) |
+| poetry | scope=extra, manifest=classic, source=registry | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [poetry-interactions-07-contract](../cases/poetry-interactions-07-contract/case.json) |
+| poetry | scope=extra, manifest=classic, source=git | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [poetry-interactions-08-contract](../cases/poetry-interactions-08-contract/case.json) |
+| poetry | scope=group, manifest=modern, source=registry | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [poetry-interactions-09-contract](../cases/poetry-interactions-09-contract/case.json) |
+| poetry | scope=group, manifest=modern, source=git | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [poetry-interactions-10-contract](../cases/poetry-interactions-10-contract/case.json) |
+| poetry | scope=group, manifest=classic, source=registry | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [poetry-interactions-11-contract](../cases/poetry-interactions-11-contract/case.json) |
+| poetry | scope=group, manifest=classic, source=git | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [poetry-interactions-12-contract](../cases/poetry-interactions-12-contract/case.json) |
 
 ## Scored fields by ecosystem
 
 Counts are scoped populations, not independent project samples or accuracy
 scores. Declared and installation-recorded source assertions are kept separate.
 
-| Ecosystem | Coordinates | Package edges | Root declarations | Declared origins | Recorded origins | Source records | Empty inventories | Go replacements | Record edges |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| apk | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cargo | 53 | 53 | 48 | 51 | 0 | 49 | 0 | 0 | 0 |
-| cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| composer | 3 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
-| conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| conda | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| deb | 6 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| gem | 4 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| golang | 77 | 75 | 75 | 75 | 0 | 0 | 0 | 75 | 0 |
-| hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
-| jsr | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| maven | 79 | 75 | 74 | 77 | 0 | 0 | 0 | 0 | 0 |
-| npm | 178 | 168 | 110 | 162 | 0 | 135 | 2 | 0 | 86 |
-| nuget | 56 | 53 | 50 | 54 | 0 | 0 | 0 | 0 | 0 |
-| pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| pypi | 64 | 45 | 39 | 49 | 1 | 39 | 1 | 0 | 0 |
-| r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| swift | 4 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
+| Ecosystem | Coordinates | Package edges | Root declarations | Declared origins | Recorded origins | Source records | Empty inventories | Go replacements | Record edges | Configuration memberships |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| apk | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cargo | 53 | 53 | 48 | 51 | 0 | 49 | 0 | 0 | 0 | 0 |
+| cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| composer | 3 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| conda | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| deb | 6 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gem | 4 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| golang | 77 | 75 | 75 | 75 | 0 | 0 | 0 | 75 | 0 | 0 |
+| hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| jsr | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| maven | 94 | 89 | 74 | 91 | 0 | 0 | 1 | 0 | 0 | 14 |
+| npm | 180 | 168 | 110 | 162 | 0 | 135 | 2 | 0 | 86 | 0 |
+| nuget | 56 | 53 | 50 | 54 | 0 | 0 | 0 | 0 | 0 | 0 |
+| pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| pypi | 77 | 57 | 51 | 61 | 1 | 51 | 1 | 0 | 0 | 0 |
+| r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| swift | 4 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NuGet origin assertions currently reject unsupported feed attribution; they do
 not test positive installation provenance. SwiftPM pins do not establish
@@ -768,7 +795,9 @@ fails validation. All original 32 interaction rows remain unchanged.
 | pnpm | 0 | 48 | 48 | 104/104 |
 | Yarn Berry | 0 | 36 | 36 | 60/60 |
 | Yarn Classic | 0 | 24 | 24 | 44/44 |
-| Total | 32 | 400 | 432 | 848/848 |
+| Gradle | 0 | 12 | 12 | 12/12 |
+| Poetry | 0 | 12 | 12 | 12/12 |
+| Total | 32 | 424 | 456 | 872/872 |
 
 These counts are exhaustive for the fixed axes and values above. No claim of
 integer-programming optimality is needed: the added rows are exactly the missing
@@ -871,3 +900,35 @@ are fictional metadata; content authenticity is not evaluated.
 Data tests independently decode all 110 inputs, compare group/selector/source
 and graph expectations, and reject swapped peer endpoints that coordinate
 unions would conceal. These additions leave all prior 429 cases unchanged.
+
+
+## Gradle configuration memberships
+
+The Gradle model enumerates all 12 assignments of lock context (project,
+buildscript, both), layout (single, nested independent projects) and versions
+(shared, configuration-specific). The `configuration_memberships` metric checks
+the literal configuration names for each coordinate in each input file.
+Equal coordinates in project/buildscript/nested inputs must not be collapsed
+into a project-wide configuration union. Comment-only module lookalikes and the
+`empty=` sentinel do not introduce packages. A separate pair changes record
+order, configuration order, blank lines and LF/CRLF while retaining identical
+expectations and a prerelease version. A valid empty lock tests false positives.
+
+These are unified lock inventories. No dependency/direct-root edges or explicit
+acquisition URL can be derived from their module/configuration lists. Legacy
+per-configuration locks, settings-script/custom lock locations, build-script
+execution, selected configuration activation, and hashes/licenses remain gaps.
+
+## Poetry manifest scopes
+
+The Poetry model enumerates all 12 assignments of root scope (base, optional
+extra, dependency group), manifest syntax (PEP 621/735, classic Poetry tables)
+and core source (registry, Git). It checks package edges, named potential root
+scopes and record-local sources. In particular, a classic optional dependency
+referenced by `tool.poetry.extras` retains the extra name; a PEP 735 group is not
+silently lost when `poetry.lock` is the selected inventory.
+
+The lock content-hash is deliberately a placeholder: this does not validate
+manifest freshness, solve dependencies, activate extras/markers, or verify an
+installation. Group includes, legacy lock categories and fork selection are
+outside the bounded model. Existing dedicated fork contracts remain unchanged.

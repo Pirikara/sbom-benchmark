@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "maven",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "configuration_memberships"
+      ],
+      "coverage": "Selected Gradle lock coordinates and per-input configuration memberships. Project and buildscript locks remain separate even for equal coordinates. Configuration lists are not dependency edges, direct-root declarations or acquisition URLs.",
+      "evidence": [
+        "input/gradle.lockfile",
+        "input/tools/cli/gradle.lockfile"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "invalid.example:benchmark-core",
+          "version": "1.2.3",
+          "declared_origins": []
+        },
+        {
+          "id": "p2",
+          "name": "invalid.example:benchmark-leaf",
+          "version": "1.4.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [],
+      "configuration_memberships": [
+        {
+          "package": "p1",
+          "input": "input/gradle.lockfile",
+          "configurations": [
+            "compileClasspath",
+            "runtimeClasspath"
+          ]
+        },
+        {
+          "package": "p2",
+          "input": "input/gradle.lockfile",
+          "configurations": [
+            "compileClasspath",
+            "runtimeClasspath"
+          ]
+        },
+        {
+          "package": "p1",
+          "input": "input/tools/cli/gradle.lockfile",
+          "configurations": [
+            "runtimeClasspath"
+          ]
+        },
+        {
+          "package": "p2",
+          "input": "input/tools/cli/gradle.lockfile",
+          "configurations": [
+            "compileClasspath",
+            "runtimeClasspath"
+          ]
+        }
+      ]
+    }
+  ]
+}

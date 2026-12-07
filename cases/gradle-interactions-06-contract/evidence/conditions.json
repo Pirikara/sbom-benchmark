@@ -1,0 +1,5 @@
+{
+  "context": "buildscript",
+  "layout": "single",
+  "versions": "split"
+}

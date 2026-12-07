@@ -227,6 +227,42 @@
         ]
       },
       "case_glob": "yarn-classic-interactions-*-contract"
+    },
+    "gradle": {
+      "axes": {
+        "context": [
+          "project",
+          "buildscript",
+          "both"
+        ],
+        "layout": [
+          "single",
+          "nested"
+        ],
+        "versions": [
+          "shared",
+          "split"
+        ]
+      },
+      "case_glob": "gradle-interactions-*-contract"
+    },
+    "poetry": {
+      "axes": {
+        "scope": [
+          "base",
+          "extra",
+          "group"
+        ],
+        "manifest": [
+          "modern",
+          "classic"
+        ],
+        "source": [
+          "registry",
+          "git"
+        ]
+      },
+      "case_glob": "poetry-interactions-*-contract"
     }
   },
   "scope": "All assignments are literal metadata contracts, not installability, host activation, complete format specifications or a random real-world sample."

@@ -1,0 +1,5 @@
+# Independently authored equivalent metadata.
+
+invalid.example:benchmark-leaf:2.0.0=runtimeClasspath,compileClasspath
+invalid.example:benchmark-core:1.0.0-rc.1=runtimeClasspath,compileClasspath
+empty=annotationProcessor

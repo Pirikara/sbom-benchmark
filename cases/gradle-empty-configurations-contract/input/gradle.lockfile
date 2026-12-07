@@ -1,0 +1,2 @@
+# Independently authored empty lock state.
+empty=annotationProcessor,runtimeClasspath

@@ -1,0 +1,6 @@
+# Independently authored Gradle metadata contract.
+# invalid.example:benchmark-comment:9.9.9=runtimeClasspath
+invalid.example:benchmark-core:1.2.3=benchmarkTools,classpath
+invalid.example:benchmark-leaf:1.4.0=benchmarkTools
+invalid.example:benchmark-leaf:2.1.0=classpath
+empty=annotationProcessor

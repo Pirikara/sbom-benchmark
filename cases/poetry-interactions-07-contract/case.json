@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "poetry-interactions-07-contract",
+  "title": "Poetry: scope=extra, manifest=classic, source=registry",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/poetry.lock",
+        "sha256": "d1cb460c962183cdde07387fc4c5ed32d119ad2b034b19f70fbdb247fde1b497"
+      },
+      {
+        "path": "input/pyproject.toml",
+        "sha256": "34480fe00d0b18e8b4d41f4c7cf373792f216b8222ec9ae202f03097a938e4ea"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "5d260666051ebb916c0cb629fe05f3004fc8d6cee2a35a9153f8593c89c2718e"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata, not copied projects, upstream fixtures or SBOM output. Expected identities, scopes and locators follow literal input records.",
+    "specifications": [
+      "https://python-poetry.org/docs/pyproject/#extras",
+      "https://python-poetry.org/docs/managing-dependencies/#dependency-groups",
+      "https://peps.python.org/pep-0735/",
+      "https://github.com/python-poetry/poetry/blob/2.2.1/src/poetry/packages/locker.py"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/poetry.lock",
+      "sha256": "d1cb460c962183cdde07387fc4c5ed32d119ad2b034b19f70fbdb247fde1b497",
+      "method": "authored fixture metadata",
+      "claim": "Poetry selected lock records and declared potential base/extra/group roots across modern and classic manifest syntax; source records retain registry/Git origin attribution."
+    },
+    {
+      "path": "input/pyproject.toml",
+      "sha256": "34480fe00d0b18e8b4d41f4c7cf373792f216b8222ec9ae202f03097a938e4ea",
+      "method": "authored fixture metadata",
+      "claim": "Poetry selected lock records and declared potential base/extra/group roots across modern and classic manifest syntax; source records retain registry/Git origin attribution."
+    },
+    {
+      "path": "evidence/conditions.json",
+      "sha256": "20ae6d45247d3971bbd71d862b0eba6fe3e03cbc1a510614af4069a5631db2f1",
+      "method": "authored factor assignment",
+      "claim": "Each factor is checked against input fields and expected roots by data-only tests."
+    }
+  ],
+  "limitations": [
+    "First-party artificial metadata contract, not a real project or measured installation.",
+    "Potential root scopes are scored; marker activation, extra propagation, dependency solving and actual installation are not.",
+    "The content-hash is a placeholder and does not prove manifest freshness. Sources are lock declarations, not acquisition proof.",
+    "Includes, cyclic groups, legacy lock categories and multi-version forks are not factors in this bounded model.",
+    "Licenses, hashes, PURL correctness and physical placement are unscored."
+  ]
+}

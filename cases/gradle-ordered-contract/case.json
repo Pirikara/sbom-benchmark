@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "gradle-ordered-contract",
+  "title": "Gradle: equivalent ordering and line endings (ordered)",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/gradle.lockfile",
+        "sha256": "d3971f8fa818f1c6eaf761c23842ee4f4f4c21511f658dde9479e40382c0b252"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "6868942e595d1e8994e3971dc85bbffa0f5cb5ca351831e29fbedc55179fba16"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://docs.gradle.org/9.2.1/userguide/dependency_locking.html#lock_state_location_and_format",
+      "https://github.com/gradle/gradle/blob/v9.2.1/platforms/software/dependency-management/src/main/java/org/gradle/internal/locking/LockFileReaderWriter.java"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited specifications and upstream serialization source. Package names, UUIDs, revisions and reserved locators are fictional. No real project, third-party fixture or producer output is copied. Expected coordinates, edges and origins are set from input fields before running a producer."
+  },
+  "evidence": [
+    {
+      "path": "input/gradle.lockfile",
+      "sha256": "d3971f8fa818f1c6eaf761c23842ee4f4f4c21511f658dde9479e40382c0b252",
+      "method": "authored fixture metadata",
+      "claim": "Selected Gradle lock coordinates and per-input configuration memberships. Project and buildscript locks remain separate even for equal coordinates. Configuration lists are not dependency edges, direct-root declarations or acquisition URLs."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Coordinate identity collapses placement; configuration memberships retain the input file boundary.",
+    "Build scripts, settings, repositories and configuration activation are not evaluated. Legacy per-configuration locks, custom lock locations and settings-script locks remain outside this model.",
+    "Empty origins reject unsupported explicit acquisition URLs; separately labeled ecosystem inference is not acquisition evidence.",
+    "PURL correctness, package hashes, licenses, installed contents and runtime reachability are unscored."
+  ]
+}

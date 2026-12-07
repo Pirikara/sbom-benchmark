@@ -16,6 +16,19 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CorpusTests(unittest.TestCase):
+    def test_configuration_memberships_require_registered_unique_scopes(self):
+        for patch in [{'package':'missing'}, {'input':'input/unknown/gradle.lockfile'},
+                      {'configurations':[]}, {'configurations':['compileClasspath','compileClasspath']},
+                      {'configurations':['invalid name']}]:
+            self.reset_case('gradle-interactions-01-contract')
+            self.change_expected(lambda d:d['populations'][0]['configuration_memberships'][0].update(patch))
+            with self.assertRaises(corpus.InvalidCorpus):
+                corpus.validate(self.root)
+        self.reset_case('gradle-interactions-01-contract')
+        self.change_expected(lambda d:d['populations'][0]['configuration_memberships'].pop())
+        with self.assertRaisesRegex(corpus.InvalidCorpus,'omit packages'):
+            corpus.validate(self.root)
+
     def test_record_dependencies_require_registered_unique_endpoints(self):
         for mode in ['dangling', 'duplicate', 'missing-source-metric']:
             self.reset_case('pnpm-interactions-01-contract')

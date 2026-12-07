@@ -151,6 +151,20 @@ Only evaluate metrics listed in a population's `metrics`.
   Missing, extra or ambiguously collapsed endpoints fail. Do not construct a
   Cartesian graph from merged coordinate records. This is a lock-record graph,
   not physical placement, effective peer resolution or runtime reachability.
+- `configuration_memberships`: a closed resolved-declaration JVM population's
+  exact `(coordinate, input, configuration)` membership set, recorded in
+  `configuration_memberships`. Each entry identifies a population-local
+  `package`, a registered Gradle `input` file and its nonempty `configurations`
+  array. Every expected package must have a membership; each package/input pair
+  occurs once. Keep project, buildscript and nested-project inputs distinct even
+  when coordinates coincide. Missing, extra, collapsed or misattributed
+  memberships fail. Names are literal configuration identifiers, not inferred
+  runtime/development categories. A configuration membership is neither a
+  direct dependency nor a package-to-package edge, and does not assert that a
+  configuration was activated. Empty configurations introduce no package;
+  their names are unscored, and an entirely empty locked inventory can use
+  `empty_inventory`. Current inputs are unified `gradle.lockfile` and
+  `buildscript-gradle.lockfile`; legacy/custom lock formats are outside this metric.
 - `empty_inventory`: an explicit closed negative population with `packages: []`
   and no other metrics. No package may be emitted inside that population.
   Unclassified package records prevent a pass. Recall and precision are not
