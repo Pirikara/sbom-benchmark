@@ -18,6 +18,28 @@ def coordinate(name, version):
 
 
 class PMInteractions(unittest.TestCase):
+    def check_jsr_references(self, home):
+        lock = read(home/'input/deno.lock')
+        for entry in lock['jsr'].values():
+            for dependency in entry.get('dependencies',[]):
+                self.assertIn(dependency,lock['specifiers'])
+                name = dependency.removeprefix('jsr:').rsplit('@',1)[0]
+                self.assertIn(name+'@'+lock['specifiers'][dependency],lock['jsr'])
+
+    def test_jsr_requests_must_have_specifier_definitions(self):
+        for version in ['4','5']:
+            original = ROOT/'cases'/('deno-jsr-v'+version+'-dependency-contract')
+            self.check_jsr_references(original)
+            with tempfile.TemporaryDirectory() as td:
+                home = Path(td)/'case'
+                shutil.copytree(original,home)
+                path = home/'input/deno.lock'
+                lock = read(path)
+                lock['specifiers'].pop('jsr:@benchmark/leaf@2.4.0')
+                path.write_text(json.dumps(lock))
+                with self.assertRaises(AssertionError):
+                    self.check_jsr_references(home)
+
     def answer(self, home):
         population = read(home/'expected.json')['populations'][0]
         identities = {p['id']:(p['name'],p['version']) for p in population['packages']}
