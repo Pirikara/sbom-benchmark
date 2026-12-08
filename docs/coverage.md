@@ -1023,8 +1023,11 @@ lock/literal runtime import) and package graph (chain/cycle). All modeled record
 belong to the package closure, so this is not a stale-record filtering benchmark.
 Standalone specifiers do not create application roots; actual source imports
 supply the potential runtime root. Dedicated v4/v5 JSR cases score package edges,
-and a valid empty v5 lock scores npm and JSR negative populations. Remote module
-resolution, mixed protocol edges, workspaces, peer activation and stale-record
+and a valid empty v5 lock scores npm and JSR negative populations.
+JSR dependency requests are registered in the specifier table as well as the
+package inventory; tests reject a missing request definition. The pinned
+first-party parser requires that reference independently of package presence.
+Remote module resolution, mixed protocol edges, workspaces, peer activation and stale-record
 selection remain outside this model.
 
 ## Composer and Bundler declaration interactions

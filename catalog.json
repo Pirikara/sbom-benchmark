@@ -3159,12 +3159,12 @@
     {
       "id": "deno-jsr-v4-dependency-contract",
       "path": "cases/deno-jsr-v4-dependency-contract/case.json",
-      "sha256": "37ffe6866f84d0e66d5691bd34b5ed5b0a4bf36d399f2308d2ceb599b3bb8ffa"
+      "sha256": "4d49458fc33b73285252a26c7e26a31d0a2e4ce7f4c0baa5a11cdd3ec85f1a66"
     },
     {
       "id": "deno-jsr-v5-dependency-contract",
       "path": "cases/deno-jsr-v5-dependency-contract/case.json",
-      "sha256": "ce70602a04d89a70dc6043847b87bed45fc00d80a7f4e762e2c87d6c6026e334"
+      "sha256": "2ddd55e74f8ff7f48bbcbfe848104ab1a20983d3247207a1cd0c8211c89908ca"
     },
     {
       "id": "bundler-conflicting-literal-pin-contract",

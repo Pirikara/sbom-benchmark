@@ -10,7 +10,7 @@
     "files": [
       {
         "path": "input/deno.lock",
-        "sha256": "9b9f7f0e7d8fbf7d9840d7d4a6ac1c58e52fe0181a1f3f69935df30cb8badf09"
+        "sha256": "8f268b93583e5eb9c68de3efe791a478888fae22904d990fd4c4d523ea4c44b2"
       }
     ]
   },
@@ -22,14 +22,15 @@
     "authored_by": "Pirikara",
     "specifications": [
       "https://docs.deno.com/runtime/fundamentals/modules/",
-      "https://github.com/denoland/deno_lockfile/blob/43ed4953fe91d630088134c7609bf3a0b5f48253/src/transforms.rs"
+      "https://github.com/denoland/deno_lockfile/blob/43ed4953fe91d630088134c7609bf3a0b5f48253/src/transforms.rs",
+      "https://github.com/denoland/deno_lockfile/blob/43ed4953fe91d630088134c7609bf3a0b5f48253/src/lib.rs"
     ],
     "basis": "Independently authored minimal metadata from the cited format semantics. Package names, reserved source locators, revisions and integrity placeholders are fictional. No real project, third-party fixture or SBOM producer output is copied or used as gold."
   },
   "evidence": [
     {
       "path": "input/deno.lock",
-      "sha256": "9b9f7f0e7d8fbf7d9840d7d4a6ac1c58e52fe0181a1f3f69935df30cb8badf09",
+      "sha256": "8f268b93583e5eb9c68de3efe791a478888fae22904d990fd4c4d523ea4c44b2",
       "method": "authored fixture metadata",
       "claim": "Fictional deno metadata records, explicit source declarations and potential root references; no installation or environment activation is asserted."
     }
