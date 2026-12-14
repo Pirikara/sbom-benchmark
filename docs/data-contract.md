@@ -236,3 +236,37 @@ explicit null version. The original require coordinate is retained separately.
 An empty list forbids invented replacements. Compare only recorded declarations,
 not inferred URLs, downloaded sources, effective go.work overrides or installed
 artifact identities. This metric does not change the existing URL-origin metric.
+
+## Repository runtime declarations
+
+An authored project may specify a top-level `runtime_requirements` array in
+`expected.json`. It describes the complete set of static runtime declarations
+in the input tree, independently of its package populations. An omitted array
+leaves runtimes unscored. An empty array checks for spurious declarations.
+A runtime-only case uses `populations: []`.
+
+Each record consists of a language, runtime or SDK `name`, a literal `value`,
+its `relation`, the `scope` relative to the project root (`.` for the root),
+the registered evidence `input` relative to the case, and a `selector` within
+that input. Script and workflow scopes identify individual files. The
+input inventory and evidence registry supply the expected SHA-256. Consumers
+can map their evidence representation to these fields.
+
+| Relation | Meaning |
+| --- | --- |
+| selection | Version or channel requested by this configuration |
+| minimum | Explicit minimum toolchain or language version |
+| suggested | Suggested toolchain, such as a Go toolchain directive |
+| compatibility | Declared acceptable version or range |
+| resolved | Concrete release selected in lock metadata |
+| recorded | Release identified by authoring, build or environment metadata |
+
+Selectors use JSON Pointer syntax for a logical field (including TOML and
+YAML tables and arrays), `line:N` for a line or the start of a declaration
+block, and `filename` for filename-based evidence. Named Go directives use
+`/go` and `/toolchain`. The Maven path indexes plugins and executions in
+document order. Formatting and absolute checkout locations are outside the
+comparison. Score distinct records using exact set equality. Report missing,
+extra and unlocatable records, including for expected-empty cases.
+The metric does not resolve version ranges, evaluate user code, assert
+deployment, or grade additional platform or activation policies.

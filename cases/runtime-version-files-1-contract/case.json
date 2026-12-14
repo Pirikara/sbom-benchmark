@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "id": "runtime-version-files-1-contract",
+  "title": "Independent project directories select literal tool versions.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/0/.nvmrc",
+        "sha256": "69a93b3f302f4e68b7708e1ab60681b63f0a9468e9b1ae4af8ca1f4ffe0cd321"
+      },
+      {
+        "path": "input/1/.node-version",
+        "sha256": "c989649ac5c541692f22f2e41f5fbc34927c02bf1644e5dcca46bb4c88281f87"
+      },
+      {
+        "path": "input/2/.n-node-version",
+        "sha256": "8cf259f6109a93539494804b4b5cc9e714b7e9628e98d55358cd4799b86fd9e3"
+      },
+      {
+        "path": "input/3/.python-version",
+        "sha256": "7c31b8cce5796f169ade750a43dfa5f9fb4c326e90aab5c8e83189b0f6011eb8"
+      },
+      {
+        "path": "input/4/.ruby-version",
+        "sha256": "36c5d98fe7e3c215a87d4d7a0b6449ef076bb836971b9c6079093d8d400f0e98"
+      },
+      {
+        "path": "input/5/.bun-version",
+        "sha256": "d82f34ae9aa41bc4a0cb529a1ac0898fed09d6b479fb1cc44cb66c34f15ee84d"
+      },
+      {
+        "path": "input/6/.deno-version",
+        "sha256": "91930425f31d5132e78e0ad7195620e435121a2fdf87cf655f8323aa45ae0468"
+      },
+      {
+        "path": "input/7/.go-version",
+        "sha256": "fccec0d93724a0941971aa64a123952537840b7e5a5b19ce855e7216dd3fb894"
+      },
+      {
+        "path": "input/8/.golang-version",
+        "sha256": "6cf1af66b4136eb686b1cb8f306977cf4c4105497a114b5f197f5980ac57f4fc"
+      },
+      {
+        "path": "input/9/.java-version",
+        "sha256": "6e2ae11dad0616f66bbb2b6e6556f580bb987fd911d7132aa6bee2bfc7cc7b52"
+      },
+      {
+        "path": "input/10/.jdk-version",
+        "sha256": "54183f4323f377b737433a1e98229ead0fdc686f93bab057ecb612daa94002b5"
+      },
+      {
+        "path": "input/11/.php-version",
+        "sha256": "3f6735e6069ffae6994be74f0635ddf5a1362a4d43a53b2c11454bb6d7eed003"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "44262da7cc36f9cbae5014a3e19a268b86fb19420f73623117d3cb730852dd76"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. Independent project directories select literal tool versions.",
+    "specifications": [
+      "https://mise.jdx.dev/configuration.html",
+      "https://github.com/nvm-sh/nvm#nvmrc",
+      "https://github.com/pyenv/pyenv#understanding-python-version-selection",
+      "https://github.com/rbenv/rbenv"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/0/.nvmrc",
+      "sha256": "69a93b3f302f4e68b7708e1ab60681b63f0a9468e9b1ae4af8ca1f4ffe0cd321",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/0/.nvmrc"
+    },
+    {
+      "path": "input/1/.node-version",
+      "sha256": "c989649ac5c541692f22f2e41f5fbc34927c02bf1644e5dcca46bb4c88281f87",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/1/.node-version"
+    },
+    {
+      "path": "input/2/.n-node-version",
+      "sha256": "8cf259f6109a93539494804b4b5cc9e714b7e9628e98d55358cd4799b86fd9e3",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/2/.n-node-version"
+    },
+    {
+      "path": "input/3/.python-version",
+      "sha256": "7c31b8cce5796f169ade750a43dfa5f9fb4c326e90aab5c8e83189b0f6011eb8",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/3/.python-version"
+    },
+    {
+      "path": "input/4/.ruby-version",
+      "sha256": "36c5d98fe7e3c215a87d4d7a0b6449ef076bb836971b9c6079093d8d400f0e98",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/4/.ruby-version"
+    },
+    {
+      "path": "input/5/.bun-version",
+      "sha256": "d82f34ae9aa41bc4a0cb529a1ac0898fed09d6b479fb1cc44cb66c34f15ee84d",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/5/.bun-version"
+    },
+    {
+      "path": "input/6/.deno-version",
+      "sha256": "91930425f31d5132e78e0ad7195620e435121a2fdf87cf655f8323aa45ae0468",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/6/.deno-version"
+    },
+    {
+      "path": "input/7/.go-version",
+      "sha256": "fccec0d93724a0941971aa64a123952537840b7e5a5b19ce855e7216dd3fb894",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/7/.go-version"
+    },
+    {
+      "path": "input/8/.golang-version",
+      "sha256": "6cf1af66b4136eb686b1cb8f306977cf4c4105497a114b5f197f5980ac57f4fc",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/8/.golang-version"
+    },
+    {
+      "path": "input/9/.java-version",
+      "sha256": "6e2ae11dad0616f66bbb2b6e6556f580bb987fd911d7132aa6bee2bfc7cc7b52",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/9/.java-version"
+    },
+    {
+      "path": "input/10/.jdk-version",
+      "sha256": "54183f4323f377b737433a1e98229ead0fdc686f93bab057ecb612daa94002b5",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/10/.jdk-version"
+    },
+    {
+      "path": "input/11/.php-version",
+      "sha256": "3f6735e6069ffae6994be74f0635ddf5a1362a4d43a53b2c11454bb6d7eed003",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/11/.php-version"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}

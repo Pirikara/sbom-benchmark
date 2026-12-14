@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "runtime-rust-go-workspace-contract",
+  "title": "Rust channel and MSRV coexist with separate Go workspace and module directives.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/rs/rust-toolchain.toml",
+        "sha256": "abc841faa92a7e23ff1895e6afb873c12d902928f9eae9c583e5d95f21fbfd95"
+      },
+      {
+        "path": "input/rs/Cargo.toml",
+        "sha256": "0150e720b3f3472e7d9260bff88b4a26a59cba044d0be3b4bde021cd5b3ed8d0"
+      },
+      {
+        "path": "input/go.work",
+        "sha256": "3c826405a441508e4980dd7f9e6cb604f0bc79e2389c6456772e75fbda8ef09a"
+      },
+      {
+        "path": "input/backend/go.mod",
+        "sha256": "a017a4fc88b6e986de656713fd7656324c0e8845b25d933a02b1522d88fc4f2a"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "0be6d0bb8afa16492af09b1c77b52ed598c74ca0b74f28ceb037bc760753b2ab"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. Rust channel and MSRV coexist with separate Go workspace and module directives.",
+    "specifications": [
+      "https://doc.rust-lang.org/cargo/reference/rust-version.html",
+      "https://rust-lang.github.io/rustup/overrides.html",
+      "https://go.dev/ref/mod"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/rs/rust-toolchain.toml",
+      "sha256": "abc841faa92a7e23ff1895e6afb873c12d902928f9eae9c583e5d95f21fbfd95",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/rs/rust-toolchain.toml"
+    },
+    {
+      "path": "input/rs/Cargo.toml",
+      "sha256": "0150e720b3f3472e7d9260bff88b4a26a59cba044d0be3b4bde021cd5b3ed8d0",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/rs/Cargo.toml"
+    },
+    {
+      "path": "input/go.work",
+      "sha256": "3c826405a441508e4980dd7f9e6cb604f0bc79e2389c6456772e75fbda8ef09a",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/go.work"
+    },
+    {
+      "path": "input/backend/go.mod",
+      "sha256": "a017a4fc88b6e986de656713fd7656324c0e8845b25d933a02b1522d88fc4f2a",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/backend/go.mod"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}

@@ -16,7 +16,7 @@
   },
   "expectations": {
     "path": "expected.json",
-    "sha256": "a1ce2fd5b1a4eb438b8843090a61ad5c04ddb8df0f6c6448fa554e690b4e1476"
+    "sha256": "d4ec913e66204c7ce5be5479d15bf58492341c4454694f3a29090394de95d187"
   },
   "provenance": {
     "authored_by": "Pirikara",

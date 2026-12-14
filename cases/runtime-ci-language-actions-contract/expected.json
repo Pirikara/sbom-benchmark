@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "runtime_requirements": [
+    {
+      "name": "python",
+      "value": "3.12",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/0/with/python-version"
+    },
+    {
+      "name": "go",
+      "value": "1.23.6",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/1/with/go-version"
+    },
+    {
+      "name": "java",
+      "value": "21",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/2/with/java-version"
+    },
+    {
+      "name": "dotnet-sdk",
+      "value": "8.0.405",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/3/with/dotnet-version"
+    },
+    {
+      "name": "ruby",
+      "value": "3.3.7",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/4/with/ruby-version"
+    },
+    {
+      "name": "deno",
+      "value": "v2.2.2",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/5/with/deno-version"
+    },
+    {
+      "name": "bun",
+      "value": "1.2.3",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/6/with/bun-version"
+    },
+    {
+      "name": "dart",
+      "value": "3.7.0",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/7/with/sdk"
+    },
+    {
+      "name": "flutter",
+      "value": "3.29.0",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/8/with/flutter-version"
+    },
+    {
+      "name": "swift",
+      "value": "6.0.3",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/9/with/swift-version"
+    },
+    {
+      "name": "erlang",
+      "value": "27.2",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/10/with/otp-version"
+    },
+    {
+      "name": "elixir",
+      "value": "1.18.2",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/11/with/elixir-version"
+    },
+    {
+      "name": "gleam",
+      "value": "1.7.0",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/12/with/gleam-version"
+    },
+    {
+      "name": "haskell",
+      "value": "9.6.6",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/13/with/ghc-version"
+    },
+    {
+      "name": "julia",
+      "value": "1.11",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/14/with/version"
+    },
+    {
+      "name": "r",
+      "value": "4.4.2",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/15/with/r-version"
+    },
+    {
+      "name": "rust",
+      "value": "1.85.0",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/16/with/toolchain"
+    },
+    {
+      "name": "php",
+      "value": "8.3",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/17/with/php-version"
+    },
+    {
+      "name": "rust",
+      "value": "nightly",
+      "relation": "selection",
+      "scope": ".github/workflows/toolchains.yml",
+      "input": "input/.github/workflows/toolchains.yml",
+      "selector": "/jobs/build/steps/18/uses"
+    }
+  ]
+}

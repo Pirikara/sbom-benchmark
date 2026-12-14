@@ -668,7 +668,62 @@
           }
         ]
       },
-      "minItems": 1
+      "minItems": 0
+    },
+    "runtime_requirements": {
+      "description": "Closed set of static declarations across this project fixture. Omission leaves this dimension unscored.",
+      "type": "array",
+      "maxItems": 96,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "value",
+          "scope",
+          "input",
+          "selector",
+          "relation"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "input": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "selector": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "relation": {
+            "enum": [
+              "selection",
+              "minimum",
+              "suggested",
+              "compatibility",
+              "resolved",
+              "recorded"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "required": [
@@ -734,5 +789,19 @@
         }
       ]
     }
-  }
+  },
+  "anyOf": [
+    {
+      "properties": {
+        "populations": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "required": [
+        "runtime_requirements"
+      ]
+    }
+  ]
 }

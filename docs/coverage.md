@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 629 cases are minimized first-party metadata fixtures, not real projects.
+These 648 cases are minimized first-party metadata fixtures, not real projects.
 The seven observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -1054,3 +1054,43 @@ These models use independent fictional metadata, not real projects or producer
 outputs. Their minimized input shapes and labels are checked by data-only tests.
 Passing them does not prove installability, full specification conformance or
 accuracy on an independently sampled software population.
+
+## Repository runtime declarations
+
+The 28 cases below opt into a closed set of runtime declarations. They cover
+36 runtime or SDK names and six meanings of a version. Nine existing cases
+also retain their original package assertions. The pnpm protocol case checks
+both interpreter releases and an ordinary registry package named `node`.
+
+| Fixture | Runtime declarations | Names |
+| --- | ---: | --- |
+| [bundler-empty-lock-contract](../cases/bundler-empty-lock-contract/expected.json) | 0 | Empty set |
+| [go-pseudo-version-contract](../cases/go-pseudo-version-contract/expected.json) | 2 | go |
+| [julia-v2-uuid-dependencies-contract](../cases/julia-v2-uuid-dependencies-contract/expected.json) | 1 | julia |
+| [npm-empty-lock-contract](../cases/npm-empty-lock-contract/expected.json) | 0 | Empty set |
+| [pipenv-default-develop-contract](../cases/pipenv-default-develop-contract/expected.json) | 1 | python |
+| [poetry-marker-forks-contract](../cases/poetry-marker-forks-contract/expected.json) | 1 | python |
+| [pub-hosted-git-path-contract](../cases/pub-hosted-git-path-contract/expected.json) | 1 | dart |
+| [renv-source-records-contract](../cases/renv-source-records-contract/expected.json) | 1 | r |
+| [runtime-ci-and-development-contract](../cases/runtime-ci-and-development-contract/expected.json) | 5 | go, node, python |
+| [runtime-ci-language-actions-contract](../cases/runtime-ci-language-actions-contract/expected.json) | 19 | bun, dart, deno, dotnet-sdk, elixir, erlang, flutter, gleam, go, haskell, java, julia, php, python, r, ruby, rust, swift |
+| [runtime-composer-platform-contract](../cases/runtime-composer-platform-contract/expected.json) | 6 | php |
+| [runtime-dotnet-frameworks-contract](../cases/runtime-dotnet-frameworks-contract/expected.json) | 4 | dotnet, dotnet-sdk |
+| [runtime-environment-managers-contract](../cases/runtime-environment-managers-contract/expected.json) | 5 | go, java, node, python |
+| [runtime-javascript-manifests-contract](../cases/runtime-javascript-manifests-contract/expected.json) | 5 | node |
+| [runtime-jvm-toolchains-contract](../cases/runtime-jvm-toolchains-contract/expected.json) | 3 | java |
+| [runtime-mise-asdf-contract](../cases/runtime-mise-asdf-contract/expected.json) | 7 | bun, deno, node, python |
+| [runtime-mobile-sdks-contract](../cases/runtime-mobile-sdks-contract/expected.json) | 6 | dart, flutter, swift-tools |
+| [runtime-other-language-manifests-contract](../cases/runtime-other-language-manifests-contract/expected.json) | 7 | crystal, elm, gleam, haskell, julia, meteor, unity |
+| [runtime-pnpm-runtime-protocol-contract](../cases/runtime-pnpm-runtime-protocol-contract/expected.json) | 6 | bun, deno, node |
+| [runtime-python-lock-targets-contract](../cases/runtime-python-lock-targets-contract/expected.json) | 2 | python |
+| [runtime-python-manifests-contract](../cases/runtime-python-manifests-contract/expected.json) | 5 | python |
+| [runtime-ruby-and-engine-contract](../cases/runtime-ruby-and-engine-contract/expected.json) | 5 | jruby, ruby |
+| [runtime-rust-go-workspace-contract](../cases/runtime-rust-go-workspace-contract/expected.json) | 5 | go, rust |
+| [runtime-unresolved-selectors-contract](../cases/runtime-unresolved-selectors-contract/expected.json) | 0 | Empty set |
+| [runtime-version-files-1-contract](../cases/runtime-version-files-1-contract/expected.json) | 12 | bun, deno, go, java, node, php, python, ruby |
+| [runtime-version-files-2-contract](../cases/runtime-version-files-2-contract/expected.json) | 12 | crystal, elixir, erlang, julia, kotlin, lua, perl, r, scala, swift |
+| [runtime-version-files-3-contract](../cases/runtime-version-files-3-contract/expected.json) | 8 | gleam, haskell, nim, ocaml, opentofu, terraform, xcode, zig |
+| [uv-environment-forks-contract](../cases/uv-environment-forks-contract/expected.json) | 1 | python |
+
+These fixtures cover static repository metadata. Dynamic build evaluation, installed runtimes in images, all possible environment combinations, and exporter fidelity require separate evidence.

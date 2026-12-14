@@ -45,5 +45,15 @@
         }
       ]
     }
+  ],
+  "runtime_requirements": [
+    {
+      "name": "python",
+      "value": ">=3.11",
+      "relation": "compatibility",
+      "scope": ".",
+      "input": "input/uv.lock",
+      "selector": "/requires-python"
+    }
   ]
 }

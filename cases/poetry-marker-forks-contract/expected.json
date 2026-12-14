@@ -32,5 +32,15 @@
         }
       ]
     }
+  ],
+  "runtime_requirements": [
+    {
+      "name": "python",
+      "value": ">=3.11",
+      "relation": "compatibility",
+      "scope": ".",
+      "input": "input/poetry.lock",
+      "selector": "/metadata/python-versions"
+    }
   ]
 }

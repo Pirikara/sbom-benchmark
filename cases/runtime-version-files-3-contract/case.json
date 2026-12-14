@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "runtime-version-files-3-contract",
+  "title": "Independent project directories select literal tool versions.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/0/.zig-version",
+        "sha256": "d84c9e596c7d6a94e5f74579ef8d8912a807b0d28582474900ad35dfb3edfcf4"
+      },
+      {
+        "path": "input/1/.haskell-version",
+        "sha256": "50dd30ce109b15bd021ac80b14134000429128910f5a2e54030f476f116ac51a"
+      },
+      {
+        "path": "input/2/.ocaml-version",
+        "sha256": "d92973800706e6107fce68570df8589348db4a4127663e491f5bc2ff630f1450"
+      },
+      {
+        "path": "input/3/.nim-version",
+        "sha256": "c4a2383a03bdb6739d16a0e24058e4b9c7da4e63d203e0be2f448868cc03c530"
+      },
+      {
+        "path": "input/4/.gleam-version",
+        "sha256": "bb7320d831e7a151aa901c35e7326c752fa2ef5024f30768c42319b8bed171ed"
+      },
+      {
+        "path": "input/5/.terraform-version",
+        "sha256": "5a6cf9d7c4a91ae8896cba2d2978ea70efdc3161c653a9a0f57b406b21a5b323"
+      },
+      {
+        "path": "input/6/.opentofu-version",
+        "sha256": "30f4611383aa30a15753789f40effde81332f2f8714e6d3b2940bf0fc4592377"
+      },
+      {
+        "path": "input/7/.xcode-version",
+        "sha256": "e2fa8dcf1d365f9bd96d61c2df3e53a609010b60535724c180d75ef05a1c6648"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "ca9f35d2afae65cde8069d5dd7078f45bfa7fc61c6847ffc01f0eee7bf850f63"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. Independent project directories select literal tool versions.",
+    "specifications": [
+      "https://mise.jdx.dev/configuration.html",
+      "https://github.com/nvm-sh/nvm#nvmrc",
+      "https://github.com/pyenv/pyenv#understanding-python-version-selection",
+      "https://github.com/rbenv/rbenv"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/0/.zig-version",
+      "sha256": "d84c9e596c7d6a94e5f74579ef8d8912a807b0d28582474900ad35dfb3edfcf4",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/0/.zig-version"
+    },
+    {
+      "path": "input/1/.haskell-version",
+      "sha256": "50dd30ce109b15bd021ac80b14134000429128910f5a2e54030f476f116ac51a",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/1/.haskell-version"
+    },
+    {
+      "path": "input/2/.ocaml-version",
+      "sha256": "d92973800706e6107fce68570df8589348db4a4127663e491f5bc2ff630f1450",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/2/.ocaml-version"
+    },
+    {
+      "path": "input/3/.nim-version",
+      "sha256": "c4a2383a03bdb6739d16a0e24058e4b9c7da4e63d203e0be2f448868cc03c530",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/3/.nim-version"
+    },
+    {
+      "path": "input/4/.gleam-version",
+      "sha256": "bb7320d831e7a151aa901c35e7326c752fa2ef5024f30768c42319b8bed171ed",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/4/.gleam-version"
+    },
+    {
+      "path": "input/5/.terraform-version",
+      "sha256": "5a6cf9d7c4a91ae8896cba2d2978ea70efdc3161c653a9a0f57b406b21a5b323",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/5/.terraform-version"
+    },
+    {
+      "path": "input/6/.opentofu-version",
+      "sha256": "30f4611383aa30a15753789f40effde81332f2f8714e6d3b2940bf0fc4592377",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/6/.opentofu-version"
+    },
+    {
+      "path": "input/7/.xcode-version",
+      "sha256": "e2fa8dcf1d365f9bd96d61c2df3e53a609010b60535724c180d75ef05a1c6648",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/7/.xcode-version"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "runtime-pnpm-runtime-protocol-contract",
+  "title": "Requested Node, Deno and Bun releases and their importer lock records.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/package.json",
+        "sha256": "e11fe8c9fa3ad040704207b4b13469665acd722bcb2117412ec6241dbb9ae25a"
+      },
+      {
+        "path": "input/packages/legacy/package.json",
+        "sha256": "de58a8122d361cb656196578ffa2e7137c59a3d9c49be70a5f04bf83487a65d8"
+      },
+      {
+        "path": "input/pnpm-lock.yaml",
+        "sha256": "43c0c5553f167d3c63d36fa5a1fbb6f71b5ec8d4ce364e3317b6d16cb3333e3f"
+      },
+      {
+        "path": "input/pnpm-workspace.yaml",
+        "sha256": "e699c6fdcb075827d14a58cdb8ed2716fdf8c536c115152b92276b73d4bff02f"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "b123866310c93d27ea5ab3de8ee3ea31f2c1aa4e96b330c0e5e21be7fb2dc332"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. Requested Node, Deno and Bun releases and their importer lock records.",
+    "specifications": [
+      "https://pnpm.io/package_json#devenginesruntime"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package.json",
+      "sha256": "e11fe8c9fa3ad040704207b4b13469665acd722bcb2117412ec6241dbb9ae25a",
+      "method": "authored fixture metadata",
+      "claim": "Static pnpm workspace or runtime record in input/package.json"
+    },
+    {
+      "path": "input/packages/legacy/package.json",
+      "sha256": "de58a8122d361cb656196578ffa2e7137c59a3d9c49be70a5f04bf83487a65d8",
+      "method": "authored fixture metadata",
+      "claim": "Static pnpm workspace or runtime record in input/packages/legacy/package.json"
+    },
+    {
+      "path": "input/pnpm-lock.yaml",
+      "sha256": "43c0c5553f167d3c63d36fa5a1fbb6f71b5ec8d4ce364e3317b6d16cb3333e3f",
+      "method": "authored fixture metadata",
+      "claim": "Static pnpm workspace or runtime record in input/pnpm-lock.yaml"
+    },
+    {
+      "path": "input/pnpm-workspace.yaml",
+      "sha256": "e699c6fdcb075827d14a58cdb8ed2716fdf8c536c115152b92276b73d4bff02f",
+      "method": "authored fixture metadata",
+      "claim": "Static pnpm workspace or runtime record in input/pnpm-workspace.yaml"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "runtime-javascript-manifests-contract",
+  "title": "Root engines, Volta, workspace engine settings and the lock retain separate evidence.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/package.json",
+        "sha256": "9a1e8b563f6993f301b321516de9670bb77dc325bde7d9837a1c78fd3323e36f"
+      },
+      {
+        "path": "input/package-lock.json",
+        "sha256": "99a6f94ceace0624cc7db37d2f99e709c95f6ff383d7a36897b628dc32534958"
+      },
+      {
+        "path": "input/worker/.npmrc",
+        "sha256": "2166bcd7f459a9bd430c000df287d71dd8d401d17a6e710d6a133fd3d974cc12"
+      },
+      {
+        "path": "input/worker/pnpm-workspace.yaml",
+        "sha256": "d29397156ebeb945c2dd2f1cfc2554738f70300bc7e2c80e58194c1cb56de9a3"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "d174bc4afffe203899699641abd2b8698eca4de71f6bb6a9f1787bb86d59cc95"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. Root engines, Volta, workspace engine settings and the lock retain separate evidence.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-json",
+      "https://docs.volta.sh/guide/understanding",
+      "https://pnpm.io/settings"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package.json",
+      "sha256": "9a1e8b563f6993f301b321516de9670bb77dc325bde7d9837a1c78fd3323e36f",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/package.json"
+    },
+    {
+      "path": "input/package-lock.json",
+      "sha256": "99a6f94ceace0624cc7db37d2f99e709c95f6ff383d7a36897b628dc32534958",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/package-lock.json"
+    },
+    {
+      "path": "input/worker/.npmrc",
+      "sha256": "2166bcd7f459a9bd430c000df287d71dd8d401d17a6e710d6a133fd3d974cc12",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/worker/.npmrc"
+    },
+    {
+      "path": "input/worker/pnpm-workspace.yaml",
+      "sha256": "d29397156ebeb945c2dd2f1cfc2554738f70300bc7e2c80e58194c1cb56de9a3",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/worker/pnpm-workspace.yaml"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "runtime-python-manifests-contract",
+  "title": "Project, legacy packaging, environment selection and script-local Python ranges.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/pyproject.toml",
+        "sha256": "07c9f616dda89ba5bfb75a92fd6e0f89808deb4159151ec0e9a89d86b810aeec"
+      },
+      {
+        "path": "input/legacy/setup.cfg",
+        "sha256": "5587cf13335a0399cacc6f8c12e58468c6a171196bf0d739555d097556ed194c"
+      },
+      {
+        "path": "input/ops/Pipfile",
+        "sha256": "58b1144135759cf674a35c7d3513555c7e5294b38f0892e0d4a580376417baf3"
+      },
+      {
+        "path": "input/ops/runtime.txt",
+        "sha256": "4cb403e5b3e213ec0f3565abdb2f27256eb0b62b54f43d5f427e5a7845575544"
+      },
+      {
+        "path": "input/scripts/task.py",
+        "sha256": "49be593f204e0f0f5a2ece8e78ad1c989f0616fdc5b83328c9207bf047c98bbf"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "f2cdb173ffca66f76672123693482bcf27daa897bc647d5dec9d881432b0584f"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. Project, legacy packaging, environment selection and script-local Python ranges.",
+    "specifications": [
+      "https://packaging.python.org/en/latest/specifications/inline-script-metadata/",
+      "https://packaging.python.org/en/latest/specifications/pyproject-toml/",
+      "https://pipenv.pypa.io/en/latest/pipfile.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pyproject.toml",
+      "sha256": "07c9f616dda89ba5bfb75a92fd6e0f89808deb4159151ec0e9a89d86b810aeec",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/pyproject.toml"
+    },
+    {
+      "path": "input/legacy/setup.cfg",
+      "sha256": "5587cf13335a0399cacc6f8c12e58468c6a171196bf0d739555d097556ed194c",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/legacy/setup.cfg"
+    },
+    {
+      "path": "input/ops/Pipfile",
+      "sha256": "58b1144135759cf674a35c7d3513555c7e5294b38f0892e0d4a580376417baf3",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/ops/Pipfile"
+    },
+    {
+      "path": "input/ops/runtime.txt",
+      "sha256": "4cb403e5b3e213ec0f3565abdb2f27256eb0b62b54f43d5f427e5a7845575544",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/ops/runtime.txt"
+    },
+    {
+      "path": "input/scripts/task.py",
+      "sha256": "49be593f204e0f0f5a2ece8e78ad1c989f0616fdc5b83328c9207bf047c98bbf",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/scripts/task.py"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}

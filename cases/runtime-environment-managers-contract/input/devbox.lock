@@ -1,0 +1,9 @@
+{
+  "lockfile_version": "1",
+  "packages": {
+    "go@latest": {
+      "source": "devbox-search",
+      "version": "1.23.7"
+    }
+  }
+}

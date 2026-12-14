@@ -26,6 +26,14 @@ class CorpusTests(unittest.TestCase):
             with self.assertRaises(corpus.InvalidCorpus):
                 corpus.validate(self.root)
 
+    def test_runtime_claims_require_registered_scopes_and_sources(self):
+        for patch in [{'scope':'not-a-project'}, {'input':'input/missing'}, {'selector':'line:9999'},
+                      {'relation':'installed'}, {'selector':'not-a-selector'}]:
+            self.reset_case('go-pseudo-version-contract')
+            self.change_expected(lambda ex: ex['runtime_requirements'][0].update(patch))
+            with self.assertRaises(corpus.InvalidCorpus):
+                corpus.validate(self.root)
+
     def test_configuration_memberships_require_registered_unique_scopes(self):
         for patch in [{'package':'missing'}, {'input':'input/unknown/gradle.lockfile'},
                       {'configurations':[]}, {'configurations':['compileClasspath','compileClasspath']},

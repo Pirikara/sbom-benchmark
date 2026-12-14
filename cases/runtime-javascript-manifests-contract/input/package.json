@@ -1,0 +1,12 @@
+{
+  "name": "fixture-web",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=20",
+    "npm": ">=10"
+  },
+  "volta": {
+    "node": "20.18.3"
+  },
+  "packageManager": "npm@10.8.2"
+}

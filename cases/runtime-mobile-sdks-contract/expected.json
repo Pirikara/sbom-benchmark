@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "runtime_requirements": [
+    {
+      "name": "flutter",
+      "value": "3.29.0",
+      "relation": "selection",
+      "scope": "mobile",
+      "input": "input/mobile/.fvmrc",
+      "selector": "/flutter"
+    },
+    {
+      "name": "flutter",
+      "value": "beta",
+      "relation": "selection",
+      "scope": "mobile",
+      "input": "input/mobile/.fvmrc",
+      "selector": "/flavors/preview"
+    },
+    {
+      "name": "flutter",
+      "value": "3.22.3",
+      "relation": "selection",
+      "scope": "older",
+      "input": "input/older/.fvm/fvm_config.json",
+      "selector": "/flutterSdkVersion"
+    },
+    {
+      "name": "dart",
+      "value": ">=3.4.0 <4.0.0",
+      "relation": "compatibility",
+      "scope": "mobile",
+      "input": "input/mobile/pubspec.yaml",
+      "selector": "/environment/sdk"
+    },
+    {
+      "name": "flutter",
+      "value": ">=3.22.0",
+      "relation": "compatibility",
+      "scope": "mobile",
+      "input": "input/mobile/pubspec.yaml",
+      "selector": "/environment/flutter"
+    },
+    {
+      "name": "swift-tools",
+      "value": "5.9",
+      "relation": "minimum",
+      "scope": "apple",
+      "input": "input/apple/Package.swift",
+      "selector": "line:1"
+    }
+  ]
+}

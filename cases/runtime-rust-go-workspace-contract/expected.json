@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "runtime_requirements": [
+    {
+      "name": "rust",
+      "value": "1.85.0",
+      "relation": "selection",
+      "scope": "rs",
+      "input": "input/rs/rust-toolchain.toml",
+      "selector": "/toolchain/channel"
+    },
+    {
+      "name": "rust",
+      "value": "1.76",
+      "relation": "minimum",
+      "scope": "rs",
+      "input": "input/rs/Cargo.toml",
+      "selector": "/package/rust-version"
+    },
+    {
+      "name": "go",
+      "value": "1.23.0",
+      "relation": "minimum",
+      "scope": ".",
+      "input": "input/go.work",
+      "selector": "/go"
+    },
+    {
+      "name": "go",
+      "value": "1.24.2",
+      "relation": "suggested",
+      "scope": ".",
+      "input": "input/go.work",
+      "selector": "/toolchain"
+    },
+    {
+      "name": "go",
+      "value": "1.22.0",
+      "relation": "minimum",
+      "scope": "backend",
+      "input": "input/backend/go.mod",
+      "selector": "/go"
+    }
+  ]
+}

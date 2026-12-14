@@ -27,5 +27,23 @@
         }
       ]
     }
+  ],
+  "runtime_requirements": [
+    {
+      "name": "go",
+      "value": "1.23.0",
+      "relation": "minimum",
+      "scope": ".",
+      "input": "input/go.mod",
+      "selector": "/go"
+    },
+    {
+      "name": "go",
+      "value": "1.24.2",
+      "relation": "suggested",
+      "scope": ".",
+      "input": "input/go.mod",
+      "selector": "/toolchain"
+    }
   ]
 }

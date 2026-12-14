@@ -46,5 +46,15 @@
         }
       ]
     }
+  ],
+  "runtime_requirements": [
+    {
+      "name": "r",
+      "value": "4.4.0",
+      "relation": "recorded",
+      "scope": ".",
+      "input": "input/renv.lock",
+      "selector": "/R/Version"
+    }
   ]
 }

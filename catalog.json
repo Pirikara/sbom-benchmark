@@ -109,7 +109,7 @@
     {
       "id": "go-pseudo-version-contract",
       "path": "cases/go-pseudo-version-contract/case.json",
-      "sha256": "6693c509481a20f20abb3d16d0a14c8b35c1396dcbc5577148f99302e8347cd7"
+      "sha256": "65b85ae0c4b323dde24fbb59b5e1b5b07d67bac3d186aa7357146600342770e1"
     },
     {
       "id": "maven-property-version-contract",
@@ -209,7 +209,7 @@
     {
       "id": "pipenv-default-develop-contract",
       "path": "cases/pipenv-default-develop-contract/case.json",
-      "sha256": "65c865867451da447994cf84159b29e92b9e571ad1b8c1e467fbaa72209adb7f"
+      "sha256": "f89fb5a12769739e82073bb00f3a2cb18ccedd722d59d1f571b16709be60dde3"
     },
     {
       "id": "pnpm-peer-contexts-contract",
@@ -234,7 +234,7 @@
     {
       "id": "poetry-marker-forks-contract",
       "path": "cases/poetry-marker-forks-contract/case.json",
-      "sha256": "fc72433546cc6b3997dde7434cc69408d50c80f7df65972db22900931610591a"
+      "sha256": "7df044f3597fd82b4862e366d37e646beaf506fb82dea47b2736426ed118081c"
     },
     {
       "id": "poetry-v2-groups-contract",
@@ -274,7 +274,7 @@
     {
       "id": "renv-source-records-contract",
       "path": "cases/renv-source-records-contract/case.json",
-      "sha256": "b8317a3df36b510a9bfedccdd99f448b0125de8faf08e5f22f16638972405ca3"
+      "sha256": "f0f81ec20d279bb17266ac1cc0cf6f084751471c85663e1bb0d981e290d66e38"
     },
     {
       "id": "requirements-direct-origins-contract",
@@ -319,7 +319,7 @@
     {
       "id": "uv-environment-forks-contract",
       "path": "cases/uv-environment-forks-contract/case.json",
-      "sha256": "9689908328879a2fae889bd2b76b663f31198b9f3352cacbc0974d75aaebed4c"
+      "sha256": "d4017165fe4753da298ddf1c4661b83f5846bb0be85bb98e561e2dbc00192c93"
     },
     {
       "id": "uv-registry-dependency-contract",
@@ -359,7 +359,7 @@
     {
       "id": "pub-hosted-git-path-contract",
       "path": "cases/pub-hosted-git-path-contract/case.json",
-      "sha256": "1c285708f0b1da6197a26b91e1577249f3dd66fb7f4198a6db47de68f4197cf2"
+      "sha256": "35d8337c5bce09db0b6747efb2ac3d2787048c64593e17f2d43f8a1f1496642b"
     },
     {
       "id": "pub-legacy-hosted-contract",
@@ -374,7 +374,7 @@
     {
       "id": "julia-v2-uuid-dependencies-contract",
       "path": "cases/julia-v2-uuid-dependencies-contract/case.json",
-      "sha256": "a568534ff4a039fb5789fc834a7a6e262f7da1b204e88b3d29a9fa23ae6a5f8a"
+      "sha256": "70b9a919e14bcc10c6bd9474d736dcc07161fe817e129872e89cd3127345c854"
     },
     {
       "id": "mix-hex-git-contract",
@@ -498,7 +498,7 @@
     },
     {
       "path": "cases/npm-empty-lock-contract/case.json",
-      "sha256": "9b0ea1677148a97dd1cf10f6c464ed61944237d277a1e281dbf8a087c3e39d92",
+      "sha256": "4a445b91430f04455b1829abd7bf572af7b9e59cca909e65b7f473a4e401c8c6",
       "id": "npm-empty-lock-contract"
     },
     {
@@ -2944,7 +2944,7 @@
     {
       "id": "bundler-empty-lock-contract",
       "path": "cases/bundler-empty-lock-contract/case.json",
-      "sha256": "c5010bd15fca4fd30e172ae1673a8b0b1ec74a2bd1526ac273d7c0d3652e386f"
+      "sha256": "8a4b9742b64fd7526592c0e3705a3a9742a3a410082ac6e3d7f552673e875471"
     },
     {
       "id": "bundler-interactions-01-contract",
@@ -3180,6 +3180,101 @@
       "id": "composer-installed-virtual-capability-contract",
       "path": "cases/composer-installed-virtual-capability-contract/case.json",
       "sha256": "76eb9be679e0cb99c02714e08c7bb3bcabf2dc812079f973131ce01758c7cd3c"
+    },
+    {
+      "id": "runtime-ci-and-development-contract",
+      "path": "cases/runtime-ci-and-development-contract/case.json",
+      "sha256": "c4e225a2d6576092ba268dd080df18c16be901976d3c75389c6e999c6fba2a96"
+    },
+    {
+      "id": "runtime-composer-platform-contract",
+      "path": "cases/runtime-composer-platform-contract/case.json",
+      "sha256": "318c1d71d1d57f0b1d23d38789ca2d2677fe2d70ba6a7e8f2ef214a6d132d9cb"
+    },
+    {
+      "id": "runtime-dotnet-frameworks-contract",
+      "path": "cases/runtime-dotnet-frameworks-contract/case.json",
+      "sha256": "c2bce51f82a103ee57261c63760f033a4e6360cf9f7f813ca8167944672782b3"
+    },
+    {
+      "id": "runtime-environment-managers-contract",
+      "path": "cases/runtime-environment-managers-contract/case.json",
+      "sha256": "188b7820cc90fb7168bac063bfd5eae7456f0d791fd54b212e934d1fc1ae03a2"
+    },
+    {
+      "id": "runtime-javascript-manifests-contract",
+      "path": "cases/runtime-javascript-manifests-contract/case.json",
+      "sha256": "087b5a01a44ffe6ea82c4f148f30645c6fb16d276a5f8e1cb541f4737615cedf"
+    },
+    {
+      "id": "runtime-jvm-toolchains-contract",
+      "path": "cases/runtime-jvm-toolchains-contract/case.json",
+      "sha256": "5e3c63ceb6fdd953efb1a963a6fa36e6ffc4458b74bff013e4c46a5fa40a1ec8"
+    },
+    {
+      "id": "runtime-mise-asdf-contract",
+      "path": "cases/runtime-mise-asdf-contract/case.json",
+      "sha256": "89db8f176275f57c37a62da7aedda604d3321d83e8314a31ae6eced3c3d7e837"
+    },
+    {
+      "id": "runtime-mobile-sdks-contract",
+      "path": "cases/runtime-mobile-sdks-contract/case.json",
+      "sha256": "1697c6986ad5efa867ce993b67e6129761784165fc31e883b144b31a4c3ea80a"
+    },
+    {
+      "id": "runtime-other-language-manifests-contract",
+      "path": "cases/runtime-other-language-manifests-contract/case.json",
+      "sha256": "9713e5d564ea84eb404ba1ddd871ccfc5e3c5b77d0184634129e9249d9fbe678"
+    },
+    {
+      "id": "runtime-pnpm-runtime-protocol-contract",
+      "path": "cases/runtime-pnpm-runtime-protocol-contract/case.json",
+      "sha256": "3e871fbb03d2caab3cf83d0decd9566860126fee1ca713c5d1c9ed7dc462527f"
+    },
+    {
+      "id": "runtime-python-lock-targets-contract",
+      "path": "cases/runtime-python-lock-targets-contract/case.json",
+      "sha256": "a874797c5605500fa063b0f390de7bbc61dbcdd6d4d439771de000c6b80f358c"
+    },
+    {
+      "id": "runtime-python-manifests-contract",
+      "path": "cases/runtime-python-manifests-contract/case.json",
+      "sha256": "49b8d4489d7382c595741c4b26f9e002179289fcd3e420d74c7ad2bf7120b247"
+    },
+    {
+      "id": "runtime-ruby-and-engine-contract",
+      "path": "cases/runtime-ruby-and-engine-contract/case.json",
+      "sha256": "85aecde17b2d2f082cd8f3ecb120231e1b298578aac6e36650af544fba899160"
+    },
+    {
+      "id": "runtime-rust-go-workspace-contract",
+      "path": "cases/runtime-rust-go-workspace-contract/case.json",
+      "sha256": "2f95cfc59126787eb7ec6209fc26414016eb32259cb5202a9fd40c3c3ea32c6c"
+    },
+    {
+      "id": "runtime-version-files-1-contract",
+      "path": "cases/runtime-version-files-1-contract/case.json",
+      "sha256": "675f838323d006f3c43edbfe4176e5fc72b01946aa998883255ba9c4d86cd3c9"
+    },
+    {
+      "id": "runtime-version-files-2-contract",
+      "path": "cases/runtime-version-files-2-contract/case.json",
+      "sha256": "9926d7809bfaf1a53a4c189cf46ccb4c91447063df16014d182fe5c645a29924"
+    },
+    {
+      "id": "runtime-version-files-3-contract",
+      "path": "cases/runtime-version-files-3-contract/case.json",
+      "sha256": "7c054b82b5e994ed94aacdc3aa38d8ab6c5ec21bb5467ec841c3f120e07a5022"
+    },
+    {
+      "id": "runtime-ci-language-actions-contract",
+      "path": "cases/runtime-ci-language-actions-contract/case.json",
+      "sha256": "b90981e12f0b7f1eb691ec8a97f2ae6b164ca43fb0295ef04a73682c08dcd62e"
+    },
+    {
+      "id": "runtime-unresolved-selectors-contract",
+      "path": "cases/runtime-unresolved-selectors-contract/case.json",
+      "sha256": "c48d3eabb47e3741d590f5a257eb1e8c733a5b2ee0c58b6cbffa3ba21b276fcf"
     }
   ]
 }

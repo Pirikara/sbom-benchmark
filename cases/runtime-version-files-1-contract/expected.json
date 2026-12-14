@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "runtime_requirements": [
+    {
+      "name": "node",
+      "value": "lts/*",
+      "relation": "selection",
+      "scope": "0",
+      "input": "input/0/.nvmrc",
+      "selector": "line:1"
+    },
+    {
+      "name": "node",
+      "value": "22.14.0",
+      "relation": "selection",
+      "scope": "1",
+      "input": "input/1/.node-version",
+      "selector": "line:1"
+    },
+    {
+      "name": "node",
+      "value": "20.18.3",
+      "relation": "selection",
+      "scope": "2",
+      "input": "input/2/.n-node-version",
+      "selector": "line:1"
+    },
+    {
+      "name": "python",
+      "value": "3.12.9",
+      "relation": "selection",
+      "scope": "3",
+      "input": "input/3/.python-version",
+      "selector": "line:1"
+    },
+    {
+      "name": "ruby",
+      "value": "3.3.7",
+      "relation": "selection",
+      "scope": "4",
+      "input": "input/4/.ruby-version",
+      "selector": "line:1"
+    },
+    {
+      "name": "bun",
+      "value": "1.2.3",
+      "relation": "selection",
+      "scope": "5",
+      "input": "input/5/.bun-version",
+      "selector": "line:1"
+    },
+    {
+      "name": "deno",
+      "value": "2.2.2",
+      "relation": "selection",
+      "scope": "6",
+      "input": "input/6/.deno-version",
+      "selector": "line:1"
+    },
+    {
+      "name": "go",
+      "value": "1.23.7",
+      "relation": "selection",
+      "scope": "7",
+      "input": "input/7/.go-version",
+      "selector": "line:1"
+    },
+    {
+      "name": "go",
+      "value": "1.24.1",
+      "relation": "selection",
+      "scope": "8",
+      "input": "input/8/.golang-version",
+      "selector": "line:1"
+    },
+    {
+      "name": "java",
+      "value": "21",
+      "relation": "selection",
+      "scope": "9",
+      "input": "input/9/.java-version",
+      "selector": "line:1"
+    },
+    {
+      "name": "java",
+      "value": "17",
+      "relation": "selection",
+      "scope": "10",
+      "input": "input/10/.jdk-version",
+      "selector": "line:1"
+    },
+    {
+      "name": "php",
+      "value": "8.3.17",
+      "relation": "selection",
+      "scope": "11",
+      "input": "input/11/.php-version",
+      "selector": "line:1"
+    }
+  ]
+}

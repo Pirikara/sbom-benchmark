@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "runtime-mise-asdf-contract",
+  "title": "Selector, locked release and child override share a runtime name.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/mise.toml",
+        "sha256": "e61e122014430dc89c5dfd16522a40a29126feb00b1ba4ec1d8a1c67deadbfc4"
+      },
+      {
+        "path": "input/mise.lock",
+        "sha256": "2c0880d96c45642e383c8f753b0a2720ba47e9763d75c78ecdb24d6070275e31"
+      },
+      {
+        "path": "input/tools/.tool-versions",
+        "sha256": "992f17111832a87622e1ea14d7c61c2d4a6fb37563a80ae646e6129a2dc9e6e3"
+      },
+      {
+        "path": "input/tools/.config/mise/config.test.toml",
+        "sha256": "5a4412470cf6fbff86ccd6e1a2dfcedb3a00d826ec424cf76909615a2ecfdcaa"
+      },
+      {
+        "path": "input/tools/.config/mise/conf.d/lang.toml",
+        "sha256": "621d551f60d8084ea4dce833c9b4104ae80dc0ae3d2167e9431741129a7dd386"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "19fefde484d52a52a27f973377157d3ade7f256e62af734b2f30a325c7d04b50"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. Selector, locked release and child override share a runtime name.",
+    "specifications": [
+      "https://mise.jdx.dev/dev-tools/mise-lock.html",
+      "https://asdf-vm.com/manage/configuration.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/mise.toml",
+      "sha256": "e61e122014430dc89c5dfd16522a40a29126feb00b1ba4ec1d8a1c67deadbfc4",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/mise.toml"
+    },
+    {
+      "path": "input/mise.lock",
+      "sha256": "2c0880d96c45642e383c8f753b0a2720ba47e9763d75c78ecdb24d6070275e31",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/mise.lock"
+    },
+    {
+      "path": "input/tools/.tool-versions",
+      "sha256": "992f17111832a87622e1ea14d7c61c2d4a6fb37563a80ae646e6129a2dc9e6e3",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/tools/.tool-versions"
+    },
+    {
+      "path": "input/tools/.config/mise/config.test.toml",
+      "sha256": "5a4412470cf6fbff86ccd6e1a2dfcedb3a00d826ec424cf76909615a2ecfdcaa",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/tools/.config/mise/config.test.toml"
+    },
+    {
+      "path": "input/tools/.config/mise/conf.d/lang.toml",
+      "sha256": "621d551f60d8084ea4dce833c9b4104ae80dc0ae3d2167e9431741129a7dd386",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/tools/.config/mise/conf.d/lang.toml"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}

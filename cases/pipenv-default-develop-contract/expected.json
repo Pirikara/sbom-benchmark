@@ -32,5 +32,15 @@
         }
       ]
     }
+  ],
+  "runtime_requirements": [
+    {
+      "name": "python",
+      "value": "3.11",
+      "relation": "selection",
+      "scope": ".",
+      "input": "input/Pipfile.lock",
+      "selector": "/_meta/requires/python_version"
+    }
   ]
 }

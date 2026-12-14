@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "runtime_requirements": [
+    {
+      "name": "java",
+      "value": "21",
+      "relation": "selection",
+      "scope": "mvn",
+      "input": "input/mvn/pom.xml",
+      "selector": "/build/plugins/0/configuration/jdkToolchain/version"
+    },
+    {
+      "name": "java",
+      "value": "[17,)",
+      "relation": "compatibility",
+      "scope": "mvn",
+      "input": "input/mvn/pom.xml",
+      "selector": "/build/plugins/1/executions/0/configuration/rules/requireJavaVersion/version"
+    },
+    {
+      "name": "java",
+      "value": "17",
+      "relation": "selection",
+      "scope": "jvm",
+      "input": "input/jvm/gradle/gradle-daemon-jvm.properties",
+      "selector": "line:1"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "fixture-engines",
+  "devEngines": {
+    "runtime": [
+      {
+        "name": "node",
+        "version": "22.14.0",
+        "onFail": "download"
+      },
+      {
+        "name": "deno",
+        "version": "2.2.2",
+        "onFail": "download"
+      },
+      {
+        "name": "bun",
+        "version": "1.2.3",
+        "onFail": "download"
+      }
+    ]
+  }
+}

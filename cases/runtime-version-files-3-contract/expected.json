@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "runtime_requirements": [
+    {
+      "name": "zig",
+      "value": "0.13.0",
+      "relation": "selection",
+      "scope": "0",
+      "input": "input/0/.zig-version",
+      "selector": "line:1"
+    },
+    {
+      "name": "haskell",
+      "value": "9.6.6",
+      "relation": "selection",
+      "scope": "1",
+      "input": "input/1/.haskell-version",
+      "selector": "line:1"
+    },
+    {
+      "name": "ocaml",
+      "value": "5.3.0",
+      "relation": "selection",
+      "scope": "2",
+      "input": "input/2/.ocaml-version",
+      "selector": "line:1"
+    },
+    {
+      "name": "nim",
+      "value": "2.2.0",
+      "relation": "selection",
+      "scope": "3",
+      "input": "input/3/.nim-version",
+      "selector": "line:1"
+    },
+    {
+      "name": "gleam",
+      "value": "1.7.0",
+      "relation": "selection",
+      "scope": "4",
+      "input": "input/4/.gleam-version",
+      "selector": "line:1"
+    },
+    {
+      "name": "terraform",
+      "value": "1.10.5",
+      "relation": "selection",
+      "scope": "5",
+      "input": "input/5/.terraform-version",
+      "selector": "line:1"
+    },
+    {
+      "name": "opentofu",
+      "value": "1.9.0",
+      "relation": "selection",
+      "scope": "6",
+      "input": "input/6/.opentofu-version",
+      "selector": "line:1"
+    },
+    {
+      "name": "xcode",
+      "value": "16.2",
+      "relation": "selection",
+      "scope": "7",
+      "input": "input/7/.xcode-version",
+      "selector": "line:1"
+    }
+  ]
+}
