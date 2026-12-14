@@ -1,0 +1,35 @@
+lockfileVersion: '9.0'
+importers:
+  .:
+    devDependencies:
+      node: {specifier: 'runtime:22.14.0', version: 'runtime:22.14.0'}
+      deno: {specifier: 'runtime:2.2.2', version: 'runtime:2.2.2'}
+      bun: {specifier: 'runtime:1.2.3', version: 'runtime:1.2.3'}
+  packages/legacy:
+    dependencies:
+      node: {specifier: '18.19.1', version: '18.19.1'}
+packages:
+  node@18.19.1: {resolution: {tarball: 'https://registry.example.invalid/node/-/node-18.19.1.tgz'}}
+  node@runtime:22.14.0:
+    resolution:
+      type: variations
+      variants:
+        - resolution: {type: binary, url: "https://release.example.invalid/node/22.14.0/linux-x64", bin: "node"}
+          targets: [{os: linux, cpu: x64}]
+  deno@runtime:2.2.2:
+    resolution:
+      type: variations
+      variants:
+        - resolution: {type: binary, url: "https://release.example.invalid/deno/2.2.2/linux-x64", bin: "deno"}
+          targets: [{os: linux, cpu: x64}]
+  bun@runtime:1.2.3:
+    resolution:
+      type: variations
+      variants:
+        - resolution: {type: binary, url: "https://release.example.invalid/bun/1.2.3/linux-x64", bin: "bun"}
+          targets: [{os: linux, cpu: x64}]
+snapshots:
+  node@18.19.1: {}
+  node@runtime:22.14.0: {}
+  deno@runtime:2.2.2: {}
+  bun@runtime:1.2.3: {}

@@ -117,7 +117,7 @@ def validate(root):
     entries = catalog.get('cases')
     require(isinstance(entries, list) and entries, 'empty catalog')
     ids, paths = set(), set()
-    summary = {'cases': 0, 'observed_images': 0, 'authored_contracts': 0, 'populations': 0, 'coordinate_expectations': 0, 'unknown_version_expectations': 0}
+    summary = {'cases': 0, 'observed_images': 0, 'authored_contracts': 0, 'populations': 0, 'coordinate_expectations': 0, 'unknown_version_expectations': 0, 'runtime_cases': 0, 'runtime_records': 0}
     for entry in entries:
         keys(entry, {'id','path','sha256'})
         cid = entry.get('id')
@@ -138,7 +138,7 @@ def validate(root):
         registered.add(str(expected_path.relative_to(home)))
         expected = load(expected_path)
         structure('expected', expected)
-        keys(expected, {'schema_version','populations'})
+        keys(expected, {'schema_version','populations','runtime_requirements'})
         require(expected.get('schema_version') == 1, 'unsupported expectations version')
         refs = case.get('evidence')
         require(isinstance(refs, list) and refs, 'missing evidence')
@@ -222,7 +222,20 @@ def validate(root):
             require(declared and declared == {f for f in directory.rglob('*') if f.is_file()}, 'fixture file inventory mismatch')
             summary['authored_contracts'] += 1
         populations = expected.get('populations')
-        require(isinstance(populations, list) and populations, 'missing populations')
+        require(isinstance(populations, list) and (populations or 'runtime_requirements' in expected), 'missing evaluation')
+        if 'runtime_requirements' in expected:
+            require(target['kind'] == 'files' and target.get('layout', 'project') == 'project', 'runtime declarations require project files')
+            for record in expected['runtime_requirements']:
+                source = record['input']
+                require(source in evidence_paths and relative(home, source) in declared, 'unregistered runtime evidence')
+                scope = directory if record['scope'] == '.' else relative(directory, record['scope'])
+                require(scope.exists() and (scope == directory or scope in declared or any(p.is_relative_to(scope) for p in declared)), 'unknown runtime scope')
+                selector = record['selector']
+                require(selector == 'filename' or re.fullmatch(r'line:[1-9][0-9]*|(?:/(?:[^~]|~[01])*)+', selector), 'invalid runtime selector')
+                if selector.startswith('line:'):
+                    require(int(selector[5:]) <= len((home/source).read_text().splitlines()), 'runtime evidence line outside input')
+            summary['runtime_cases'] += 1
+            summary['runtime_records'] += len(expected['runtime_requirements'])
         population_ids = set()
         for pop in populations:
             keys(pop, {'id','ecosystem','lifecycle','identity_fields','comparison','closed_world','metrics','coverage','evidence','packages','dependencies','forbidden_packages','source_records','root_dependencies','replacements','record_dependencies','configuration_memberships'})

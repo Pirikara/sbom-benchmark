@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "runtime-python-lock-targets-contract",
+  "title": "PEP 751 and PDM capture target interpreter ranges.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/portable/pylock.toml",
+        "sha256": "09b62066054d71d129cb875cf9752136aae754158d3b871fa91a09732070d77c"
+      },
+      {
+        "path": "input/pdm/pdm.lock",
+        "sha256": "38840e41381f5290d52f8719da76e21c9f929d0457ff890805917101b9e5cd6d"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "270b56e5448325e1956be7985a0cad8b50ffd6bf15e938c951ea0e829c3f5a2b"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. PEP 751 and PDM capture target interpreter ranges.",
+    "specifications": [
+      "https://packaging.python.org/en/latest/specifications/pylock-toml/",
+      "https://pdm-project.org/en/latest/usage/lock-targets/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/portable/pylock.toml",
+      "sha256": "09b62066054d71d129cb875cf9752136aae754158d3b871fa91a09732070d77c",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/portable/pylock.toml"
+    },
+    {
+      "path": "input/pdm/pdm.lock",
+      "sha256": "38840e41381f5290d52f8719da76e21c9f929d0457ff890805917101b9e5cd6d",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/pdm/pdm.lock"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}

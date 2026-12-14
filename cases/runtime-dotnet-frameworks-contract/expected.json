@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "runtime_requirements": [
+    {
+      "name": "dotnet-sdk",
+      "value": "8.0.405",
+      "relation": "selection",
+      "scope": ".",
+      "input": "input/global.json",
+      "selector": "/sdk/version"
+    },
+    {
+      "name": "dotnet",
+      "value": "8.0.0",
+      "relation": "compatibility",
+      "scope": "apps",
+      "input": "input/apps/web.runtimeconfig.json",
+      "selector": "/runtimeOptions/frameworks/0/version"
+    },
+    {
+      "name": "dotnet",
+      "value": "8.0.2",
+      "relation": "compatibility",
+      "scope": "apps",
+      "input": "input/apps/web.runtimeconfig.json",
+      "selector": "/runtimeOptions/frameworks/1/version"
+    },
+    {
+      "name": "dotnet",
+      "value": "8.0.12",
+      "relation": "recorded",
+      "scope": "cli",
+      "input": "input/cli/self.runtimeconfig.json",
+      "selector": "/runtimeOptions/includedFrameworks/0/version"
+    }
+  ]
+}

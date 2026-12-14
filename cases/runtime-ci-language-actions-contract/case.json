@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "runtime-ci-language-actions-contract",
+  "title": "Literal CI inputs in named setup actions select toolchains for one workflow.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/.github/workflows/toolchains.yml",
+        "sha256": "84660a1f9a640af701a500bbfb5caa610e406fb9a02848f13ebfd145c4b611b0"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "2c8f821318e6391d4da4512280ef56a017cbc4a2a492daed9c723d21674f5702"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. Literal CI inputs in named setup actions select toolchains for one workflow.",
+    "specifications": [
+      "https://github.com/actions/setup-dotnet",
+      "https://github.com/actions/setup-go",
+      "https://github.com/actions/setup-java",
+      "https://github.com/actions/setup-python",
+      "https://github.com/dart-lang/setup-dart",
+      "https://github.com/denoland/setup-deno",
+      "https://github.com/dtolnay/rust-toolchain",
+      "https://github.com/erlef/setup-beam",
+      "https://github.com/haskell-actions/setup",
+      "https://github.com/julia-actions/setup-julia",
+      "https://github.com/oven-sh/setup-bun",
+      "https://github.com/r-lib/actions",
+      "https://github.com/ruby/setup-ruby",
+      "https://github.com/shivammathur/setup-php",
+      "https://github.com/subosito/flutter-action",
+      "https://github.com/swift-actions/setup-swift"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/.github/workflows/toolchains.yml",
+      "sha256": "84660a1f9a640af701a500bbfb5caa610e406fb9a02848f13ebfd145c4b611b0",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/.github/workflows/toolchains.yml"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}

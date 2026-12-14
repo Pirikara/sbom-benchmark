@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "runtime_requirements": [
+    {
+      "name": "julia",
+      "value": "1.10",
+      "relation": "compatibility",
+      "scope": "numerics",
+      "input": "input/numerics/Project.toml",
+      "selector": "/compat/julia"
+    },
+    {
+      "name": "haskell",
+      "value": "9.6.6",
+      "relation": "selection",
+      "scope": "hs",
+      "input": "input/hs/stack.yaml",
+      "selector": "/compiler"
+    },
+    {
+      "name": "gleam",
+      "value": ">= 1.6.0",
+      "relation": "compatibility",
+      "scope": "beam",
+      "input": "input/beam/gleam.toml",
+      "selector": "/gleam"
+    },
+    {
+      "name": "crystal",
+      "value": ">= 1.12",
+      "relation": "compatibility",
+      "scope": "cr",
+      "input": "input/cr/shard.yml",
+      "selector": "/crystal"
+    },
+    {
+      "name": "elm",
+      "value": "0.19.1",
+      "relation": "compatibility",
+      "scope": "ui",
+      "input": "input/ui/elm.json",
+      "selector": "/elm-version"
+    },
+    {
+      "name": "meteor",
+      "value": "3.1.2",
+      "relation": "selection",
+      "scope": "site",
+      "input": "input/site/.meteor/release",
+      "selector": "line:1"
+    },
+    {
+      "name": "unity",
+      "value": "2022.3.52f1",
+      "relation": "selection",
+      "scope": "game",
+      "input": "input/game/ProjectSettings/ProjectVersion.txt",
+      "selector": "line:1"
+    }
+  ]
+}

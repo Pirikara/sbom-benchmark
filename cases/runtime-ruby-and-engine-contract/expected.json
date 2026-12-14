@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "runtime_requirements": [
+    {
+      "name": "ruby",
+      "value": "3.1.4",
+      "relation": "compatibility",
+      "scope": ".",
+      "input": "input/Gemfile",
+      "selector": "line:2"
+    },
+    {
+      "name": "jruby",
+      "value": "9.4.5.0",
+      "relation": "compatibility",
+      "scope": ".",
+      "input": "input/Gemfile",
+      "selector": "line:2"
+    },
+    {
+      "name": "ruby",
+      "value": "3.1.4p0",
+      "relation": "recorded",
+      "scope": ".",
+      "input": "input/Gemfile.lock",
+      "selector": "line:8"
+    },
+    {
+      "name": "jruby",
+      "value": "9.4.5.0",
+      "relation": "recorded",
+      "scope": ".",
+      "input": "input/Gemfile.lock",
+      "selector": "line:8"
+    },
+    {
+      "name": "ruby",
+      "value": ">= 3.0",
+      "relation": "compatibility",
+      "scope": "lib",
+      "input": "input/lib/fixture.gemspec",
+      "selector": "/required_ruby_version"
+    }
+  ]
+}

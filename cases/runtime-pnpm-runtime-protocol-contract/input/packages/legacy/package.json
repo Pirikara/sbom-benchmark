@@ -1,0 +1,6 @@
+{
+  "name": "fixture-legacy",
+  "dependencies": {
+    "node": "18.19.1"
+  }
+}

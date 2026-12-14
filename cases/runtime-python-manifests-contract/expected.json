@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "runtime_requirements": [
+    {
+      "name": "python",
+      "value": ">=3.10",
+      "relation": "compatibility",
+      "scope": ".",
+      "input": "input/pyproject.toml",
+      "selector": "/project/requires-python"
+    },
+    {
+      "name": "python",
+      "value": ">=3.9, <4",
+      "relation": "compatibility",
+      "scope": "legacy",
+      "input": "input/legacy/setup.cfg",
+      "selector": "line:2"
+    },
+    {
+      "name": "python",
+      "value": "3.11.9",
+      "relation": "selection",
+      "scope": "ops",
+      "input": "input/ops/Pipfile",
+      "selector": "/requires/python_full_version"
+    },
+    {
+      "name": "python",
+      "value": "3.11.9",
+      "relation": "selection",
+      "scope": "ops",
+      "input": "input/ops/runtime.txt",
+      "selector": "line:1"
+    },
+    {
+      "name": "python",
+      "value": ">=3.13",
+      "relation": "compatibility",
+      "scope": "scripts/task.py",
+      "input": "input/scripts/task.py",
+      "selector": "line:1"
+    }
+  ]
+}

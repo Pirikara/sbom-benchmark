@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "runtime-jvm-toolchains-contract",
+  "title": "Maven compiler toolchains, Enforcer prerequisites and the Gradle daemon select different Java versions.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/mvn/pom.xml",
+        "sha256": "e7530981ff9da1db631804823b04f8b0e3b733ea23a83f34fbec704999781856"
+      },
+      {
+        "path": "input/jvm/gradle/gradle-daemon-jvm.properties",
+        "sha256": "26259aea89b5b0482c5eb8f67a0059bd63f4c1ac312225fc25fbede6a8cb1bb3"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "ed1f5947d8d98f385a5cec1b2c0747d4e6248511c33ef33cfd8bbd5f70d9c903"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. Maven compiler toolchains, Enforcer prerequisites and the Gradle daemon select different Java versions.",
+    "specifications": [
+      "https://maven.apache.org/plugins/maven-compiler-plugin/compile-mojo.html#jdkToolchain",
+      "https://maven.apache.org/enforcer/enforcer-rules/requireJavaVersion.html",
+      "https://docs.gradle.org/current/userguide/gradle_daemon.html#sec:daemon_jvm_criteria"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/mvn/pom.xml",
+      "sha256": "e7530981ff9da1db631804823b04f8b0e3b733ea23a83f34fbec704999781856",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/mvn/pom.xml"
+    },
+    {
+      "path": "input/jvm/gradle/gradle-daemon-jvm.properties",
+      "sha256": "26259aea89b5b0482c5eb8f67a0059bd63f4c1ac312225fc25fbede6a8cb1bb3",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/jvm/gradle/gradle-daemon-jvm.properties"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "runtime-dotnet-frameworks-contract",
+  "title": "SDK selection, framework compatibility and a self-contained framework record.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/global.json",
+        "sha256": "3f6e0011c2a5060f58e714d4c199c86184c228a44a24113cf84db3d2e0c2d325"
+      },
+      {
+        "path": "input/apps/web.runtimeconfig.json",
+        "sha256": "47a752b9a6fb7a187d1c35fcc7bf11e1313bdca4fc2d35edc311568bf6fd3c76"
+      },
+      {
+        "path": "input/cli/self.runtimeconfig.json",
+        "sha256": "c44be312fc058841a7c0ef05c50d42f32fd30efedb1aa0d4a15e629e39da0ea4"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "2de990f6457087cd6c674c0315cc7f3f3e6129a419176a94916c141cf564c3bc"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. SDK selection, framework compatibility and a self-contained framework record.",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/dotnet/core/tools/global-json",
+      "https://learn.microsoft.com/en-us/dotnet/core/runtime-config/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/global.json",
+      "sha256": "3f6e0011c2a5060f58e714d4c199c86184c228a44a24113cf84db3d2e0c2d325",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/global.json"
+    },
+    {
+      "path": "input/apps/web.runtimeconfig.json",
+      "sha256": "47a752b9a6fb7a187d1c35fcc7bf11e1313bdca4fc2d35edc311568bf6fd3c76",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/apps/web.runtimeconfig.json"
+    },
+    {
+      "path": "input/cli/self.runtimeconfig.json",
+      "sha256": "c44be312fc058841a7c0ef05c50d42f32fd30efedb1aa0d4a15e629e39da0ea4",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/cli/self.runtimeconfig.json"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}

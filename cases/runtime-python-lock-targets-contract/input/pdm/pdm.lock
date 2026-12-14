@@ -1,0 +1,7 @@
+[metadata]
+lock_version='4.5.1'
+[[metadata.targets]]
+requires_python='>=3.12'
+[[package]]
+name='fixture-leaf'
+version='1.0.0'

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "runtime-ruby-and-engine-contract",
+  "title": "Ruby requirements and the locked Ruby and JRuby releases have different meanings.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/Gemfile",
+        "sha256": "424ab300aee9d05f32fd13734608cf0e30a1030385d294ec23106b7c8ab90c77"
+      },
+      {
+        "path": "input/Gemfile.lock",
+        "sha256": "5ca284e6a83e31d3a5da4dff2bf2efe9b3b0457180cf1cc26377b669c9b4d3c0"
+      },
+      {
+        "path": "input/lib/fixture.gemspec",
+        "sha256": "f291a9ac0199b654be15338a375374e61934e8035b136d0096ca57f8e3809fd9"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "e14f489578915a9076025c5f57557afc4fd4291c52f1053774cef56bfee043f2"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. Ruby requirements and the locked Ruby and JRuby releases have different meanings.",
+    "specifications": [
+      "https://bundler.io/guides/gemfile_ruby.html",
+      "https://guides.rubygems.org/specification-reference/#required_ruby_version"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/Gemfile",
+      "sha256": "424ab300aee9d05f32fd13734608cf0e30a1030385d294ec23106b7c8ab90c77",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/Gemfile"
+    },
+    {
+      "path": "input/Gemfile.lock",
+      "sha256": "5ca284e6a83e31d3a5da4dff2bf2efe9b3b0457180cf1cc26377b669c9b4d3c0",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/Gemfile.lock"
+    },
+    {
+      "path": "input/lib/fixture.gemspec",
+      "sha256": "f291a9ac0199b654be15338a375374e61934e8035b136d0096ca57f8e3809fd9",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/lib/fixture.gemspec"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "runtime_requirements": [
+    {
+      "name": "node",
+      "value": ">=20",
+      "relation": "compatibility",
+      "scope": ".",
+      "input": "input/package.json",
+      "selector": "/engines/node"
+    },
+    {
+      "name": "node",
+      "value": "20.18.3",
+      "relation": "selection",
+      "scope": ".",
+      "input": "input/package.json",
+      "selector": "/volta/node"
+    },
+    {
+      "name": "node",
+      "value": ">=20",
+      "relation": "compatibility",
+      "scope": ".",
+      "input": "input/package-lock.json",
+      "selector": "/packages//engines/node"
+    },
+    {
+      "name": "node",
+      "value": "22.14.0",
+      "relation": "selection",
+      "scope": "worker",
+      "input": "input/worker/.npmrc",
+      "selector": "line:1"
+    },
+    {
+      "name": "node",
+      "value": "22.13.0",
+      "relation": "compatibility",
+      "scope": "worker",
+      "input": "input/worker/pnpm-workspace.yaml",
+      "selector": "/nodeVersion"
+    }
+  ]
+}

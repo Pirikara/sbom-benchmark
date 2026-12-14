@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "runtime_requirements": [
+    {
+      "name": "python",
+      "value": ">=3.10",
+      "relation": "compatibility",
+      "scope": "portable",
+      "input": "input/portable/pylock.toml",
+      "selector": "/requires-python"
+    },
+    {
+      "name": "python",
+      "value": ">=3.12",
+      "relation": "compatibility",
+      "scope": "pdm",
+      "input": "input/pdm/pdm.lock",
+      "selector": "/metadata/targets/0/requires_python"
+    }
+  ]
+}

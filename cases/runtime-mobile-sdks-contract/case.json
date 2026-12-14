@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "runtime-mobile-sdks-contract",
+  "title": "Flutter default and flavor selections, Dart constraints and Swift tools minimum.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/mobile/.fvmrc",
+        "sha256": "b487dfa95baab76b7ace18162fe643937065b07043d69996e2c598c7b599c6aa"
+      },
+      {
+        "path": "input/older/.fvm/fvm_config.json",
+        "sha256": "088abcd7f83f0be724f3b5d2178c06f1a490758affa4a6e25be5fe9484cd6fed"
+      },
+      {
+        "path": "input/mobile/pubspec.yaml",
+        "sha256": "c53c479b042ff14922048b0e22f6a2698701acced6a15544dacad955f8ca551d"
+      },
+      {
+        "path": "input/apple/Package.swift",
+        "sha256": "186c64714ecde454b040ce361759fadabe84db2387896941b77717de15258c9c"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "ef9404eb10e52508b40362ac2b30833c98c815b38384ca0f8951cb3cb5f33b7a"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. Flutter default and flavor selections, Dart constraints and Swift tools minimum.",
+    "specifications": [
+      "https://fvm.app/documentation/getting-started/configuration",
+      "https://dart.dev/tools/pub/pubspec#sdk-constraints",
+      "https://docs.swift.org/package-manager/PackageDescription/PackageDescription.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/mobile/.fvmrc",
+      "sha256": "b487dfa95baab76b7ace18162fe643937065b07043d69996e2c598c7b599c6aa",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/mobile/.fvmrc"
+    },
+    {
+      "path": "input/older/.fvm/fvm_config.json",
+      "sha256": "088abcd7f83f0be724f3b5d2178c06f1a490758affa4a6e25be5fe9484cd6fed",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/older/.fvm/fvm_config.json"
+    },
+    {
+      "path": "input/mobile/pubspec.yaml",
+      "sha256": "c53c479b042ff14922048b0e22f6a2698701acced6a15544dacad955f8ca551d",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/mobile/pubspec.yaml"
+    },
+    {
+      "path": "input/apple/Package.swift",
+      "sha256": "186c64714ecde454b040ce361759fadabe84db2387896941b77717de15258c9c",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/apple/Package.swift"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}

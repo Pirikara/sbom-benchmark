@@ -61,5 +61,15 @@
         }
       ]
     }
+  ],
+  "runtime_requirements": [
+    {
+      "name": "julia",
+      "value": "1.10.8",
+      "relation": "recorded",
+      "scope": ".",
+      "input": "input/Manifest.toml",
+      "selector": "/julia_version"
+    }
   ]
 }

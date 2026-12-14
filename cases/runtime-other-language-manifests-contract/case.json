@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "id": "runtime-other-language-manifests-contract",
+  "title": "Compiler requirements and SDK release files in independent language projects.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/numerics/Project.toml",
+        "sha256": "fb63b142f17329bde4d006b9a8aee1d528d2c8207b10f8a37fce896332049377"
+      },
+      {
+        "path": "input/hs/stack.yaml",
+        "sha256": "8380059b021cacf6331c3b465ff36a91cc5718248fb6d6a64ef1c20dbcc36aa5"
+      },
+      {
+        "path": "input/beam/gleam.toml",
+        "sha256": "e1fb6df459bd16f5eb98ef2714200bfc7879554ef3ecc36ffe019cd8c394f542"
+      },
+      {
+        "path": "input/cr/shard.yml",
+        "sha256": "f4919be5a432df30f9b0477ef11ab2c4b6bc9cd8f27219d498d61d269ee8e691"
+      },
+      {
+        "path": "input/ui/elm.json",
+        "sha256": "4b175a2c63b2d892524fde28084556b5acc704715e202667ab0cfa2e6b15e026"
+      },
+      {
+        "path": "input/site/.meteor/release",
+        "sha256": "e3029b1ad59764ec1930e675aed20f10bfedbbe30661e9614063d85c3e857b11"
+      },
+      {
+        "path": "input/game/ProjectSettings/ProjectVersion.txt",
+        "sha256": "98978eeeb1d2b5a0204c99b6995e9957ff4c6ce709592e6906651f58f6fcb228"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "ec5ffd3b32f72927d6bf640602abeaff2522ca4a5727b9dee74a708f79327dea"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. Compiler requirements and SDK release files in independent language projects.",
+    "specifications": [
+      "https://pkgdocs.julialang.org/v1/compatibility/",
+      "https://docs.haskellstack.org/en/stable/configure/yaml/project/",
+      "https://gleam.run/writing-gleam/gleam-toml/",
+      "https://crystal-lang.org/reference/latest/man/shard.yml/",
+      "https://github.com/elm/compiler/blob/master/docs/elm.json/application.md",
+      "https://docs.meteor.com",
+      "https://docs.unity3d.com/Manual/upm-manifestPrj.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/numerics/Project.toml",
+      "sha256": "fb63b142f17329bde4d006b9a8aee1d528d2c8207b10f8a37fce896332049377",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/numerics/Project.toml"
+    },
+    {
+      "path": "input/hs/stack.yaml",
+      "sha256": "8380059b021cacf6331c3b465ff36a91cc5718248fb6d6a64ef1c20dbcc36aa5",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/hs/stack.yaml"
+    },
+    {
+      "path": "input/beam/gleam.toml",
+      "sha256": "e1fb6df459bd16f5eb98ef2714200bfc7879554ef3ecc36ffe019cd8c394f542",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/beam/gleam.toml"
+    },
+    {
+      "path": "input/cr/shard.yml",
+      "sha256": "f4919be5a432df30f9b0477ef11ab2c4b6bc9cd8f27219d498d61d269ee8e691",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/cr/shard.yml"
+    },
+    {
+      "path": "input/ui/elm.json",
+      "sha256": "4b175a2c63b2d892524fde28084556b5acc704715e202667ab0cfa2e6b15e026",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/ui/elm.json"
+    },
+    {
+      "path": "input/site/.meteor/release",
+      "sha256": "e3029b1ad59764ec1930e675aed20f10bfedbbe30661e9614063d85c3e857b11",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/site/.meteor/release"
+    },
+    {
+      "path": "input/game/ProjectSettings/ProjectVersion.txt",
+      "sha256": "98978eeeb1d2b5a0204c99b6995e9957ff4c6ce709592e6906651f58f6fcb228",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/game/ProjectSettings/ProjectVersion.txt"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}

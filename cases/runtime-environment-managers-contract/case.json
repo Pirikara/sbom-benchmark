@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "runtime-environment-managers-contract",
+  "title": "Devbox, proto, SDKMAN and Hermit identify languages independently of build utilities.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/devbox.json",
+        "sha256": "298d310d9743db3cad60dfe811b9ecb2400ab17b00df15d5ab031a0ba707b3d2"
+      },
+      {
+        "path": "input/devbox.lock",
+        "sha256": "9fa9de63ce9259292cbeb5f782c487162ec213bf0b05b29a07892f54a9ab290f"
+      },
+      {
+        "path": "input/.sdkmanrc",
+        "sha256": "2077c8e9903924d19a60a3e23ed8692facfe5cc10ccdd50e7921716d52c92801"
+      },
+      {
+        "path": "input/.prototools",
+        "sha256": "af9ad91b5eca3a5545f6d98e59c28811f1dbbb613670406285f5348ffea4ff28"
+      },
+      {
+        "path": "input/bin/hermit",
+        "sha256": "847ec85e0b967406af3ec6f91e025516d60e14adb5df836cffd55d39e1d28bcb"
+      },
+      {
+        "path": "input/bin/.python3-3.12.9.pkg",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "input/bin/.make-4.4.pkg",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "ba271cff78701ec5a00ecfe4eb00ab72440a2be239c09d880397a52fed9716ae"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. Devbox, proto, SDKMAN and Hermit identify languages independently of build utilities.",
+    "specifications": [
+      "https://www.jetify.com/docs/devbox/configuration/",
+      "https://sdkman.io/usage/",
+      "https://Moonrepo.dev/docs/proto/config",
+      "https://cashapp.github.io/hermit/usage/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/devbox.json",
+      "sha256": "298d310d9743db3cad60dfe811b9ecb2400ab17b00df15d5ab031a0ba707b3d2",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/devbox.json"
+    },
+    {
+      "path": "input/devbox.lock",
+      "sha256": "9fa9de63ce9259292cbeb5f782c487162ec213bf0b05b29a07892f54a9ab290f",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/devbox.lock"
+    },
+    {
+      "path": "input/.sdkmanrc",
+      "sha256": "2077c8e9903924d19a60a3e23ed8692facfe5cc10ccdd50e7921716d52c92801",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/.sdkmanrc"
+    },
+    {
+      "path": "input/.prototools",
+      "sha256": "af9ad91b5eca3a5545f6d98e59c28811f1dbbb613670406285f5348ffea4ff28",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/.prototools"
+    },
+    {
+      "path": "input/bin/hermit",
+      "sha256": "847ec85e0b967406af3ec6f91e025516d60e14adb5df836cffd55d39e1d28bcb",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/bin/hermit"
+    },
+    {
+      "path": "input/bin/.python3-3.12.9.pkg",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/bin/.python3-3.12.9.pkg"
+    },
+    {
+      "path": "input/bin/.make-4.4.pkg",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/bin/.make-4.4.pkg"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}

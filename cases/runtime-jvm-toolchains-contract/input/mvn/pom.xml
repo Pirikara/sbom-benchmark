@@ -1,0 +1,4 @@
+<project><modelVersion>4.0.0</modelVersion><groupId>invalid.example</groupId><artifactId>fixture</artifactId><version>1</version>
+<properties><fixture.jdk>21</fixture.jdk><maven.compiler.release>11</maven.compiler.release></properties>
+<build><plugins><plugin><artifactId>maven-compiler-plugin</artifactId><configuration><jdkToolchain><version>${fixture.jdk}</version></jdkToolchain></configuration></plugin>
+<plugin><artifactId>maven-enforcer-plugin</artifactId><executions><execution><goals><goal>enforce</goal></goals><configuration><rules><requireJavaVersion><version>[17,)</version></requireJavaVersion></rules></configuration></execution></executions></plugin></plugins></build></project>

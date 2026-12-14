@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "runtime-composer-platform-contract",
+  "title": "PHP production and development constraints remain distinct from a simulated platform.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/composer.json",
+        "sha256": "0fd3b2268cb6efab196aca195d9365dafb0d9946f8647d1cdd8f46a4b2fbecad"
+      },
+      {
+        "path": "input/composer.lock",
+        "sha256": "17e7cddc6668a0714faf3ab175293de76cd5f5f7898e9f93d9ad99fe48755ade"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "c38bfb240753b9d0950acb71740fca4ff9b553ddcb5e7f3c2b06236caa6c3a81"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. PHP production and development constraints remain distinct from a simulated platform.",
+    "specifications": [
+      "https://getcomposer.org/doc/06-config.md#platform",
+      "https://getcomposer.org/doc/04-schema.md"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/composer.json",
+      "sha256": "0fd3b2268cb6efab196aca195d9365dafb0d9946f8647d1cdd8f46a4b2fbecad",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/composer.json"
+    },
+    {
+      "path": "input/composer.lock",
+      "sha256": "17e7cddc6668a0714faf3ab175293de76cd5f5f7898e9f93d9ad99fe48755ade",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/composer.lock"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}

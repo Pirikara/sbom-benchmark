@@ -1,0 +1,13 @@
+{
+  "packages": [],
+  "packages-dev": [],
+  "platform": {
+    "php": "^8.2"
+  },
+  "platform-dev": {
+    "php": ">=8.3"
+  },
+  "platform-overrides": {
+    "php": "8.3.4"
+  }
+}

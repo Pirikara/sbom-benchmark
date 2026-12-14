@@ -5,8 +5,9 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains seven immutable public container images with observed
-package-manager inventories, plus 629 independently authored, minimized metadata
-contracts across 41 input families. There are 636 cases in total.
+package-manager inventories, plus 648 independently authored, minimized metadata
+contracts. There are 655 cases in total. Package inventories cover 41 input families.
+The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
 contracts isolate individual formats and conditions; their count is not an

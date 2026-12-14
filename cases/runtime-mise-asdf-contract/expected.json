@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "runtime_requirements": [
+    {
+      "name": "node",
+      "value": "22",
+      "relation": "selection",
+      "scope": ".",
+      "input": "input/mise.toml",
+      "selector": "/tools/node"
+    },
+    {
+      "name": "node",
+      "value": "22.14.0",
+      "relation": "resolved",
+      "scope": ".",
+      "input": "input/mise.lock",
+      "selector": "/tools/node/0/version"
+    },
+    {
+      "name": "node",
+      "value": "20.19.0",
+      "relation": "selection",
+      "scope": "tools",
+      "input": "input/tools/.tool-versions",
+      "selector": "line:1"
+    },
+    {
+      "name": "python",
+      "value": "3.12.9",
+      "relation": "selection",
+      "scope": "tools",
+      "input": "input/tools/.tool-versions",
+      "selector": "line:2"
+    },
+    {
+      "name": "python",
+      "value": "3.11.11",
+      "relation": "selection",
+      "scope": "tools",
+      "input": "input/tools/.tool-versions",
+      "selector": "line:2"
+    },
+    {
+      "name": "bun",
+      "value": "1.2.3",
+      "relation": "selection",
+      "scope": "tools",
+      "input": "input/tools/.config/mise/config.test.toml",
+      "selector": "/tools/bun"
+    },
+    {
+      "name": "deno",
+      "value": "2.2.2",
+      "relation": "selection",
+      "scope": "tools",
+      "input": "input/tools/.config/mise/conf.d/lang.toml",
+      "selector": "/tools/deno"
+    }
+  ]
+}

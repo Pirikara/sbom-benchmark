@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "registry-package",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision"
+      ],
+      "coverage": "The registry package in the legacy importer. Runtime protocol records select interpreters.",
+      "evidence": [
+        "input/pnpm-lock.yaml"
+      ],
+      "packages": [
+        {
+          "id": "legacy-node",
+          "name": "node",
+          "version": "18.19.1"
+        }
+      ]
+    }
+  ],
+  "runtime_requirements": [
+    {
+      "name": "node",
+      "value": "22.14.0",
+      "relation": "compatibility",
+      "scope": ".",
+      "input": "input/package.json",
+      "selector": "/devEngines/runtime/0/version"
+    },
+    {
+      "name": "deno",
+      "value": "2.2.2",
+      "relation": "compatibility",
+      "scope": ".",
+      "input": "input/package.json",
+      "selector": "/devEngines/runtime/1/version"
+    },
+    {
+      "name": "bun",
+      "value": "1.2.3",
+      "relation": "compatibility",
+      "scope": ".",
+      "input": "input/package.json",
+      "selector": "/devEngines/runtime/2/version"
+    },
+    {
+      "name": "node",
+      "value": "22.14.0",
+      "relation": "resolved",
+      "scope": ".",
+      "input": "input/pnpm-lock.yaml",
+      "selector": "/importers/./devDependencies/node/version"
+    },
+    {
+      "name": "deno",
+      "value": "2.2.2",
+      "relation": "resolved",
+      "scope": ".",
+      "input": "input/pnpm-lock.yaml",
+      "selector": "/importers/./devDependencies/deno/version"
+    },
+    {
+      "name": "bun",
+      "value": "1.2.3",
+      "relation": "resolved",
+      "scope": ".",
+      "input": "input/pnpm-lock.yaml",
+      "selector": "/importers/./devDependencies/bun/version"
+    }
+  ]
+}

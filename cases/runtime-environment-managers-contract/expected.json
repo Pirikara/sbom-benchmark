@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "runtime_requirements": [
+    {
+      "name": "go",
+      "value": "latest",
+      "relation": "selection",
+      "scope": ".",
+      "input": "input/devbox.json",
+      "selector": "/packages/0"
+    },
+    {
+      "name": "go",
+      "value": "1.23.7",
+      "relation": "resolved",
+      "scope": ".",
+      "input": "input/devbox.lock",
+      "selector": "/packages/go@latest/version"
+    },
+    {
+      "name": "java",
+      "value": "21.0.6-tem",
+      "relation": "selection",
+      "scope": ".",
+      "input": "input/.sdkmanrc",
+      "selector": "line:1"
+    },
+    {
+      "name": "node",
+      "value": "20.19.0",
+      "relation": "selection",
+      "scope": ".",
+      "input": "input/.prototools",
+      "selector": "/node"
+    },
+    {
+      "name": "python",
+      "value": "3.12.9",
+      "relation": "selection",
+      "scope": ".",
+      "input": "input/bin/.python3-3.12.9.pkg",
+      "selector": "filename"
+    }
+  ]
+}

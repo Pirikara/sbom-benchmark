@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "runtime_requirements": [
+    {
+      "name": "php",
+      "value": "^8.2",
+      "relation": "compatibility",
+      "scope": ".",
+      "input": "input/composer.json",
+      "selector": "/require/php"
+    },
+    {
+      "name": "php",
+      "value": ">=8.3",
+      "relation": "compatibility",
+      "scope": ".",
+      "input": "input/composer.json",
+      "selector": "/require-dev/php"
+    },
+    {
+      "name": "php",
+      "value": "8.3.4",
+      "relation": "selection",
+      "scope": ".",
+      "input": "input/composer.json",
+      "selector": "/config/platform/php"
+    },
+    {
+      "name": "php",
+      "value": "^8.2",
+      "relation": "compatibility",
+      "scope": ".",
+      "input": "input/composer.lock",
+      "selector": "/platform/php"
+    },
+    {
+      "name": "php",
+      "value": ">=8.3",
+      "relation": "compatibility",
+      "scope": ".",
+      "input": "input/composer.lock",
+      "selector": "/platform-dev/php"
+    },
+    {
+      "name": "php",
+      "value": "8.3.4",
+      "relation": "selection",
+      "scope": ".",
+      "input": "input/composer.lock",
+      "selector": "/platform-overrides/php"
+    }
+  ]
+}

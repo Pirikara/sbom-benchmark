@@ -55,5 +55,15 @@
       ],
       "dependencies": []
     }
+  ],
+  "runtime_requirements": [
+    {
+      "name": "dart",
+      "value": ">=3.0.0 <4.0.0",
+      "relation": "compatibility",
+      "scope": ".",
+      "input": "input/pubspec.lock",
+      "selector": "/sdks/dart"
+    }
   ]
 }

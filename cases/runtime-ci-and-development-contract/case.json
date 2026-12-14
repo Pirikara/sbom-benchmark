@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "runtime-ci-and-development-contract",
+  "title": "CI job matrix and developer environments preserve explicit versions; computed workflow values and installer tags supply none.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/.github/workflows/check.yml",
+        "sha256": "cac9e938c82961b134ac3dd831cfacaf7b9865b15c7b0efe75a5d61d860e81af"
+      },
+      {
+        "path": "input/.travis.yml",
+        "sha256": "9213fbc8d17cad293f134fc3976ec144162935616401fbbd95687dd518456f82"
+      },
+      {
+        "path": "input/.devcontainer/devcontainer.json",
+        "sha256": "3aa20d369c6e36177e71b918463d340b5dc09ebdd5431c7a3088039171ef85a9"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "d53f2002cbe2fcb791457a62db5455ed4c0a773ac7bb4eaf2264d83477cb1490"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. CI job matrix and developer environments preserve explicit versions; computed workflow values and installer tags supply none.",
+    "specifications": [
+      "https://github.com/actions/setup-node",
+      "https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs",
+      "https://containers.dev/features",
+      "https://docs.travis-ci.com/user/languages/python/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/.github/workflows/check.yml",
+      "sha256": "cac9e938c82961b134ac3dd831cfacaf7b9865b15c7b0efe75a5d61d860e81af",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/.github/workflows/check.yml"
+    },
+    {
+      "path": "input/.travis.yml",
+      "sha256": "9213fbc8d17cad293f134fc3976ec144162935616401fbbd95687dd518456f82",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/.travis.yml"
+    },
+    {
+      "path": "input/.devcontainer/devcontainer.json",
+      "sha256": "3aa20d369c6e36177e71b918463d340b5dc09ebdd5431c7a3088039171ef85a9",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/.devcontainer/devcontainer.json"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}

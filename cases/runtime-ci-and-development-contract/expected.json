@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "runtime_requirements": [
+    {
+      "name": "node",
+      "value": "20",
+      "relation": "selection",
+      "scope": ".github/workflows/check.yml",
+      "input": "input/.github/workflows/check.yml",
+      "selector": "/jobs/unit/strategy/matrix/node/0"
+    },
+    {
+      "name": "node",
+      "value": "lts/*",
+      "relation": "selection",
+      "scope": ".github/workflows/check.yml",
+      "input": "input/.github/workflows/check.yml",
+      "selector": "/jobs/unit/strategy/matrix/node/1"
+    },
+    {
+      "name": "python",
+      "value": "3.11",
+      "relation": "selection",
+      "scope": ".",
+      "input": "input/.travis.yml",
+      "selector": "/python/0"
+    },
+    {
+      "name": "python",
+      "value": "3.12",
+      "relation": "selection",
+      "scope": ".",
+      "input": "input/.travis.yml",
+      "selector": "/python/1"
+    },
+    {
+      "name": "go",
+      "value": "1.23.6",
+      "relation": "selection",
+      "scope": ".",
+      "input": "input/.devcontainer/devcontainer.json",
+      "selector": "/features/ghcr.io~1devcontainers~1features~1go:1/version"
+    }
+  ]
+}

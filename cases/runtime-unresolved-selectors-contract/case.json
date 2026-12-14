@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "runtime-unresolved-selectors-contract",
+  "title": "Dynamic requests, unrelated plugins, a snapshot name and a package-manager release supply no literal runtime version.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "layout": "project",
+    "directory": "input",
+    "files": [
+      {
+        "path": "input/Gemfile.lock",
+        "sha256": "361e745454d91676dd78fe6328ae1a672071bf889bb233557adba5046f7817c4"
+      },
+      {
+        "path": "input/mise.toml",
+        "sha256": "c3e849c8d1d9db1c9ce34eb99971d694c77309ffb0fc3bd09cb0eeb147d37ea0"
+      },
+      {
+        "path": "input/.python-version",
+        "sha256": "15017c6e3e3223841c2f6e58f27ffdc10944a830cc99068bb79d8422bb52ea95"
+      },
+      {
+        "path": "input/stack.yaml",
+        "sha256": "ab1bcf31cdc0e2af5b3c13f77af8c585727d961f3c46f79107e96751639f806a"
+      },
+      {
+        "path": "input/setup.cfg",
+        "sha256": "50075187a74555bbaf4b57423931074f5820463cc8be52ef6366226b166b2c67"
+      },
+      {
+        "path": "input/unrelated/config.toml",
+        "sha256": "21d5c7a4e8ae2e691a51a15bd9f39545f610d2c7b8cf0f84c8e75b14d06e6e72"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "87f77c1137cba2e4637729d3c8339d1823ad34f9b91e0920da684f8e30ea954e"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Authored from the listed input formats. Dynamic requests, unrelated plugins, a snapshot name and a package-manager release supply no literal runtime version.",
+    "specifications": [
+      "https://mise.jdx.dev/configuration.html",
+      "https://docs.haskellstack.org/en/stable/configure/yaml/project/",
+      "https://bundler.io/guides/gemfile_ruby.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/Gemfile.lock",
+      "sha256": "361e745454d91676dd78fe6328ae1a672071bf889bb233557adba5046f7817c4",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/Gemfile.lock"
+    },
+    {
+      "path": "input/mise.toml",
+      "sha256": "c3e849c8d1d9db1c9ce34eb99971d694c77309ffb0fc3bd09cb0eeb147d37ea0",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/mise.toml"
+    },
+    {
+      "path": "input/.python-version",
+      "sha256": "15017c6e3e3223841c2f6e58f27ffdc10944a830cc99068bb79d8422bb52ea95",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/.python-version"
+    },
+    {
+      "path": "input/stack.yaml",
+      "sha256": "ab1bcf31cdc0e2af5b3c13f77af8c585727d961f3c46f79107e96751639f806a",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/stack.yaml"
+    },
+    {
+      "path": "input/setup.cfg",
+      "sha256": "50075187a74555bbaf4b57423931074f5820463cc8be52ef6366226b166b2c67",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/setup.cfg"
+    },
+    {
+      "path": "input/unrelated/config.toml",
+      "sha256": "21d5c7a4e8ae2e691a51a15bd9f39545f610d2c7b8cf0f84c8e75b14d06e6e72",
+      "method": "authored fixture metadata",
+      "claim": "Literal declaration, locator, or exclusion in input/unrelated/config.toml"
+    }
+  ],
+  "limitations": [
+    "Static repository metadata. Package inventories, activation, tool execution and installation state are outside this runtime contract."
+  ]
+}
