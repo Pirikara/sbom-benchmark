@@ -3450,6 +3450,46 @@
       "id": "python-sdist-compression-contract",
       "path": "cases/python-sdist-compression-contract/case.json",
       "sha256": "3491efa9c1c2bacf2c3db80730bee70d34b4470f484766cdbbdd684c26d49f2d"
+    },
+    {
+      "id": "sdist-physical-containment-contract",
+      "path": "cases/sdist-physical-containment-contract/case.json",
+      "sha256": "871181159bb5d88170fa5ad685e3e3ed5b188c35e120c2d71058f9a543a6128d"
+    },
+    {
+      "id": "wheel-physical-containment-contract",
+      "path": "cases/wheel-physical-containment-contract/case.json",
+      "sha256": "23c16ce7fb7b9b45eaa74aa45f5ea467a4352d05a7475b0894370c0142e6cd58"
+    },
+    {
+      "id": "egg-physical-containment-contract",
+      "path": "cases/egg-physical-containment-contract/case.json",
+      "sha256": "66d274784d40cf18aac8824e58def665f62eb67b7e22eafc188bd9db57f2741d"
+    },
+    {
+      "id": "npm-archive-physical-containment-contract",
+      "path": "cases/npm-archive-physical-containment-contract/case.json",
+      "sha256": "25c76213d2d7aabf29c250e14c0b7d666517d6bfac4a42a8196aadd6184f1dc5"
+    },
+    {
+      "id": "gem-archive-physical-containment-contract",
+      "path": "cases/gem-archive-physical-containment-contract/case.json",
+      "sha256": "09b23936f2435771af319acb9acd6d8b979b7f438262ce2c953ffb7487964791"
+    },
+    {
+      "id": "nuget-archive-physical-containment-contract",
+      "path": "cases/nuget-archive-physical-containment-contract/case.json",
+      "sha256": "105247d5b33931b7e7d662c1660ffe3467e30cd0df5e5504dbdf98d1a7f947bf"
+    },
+    {
+      "id": "jar-physical-containment-contract",
+      "path": "cases/jar-physical-containment-contract/case.json",
+      "sha256": "00245d9fabf2b422a277b9d4490e8808a055d812163ccf421362bfdcb3c2fcd5"
+    },
+    {
+      "id": "war-physical-containment-contract",
+      "path": "cases/war-physical-containment-contract/case.json",
+      "sha256": "44097383c00ec1c9a6dc4344cd5b2c41b73f65f9104ca83f0133d6aeaa9e03c6"
     }
   ]
 }

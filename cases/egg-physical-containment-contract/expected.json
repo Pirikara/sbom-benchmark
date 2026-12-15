@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "archive",
+      "ecosystem": "pypi",
+      "lifecycle": "artifact",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "containment_edges",
+        "archive_references"
+      ],
+      "coverage": "The leaf RECORD points to present Python code. The ghost RECORD points to an absent file. The external requirement is declared only.",
+      "evidence": [
+        "input/fixture_host-1.0.0-py3.11.egg"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "fixture-host",
+          "version": "1.0.0"
+        },
+        {
+          "id": "p2",
+          "name": "leaf",
+          "version": "2.0.0"
+        }
+      ],
+      "dependencies": [],
+      "containment_edges": [
+        {
+          "from": "p1",
+          "to": "p2"
+        }
+      ],
+      "archive_references": [
+        {
+          "owner": "p1",
+          "path": "EGG-INFO/PKG-INFO",
+          "ecosystem": "pypi",
+          "name": "outside",
+          "kind": "declared",
+          "requirement": ">=3"
+        }
+      ]
+    }
+  ]
+}

@@ -313,3 +313,22 @@ and image. The expected set is closed. Consumers can verify containment and
 image resolution against the pinned manifest. The accompanying empty linux/amd64
 OCI manifest and config are evidence outside the scan input. They can be served
 on the case's loopback registry without registry credentials or a cluster.
+
+### Archive membership and references
+
+Two optional metrics apply to closed artifact populations. Each compares exact
+sets after mapping package IDs to the population's distinct coordinates.
+
+- `containment_edges` lists immediate physical parent and child IDs in `from`
+  and `to`. Only the closest packaged owner counts. A nested payload can be
+  present even when classpath use is conditional. Containment alone leaves
+  dependency resolution unspecified.
+- `archive_references` lists records by `owner` package ID, relative member
+  `path`, `ecosystem`, `name` and `kind`. A `declared` record may include a
+  literal `requirement`. A `locked` record requires an exact `version`.
+  Optional `scope` identifies a declaration group, framework or lock placement.
+  Missing optional values compare as empty strings. A reference cannot establish
+  a physical child. Tools may expose it separately from their package inventory.
+
+Both metrics omit unobserved runtime selection, installed state and build
+results. A missing metric places that dimension outside the case's scope.

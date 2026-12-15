@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "nuget-archive-physical-containment-contract",
+  "title": "nuget-archive physical payload and separate dependency records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Host.1.0.0.nupkg",
+        "sha256": "317bccfb8fa6fea547b8f51c2556022727ce52ba43669f675e629f4ef5f8ac75"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "The tools directory includes an actual nested NuGet archive. A framework-specific nuspec dependency is only a declaration.",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/reference/nuspec"
+    ]
+  },
+  "limitations": [
+    "Static archive metadata and payload evidence only. No build, resolution, installation or runtime use is implied."
+  ],
+  "evidence": [
+    {
+      "path": "input/Host.1.0.0.nupkg",
+      "sha256": "317bccfb8fa6fea547b8f51c2556022727ce52ba43669f675e629f4ef5f8ac75",
+      "method": "authored fixture metadata",
+      "claim": "The tools directory includes an actual nested NuGet archive. A framework-specific nuspec dependency is only a declaration."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "85ac5741a8390f20b178445d8c4b923045722fde68cd07e665a1f9e004304f80"
+  }
+}

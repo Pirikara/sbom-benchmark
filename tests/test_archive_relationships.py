@@ -1,0 +1,94 @@
+"""Read the authored archive layouts without using a scanner."""
+import csv
+import gzip
+import io
+import json
+from pathlib import Path
+import tarfile
+import tomllib
+import unittest
+from xml.etree import ElementTree
+from zipfile import ZipFile
+
+from tools.validate import InvalidCorpus, validate_archive
+
+
+def fixture(fmt):
+    base = Path(__file__).resolve().parents[1]/'cases'/(fmt+'-physical-containment-contract')
+    pop, = json.loads((base/'expected.json').read_text())['populations']
+    file, = (base/'input').iterdir()
+    return file.read_bytes(), pop
+
+
+def members(data):
+    with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+        return {m.name: archive.extractfile(m).read() for m in archive}
+
+
+def unzip(data):
+    with ZipFile(io.BytesIO(data)) as archive:
+        return {k: archive.read(k) for k in archive.namelist()}
+
+
+class ArchiveRelationships(unittest.TestCase):
+    def test_payload_evidence_and_language_boundaries(self):
+        for fmt in ['sdist', 'wheel', 'egg']:
+            raw, pop = fixture(fmt)
+            files = members(raw) if fmt == 'sdist' else unzip(raw)
+            for name, data in files.items():
+                if not name.endswith('.dist-info/RECORD') or '/_vendor/' not in name:
+                    continue
+                record = list(csv.reader(io.StringIO(data.decode())))
+                present = [p for p, _, _ in record if p.endswith('.py') and
+                           name.rsplit('/', 2)[0]+'/'+p in files]
+                self.assertEqual(bool(present), '/leaf-' in name)
+            self.assertEqual([p['name'] for p in pop['packages']], ['fixture-host', 'leaf'])
+            self.assertEqual(pop['containment_edges'], [{'from':'p1', 'to':'p2'}])
+            for ref in pop['archive_references']:
+                self.assertIn(ref['path'], files)
+            if fmt == 'sdist':
+                lock = tomllib.loads(files['fixture_host-1.0.0/Cargo.lock'].decode())
+                self.assertEqual([(p['name'], p['version']) for p in lock['package']],
+                                 [(r['name'], r['version']) for r in pop['archive_references'] if r['kind']=='locked'])
+                manifest = tomllib.loads(files['fixture_host-1.0.0/Cargo.toml'].decode())
+                self.assertEqual(manifest['dependencies']['renamed'], {'package':'leaf','version':'2'})
+
+    def test_nested_archives(self):
+        for fmt in ['jar', 'war', 'nuget-archive', 'gem-archive']:
+            raw, pop = fixture(fmt)
+            if fmt == 'gem-archive':
+                gem = members(raw)
+                nested, = [v for k,v in members(gem['data.tar.gz']).items() if k.endswith('.gem')]
+                self.assertIn(b'name: leaf', gzip.decompress(members(nested)['metadata.gz']))
+            else:
+                files = unzip(raw)
+                nested, = [unzip(v) for k,v in files.items() if k.endswith(('.jar','.nupkg'))]
+                if fmt == 'nuget-archive':
+                    self.assertEqual(ElementTree.fromstring(nested['Leaf.nuspec']).findtext('metadata/version'), '2.0.0')
+                else:
+                    self.assertIn(b'version=2.0.0', nested['META-INF/maven/org.example/leaf/pom.properties'])
+            self.assertEqual(pop['containment_edges'], [{'from':'p1','to':'p2'}])
+            self.assertEqual(pop['packages'][1]['version'], '2.0.0')
+            self.assertEqual([r['kind'] for r in pop['archive_references']], ['declared'])
+
+    def test_scoped_node_modules_parentage(self):
+        raw, pop = fixture('npm-archive')
+        files = members(raw)
+        chain = ['package', 'package/node_modules/@sample/a', 'package/node_modules/@sample/a/node_modules/b']
+        self.assertEqual([json.loads(files[p+'/package.json'])['name'] for p in chain],
+                         [p['name'] for p in pop['packages']])
+        self.assertEqual(pop['containment_edges'], [{'from':'p1','to':'p2'}, {'from':'p2','to':'p3'}])
+        self.assertNotIn('package/node_modules/outside/package.json', files)
+        self.assertIn('node_modules/outside', json.loads(files['package/npm-shrinkwrap.json'])['packages'])
+
+    def test_reject_inconsistent_expectations(self):
+        for mutate in [lambda p: p['containment_edges'].append({'from':'p2','to':'p1'}),
+                       lambda p: p['containment_edges'].append({'from':'p1','to':'p2'}),
+                       lambda p: p['archive_references'][0].update(owner='unknown'),
+                       lambda p: p['archive_references'][0].update(version='4'),
+                       lambda p: p['archive_references'][0].update(path='../file'),
+                       lambda p: p.update(lifecycle='installed')]:
+            _, pop = fixture('sdist')
+            mutate(pop)
+            with self.assertRaises(InvalidCorpus):
+                validate_archive(pop, {'p1', 'p2'})

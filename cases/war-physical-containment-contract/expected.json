@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "archive",
+      "ecosystem": "maven",
+      "lifecycle": "artifact",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "containment_edges",
+        "archive_references"
+      ],
+      "coverage": "One nested JAR physically exists. The POM-only external dependency is not present. Runtime classpath behavior is out of scope.",
+      "evidence": [
+        "input/host.war"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "org.example:host",
+          "version": "1.0.0"
+        },
+        {
+          "id": "p2",
+          "name": "org.example:leaf",
+          "version": "2.0.0"
+        }
+      ],
+      "containment_edges": [
+        {
+          "from": "p1",
+          "to": "p2"
+        }
+      ],
+      "archive_references": [
+        {
+          "owner": "p1",
+          "path": "META-INF/maven/org.example/host/pom.xml",
+          "ecosystem": "maven",
+          "name": "org.example:external",
+          "kind": "declared",
+          "requirement": "9.0.0"
+        }
+      ]
+    }
+  ]
+}
