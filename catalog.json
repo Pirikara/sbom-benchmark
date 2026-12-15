@@ -3400,6 +3400,21 @@
       "id": "pnpm-linked-members-contract",
       "path": "cases/pnpm-linked-members-contract/case.json",
       "sha256": "741ef75b2a0a412e55d30307b9c78a0b2d7846f27dfd1dee285905be43d32386"
+    },
+    {
+      "id": "yarn-berry-root-override-contract",
+      "path": "cases/yarn-berry-root-override-contract/case.json",
+      "sha256": "ff17dec1fe57d6993ac110fcd11181b64826bfab5fc0b12b312e1a666b30e7e4"
+    },
+    {
+      "id": "poetry-v1-metadata-contract",
+      "path": "cases/poetry-v1-metadata-contract/case.json",
+      "sha256": "477bddd5595f1aafab2093622cbe4da9aa563f8f391df564a191e0f96c677726"
+    },
+    {
+      "id": "python-egg-metadata-contract",
+      "path": "cases/python-egg-metadata-contract/case.json",
+      "sha256": "60122ad003fe6861a6ec168eba2e097fe8a1c7778f8c8488e9a0a044779f8ee0"
     }
   ]
 }

@@ -1,0 +1,24 @@
+[[package]]
+name = "benchmark-core"
+version = "1.2.3"
+category = "main"
+optional = false
+python-versions = "*"
+
+[package.dependencies]
+benchmark-leaf = "2.3.4"
+
+[[package]]
+name = "benchmark-leaf"
+version = "2.3.4"
+category = "main"
+optional = false
+python-versions = "*"
+
+[metadata]
+lock-version = "1.0"
+python-versions = "^3.8"
+
+[metadata.files]
+benchmark-core = [{file = "benchmark_core-1.2.3-py3-none-any.whl", hash = "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]
+benchmark-leaf = []

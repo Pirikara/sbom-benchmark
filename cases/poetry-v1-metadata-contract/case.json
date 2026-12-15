@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "poetry-v1-metadata-contract",
+  "title": "Legacy lock 1.0 with a shared file table",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/poetry.lock",
+        "sha256": "acbffcc93bbe34a0b02ab3388dd83fc6d3f2774e8e866cfaa504fe0478b45abf"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "A legacy Poetry lock identifies two distributions and a pinned dependency. File hashes under metadata.files do not establish a registry URL.",
+    "specifications": [
+      "https://github.com/python-poetry/poetry/blob/main/src/poetry/packages/locker.py"
+    ]
+  },
+  "limitations": [
+    "No resolution, installation or environment activation is evaluated."
+  ],
+  "evidence": [
+    {
+      "path": "input/poetry.lock",
+      "sha256": "acbffcc93bbe34a0b02ab3388dd83fc6d3f2774e8e866cfaa504fe0478b45abf",
+      "method": "authored fixture metadata",
+      "claim": "A legacy Poetry lock identifies two distributions and a pinned dependency. File hashes under metadata.files do not establish a registry URL."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "c05f31df157ff5572659a8552f6fdec652dc74f50415070299d759f5ac334ee2"
+  }
+}

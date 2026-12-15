@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "python-egg-metadata-contract",
+  "title": "Zipped Python egg with external dependency",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/benchmark_egg-1.2.3-py3.9.egg",
+        "sha256": "6a9dc14d4a211fadb93f318458f2b03e3809b9a79c3faf6e5588ce37943c49d0"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Only the distribution identified by the top-level EGG-INFO/PKG-INFO is present. The requirement is not embedded. The digest covers the whole ZIP.",
+    "specifications": [
+      "https://setuptools.pypa.io/en/latest/deprecated/python_eggs.html"
+    ]
+  },
+  "limitations": [
+    "No resolution, installation or environment activation is evaluated."
+  ],
+  "evidence": [
+    {
+      "path": "input/benchmark_egg-1.2.3-py3.9.egg",
+      "sha256": "6a9dc14d4a211fadb93f318458f2b03e3809b9a79c3faf6e5588ce37943c49d0",
+      "method": "authored fixture metadata",
+      "claim": "Only the distribution identified by the top-level EGG-INFO/PKG-INFO is present. The requirement is not embedded. The digest covers the whole ZIP."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "5f8e0cf4b80d7ac4db9a9289d3c42e97f05d48f079da7b6bbef7afe63ed082af"
+  }
+}
