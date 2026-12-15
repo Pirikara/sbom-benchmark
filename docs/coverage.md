@@ -1094,3 +1094,15 @@ both interpreter releases and an ordinary registry package named `node`.
 | [uv-environment-forks-contract](../cases/uv-environment-forks-contract/expected.json) | 1 | python |
 
 These fixtures cover static repository metadata. Dynamic build evaluation, installed runtimes in images, all possible environment combinations, and exporter fidelity require separate evidence.
+
+## Installed runtime observations
+
+Three existing Linux/arm64 images include independently observed interpreter versions.
+Each command ran against the manifest pinned by the case. These observations have
+their own timestamps and do not expand the 28 project declaration cases.
+
+| Image | Version query | Observation |
+| --- | --- | --- |
+| [Node](../cases/node-24-arm64/expected.json) | `process.versions.node` | 24.22.3 |
+| [Python](../cases/python-3.13-arm64/expected.json) | `platform.python_version()` | 3.13.18 |
+| [Ruby](../cases/ruby-3.3-arm64/expected.json) | `RUBY_VERSION` | 3.3.14 |

@@ -11,7 +11,7 @@
   },
   "expectations": {
     "path": "expected.json",
-    "sha256": "762d32f6f4cc398750c8d8f4c4b0139bead1f000e735502a9eca6ceec07cda9b"
+    "sha256": "d0175b4185096eaa7dc73e37e3e56b42d258fbed32c969d6908f247209971ebc"
   },
   "provenance": {
     "observed_at": "2026-12-01T18:50:36.635603+00:00",
@@ -59,6 +59,19 @@
         ]
       },
       "claim": "independent installed inventory from the target image; no SBOM generator used"
+    },
+    {
+      "path": "evidence/runtime-version.txt",
+      "sha256": "57de572f10b591d6dcd9e25db9f59db260aa11f7afa3d6a4ddec4f00bb5f8838",
+      "method": {
+        "entrypoint": "python",
+        "arguments": [
+          "-I",
+          "-c",
+          "import platform; print(platform.python_version())"
+        ]
+      },
+      "claim": "Version reported by the runnable interpreter in this exact platform image."
     }
   ],
   "limitations": [

@@ -861,5 +861,13 @@
         }
       ]
     }
+  ],
+  "installed_runtimes": [
+    {
+      "name": "node",
+      "version": "24.22.3",
+      "evidence": "evidence/runtime-version.txt",
+      "observed_at": "2026-12-15T00:46:48+00:00"
+    }
   ]
 }
