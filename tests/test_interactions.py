@@ -40,9 +40,14 @@ class InteractionTests(unittest.TestCase):
         self.assertEqual([p['version'] for p in cores], versions)
         for i, core in enumerate(cores):
             self.assertEqual(set(core['source']), {factors['source']})
-            self.assertEqual(core['dependencies'], [{'name':'benchmark-leaf','version':versions[i]}])
+            target = {'name': 'benchmark-leaf', 'version': versions[i]}
+            self.assertEqual(deps[i]['name'], core['name'])
             if len(versions) == 2:
                 self.assertEqual(core['resolution-markers'], [markers[i]])
+                self.assertEqual(deps[i]['source'], core['source'])
+                leaf, = [p for p in lock['package'] if p['name'] == target['name'] and p['version'] == versions[i]]
+                target['source'] = leaf['source']
+            self.assertEqual(core['dependencies'], [target])
             if factors['source'] != 'registry':
                 declared = manifest['tool']['uv']['sources']['benchmark-core'][i]
                 self.assertEqual(declared['marker'], markers[i])

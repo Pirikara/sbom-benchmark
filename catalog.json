@@ -512,14 +512,14 @@
       "sha256": "0ae6e91dcd7580d6d249f61bfd5f897897ad854c4b4049e1823b6dd06f42cd4b"
     },
     {
-      "id": "uv-interactions-02-contract",
-      "path": "cases/uv-interactions-02-contract/case.json",
-      "sha256": "f8810e4f45e622f8c0558fd4bbcfd5cb79ddc588f1f445a1ca7f9949344b5e68"
+      "id": "uv-interactions-02-qualified-contract",
+      "path": "cases/uv-interactions-02-qualified-contract/case.json",
+      "sha256": "4b88cadd4e1ac5792e6cb9bbda9709a5713c194956c323466bc682813cd6215a"
     },
     {
-      "id": "uv-interactions-03-contract",
-      "path": "cases/uv-interactions-03-contract/case.json",
-      "sha256": "d9b35d572f03e30eb98aeb27ffee961713f0bf3c4842ebef57afe9fa4ce66a74"
+      "id": "uv-interactions-03-qualified-contract",
+      "path": "cases/uv-interactions-03-qualified-contract/case.json",
+      "sha256": "d97e1070ecbf7beb88399845e5dce53e5339b966cf61b30f7986fae327dee986"
     },
     {
       "id": "uv-interactions-04-contract",
@@ -532,14 +532,14 @@
       "sha256": "b541ae7fd74a0d26e5e4c938036c23c926884bfb67598bb04e2c2c5e62ce07ea"
     },
     {
-      "id": "uv-interactions-06-contract",
-      "path": "cases/uv-interactions-06-contract/case.json",
-      "sha256": "4f53aecf051aa4cf4aa75461fbcfa09005a42d36ce4b72ced75c1b9d9b7b5e8d"
+      "id": "uv-interactions-06-qualified-contract",
+      "path": "cases/uv-interactions-06-qualified-contract/case.json",
+      "sha256": "a9c3573555e81f091f48775cfd6b38e7e09b1c6e3b0de4931508b109cf6b1048"
     },
     {
-      "id": "uv-interactions-07-contract",
-      "path": "cases/uv-interactions-07-contract/case.json",
-      "sha256": "9214726d203ebbb7fc6ad3c9ea7572a553923c07a72e446c515da1dfedf928a3"
+      "id": "uv-interactions-07-qualified-contract",
+      "path": "cases/uv-interactions-07-qualified-contract/case.json",
+      "sha256": "e95611d8eb280127755d0e9c78ec8407a7a3dbdba4b97a6526598acdf65fb349"
     },
     {
       "id": "uv-interactions-08-contract",
@@ -1397,9 +1397,9 @@
       "sha256": "dbcedb135c5bbbbd6bca27693576fa2842d63ab441f91e8166aa9c39044a7782"
     },
     {
-      "id": "uv-interactions-10-contract",
-      "path": "cases/uv-interactions-10-contract/case.json",
-      "sha256": "047b27b93875c401ae6174a1f3c54c227fd2cb6eec9c776608da8a83b7d468ca"
+      "id": "uv-interactions-10-qualified-contract",
+      "path": "cases/uv-interactions-10-qualified-contract/case.json",
+      "sha256": "de3da578c7740b616f21adc73f2bdbd0d0e8dd6d20475ab6452b598a6ad4a876"
     },
     {
       "id": "uv-interactions-11-contract",
@@ -1407,14 +1407,14 @@
       "sha256": "25713133e6e5252d940cbd3f1d49392f5b0ca7032acfe9b4af8027de14c6924b"
     },
     {
-      "id": "uv-interactions-12-contract",
-      "path": "cases/uv-interactions-12-contract/case.json",
-      "sha256": "dbc71660baee0583566f3f3b5ab3daf8dc8978d84efa13ec51223e43dd172333"
+      "id": "uv-interactions-12-qualified-contract",
+      "path": "cases/uv-interactions-12-qualified-contract/case.json",
+      "sha256": "09036987f361121aff924db4a876b5317397a2be2a6b75c7bcb37a9443c6dc71"
     },
     {
-      "id": "uv-interactions-13-contract",
-      "path": "cases/uv-interactions-13-contract/case.json",
-      "sha256": "b65f952d03552545c4a1c3e749284c70ccc71aeaf6e300797294e5a02ed41798"
+      "id": "uv-interactions-13-qualified-contract",
+      "path": "cases/uv-interactions-13-qualified-contract/case.json",
+      "sha256": "7c05d7d2d9f8e3a517b5ae2677a03141b7c798a02e74328f9e8cb4c200217965"
     },
     {
       "id": "uv-interactions-14-contract",
@@ -1422,9 +1422,9 @@
       "sha256": "9a59c48ce224ca9ba7a28020e51514027b48c0b0a79ad8c0d1b1a42859739ce1"
     },
     {
-      "id": "uv-interactions-15-contract",
-      "path": "cases/uv-interactions-15-contract/case.json",
-      "sha256": "e3b4de52932810f198bb8f23fcc090f7a769d9330203751864e790c78dc926b4"
+      "id": "uv-interactions-15-qualified-contract",
+      "path": "cases/uv-interactions-15-qualified-contract/case.json",
+      "sha256": "1b81ddbe369ca24bb57c0ee8e68c1a9f2e275cb6c7cc25bfae9672e05fc938c2"
     },
     {
       "id": "uv-interactions-16-contract",
@@ -1437,9 +1437,9 @@
       "sha256": "1bd56b9cc2ab746da2a48af5d6fef9d3b0a2e1f368ecc3f0edee9ff127aeca6a"
     },
     {
-      "id": "uv-interactions-18-contract",
-      "path": "cases/uv-interactions-18-contract/case.json",
-      "sha256": "d16144e273467d08ec9eba313bf5c456a9d4a348830d2e2b96495e79a47ccde2"
+      "id": "uv-interactions-18-qualified-contract",
+      "path": "cases/uv-interactions-18-qualified-contract/case.json",
+      "sha256": "bbddc64ceac49e4870f82bc8eb953be4341b2049c0f7ea7bb454a0604fdf0fb0"
     },
     {
       "id": "uv-interactions-19-contract",
@@ -1447,14 +1447,14 @@
       "sha256": "c7fe8cde7008bdcc3906f1a396187b793ea1ca2f3a3ba5bb0c2471567e72697f"
     },
     {
-      "id": "uv-interactions-20-contract",
-      "path": "cases/uv-interactions-20-contract/case.json",
-      "sha256": "d637ff20c24c49e066552458ba6c4f1c1bad9bdf43502472652628082e4b53e6"
+      "id": "uv-interactions-20-qualified-contract",
+      "path": "cases/uv-interactions-20-qualified-contract/case.json",
+      "sha256": "58738566a28088280872c706b778dc438a4896fbf00f96e5bb79844094b8e9a4"
     },
     {
-      "id": "uv-interactions-21-contract",
-      "path": "cases/uv-interactions-21-contract/case.json",
-      "sha256": "7bf258e2649bf81325538e1c5b02cb473fd6d0b561348dab47c10596718b691c"
+      "id": "uv-interactions-21-qualified-contract",
+      "path": "cases/uv-interactions-21-qualified-contract/case.json",
+      "sha256": "a6995a371faf40f8799338dc82fb88b7bd3b788a63675d0251ba62566ae13471"
     },
     {
       "id": "uv-interactions-22-contract",
@@ -1472,9 +1472,9 @@
       "sha256": "ee96063c28b0062c81f2d31fb9f964fe9ae9b4ded20b8453ecd2d7218be1f245"
     },
     {
-      "id": "uv-interactions-25-contract",
-      "path": "cases/uv-interactions-25-contract/case.json",
-      "sha256": "65f8465fb5877dab21c5be0e63be72a39f8118810943fe3c07786fa5a65e4c2e"
+      "id": "uv-interactions-25-qualified-contract",
+      "path": "cases/uv-interactions-25-qualified-contract/case.json",
+      "sha256": "fa594be18f221cc44ed5074ca0baae806a83cee2975ca3609273b0858e161453"
     },
     {
       "id": "uv-interactions-26-contract",
@@ -1482,9 +1482,9 @@
       "sha256": "c24142c0aabdbc3e79ea8750f6443db23e6a94df1ccb54a712bbe42debbe3d9d"
     },
     {
-      "id": "uv-interactions-27-contract",
-      "path": "cases/uv-interactions-27-contract/case.json",
-      "sha256": "3188f84b74dbe252842d2dc63509b5905157099d2410b6c4686bb33c2f17261c"
+      "id": "uv-interactions-27-qualified-contract",
+      "path": "cases/uv-interactions-27-qualified-contract/case.json",
+      "sha256": "9d6581f071281fce4248fc4866b4cee223488fea7238c51fec4e9dabc154e0ba"
     },
     {
       "id": "uv-interactions-28-contract",
@@ -1492,9 +1492,9 @@
       "sha256": "fd36f3e70e0aa1c655d532795ef5c238817b33e40614a44a49ae673aa4c68999"
     },
     {
-      "id": "uv-interactions-29-contract",
-      "path": "cases/uv-interactions-29-contract/case.json",
-      "sha256": "4c1021e0497e1cbdb369a9d776391eb7f076ef6367a34188ea9ea64f55ec2980"
+      "id": "uv-interactions-29-qualified-contract",
+      "path": "cases/uv-interactions-29-qualified-contract/case.json",
+      "sha256": "2d7bd0b32e4a347cda2913e7728dcda4bf3db41e4b85285d6918148f821daecc"
     },
     {
       "id": "uv-interactions-30-contract",
@@ -1502,9 +1502,9 @@
       "sha256": "3a8d2a58915a0d997de7db1adc7a52abb7ccc9fd5dd4913ec324f58d9d67d229"
     },
     {
-      "id": "uv-interactions-31-contract",
-      "path": "cases/uv-interactions-31-contract/case.json",
-      "sha256": "6d7bfcdc88248bf495d39d5518f158338c6f06d5efea294682a004688aee3186"
+      "id": "uv-interactions-31-qualified-contract",
+      "path": "cases/uv-interactions-31-qualified-contract/case.json",
+      "sha256": "0d2d03d20c4fdf33bc18e7fbc9dd22821dc7faca33b8f71a7d6aeb4aed3a2dfa"
     },
     {
       "id": "uv-interactions-32-contract",
@@ -1512,9 +1512,9 @@
       "sha256": "d40cd3676851cec25dc50fd0b52683a536a025603b7b31e8e77bad09b187ba25"
     },
     {
-      "id": "uv-interactions-33-contract",
-      "path": "cases/uv-interactions-33-contract/case.json",
-      "sha256": "ffe948a9e9dff7a3f62d2169025f9e98e80efb0137b59184012cb2fc357ab3a3"
+      "id": "uv-interactions-33-qualified-contract",
+      "path": "cases/uv-interactions-33-qualified-contract/case.json",
+      "sha256": "8a396ad3bf634d8a0e106127a67c7f525fb09704e91c0520e116b7f173a0862e"
     },
     {
       "id": "uv-interactions-34-contract",
@@ -1522,14 +1522,14 @@
       "sha256": "ac3b1ae989afed483204afd6f879f19979bcf6c2b8a3f5c6213c8d4be5a195ca"
     },
     {
-      "id": "uv-interactions-35-contract",
-      "path": "cases/uv-interactions-35-contract/case.json",
-      "sha256": "0e39cdaca980cde7d9ca41f872dfa3091e5f592c70ecbbda59c15e39cb94ee0e"
+      "id": "uv-interactions-35-qualified-contract",
+      "path": "cases/uv-interactions-35-qualified-contract/case.json",
+      "sha256": "98570f1d08a54923464f6843509d3bd7f32691a36a3410d4bd1a54c302026606"
     },
     {
-      "id": "uv-interactions-36-contract",
-      "path": "cases/uv-interactions-36-contract/case.json",
-      "sha256": "72c736ea728620931c0da420175835d451dd846a323a20a6b3c60410062ff5e8"
+      "id": "uv-interactions-36-qualified-contract",
+      "path": "cases/uv-interactions-36-qualified-contract/case.json",
+      "sha256": "c508e30839654c139eeb1fedde319974865c8a20a4dd53b9b8cce8468bcb31cd"
     },
     {
       "id": "go-interactions-01-contract",
