@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "gem-archive-physical-containment-contract",
+  "title": "gem-archive physical payload and separate dependency records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/host.gem",
+        "sha256": "3738f41a536e8e4562716bd0e368396f59e5763d92c3fd474d86bee763880956"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "The data payload carries a complete leaf gem. An external dependency declaration does not establish another embedded archive.",
+    "specifications": [
+      "https://guides.rubygems.org/what-is-a-gem/"
+    ]
+  },
+  "limitations": [
+    "Static archive metadata and payload evidence only. No build, resolution, installation or runtime use is implied."
+  ],
+  "evidence": [
+    {
+      "path": "input/host.gem",
+      "sha256": "3738f41a536e8e4562716bd0e368396f59e5763d92c3fd474d86bee763880956",
+      "method": "authored fixture metadata",
+      "claim": "The data payload carries a complete leaf gem. An external dependency declaration does not establish another embedded archive."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "eb81d3b627350b66db3bcf35517aad2e2cf299f684d471eaf294fd1698608ca2"
+  }
+}

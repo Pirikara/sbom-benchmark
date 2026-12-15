@@ -85,7 +85,9 @@
                 "root_dependencies",
                 "go_replacements",
                 "record_dependencies",
-                "configuration_memberships"
+                "configuration_memberships",
+                "containment_edges",
+                "archive_references"
               ]
             }
           },
@@ -435,6 +437,108 @@
               ],
               "additionalProperties": false
             }
+          },
+          "containment_edges": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "archive_references": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "owner": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ecosystem": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "enum": [
+                    "declared",
+                    "locked"
+                  ]
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "scope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "requirement": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "owner",
+                "path",
+                "ecosystem",
+                "name",
+                "kind"
+              ],
+              "additionalProperties": false,
+              "oneOf": [
+                {
+                  "properties": {
+                    "kind": {
+                      "const": "locked"
+                    }
+                  },
+                  "required": [
+                    "version"
+                  ],
+                  "not": {
+                    "required": [
+                      "requirement"
+                    ]
+                  }
+                },
+                {
+                  "properties": {
+                    "kind": {
+                      "const": "declared"
+                    }
+                  },
+                  "not": {
+                    "required": [
+                      "version"
+                    ]
+                  }
+                }
+              ]
+            }
           }
         },
         "required": [
@@ -672,6 +776,68 @@
                 "closed_world": {
                   "const": true
                 }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "metrics": {
+                  "contains": {
+                    "const": "containment_edges"
+                  }
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "containment_edges"
+              ],
+              "properties": {
+                "lifecycle": {
+                  "const": "artifact"
+                },
+                "closed_world": {
+                  "const": true
+                }
+              }
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "containment_edges"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "metrics": {
+                  "contains": {
+                    "const": "archive_references"
+                  }
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "archive_references"
+              ],
+              "properties": {
+                "lifecycle": {
+                  "const": "artifact"
+                },
+                "closed_world": {
+                  "const": true
+                }
+              }
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "archive_references"
+                ]
               }
             }
           }

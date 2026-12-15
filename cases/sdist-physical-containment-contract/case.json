@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "sdist-physical-containment-contract",
+  "title": "sdist physical payload and separate dependency records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/fixture_host-1.0.0.tar.gz",
+        "sha256": "e8e58f7925463bef35113e9b576f4ccd92cc32f665d0bb33e85809ed2b5cefd2"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "The leaf RECORD points to present Python code. The ghost RECORD points to an absent file. The external requirement is declared only. Cargo.lock includes a Rust leaf sharing the Python coordinate. The Rust declaration uses an alias. Neither establishes vendored Rust code.",
+    "specifications": [
+      "https://packaging.python.org/en/latest/specifications/recording-installed-packages/",
+      "https://packaging.python.org/en/latest/specifications/core-metadata/",
+      "https://packaging.python.org/en/latest/specifications/source-distribution-format/",
+      "https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html"
+    ]
+  },
+  "limitations": [
+    "Static archive metadata and payload evidence only. No build, resolution, installation or runtime use is implied."
+  ],
+  "evidence": [
+    {
+      "path": "input/fixture_host-1.0.0.tar.gz",
+      "sha256": "e8e58f7925463bef35113e9b576f4ccd92cc32f665d0bb33e85809ed2b5cefd2",
+      "method": "authored fixture metadata",
+      "claim": "The leaf RECORD points to present Python code. The ghost RECORD points to an absent file. The external requirement is declared only. Cargo.lock includes a Rust leaf sharing the Python coordinate. The Rust declaration uses an alias. Neither establishes vendored Rust code."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "7a7cfcf51784d463706f01c610f2aedd9ef924ce828b58de442d379c805c5c54"
+  }
+}

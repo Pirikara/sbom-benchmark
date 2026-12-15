@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "war-physical-containment-contract",
+  "title": "war physical payload and separate dependency records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/host.war",
+        "sha256": "986f629269a94afcdabd0064253b0be771a321d1f199fed8cc3d53917e8d6b1a"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "One nested JAR physically exists. The POM-only external dependency is not present. Runtime classpath behavior is out of scope.",
+    "specifications": [
+      "https://docs.spring.io/spring-boot/specification/executable-jar/nested-jars.html"
+    ]
+  },
+  "limitations": [
+    "Static archive metadata and payload evidence only. No build, resolution, installation or runtime use is implied."
+  ],
+  "evidence": [
+    {
+      "path": "input/host.war",
+      "sha256": "986f629269a94afcdabd0064253b0be771a321d1f199fed8cc3d53917e8d6b1a",
+      "method": "authored fixture metadata",
+      "claim": "One nested JAR physically exists. The POM-only external dependency is not present. Runtime classpath behavior is out of scope."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "f2dc4d702fdc5ed678d179df700e94ab54e8b1356824b9f116c277ebce052848"
+  }
+}

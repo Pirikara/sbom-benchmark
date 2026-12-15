@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "wheel-physical-containment-contract",
+  "title": "wheel physical payload and separate dependency records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/fixture_host-1.0.0-py3-none-any.whl",
+        "sha256": "c5dd7928e877975a98865f26fddd470854b3a50b2c67538cb39e8bc57ddbafc3"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "The leaf RECORD points to present Python code. The ghost RECORD points to an absent file. The external requirement is declared only.",
+    "specifications": [
+      "https://packaging.python.org/en/latest/specifications/recording-installed-packages/",
+      "https://packaging.python.org/en/latest/specifications/core-metadata/",
+      "https://packaging.python.org/en/latest/specifications/binary-distribution-format/"
+    ]
+  },
+  "limitations": [
+    "Static archive metadata and payload evidence only. No build, resolution, installation or runtime use is implied."
+  ],
+  "evidence": [
+    {
+      "path": "input/fixture_host-1.0.0-py3-none-any.whl",
+      "sha256": "c5dd7928e877975a98865f26fddd470854b3a50b2c67538cb39e8bc57ddbafc3",
+      "method": "authored fixture metadata",
+      "claim": "The leaf RECORD points to present Python code. The ghost RECORD points to an absent file. The external requirement is declared only."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "fd34765b93089ea362a403378b6007f96799938e7e4b8be63defb6611c163618"
+  }
+}

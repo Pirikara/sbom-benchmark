@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "archive",
+      "ecosystem": "npm",
+      "lifecycle": "artifact",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "containment_edges",
+        "archive_references"
+      ],
+      "coverage": "The scoped package ships code and a nested b. The locked outside package has no payload. Score physical parentage independently of dependency resolution.",
+      "evidence": [
+        "input/host.tgz"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "host",
+          "version": "1.0.0"
+        },
+        {
+          "id": "p2",
+          "name": "@sample/a",
+          "version": "2.0.0"
+        },
+        {
+          "id": "p3",
+          "name": "b",
+          "version": "3.0.0"
+        }
+      ],
+      "containment_edges": [
+        {
+          "from": "p1",
+          "to": "p2"
+        },
+        {
+          "from": "p2",
+          "to": "p3"
+        }
+      ],
+      "archive_references": [
+        {
+          "owner": "p1",
+          "path": "package/package.json",
+          "ecosystem": "npm",
+          "name": "@sample/a",
+          "kind": "declared",
+          "requirement": "2",
+          "scope": "dependencies"
+        },
+        {
+          "owner": "p1",
+          "path": "package/package.json",
+          "ecosystem": "npm",
+          "name": "outside",
+          "kind": "declared",
+          "requirement": "^4",
+          "scope": "dependencies"
+        },
+        {
+          "owner": "p2",
+          "path": "package/node_modules/@sample/a/package.json",
+          "ecosystem": "npm",
+          "name": "b",
+          "kind": "declared",
+          "requirement": "3",
+          "scope": "dependencies"
+        },
+        {
+          "owner": "p1",
+          "path": "package/npm-shrinkwrap.json",
+          "ecosystem": "npm",
+          "name": "@sample/a",
+          "kind": "locked",
+          "version": "2.0.0",
+          "scope": "node_modules/@sample/a"
+        },
+        {
+          "owner": "p1",
+          "path": "package/npm-shrinkwrap.json",
+          "ecosystem": "npm",
+          "name": "b",
+          "kind": "locked",
+          "version": "3.0.0",
+          "scope": "node_modules/@sample/a/node_modules/b"
+        },
+        {
+          "owner": "p1",
+          "path": "package/npm-shrinkwrap.json",
+          "ecosystem": "npm",
+          "name": "outside",
+          "kind": "locked",
+          "version": "4.1.0",
+          "scope": "node_modules/outside"
+        }
+      ]
+    }
+  ]
+}

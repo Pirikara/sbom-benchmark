@@ -1,9 +1,11 @@
 # Authored contract coverage
 
-These 674 cases are minimized first-party metadata fixtures, not real projects.
+These 682 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
+
+Eight artifact populations check physical containment and archive references separately. The package edge column counts dependency assertions only.
 
 The table describes assertions, not complete support for every feature of a format.
 Peer occurrences, marker activation, installation, and archive authenticity are
@@ -20,6 +22,14 @@ unscored unless a population explicitly defines them.
 | pnpm | linked importer aliases and unused membership | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [pnpm-linked-members-contract](../cases/pnpm-linked-members-contract/case.json) |
 | yarn | Berry root resolution redirects a transitive request | coordinate_recall, coordinate_precision, dependency_edges | [yarn-berry-root-override-contract](../cases/yarn-berry-root-override-contract/case.json) |
 | poetry | Legacy lock 1.0 with a shared file table | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [poetry-v1-metadata-contract](../cases/poetry-v1-metadata-contract/case.json) |
+| sdist | sdist physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [sdist-physical-containment-contract](../cases/sdist-physical-containment-contract/case.json) |
+| wheel | wheel physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [wheel-physical-containment-contract](../cases/wheel-physical-containment-contract/case.json) |
+| egg | egg physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [egg-physical-containment-contract](../cases/egg-physical-containment-contract/case.json) |
+| npm-archive | npm-archive physical payload and separate dependency records | coordinate_recall, coordinate_precision, containment_edges, archive_references | [npm-archive-physical-containment-contract](../cases/npm-archive-physical-containment-contract/case.json) |
+| gem-archive | gem-archive physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [gem-archive-physical-containment-contract](../cases/gem-archive-physical-containment-contract/case.json) |
+| nuget-archive | nuget-archive physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [nuget-archive-physical-containment-contract](../cases/nuget-archive-physical-containment-contract/case.json) |
+| jar | jar physical payload and separate dependency records | coordinate_recall, coordinate_precision, containment_edges, archive_references | [jar-physical-containment-contract](../cases/jar-physical-containment-contract/case.json) |
+| war | war physical payload and separate dependency records | coordinate_recall, coordinate_precision, containment_edges, archive_references | [war-physical-containment-contract](../cases/war-physical-containment-contract/case.json) |
 | sdist | Modern Python sdist with nested metadata | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, artifact_sha256 | [python-sdist-metadata-contract](../cases/python-sdist-metadata-contract/case.json) |
 | sdist | Legacy bzip2 Python sdist | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, artifact_sha256 | [python-sdist-legacy-contract](../cases/python-sdist-legacy-contract/case.json) |
 | sdist | Gzip Python sdist with legacy bzip2 suffix | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, artifact_sha256 | [python-sdist-compression-contract](../cases/python-sdist-compression-contract/case.json) |
@@ -692,7 +702,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conda | 4 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | deb | 6 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| gem | 18 | 15 | 13 | 15 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| gem | 19 | 16 | 13 | 15 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | golang | 77 | 75 | 75 | 75 | 0 | 0 | 0 | 75 | 0 | 0 | 0 |
 | hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -700,11 +710,11 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| maven | 95 | 91 | 75 | 93 | 0 | 0 | 1 | 0 | 0 | 14 | 0 |
-| npm | 220 | 209 | 149 | 202 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
-| nuget | 60 | 57 | 54 | 58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| maven | 97 | 91 | 75 | 93 | 0 | 0 | 1 | 0 | 0 | 14 | 0 |
+| npm | 221 | 209 | 149 | 202 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
+| nuget | 61 | 58 | 54 | 58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| pypi | 83 | 64 | 51 | 68 | 1 | 51 | 1 | 0 | 0 | 0 | 4 |
+| pypi | 86 | 67 | 51 | 68 | 1 | 51 | 1 | 0 | 0 | 0 | 4 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shards | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

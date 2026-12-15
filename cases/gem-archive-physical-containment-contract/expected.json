@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "archive",
+      "ecosystem": "gem",
+      "lifecycle": "artifact",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "containment_edges",
+        "archive_references"
+      ],
+      "coverage": "The data payload carries a complete leaf gem. An external dependency declaration does not establish another embedded archive.",
+      "evidence": [
+        "input/host.gem"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "host",
+          "version": "1.0.0"
+        },
+        {
+          "id": "p2",
+          "name": "leaf",
+          "version": "2.0.0"
+        }
+      ],
+      "dependencies": [],
+      "containment_edges": [
+        {
+          "from": "p1",
+          "to": "p2"
+        }
+      ],
+      "archive_references": [
+        {
+          "owner": "p1",
+          "path": "metadata.gz",
+          "ecosystem": "gem",
+          "name": "outside",
+          "kind": "declared",
+          "scope": "runtime"
+        }
+      ]
+    }
+  ]
+}

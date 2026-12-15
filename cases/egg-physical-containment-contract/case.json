@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "egg-physical-containment-contract",
+  "title": "egg physical payload and separate dependency records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/fixture_host-1.0.0-py3.11.egg",
+        "sha256": "efb8a83ae34b00d9c63158526141c879e8ded66868158163c65a0f4f5258b20e"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "The leaf RECORD points to present Python code. The ghost RECORD points to an absent file. The external requirement is declared only.",
+    "specifications": [
+      "https://packaging.python.org/en/latest/specifications/recording-installed-packages/",
+      "https://packaging.python.org/en/latest/specifications/core-metadata/"
+    ]
+  },
+  "limitations": [
+    "Static archive metadata and payload evidence only. No build, resolution, installation or runtime use is implied."
+  ],
+  "evidence": [
+    {
+      "path": "input/fixture_host-1.0.0-py3.11.egg",
+      "sha256": "efb8a83ae34b00d9c63158526141c879e8ded66868158163c65a0f4f5258b20e",
+      "method": "authored fixture metadata",
+      "claim": "The leaf RECORD points to present Python code. The ghost RECORD points to an absent file. The external requirement is declared only."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "a16415710c2035152e413ed53a9b5ce5d15e512a19c26b922e1c1c55159d855a"
+  }
+}
