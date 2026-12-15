@@ -3395,6 +3395,11 @@
       "id": "pixi-v7-environment-contract",
       "path": "cases/pixi-v7-environment-contract/case.json",
       "sha256": "4f7f6923f75eb7c9d1411262747568e9a0314f4dd1ffb41306fa25b79c6de2fa"
+    },
+    {
+      "id": "pnpm-linked-members-contract",
+      "path": "cases/pnpm-linked-members-contract/case.json",
+      "sha256": "741ef75b2a0a412e55d30307b9c78a0b2d7846f27dfd1dee285905be43d32386"
     }
   ]
 }

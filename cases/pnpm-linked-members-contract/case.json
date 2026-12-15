@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "pnpm-linked-members-contract",
+  "title": "pnpm linked workspace alias with an unreferenced sibling",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package.json",
+        "sha256": "50a948acb23a1579a1b1c05763fd91963ff0272c57331167846b15e59f3c7b6d"
+      },
+      {
+        "path": "input/packages/core/package.json",
+        "sha256": "dc2921e95f8afa4ced47f42dff63a611041f1a6e3a0244be62c2ace9ae51068d"
+      },
+      {
+        "path": "input/packages/leaf/package.json",
+        "sha256": "d8e446d93520a0cec784ccae0bf1e4dd5ab0874c1ead22c588277c377a0df30a"
+      },
+      {
+        "path": "input/packages/unused/package.json",
+        "sha256": "3e02e896693e16137d48ec6104c3b67a0ee2c203225d70d7f489220aaf873d6b"
+      },
+      {
+        "path": "input/pnpm-lock.yaml",
+        "sha256": "194c21051ccc9cd2957ac3fc08860fc8d8243aceca080e6a63057162204a3f13"
+      },
+      {
+        "path": "input/pnpm-workspace.yaml",
+        "sha256": "0fb360452b0231d114d0b0ad6cc76bb48fe528382f55827cf93739bf64ec79e1"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "pnpm 10.33.0 generated the v9 lock offline with --lockfile-only --ignore-scripts. The root links core, whose relative alias links leaf. Each target manifest supplies its own name and version. The unused importer has no inbound dependency.",
+    "specifications": [
+      "https://pnpm.io/workspaces",
+      "https://pnpm.io/cli/install"
+    ]
+  },
+  "limitations": [
+    "No resolution, installation or environment activation is evaluated."
+  ],
+  "evidence": [
+    {
+      "path": "input/package.json",
+      "sha256": "50a948acb23a1579a1b1c05763fd91963ff0272c57331167846b15e59f3c7b6d",
+      "method": "authored fixture metadata",
+      "claim": "pnpm 10.33.0 generated the v9 lock offline with --lockfile-only --ignore-scripts. The root links core, whose relative alias links leaf. Each target manifest supplies its own name and version. The unused importer has no inbound dependency."
+    },
+    {
+      "path": "input/packages/core/package.json",
+      "sha256": "dc2921e95f8afa4ced47f42dff63a611041f1a6e3a0244be62c2ace9ae51068d",
+      "method": "authored fixture metadata",
+      "claim": "pnpm 10.33.0 generated the v9 lock offline with --lockfile-only --ignore-scripts. The root links core, whose relative alias links leaf. Each target manifest supplies its own name and version. The unused importer has no inbound dependency."
+    },
+    {
+      "path": "input/packages/leaf/package.json",
+      "sha256": "d8e446d93520a0cec784ccae0bf1e4dd5ab0874c1ead22c588277c377a0df30a",
+      "method": "authored fixture metadata",
+      "claim": "pnpm 10.33.0 generated the v9 lock offline with --lockfile-only --ignore-scripts. The root links core, whose relative alias links leaf. Each target manifest supplies its own name and version. The unused importer has no inbound dependency."
+    },
+    {
+      "path": "input/packages/unused/package.json",
+      "sha256": "3e02e896693e16137d48ec6104c3b67a0ee2c203225d70d7f489220aaf873d6b",
+      "method": "authored fixture metadata",
+      "claim": "pnpm 10.33.0 generated the v9 lock offline with --lockfile-only --ignore-scripts. The root links core, whose relative alias links leaf. Each target manifest supplies its own name and version. The unused importer has no inbound dependency."
+    },
+    {
+      "path": "input/pnpm-lock.yaml",
+      "sha256": "194c21051ccc9cd2957ac3fc08860fc8d8243aceca080e6a63057162204a3f13",
+      "method": "authored fixture metadata",
+      "claim": "pnpm 10.33.0 generated the v9 lock offline with --lockfile-only --ignore-scripts. The root links core, whose relative alias links leaf. Each target manifest supplies its own name and version. The unused importer has no inbound dependency."
+    },
+    {
+      "path": "input/pnpm-workspace.yaml",
+      "sha256": "0fb360452b0231d114d0b0ad6cc76bb48fe528382f55827cf93739bf64ec79e1",
+      "method": "authored fixture metadata",
+      "claim": "pnpm 10.33.0 generated the v9 lock offline with --lockfile-only --ignore-scripts. The root links core, whose relative alias links leaf. Each target manifest supplies its own name and version. The unused importer has no inbound dependency."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "1999527ce142b28457380b15ead3303071a0d2858353a3117e118ea8e435bc6c"
+  }
+}

@@ -1,0 +1,23 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@benchmark/core':
+        specifier: workspace:*
+        version: link:packages/core
+
+  packages/core:
+    dependencies:
+      leaf-alias:
+        specifier: workspace:@benchmark/leaf@*
+        version: link:../leaf
+
+  packages/leaf: {}
+
+  packages/unused: {}

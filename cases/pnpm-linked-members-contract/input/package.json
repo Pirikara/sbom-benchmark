@@ -1,0 +1,1 @@
+{"name":"benchmark-app","private":true,"dependencies":{"@benchmark/core":"workspace:*"}}
