@@ -6,7 +6,7 @@ This repository contains **no scanner runners, generated SBOMs, or tool rankings
 
 The corpus contains sixteen immutable public container images with observed
 package inventories or executable versions, plus 651 independently authored, minimized metadata
-contracts. There are 667 cases in total. Package inventories cover 42 package input families.
+contracts. There are 667 cases in total. Package inventories cover 42 input families.
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -39,6 +39,12 @@ contracts are in [schema/](schema/); their semantics are in
 | Deno 2.2.2 | linux/arm64 | Deno executable version |
 | Go 1.26.11 Alpine | linux/arm64 | Go command version |
 | Rust 1.91.1 Alpine | linux/arm64 | rustc executable version |
+| [Wolfi Python](cases/wolfi-python-arm64) | linux/arm64 | Merged-/usr APK records and Python interpreter |
+| [Distroless Node](cases/distroless-node22-arm64) | linux/arm64 | Node executable |
+| [Chiseled ASP.NET](cases/dotnet8-chiseled-arm64) | linux/arm64 | Shared frameworks and empty SDK list |
+| [Alpine .NET SDK](cases/dotnet8-sdk-amd64) | linux/amd64 | Shared frameworks and installed SDK |
+| [Temurin JRE](cases/temurin-jre-arm64) | linux/arm64 | Java runtime build and absent compiler on PATH |
+| [Maven JDK](cases/maven-jdk17-arm64) | linux/arm64 | Java runtime build and installed compiler |
 
 Image names describe the observed tags. **Use the digest and platform in the case,
 not these mutable tags.** Images remain at their upstream registries; image layers
@@ -52,7 +58,7 @@ npm/JSR, uv, Poetry, Pipenv, PDM, PEP 621/735 declarations, requirements entrypo
 Bundler, gemspec, NuGet, SwiftPM, Maven, APK, dpkg, renv, Conda, and Python
 installed metadata; Conan 1/2, Gradle locks, Dart Pub, Julia Manifest v1/v2,
 Elixir Mix/Rebar Hex/Git, CocoaPods, Cabal/Stack, RPM SQLite records, and
-JAR/WAR, Wheel, NuGet, Debian and RPM artifact metadata. Cases include multiple versions, environment forks, alias
+Helm chart manifests and locks, and JAR/WAR, Wheel, NuGet, Debian and RPM artifact metadata. A rendered Kubernetes List separately evaluates workload-to-image relationships. Cases include multiple versions, environment forks, alias
 identity, dev/optional records, rootfs/prefix layouts, configuration-only OS
 records, an explicitly unknown root version, and explicit registry/archive/Git origins.
 Origin assertions also cover npm tarball/Git records, alternate Cargo indexes,
