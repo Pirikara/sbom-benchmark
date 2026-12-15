@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 651 cases are minimized first-party metadata fixtures, not real projects.
+These 663 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -645,35 +645,53 @@ unscored unless a population explicitly defines them.
 | bundler | contradictory literal pin cannot establish a selected dependency edge | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-conflicting-literal-pin-contract](../cases/bundler-conflicting-literal-pin-contract/case.json) |
 | composer | contradictory literal constraint | coordinate_precision, coordinate_recall, dependency_edges, recorded_origins | [composer-installed-conflicting-pin-contract](../cases/composer-installed-conflicting-pin-contract/case.json) |
 | composer | virtual capability version differs from provider release | coordinate_precision, coordinate_recall, dependency_edges, recorded_origins | [composer-installed-virtual-capability-contract](../cases/composer-installed-virtual-capability-contract/case.json) |
+| helm | Helm chart lock dependencies | coordinate_precision, coordinate_recall | [helm-chart-lock-contract](../cases/helm-chart-lock-contract/case.json) |
+| helm | Helm chart manifest dependencies | coordinate_precision, coordinate_recall, declared_origins | [helm-chart-manifest-contract](../cases/helm-chart-manifest-contract/case.json) |
+| npm | npm v2 local link and compatibility tree | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [npm-v2-local-link-contract](../cases/npm-v2-local-link-contract/case.json) |
+| npm-archive | npm archive identity and exact digest | artifact_sha256, coordinate_precision, coordinate_recall, declared_origins, dependency_edges, forbidden_packages | [npm-archive-payload-contract](../cases/npm-archive-payload-contract/case.json) |
+| gem-archive | gem archive identity and exact digest | artifact_sha256, coordinate_precision, coordinate_recall, declared_origins, dependency_edges, forbidden_packages | [gem-archive-payload-contract](../cases/gem-archive-payload-contract/case.json) |
+| shards | Crystal Shards v1 Git identity | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [shards-v1-git-contract](../cases/shards-v1-git-contract/case.json) |
+| shards | Crystal Shards v2 Git identity | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [shards-v2-git-contract](../cases/shards-v2-git-contract/case.json) |
+| github-actions | Action subpath and reusable workflow | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, forbidden_packages | [github-actions-uses-contract](../cases/github-actions-uses-contract/case.json) |
+| wordpress | WordPress plugin dependencies by slug | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [wordpress-plugin-headers-contract](../cases/wordpress-plugin-headers-contract/case.json) |
+| maven-tree | Resolved Maven JSON dependency tree | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [maven-tree-resolved-contract](../cases/maven-tree-resolved-contract/case.json) |
+| sbt | sbt Scala binary suffix and multiple artifacts | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [sbt-lock-cross-build-contract](../cases/sbt-lock-cross-build-contract/case.json) |
+| conda-lock | Conda unified lock with pip records | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [conda-lock-managers-contract](../cases/conda-lock-managers-contract/case.json) |
+| pixi | Pixi v6 selected package records | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [pixi-v6-selected-contract](../cases/pixi-v6-selected-contract/case.json) |
+| pixi | Pixi v7 selected package records | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [pixi-v7-selected-contract](../cases/pixi-v7-selected-contract/case.json) |
 
 ## Scored fields by ecosystem
 
 Counts are scoped populations, not independent project samples or accuracy
-scores. Declared and installation-recorded source assertions are kept separate.
+scores. Coordinates counts populations with coordinate recall. Empty-only contracts have a separate column. Declared and installation-recorded source assertions are kept separate.
 
-| Ecosystem | Coordinates | Package edges | Root declarations | Declared origins | Recorded origins | Source records | Empty inventories | Go replacements | Record edges | Configuration memberships |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| apk | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cargo | 53 | 53 | 48 | 51 | 0 | 49 | 0 | 0 | 0 | 0 |
-| cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| composer | 18 | 17 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 |
-| conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| conda | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| deb | 6 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| gem | 18 | 14 | 13 | 14 | 0 | 0 | 1 | 0 | 0 | 0 |
-| golang | 77 | 75 | 75 | 75 | 0 | 0 | 0 | 75 | 0 | 0 |
-| hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| jsr | 4 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 |
-| julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| maven | 94 | 89 | 74 | 91 | 0 | 0 | 1 | 0 | 0 | 14 |
-| npm | 219 | 205 | 147 | 199 | 0 | 135 | 4 | 0 | 86 | 0 |
-| nuget | 56 | 53 | 50 | 54 | 0 | 0 | 0 | 0 | 0 | 0 |
-| pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| pypi | 77 | 57 | 51 | 61 | 1 | 51 | 1 | 0 | 0 | 0 |
-| r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| swift | 4 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ecosystem | Coordinates | Package edges | Root declarations | Declared origins | Recorded origins | Source records | Empty inventories | Go replacements | Record edges | Configuration memberships | Archive SHA-256 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| apk | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cargo | 53 | 53 | 48 | 51 | 0 | 49 | 0 | 0 | 0 | 0 | 0 |
+| cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| composer | 18 | 17 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| conda | 4 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| deb | 6 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gem | 18 | 15 | 13 | 15 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| golang | 77 | 75 | 75 | 75 | 0 | 0 | 0 | 75 | 0 | 0 | 0 |
+| hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| helm | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| maven | 95 | 91 | 75 | 93 | 0 | 0 | 1 | 0 | 0 | 14 | 0 |
+| npm | 218 | 207 | 148 | 201 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
+| nuget | 56 | 53 | 50 | 54 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| pypi | 78 | 59 | 51 | 63 | 1 | 51 | 1 | 0 | 0 | 0 | 0 |
+| r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| shards | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| swift | 4 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| wordpress | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NuGet origin assertions currently reject unsupported feed attribution; they do
 not test positive installation provenance. SwiftPM pins do not establish
@@ -700,13 +718,8 @@ current cases does not close these gaps.
 
 | Area | Missing shared contracts |
 | --- | --- |
-| Crystal | Shards lockfiles |
-| Java / Scala | sbt locks |
 | Go | Compiled build metadata |
-| CI dependencies | GitHub Actions workflows |
-| Conda projects | conda-lock and Pixi locks |
 | OS database variants | RPM Berkeley DB and NDB |
-| Application metadata | WordPress plugin headers |
 
 Within the newly represented families, Mix path dependencies need manifest/source
 analysis because upstream Path SCM does not lock them. Gradle legacy locks,
@@ -717,7 +730,7 @@ Conan context; this limitation is not claimed as covered by adding cases.
 
 
 The artifact populations cover names/versions of submitted JAR/WAR, Wheel,
-NuGet, Debian and RPM files, not installation or runtime reachability. JAR/WAR
+NuGet, Debian, RPM, npm and RubyGems files, not installation or runtime reachability. JAR/WAR
 contracts include enclosing archives and physically nested libraries; dependency
 and containment edges are not yet scored there. Source-only requirements inside
 POM, METADATA, nuspec and control files are not additional bundled artifacts.

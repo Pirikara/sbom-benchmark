@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "shards-v1-git-contract",
+  "title": "Crystal Shards v1 Git identity",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/shard.lock",
+        "sha256": "81261a40130cc5730706d0998fab8bba4e340aff0020e351ae012f25f2f48f31"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "A v1 commit pins a revision without stating a release version.",
+    "specifications": [
+      "https://github.com/crystal-lang/shards/blob/master/src/lock.cr"
+    ]
+  },
+  "limitations": [
+    "No resolution, installation or environment activation is evaluated."
+  ],
+  "evidence": [
+    {
+      "path": "input/shard.lock",
+      "sha256": "81261a40130cc5730706d0998fab8bba4e340aff0020e351ae012f25f2f48f31",
+      "method": "authored fixture metadata",
+      "claim": "A v1 commit pins a revision without stating a release version."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "0a6bdd5f352e69bf1c57732ee1cdbcc025d8350059f8373c512b32c36cee9375"
+  }
+}

@@ -133,6 +133,19 @@ def fixture_file_limit(path):
         except (OSError, ValueError, RuntimeError, zipfile.BadZipFile) as error:
             raise InvalidCorpus('invalid ZIP fixture') from error
         return 65536
+    if suffix in {'.gem', '.tgz'}:
+        require(path.stat().st_size <= 65536, 'binary fixture is not minimized')
+        import tarfile
+        member = 'metadata.gz' if suffix == '.gem' else 'package/package.json'
+        try:
+            with tarfile.open(path, 'r:' if suffix == '.gem' else 'r:gz') as archive:
+                entries = archive.getmembers()
+                require(len(entries) <= 64 and sum(e.size for e in entries) <= 65536 and
+                        all(e.isfile() and e.size <= 8192 for e in entries), 'invalid package members')
+                require(sum(e.name == member for e in entries) == 1, 'missing or duplicate package metadata')
+        except (tarfile.TarError, OSError, EOFError) as error:
+            raise InvalidCorpus('invalid package archive') from error
+        return 65536
     magic = {'.deb': b'!<arch>\n', '.rpm': bytes.fromhex('edabeedb')}.get(suffix)
     if path.name == 'rpmdb.sqlite':
         magic = b'SQLite format 3\x00'
@@ -249,9 +262,9 @@ def validate(root):
                 if fp.suffix == '.toml' or fp.name in {'Cargo.lock','uv.lock','poetry.lock'}:
                     try: tomllib.loads(fp.read_text())
                     except (ValueError,UnicodeError) as error: raise InvalidCorpus('invalid TOML fixture: '+str(fp)) from error
-                elif fp.suffix == '.json' or fp.name in {'Pipfile.lock','bun.lock','deno.lock','renv.lock','Package.resolved','conan.lock'}:
+                elif fp.name.endswith('.sbt.lock') or fp.suffix == '.json' or fp.name in {'Pipfile.lock','bun.lock','deno.lock','renv.lock','Package.resolved','conan.lock'}:
                     load(fp)
-                elif fp.suffix in {'.yaml','.yml'} or fp.name in {'pubspec.lock', 'Podfile.lock', 'stack.yaml.lock'} or (fp.name == 'yarn.lock' and fp.read_text().lstrip().startswith('__metadata:')):
+                elif fp.suffix in {'.yaml','.yml'} or fp.name in {'pixi.lock', 'shard.lock', 'pubspec.lock', 'Podfile.lock', 'stack.yaml.lock'} or (fp.name == 'yarn.lock' and fp.read_text().lstrip().startswith('__metadata:')):
                     try:
                         docs = list(yaml.safe_load_all(fp.read_text()))
                         require(docs and all(isinstance(d,dict) for d in docs), 'invalid YAML document type: '+str(fp))
@@ -316,12 +329,12 @@ def validate(root):
             pid = pop.get('id')
             require(text(pid) and pid not in population_ids, 'duplicate/invalid population id')
             population_ids.add(pid)
-            require(pop.get('ecosystem') in {'apk', 'deb', 'pypi', 'npm', 'gem', 'composer', 'r', 'golang', 'cargo', 'nuget', 'swift', 'maven', 'conda', 'jsr', 'conan', 'pub', 'julia', 'hex', 'rpm', 'cocoapods', 'hackage','helm'}, 'unknown ecosystem')
+            require(pop.get('ecosystem') in {'apk', 'deb', 'pypi', 'npm', 'gem', 'composer', 'r', 'golang', 'cargo', 'nuget', 'swift', 'maven', 'conda', 'jsr', 'conan', 'pub', 'julia', 'hex', 'rpm', 'cocoapods', 'hackage','helm','shards','github-actions','wordpress'}, 'unknown ecosystem')
             require(pop.get('lifecycle') in {'installed', 'installed-metadata', 'resolved-declaration', 'declared', 'declared-project', 'artifact'}, 'unknown lifecycle')
             require(pop.get('identity_fields') == ['name', 'version'] and pop.get('comparison') == 'distinct-coordinates', 'undefined comparison')
             require(isinstance(pop.get('closed_world'), bool) and text(pop.get('coverage')), 'missing population boundary')
             metrics = pop.get('metrics', [])
-            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','recorded_origins','forbidden_packages','source_records','empty_inventory','root_dependencies','go_replacements','record_dependencies','configuration_memberships'}, 'invalid metrics')
+            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'artifact_sha256','coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','recorded_origins','forbidden_packages','source_records','empty_inventory','root_dependencies','go_replacements','record_dependencies','configuration_memberships'}, 'invalid metrics')
             require('recorded_origins' not in metrics or pop.get('lifecycle') in {'installed','installed-metadata'}, 'recorded origins require installed metadata')
             require('coordinate_precision' not in metrics or pop['closed_world'], 'precision on an open population')
             require(case['category'] != 'observed-image' or not pop['closed_world'], 'observed populations are open in schema v1')
@@ -331,11 +344,17 @@ def validate(root):
             require('empty_inventory' not in metrics or not packages, 'empty_inventory must have no packages')
             pkg_ids, coordinates = set(), set()
             for package in packages:
-                keys(package, {'id','name','version','version_status','declared_distribution_url','declared_origins','recorded_origins'})
+                keys(package, {'id','name','version','version_status','artifact_sha256','declared_distribution_url','declared_origins','recorded_origins'})
                 require(all(text(package.get(k)) for k in ['id','name']), 'invalid expected identity')
                 require('version' in package and (text(package['version']) or (package['version'] is None and package.get('version_status') == 'unknown')), 'invalid expected version')
                 require(package.get('version_status') is None or (package['version'] is None and package['version_status'] == 'unknown'), 'contradictory version status')
                 if package['version'] is None: summary['unknown_version_expectations'] += 1
+                require(('artifact_sha256' in metrics) == ('artifact_sha256' in package), 'inconsistent artifact digest metric')
+                if 'artifact_sha256' in metrics:
+                    files = target.get('files', [])
+                    require(pop['lifecycle'] == 'artifact' and len(packages) == len(files) == 1
+                            and files[0]['path'] in pop['evidence']
+                            and package['artifact_sha256'] == files[0]['sha256'], 'artifact digest must match the sole input')
                 pair = (package['name'], package['version'])
                 require(package['id'] not in pkg_ids and pair not in coordinates, 'duplicate expected identity')
                 pkg_ids.add(package['id']); coordinates.add(pair)

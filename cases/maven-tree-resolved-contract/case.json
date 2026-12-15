@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "maven-tree-resolved-contract",
+  "title": "Resolved Maven JSON dependency tree",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/dependency-tree.json",
+        "sha256": "c03df0dcc193dd35a962e62b1571a162f557eb0d7d7a4c8d6453224d77135d50"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "The project root is outside the dependency set. Its compile and test children are direct. Only the compile child depends on the runtime leaf.",
+    "specifications": [
+      "https://maven.apache.org/plugins/maven-dependency-plugin/examples/tree-mojo.html"
+    ]
+  },
+  "limitations": [
+    "No resolution, installation or environment activation is evaluated."
+  ],
+  "evidence": [
+    {
+      "path": "input/dependency-tree.json",
+      "sha256": "c03df0dcc193dd35a962e62b1571a162f557eb0d7d7a4c8d6453224d77135d50",
+      "method": "authored fixture metadata",
+      "claim": "The project root is outside the dependency set. Its compile and test children are direct. Only the compile child depends on the runtime leaf."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "66e19d31e6e2e05fa4edbda2094615c9defc270676fc3a130d2b27aac1e4771e"
+  }
+}

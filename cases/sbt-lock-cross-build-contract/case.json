@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "sbt-lock-cross-build-contract",
+  "title": "sbt Scala binary suffix and multiple artifacts",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/build.sbt.lock",
+        "sha256": "e0b6442f1dafea410232747396de8c9ffaccc43c746ddcdc03e46514dbdbb424"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Scala binary suffixes distinguish modules. Two artifacts of a single module do not imply two dependencies. No dependency edges are present.",
+    "specifications": [
+      "https://github.com/stringbean/sbt-dependency-lock"
+    ]
+  },
+  "limitations": [
+    "No resolution, installation or environment activation is evaluated."
+  ],
+  "evidence": [
+    {
+      "path": "input/build.sbt.lock",
+      "sha256": "e0b6442f1dafea410232747396de8c9ffaccc43c746ddcdc03e46514dbdbb424",
+      "method": "authored fixture metadata",
+      "claim": "Scala binary suffixes distinguish modules. Two artifacts of a single module do not imply two dependencies. No dependency edges are present."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "2a669c10ed61d5c9b9e7d3fefb10e9558f60b2c6c31204a335820ce0d97fb02d"
+  }
+}

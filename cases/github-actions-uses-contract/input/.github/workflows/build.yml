@@ -1,0 +1,11 @@
+name: Synthetic checks
+'on': push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: bench-lab/tools/build@v2
+      - run: |
+          echo 'uses: bench-lab/ignored@v9'
+  publish:
+    uses: bench-lab/tools/.github/workflows/publish.yml@stable

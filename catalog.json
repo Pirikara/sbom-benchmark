@@ -3335,6 +3335,66 @@
       "id": "kubernetes-rendered-list-contract",
       "path": "cases/kubernetes-rendered-list-contract/case.json",
       "sha256": "c8e689abddfdc130f6e28314a4c37c70961a40f35c96f4af30aee0e4953bd440"
+    },
+    {
+      "id": "npm-v2-local-link-contract",
+      "path": "cases/npm-v2-local-link-contract/case.json",
+      "sha256": "ab426a6540e181d1e460b8d4c5cf6ba1d47007cb76e7faad0898ccf4ad6f3bdc"
+    },
+    {
+      "id": "npm-archive-payload-contract",
+      "path": "cases/npm-archive-payload-contract/case.json",
+      "sha256": "dca7dd2a29b5f8308f226161da1ad969140ab19e5e37ee5818d0ed63b6f28b94"
+    },
+    {
+      "id": "gem-archive-payload-contract",
+      "path": "cases/gem-archive-payload-contract/case.json",
+      "sha256": "822537cc0a2553f4317ae19367470f81db971121edc0972d7e05d8478ca10d29"
+    },
+    {
+      "id": "shards-v1-git-contract",
+      "path": "cases/shards-v1-git-contract/case.json",
+      "sha256": "3cfead8944a79e6ca7b4dc101b83c06ef915314c140274996416d1425b9625c5"
+    },
+    {
+      "id": "shards-v2-git-contract",
+      "path": "cases/shards-v2-git-contract/case.json",
+      "sha256": "4a1e546aa8f4c2104ba94f62d5d02c2373cde7e19506e7b3121f01b97b097ae4"
+    },
+    {
+      "id": "github-actions-uses-contract",
+      "path": "cases/github-actions-uses-contract/case.json",
+      "sha256": "3236daa02ae239110cf985d5fd530dfe882b6d13655fe5e321ce57d1fa7eed61"
+    },
+    {
+      "id": "wordpress-plugin-headers-contract",
+      "path": "cases/wordpress-plugin-headers-contract/case.json",
+      "sha256": "5daf645e5b7b8dab9cd9128db13711702dc379f922f6641af792fd72bc7d9829"
+    },
+    {
+      "id": "maven-tree-resolved-contract",
+      "path": "cases/maven-tree-resolved-contract/case.json",
+      "sha256": "9cd5ea624005a99c039b0ddaa6d54283b28ef2a3291429e9cb28da97db3594bf"
+    },
+    {
+      "id": "sbt-lock-cross-build-contract",
+      "path": "cases/sbt-lock-cross-build-contract/case.json",
+      "sha256": "c7981984c275700c2aa43cb9afb195125d67214282e32b9c300cc56ac46c053f"
+    },
+    {
+      "id": "conda-lock-managers-contract",
+      "path": "cases/conda-lock-managers-contract/case.json",
+      "sha256": "34364e8fb409ff0c74520c1ef0d8e8c7dd646848ba607a2f581f1ef73f15e7db"
+    },
+    {
+      "id": "pixi-v6-selected-contract",
+      "path": "cases/pixi-v6-selected-contract/case.json",
+      "sha256": "558bd472a250e98b136e232f96a2fd9710a3b921ce3557988a2184e4426431b4"
+    },
+    {
+      "id": "pixi-v7-selected-contract",
+      "path": "cases/pixi-v7-selected-contract/case.json",
+      "sha256": "09694aea446d0e4515fe7d2b6836ba91acfc79531490ca43524610676af1fc47"
     }
   ]
 }

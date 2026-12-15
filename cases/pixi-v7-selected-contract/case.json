@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "pixi-v7-selected-contract",
+  "title": "Pixi v7 selected package records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pixi.lock",
+        "sha256": "0e26473c1459bbb04f84e40671a75887808c1c48a673ef8ccb96413af25ae9f4"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Version 7 Conda coordinates come from filenames. A second environment selects a Python wheel. The virtual system dependency has no locked component. Hash values are synthetic.",
+    "specifications": [
+      "https://pixi.sh/latest/workspace/lockfile/"
+    ]
+  },
+  "limitations": [
+    "No resolution, installation or environment activation is evaluated."
+  ],
+  "evidence": [
+    {
+      "path": "input/pixi.lock",
+      "sha256": "0e26473c1459bbb04f84e40671a75887808c1c48a673ef8ccb96413af25ae9f4",
+      "method": "authored fixture metadata",
+      "claim": "Version 7 Conda coordinates come from filenames. A second environment selects a Python wheel. The virtual system dependency has no locked component. Hash values are synthetic."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "f8c0c662437f241c0de2b9c9e1ca34a864af2e3fcc4ae3484730da2a3db6726d"
+  }
+}

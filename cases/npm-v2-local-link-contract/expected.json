@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "npm-records",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges",
+        "root_dependencies"
+      ],
+      "evidence": [
+        "input/package-lock.json"
+      ],
+      "coverage": "npm 12.0.2 generated this v2 lock offline. The link targets the versioned leaf. The legacy file: value is a locator, not another version.",
+      "packages": [
+        {
+          "name": "benchmark-local",
+          "version": "2.0.0",
+          "declared_origins": [],
+          "id": "p1"
+        }
+      ],
+      "dependencies": [],
+      "root_dependencies": [
+        {
+          "to": "p1",
+          "scope": "node",
+          "name": "prod"
+        }
+      ]
+    }
+  ]
+}

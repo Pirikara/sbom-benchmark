@@ -16,6 +16,26 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CorpusTests(unittest.TestCase):
+    def test_archive_digest_binds_to_the_actual_input_and_metric(self):
+        for case in ['npm-archive-payload-contract', 'gem-archive-payload-contract']:
+            for patch in [lambda pop: pop['packages'][0].update(artifact_sha256='0'*64),
+                          lambda pop: pop['packages'][0].pop('artifact_sha256'),
+                          lambda pop: pop['metrics'].remove('artifact_sha256'),
+                          lambda pop: pop.update(lifecycle='declared')]:
+                with self.subTest(case=case):
+                    self.reset_case(case)
+                    self.change_expected(lambda ex: patch(ex['populations'][0]))
+                    with self.assertRaises(corpus.InvalidCorpus):
+                        corpus.validate(self.root)
+
+    def test_archive_requires_its_own_metadata(self):
+        for path in ['submission.gem', 'submission.tgz']:
+            invalid = self.root/path
+            invalid.write_bytes(b'not a package')
+            with self.assertRaises(corpus.InvalidCorpus):
+                corpus.fixture_file_limit(invalid)
+
+
     def test_pm_root_scopes_match_their_ecosystem_and_known_names(self):
         for case,patch in [('composer-interactions-01-contract',{'scope':'bundler','name':'declared'}),
                            ('bundler-interactions-01-contract',{'name':'dev'}),

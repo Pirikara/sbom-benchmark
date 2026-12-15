@@ -25,8 +25,8 @@ allowed. Fixture filenames and directories are part of the input contract. Optio
 the consumer chooses a suitable materialization and scan mode. Authored inputs
 are capped at 16 files, 8 KiB per text file and 32 KiB per text-only case to keep contracts
 minimized rather than admitting complete project dumps. Explicit ZIP-based
-artifact files, DEB/RPM archives and `rpmdb.sqlite` may be up to 64 KiB each,
-with a 128 KiB case cap. ZIP fixtures are limited to 64 entries, 8 KiB per
+artifact files, DEB/RPM, npm .tgz and Ruby .gem archives and `rpmdb.sqlite` may be up to 64 KiB each,
+with a 128 KiB case cap. ZIP and tar fixtures are limited to 64 entries, 8 KiB per
 uncompressed member and 64 KiB total uncompressed data. These bounds permit
 small binary metadata structures without admitting project dumps. A rootfs fixture
 is a metadata subset, not an independently observed complete operating system.
@@ -98,10 +98,22 @@ An unclassified record is not automatically a false positive. Roots, runtime
 binaries, vendored packages, build declarations, and installed distributions must
 not be mixed solely because a producer uses the same package type for them.
 
+The GitHub Actions population uses the full repository and optional subpath as
+its name and the literal ref as its version. In Shards a commit-only pin has
+unknown release version and a VCS revision. For npm, a local project explicitly
+referenced as a dependency counts as a dependency. Workspace membership alone
+does not establish such a reference.
+
 ## Metrics
 
 Only evaluate metrics listed in a population's `metrics`.
 
+- `artifact_sha256`: exact set of (coordinate, SHA-256) pairs for a single submitted
+  artifact and a single package. The expected package's `artifact_sha256` is the
+  lowercase hex digest of the entire input file and must match the descriptor.
+  Compare only hashes reported on that artifact. Ignore unrelated algorithms.
+  Missing and conflicting SHA-256 values both fail. A successful match establishes
+  byte identity, without establishing publisher authenticity.
 - `coordinate_recall`: intersection of expected and emitted distinct coordinates,
   divided by the expected count within the named population.
 - `coordinate_precision`: intersection divided by emitted coordinates within that

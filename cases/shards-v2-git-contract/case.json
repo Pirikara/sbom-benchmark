@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "shards-v2-git-contract",
+  "title": "Crystal Shards v2 Git identity",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/shard.lock",
+        "sha256": "7b3a755ad44792d55b4f6e7c4b4b60e2a5f417e2a5680672daf2df9b0f57c078"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "The v2 version includes Git build metadata. The path entry declares no remote repository.",
+    "specifications": [
+      "https://github.com/crystal-lang/shards/blob/master/src/lock.cr"
+    ]
+  },
+  "limitations": [
+    "No resolution, installation or environment activation is evaluated."
+  ],
+  "evidence": [
+    {
+      "path": "input/shard.lock",
+      "sha256": "7b3a755ad44792d55b4f6e7c4b4b60e2a5f417e2a5680672daf2df9b0f57c078",
+      "method": "authored fixture metadata",
+      "claim": "The v2 version includes Git build metadata. The path entry declares no remote repository."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "e759b8ee1bcb3b0250c9b59c10e14555a89febea3f332da866bb4d164d31bfd2"
+  }
+}

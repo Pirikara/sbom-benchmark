@@ -38,7 +38,10 @@
               "rpm",
               "cocoapods",
               "hackage",
-              "helm"
+              "helm",
+              "shards",
+              "github-actions",
+              "wordpress"
             ]
           },
           "lifecycle": {
@@ -70,6 +73,7 @@
             "items": {
               "enum": [
                 "coordinate_recall",
+                "artifact_sha256",
                 "coordinate_precision",
                 "dependency_edges",
                 "declared_distribution_urls",
@@ -116,6 +120,10 @@
                     "null"
                   ],
                   "minLength": 1
+                },
+                "artifact_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
                 },
                 "declared_distribution_url": {
                   "type": "string",

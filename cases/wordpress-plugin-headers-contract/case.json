@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "wordpress-plugin-headers-contract",
+  "title": "WordPress plugin dependencies by slug",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/wp-content/plugins/bench-tool/main.php",
+        "sha256": "f49e23d50d7f3502b719b7edf63b39a82129645279428917c18246e7997172b2"
+      },
+      {
+        "path": "input/wp-content/plugins/bench-base/boot.php",
+        "sha256": "4fa5930aea9dbcf3df6622e501cc44e800cb46eafd80f57cd81b516a18d11b18"
+      },
+      {
+        "path": "input/wp-content/plugins/bench-base/helper.php",
+        "sha256": "c3bb15e0bbff98dd8d255300157b43f7058ab9d32bcb18b6e831bfb713983d8a"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Plugin names and versions are header values. Requires Plugins references the directory slug. A file without Plugin Name is not a plugin.",
+    "specifications": [
+      "https://developer.wordpress.org/plugins/plugin-basics/header-requirements/"
+    ]
+  },
+  "limitations": [
+    "Only plugin metadata in the supplied tree is evaluated. Activation is unknown."
+  ],
+  "evidence": [
+    {
+      "path": "input/wp-content/plugins/bench-tool/main.php",
+      "sha256": "f49e23d50d7f3502b719b7edf63b39a82129645279428917c18246e7997172b2",
+      "method": "authored fixture metadata",
+      "claim": "Plugin names and versions are header values. Requires Plugins references the directory slug. A file without Plugin Name is not a plugin."
+    },
+    {
+      "path": "input/wp-content/plugins/bench-base/boot.php",
+      "sha256": "4fa5930aea9dbcf3df6622e501cc44e800cb46eafd80f57cd81b516a18d11b18",
+      "method": "authored fixture metadata",
+      "claim": "Plugin names and versions are header values. Requires Plugins references the directory slug. A file without Plugin Name is not a plugin."
+    },
+    {
+      "path": "input/wp-content/plugins/bench-base/helper.php",
+      "sha256": "c3bb15e0bbff98dd8d255300157b43f7058ab9d32bcb18b6e831bfb713983d8a",
+      "method": "authored fixture metadata",
+      "claim": "Plugin names and versions are header values. Requires Plugins references the directory slug. A file without Plugin Name is not a plugin."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "d8bf3d5972b7343ab29d34c31ab031de48d4ac48b18a4e3dad7b44895631861f"
+  }
+}

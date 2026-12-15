@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "pixi-v6-selected-contract",
+  "title": "Pixi v6 selected package records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pixi.lock",
+        "sha256": "b0b370a962099e89731039ddf0026a5fa6787f2d16e60e269add247e08e9190a"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Version 6 records carry explicit name, version and URL. The virtual system dependency has no locked component. Hash values are synthetic.",
+    "specifications": [
+      "https://pixi.sh/latest/workspace/lockfile/"
+    ]
+  },
+  "limitations": [
+    "No resolution, installation or environment activation is evaluated."
+  ],
+  "evidence": [
+    {
+      "path": "input/pixi.lock",
+      "sha256": "b0b370a962099e89731039ddf0026a5fa6787f2d16e60e269add247e08e9190a",
+      "method": "authored fixture metadata",
+      "claim": "Version 6 records carry explicit name, version and URL. The virtual system dependency has no locked component. Hash values are synthetic."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "3b02b8d86f24f5989867c834d91a3bbc698db17c493517da10b63edb44405dcb"
+  }
+}

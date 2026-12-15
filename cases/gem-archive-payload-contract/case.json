@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "gem-archive-payload-contract",
+  "title": "gem archive identity and exact digest",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/submission.gem",
+        "sha256": "f45318f0f02668c82784401b0cf1554d0c81d62f1d2634b1e13ad4eeeb096ed5"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "An authored package built with gem build was renamed. Embedded metadata identifies the package. Its declared dependency is absent. SHA-256 covers the entire submitted archive.",
+    "specifications": [
+      "https://guides.rubygems.org/specification-reference/"
+    ]
+  },
+  "limitations": [
+    "Only the outer package and archive digest are scored. No installation or dependency resolution."
+  ],
+  "evidence": [
+    {
+      "path": "input/submission.gem",
+      "sha256": "f45318f0f02668c82784401b0cf1554d0c81d62f1d2634b1e13ad4eeeb096ed5",
+      "method": "authored fixture metadata",
+      "claim": "An authored package built with gem build was renamed. Embedded metadata identifies the package. Its declared dependency is absent. SHA-256 covers the entire submitted archive."
+    },
+    {
+      "path": "evidence/archive-members.json",
+      "sha256": "a2383251903dc69a6337764108f7708a6c099ef69e97f3de5c7ba91b12de4dd2",
+      "method": "authored fixture metadata",
+      "claim": "An authored package built with gem build was renamed. Embedded metadata identifies the package. Its declared dependency is absent. SHA-256 covers the entire submitted archive."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "25c582010d67aeff11d3f4b9349df27258b048cd11654850d3f9db0106b715d2"
+  }
+}

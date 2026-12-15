@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "npm-v2-local-link-contract",
+  "title": "npm v2 local link and compatibility tree",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package-lock.json",
+        "sha256": "a5e5fc0e9cc49cc22a81de63c8695fb0a8848df079792571b4e539b5cad68e95"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "npm 12.0.2 generated this v2 lock offline. The link targets the versioned leaf. The legacy file: value is a locator, not another version.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/"
+    ]
+  },
+  "limitations": [
+    "No resolution, installation or environment activation is evaluated."
+  ],
+  "evidence": [
+    {
+      "path": "input/package-lock.json",
+      "sha256": "a5e5fc0e9cc49cc22a81de63c8695fb0a8848df079792571b4e539b5cad68e95",
+      "method": "authored fixture metadata",
+      "claim": "npm 12.0.2 generated this v2 lock offline. The link targets the versioned leaf. The legacy file: value is a locator, not another version."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "c61ebce7c6c6bb4275c7d7f39a10cf9634e2207bc0f773e4cb9b518a9ccb84e0"
+  }
+}

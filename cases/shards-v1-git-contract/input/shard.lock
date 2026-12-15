@@ -1,0 +1,5 @@
+version: 1.0
+shards:
+  bench_core:
+    git: https://source.example.invalid/bench/core.git
+    commit: 1234567890abcdef1234567890abcdef12345678
