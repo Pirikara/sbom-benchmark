@@ -3387,14 +3387,14 @@
       "sha256": "34364e8fb409ff0c74520c1ef0d8e8c7dd646848ba607a2f581f1ef73f15e7db"
     },
     {
-      "id": "pixi-v6-selected-contract",
-      "path": "cases/pixi-v6-selected-contract/case.json",
-      "sha256": "558bd472a250e98b136e232f96a2fd9710a3b921ce3557988a2184e4426431b4"
+      "id": "pixi-v6-environment-contract",
+      "path": "cases/pixi-v6-environment-contract/case.json",
+      "sha256": "226843464c4dabd3970471cf0821c3fd0c96419ae45acf5b0867c632ff886ce6"
     },
     {
-      "id": "pixi-v7-selected-contract",
-      "path": "cases/pixi-v7-selected-contract/case.json",
-      "sha256": "09694aea446d0e4515fe7d2b6836ba91acfc79531490ca43524610676af1fc47"
+      "id": "pixi-v7-environment-contract",
+      "path": "cases/pixi-v7-environment-contract/case.json",
+      "sha256": "4f7f6923f75eb7c9d1411262747568e9a0314f4dd1ffb41306fa25b79c6de2fa"
     }
   ]
 }

@@ -24,3 +24,13 @@ jobs:
       - run: .venv/bin/python tools/validate.py
       - run: .venv/bin/python tools/validate_interactions.py
       - run: .venv/bin/python -m unittest discover -s tests -v
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22.19.0'
+          package-manager-cache: false
+      - name: Cross-check package answers with independent readers
+        run: |
+          go version
+          ruby -rbundler -e 'puts Bundler::VERSION'
+          npm --version
+          .venv/bin/python tools/verify_native.py
