@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "installed_runtimes": [
+    {
+      "name": "go",
+      "version": "1.26.11",
+      "evidence": "evidence/runtime-version.txt",
+      "observed_at": "2026-12-15T02:02:10+00:00"
+    }
+  ]
+}

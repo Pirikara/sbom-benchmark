@@ -24,6 +24,19 @@ def require(condition, message):
         raise InvalidCorpus(message)
 
 
+def matches_observed_version(name, version, method, output):
+    if not isinstance(method, dict) or Path(method.get('entrypoint', '')).name != name:
+        return False
+    lines = output.splitlines()
+    if len(lines) != 1:
+        return False
+    if name == 'go' and method.get('arguments') == ['env', 'GOVERSION']:
+        return lines[0] == 'go' + version
+    if name == 'rustc' and method.get('arguments') == ['--version']:
+        return re.fullmatch(r'rustc ' + re.escape(version) + r' \([a-f0-9]{9,40} \d{4}-\d{2}-\d{2}\)', lines[0]) is not None
+    return lines[0] == version
+
+
 def keys(value, allowed, required=()):
     require(isinstance(value, dict), 'expected JSON object')
     require(set(value) <= set(allowed), 'unknown fields: '+str(sorted(set(value)-set(allowed))))
@@ -228,9 +241,8 @@ def validate(root):
             observations = {ref['path']: ref['method'] for ref in refs}
             for runtime in expected['installed_runtimes']:
                 method = observations.get(runtime['evidence'])
-                require(isinstance(method, dict) and Path(method['entrypoint']).name == runtime['name'],
-                        'runtime evidence must identify its version command')
-                require((home/runtime['evidence']).read_text().splitlines() == [runtime['version']],
+                require(isinstance(method, dict) and matches_observed_version(runtime['name'], runtime['version'], method,
+                                                 (home/runtime['evidence']).read_text()),
                         'runtime version differs from its recorded output')
             summary['installed_runtime_records'] += len(expected['installed_runtimes'])
         if 'runtime_requirements' in expected:

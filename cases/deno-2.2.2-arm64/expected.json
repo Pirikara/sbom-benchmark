@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "installed_runtimes": [
+    {
+      "name": "deno",
+      "version": "2.2.2",
+      "evidence": "evidence/runtime-version.txt",
+      "observed_at": "2026-12-15T02:02:05+00:00"
+    }
+  ]
+}

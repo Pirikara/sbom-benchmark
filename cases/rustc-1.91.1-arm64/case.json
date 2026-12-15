@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "rustc-1.91.1-arm64",
+  "title": "rustc 1.91.1 on Linux arm64",
+  "category": "observed-image",
+  "target": {
+    "kind": "oci-image",
+    "reference": "rust@sha256:ccd0b4b4e349a3bb20b151d2ac522d365e92228e6a0d5864f252fb892070e37e",
+    "platform": "linux/arm64",
+    "config_digest": "sha256:32bbb6eb1805400cdb6c1ca1399177e105265c71b2a6cb8e471b69c29980c6e2"
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "e6c36cabe67cd366b05d7c5378a0bc85c35d6ed6f7162bb8f30f4c5efd223cfc"
+  },
+  "provenance": {
+    "observed_at": "2026-12-15T02:02:14+00:00",
+    "observed_reference": "rust:1.91-alpine",
+    "index_reference": "rust@sha256:45c1c35cd364b8055e9e86f8ecd3e8c874b2dcb658d8a4f94b5d111aa0d651a2",
+    "oracle_network": "none",
+    "oracle_image_read_only": true,
+    "oracle_memory_bytes": 402653184,
+    "oracle_cpus": 1,
+    "oracle_tooling": "Version command of the installed executable."
+  },
+  "evidence": [
+    {
+      "path": "evidence/image-reference.json",
+      "sha256": "45c1c35cd364b8055e9e86f8ecd3e8c874b2dcb658d8a4f94b5d111aa0d651a2",
+      "method": "OCI registry metadata",
+      "claim": "Immutable image reference and platform identity."
+    },
+    {
+      "path": "evidence/image-manifest.json",
+      "sha256": "ccd0b4b4e349a3bb20b151d2ac522d365e92228e6a0d5864f252fb892070e37e",
+      "method": "OCI registry metadata",
+      "claim": "Immutable image reference and platform identity."
+    },
+    {
+      "path": "evidence/runtime-version.txt",
+      "sha256": "736a4c4049364cae4ef7f3c8e05a857d9df678007246c942d2132d6e5a8c7388",
+      "method": {
+        "entrypoint": "rustc",
+        "arguments": [
+          "--version"
+        ]
+      },
+      "claim": "Version reported by the executable in this platform image."
+    }
+  ],
+  "limitations": [
+    "The observation covers the named executable on Linux arm64. Other installed software and compiler output are unscored."
+  ]
+}
