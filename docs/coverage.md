@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 667 cases are minimized first-party metadata fixtures, not real projects.
+These 671 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -46,6 +46,10 @@ unscored unless a population explicitly defines them.
 | composer | Composer v2 installed.json package records | coordinate_recall, coordinate_precision, dependency_edges, recorded_origins | [composer-installed-runtime-contract](../cases/composer-installed-runtime-contract/case.json) |
 | bundler | locked transitive gem dependency | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [bundler-registry-contract](../cases/bundler-registry-contract/case.json) |
 | bundler | platform-specific variants share one name/version coordinate | coordinate_recall, coordinate_precision | [bundler-platform-variants-contract](../cases/bundler-platform-variants-contract/case.json) |
+| nuget | central used only | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-central-used-only-contract](../cases/nuget-central-used-only-contract/case.json) |
+| nuget | central nearest override | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-central-nearest-override-contract](../cases/nuget-central-nearest-override-contract/case.json) |
+| nuget | central build properties | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-central-build-properties-contract](../cases/nuget-central-build-properties-contract/case.json) |
+| nuget | central opt out | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-central-opt-out-contract](../cases/nuget-central-opt-out-contract/case.json) |
 | nuget | framework-specific selected versions | coordinate_recall, coordinate_precision | [nuget-lock-frameworks-contract](../cases/nuget-lock-frameworks-contract/case.json) |
 | nuget | package and project entries in the same assets target | coordinate_recall, coordinate_precision | [nuget-assets-project-boundary-contract](../cases/nuget-assets-project-boundary-contract/case.json) |
 | swift | resolved identities and exact tagged versions | coordinate_recall, coordinate_precision | [swift-v3-pins-contract](../cases/swift-v3-pins-contract/case.json) |
@@ -695,7 +699,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 95 | 91 | 75 | 93 | 0 | 0 | 1 | 0 | 0 | 14 | 0 |
 | npm | 220 | 209 | 149 | 202 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
-| nuget | 56 | 53 | 50 | 54 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| nuget | 60 | 57 | 54 | 58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pypi | 80 | 61 | 51 | 65 | 1 | 51 | 1 | 0 | 0 | 0 | 1 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

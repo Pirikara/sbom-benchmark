@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "nuget-central-opt-out-contract",
+  "title": "NuGet declarations with central opt out",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/App.vbproj",
+        "sha256": "c19686c5ad4902e9c9b7cc8f926a64371c65cb2877775362d779e3c58c1628ea"
+      },
+      {
+        "path": "input/Directory.Packages.props",
+        "sha256": "93f1ccc1a2ae37507d655a0c4476fb8b8afdbeb18c4cf9aa48ba6a35448b0baf"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "754c716692f3309e75d3450a70ece6cb00299830f720e70c400777c24ed8efab"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management",
+      "https://learn.microsoft.com/en-us/nuget/concepts/package-versioning",
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files"
+    ],
+    "basis": "The project disables central management and provides local versions. The exact pin is explicit and the interval does not establish an exact release."
+  },
+  "evidence": [
+    {
+      "path": "input/App.vbproj",
+      "sha256": "c19686c5ad4902e9c9b7cc8f926a64371c65cb2877775362d779e3c58c1628ea",
+      "method": "authored fixture metadata",
+      "claim": "The project disables central management and provides local versions. The exact pin is explicit and the interval does not establish an exact release."
+    },
+    {
+      "path": "input/Directory.Packages.props",
+      "sha256": "93f1ccc1a2ae37507d655a0c4476fb8b8afdbeb18c4cf9aa48ba6a35448b0baf",
+      "method": "authored fixture metadata",
+      "claim": "The project disables central management and provides local versions. The exact pin is explicit and the interval does not establish an exact release."
+    }
+  ],
+  "limitations": [
+    "Static declarations for net8.0. No restore, installation, feed attribution, transitive resolution or evaluation of arbitrary MSBuild code."
+  ]
+}

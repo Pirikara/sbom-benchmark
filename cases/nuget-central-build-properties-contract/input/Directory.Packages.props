@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup><CoreVersion>1.0.0-beta.1</CoreVersion></PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Benchmark.Core" Version="[$(CoreVersion)]" />
+    <PackageVersion Include="Benchmark.Range" Version="2.0.0" />
+  </ItemGroup>
+</Project>
