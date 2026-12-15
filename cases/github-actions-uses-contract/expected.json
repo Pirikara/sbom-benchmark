@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "github-actions-records",
+      "ecosystem": "github-actions",
+      "lifecycle": "declared",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges",
+        "forbidden_packages"
+      ],
+      "evidence": [
+        "input/.github/workflows/build.yml"
+      ],
+      "coverage": "Two uses fields reference separate paths in one repository. Version denotes the literal ref. Shell text is not an action dependency.",
+      "packages": [
+        {
+          "name": "bench-lab/tools/build",
+          "version": "v2",
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://github.com/bench-lab/tools"
+            }
+          ],
+          "id": "p1"
+        },
+        {
+          "name": "bench-lab/tools/.github/workflows/publish.yml",
+          "version": "stable",
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://github.com/bench-lab/tools"
+            }
+          ],
+          "id": "p2"
+        }
+      ],
+      "dependencies": [],
+      "forbidden_packages": [
+        {
+          "name": "bench-lab/ignored",
+          "version": "v9"
+        }
+      ]
+    }
+  ]
+}

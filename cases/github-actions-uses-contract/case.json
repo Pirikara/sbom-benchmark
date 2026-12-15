@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "github-actions-uses-contract",
+  "title": "Action subpath and reusable workflow",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/.github/workflows/build.yml",
+        "sha256": "914e30aed4af992a400a123d91ee6c7eaa48c2ec812d6c97d112a08da960175d"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Two uses fields reference separate paths in one repository. Version denotes the literal ref. Shell text is not an action dependency.",
+    "specifications": [
+      "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+    ]
+  },
+  "limitations": [
+    "No workflow execution or ref resolution. Only explicit external references are scored."
+  ],
+  "evidence": [
+    {
+      "path": "input/.github/workflows/build.yml",
+      "sha256": "914e30aed4af992a400a123d91ee6c7eaa48c2ec812d6c97d112a08da960175d",
+      "method": "authored fixture metadata",
+      "claim": "Two uses fields reference separate paths in one repository. Version denotes the literal ref. Shell text is not an action dependency."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "31a1cb19f53724c2b866a79c2677f68e11d46fc4c95de0bd75c364f90bf33765"
+  }
+}

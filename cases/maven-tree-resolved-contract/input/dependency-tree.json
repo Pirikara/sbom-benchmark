@@ -1,0 +1,36 @@
+{
+  "groupId": "invalid.example",
+  "artifactId": "benchmark-app",
+  "version": "1.0.0",
+  "type": "jar",
+  "scope": "",
+  "optional": "false",
+  "children": [
+    {
+      "groupId": "invalid.example",
+      "artifactId": "benchmark-mid",
+      "version": "2.0.0",
+      "type": "jar",
+      "scope": "compile",
+      "optional": "false",
+      "children": [
+        {
+          "groupId": "invalid.example",
+          "artifactId": "benchmark-leaf",
+          "version": "3.1.0",
+          "type": "jar",
+          "scope": "runtime",
+          "optional": "false"
+        }
+      ]
+    },
+    {
+      "groupId": "invalid.example",
+      "artifactId": "benchmark-tests",
+      "version": "4.2.0",
+      "type": "jar",
+      "scope": "test",
+      "optional": "false"
+    }
+  ]
+}

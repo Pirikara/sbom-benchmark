@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "wordpress-records",
+      "ecosystem": "wordpress",
+      "lifecycle": "installed-metadata",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges"
+      ],
+      "evidence": [
+        "input/wp-content/plugins/bench-tool/main.php",
+        "input/wp-content/plugins/bench-base/boot.php",
+        "input/wp-content/plugins/bench-base/helper.php"
+      ],
+      "coverage": "Plugin names and versions are header values. Requires Plugins references the directory slug. A file without Plugin Name is not a plugin.",
+      "packages": [
+        {
+          "name": "Bench Tool",
+          "version": "1.4.0",
+          "declared_origins": [],
+          "id": "p1"
+        },
+        {
+          "name": "Bench Base",
+          "version": "2.1.0",
+          "declared_origins": [],
+          "id": "p2"
+        }
+      ],
+      "dependencies": [
+        {
+          "relationship": "depends_on",
+          "from": "p1",
+          "to": "p2"
+        }
+      ]
+    }
+  ]
+}

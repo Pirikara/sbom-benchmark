@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "conda-records",
+      "ecosystem": "conda",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges"
+      ],
+      "evidence": [
+        "input/pixi.lock"
+      ],
+      "coverage": "Version 7 Conda coordinates come from filenames. A second environment selects a Python wheel. The virtual system dependency has no locked component. Hash values are synthetic.",
+      "packages": [
+        {
+          "name": "bench-core",
+          "version": "1.0.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://packages.example.invalid/bench/linux-64/bench-core-1.0.0-b0_0.conda"
+            }
+          ],
+          "id": "p1"
+        },
+        {
+          "name": "bench-leaf",
+          "version": "2.0.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://packages.example.invalid/bench/noarch/bench-leaf-2.0.0-b1_0.conda"
+            }
+          ],
+          "id": "p2"
+        }
+      ],
+      "dependencies": [
+        {
+          "relationship": "depends_on",
+          "from": "p1",
+          "to": "p2"
+        }
+      ]
+    },
+    {
+      "id": "pypi-records",
+      "ecosystem": "pypi",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges"
+      ],
+      "evidence": [
+        "input/pixi.lock"
+      ],
+      "coverage": "Version 7 Conda coordinates come from filenames. A second environment selects a Python wheel. The virtual system dependency has no locked component. Hash values are synthetic.",
+      "packages": [
+        {
+          "name": "bench-wheel",
+          "version": "3.0.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://packages.example.invalid/bench/bench_wheel-3.0.0-py3-none-any.whl"
+            }
+          ],
+          "id": "p1"
+        }
+      ],
+      "dependencies": []
+    }
+  ]
+}

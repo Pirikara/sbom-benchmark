@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "npm-archive-payload-contract",
+  "title": "npm archive identity and exact digest",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/submission.tgz",
+        "sha256": "3732d98ee306b0b891837ccd321d21526826a4f6c5966be1eae6a9e3c3b5ff09"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "An authored package built with npm pack --ignore-scripts was renamed. Embedded metadata identifies the package. Its declared dependency is absent. SHA-256 covers the entire submitted archive.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/commands/npm-pack/"
+    ]
+  },
+  "limitations": [
+    "Only the outer package and archive digest are scored. No installation or dependency resolution."
+  ],
+  "evidence": [
+    {
+      "path": "input/submission.tgz",
+      "sha256": "3732d98ee306b0b891837ccd321d21526826a4f6c5966be1eae6a9e3c3b5ff09",
+      "method": "authored fixture metadata",
+      "claim": "An authored package built with npm pack --ignore-scripts was renamed. Embedded metadata identifies the package. Its declared dependency is absent. SHA-256 covers the entire submitted archive."
+    },
+    {
+      "path": "evidence/archive-members.json",
+      "sha256": "b43d9d67e3e15281af75e417fb7ecd93b7377a72b3bee368865d223d8c77e14b",
+      "method": "authored fixture metadata",
+      "claim": "An authored package built with npm pack --ignore-scripts was renamed. Embedded metadata identifies the package. Its declared dependency is absent. SHA-256 covers the entire submitted archive."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "af701311c509bf3bab00a191aebbf1d5b6352cfd14e616945413f31de5b8ec85"
+  }
+}

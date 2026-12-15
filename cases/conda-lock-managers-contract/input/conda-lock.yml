@@ -1,0 +1,47 @@
+version: 1
+metadata:
+  content_hash:
+    linux-64: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  channels:
+  - url: https://packages.example.invalid/bench/
+    used_env_vars: []
+  platforms:
+  - linux-64
+  sources:
+  - environment.yml
+package:
+- name: bench-core
+  version: 1.0.0
+  manager: conda
+  platform: linux-64
+  dependencies:
+    bench-leaf: '>=2'
+    __glibc: '>=2.17'
+  url: https://packages.example.invalid/bench/linux-64/bench-core-1.0.0-b0_0.conda
+  hash:
+    sha256: '1111111111111111111111111111111111111111111111111111111111111111'
+    md5: '11111111111111111111111111111111'
+  category: main
+  optional: false
+- name: bench-leaf
+  version: 2.0.0
+  manager: conda
+  platform: linux-64
+  dependencies: {}
+  url: https://packages.example.invalid/bench/noarch/bench-leaf-2.0.0-b1_0.conda
+  hash:
+    sha256: '2222222222222222222222222222222222222222222222222222222222222222'
+    md5: '22222222222222222222222222222222'
+  category: main
+  optional: false
+- name: Bench_Wheel
+  version: 3.0.0
+  manager: pip
+  platform: linux-64
+  dependencies: {}
+  url: https://packages.example.invalid/bench/bench_wheel-3.0.0-py3-none-any.whl
+  hash:
+    sha256: '3333333333333333333333333333333333333333333333333333333333333333'
+    md5: '33333333333333333333333333333333'
+  category: main
+  optional: false

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "maven-records",
+      "ecosystem": "maven",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges"
+      ],
+      "evidence": [
+        "input/build.sbt.lock"
+      ],
+      "coverage": "Scala binary suffixes distinguish modules. Two artifacts of a single module do not imply two dependencies. No dependency edges are present.",
+      "packages": [
+        {
+          "name": "invalid.example:benchmark_2.13",
+          "version": "2.1.0",
+          "declared_origins": [],
+          "id": "p1"
+        },
+        {
+          "name": "invalid.example:benchmark_3",
+          "version": "2.1.0",
+          "declared_origins": [],
+          "id": "p2"
+        }
+      ],
+      "dependencies": []
+    }
+  ]
+}

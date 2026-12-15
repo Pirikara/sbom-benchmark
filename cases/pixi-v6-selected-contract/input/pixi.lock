@@ -1,0 +1,29 @@
+version: 6
+environments:
+  default:
+    channels:
+    - https://packages.example.invalid/bench/
+    packages:
+      linux-64:
+      - conda: https://packages.example.invalid/bench/linux-64/bench-core-1.0.0-b0_0.conda
+      - conda: https://packages.example.invalid/bench/noarch/bench-leaf-2.0.0-b1_0.conda
+packages:
+- kind: conda
+  name: bench-core
+  version: 1.0.0
+  url: https://packages.example.invalid/bench/linux-64/bench-core-1.0.0-b0_0.conda
+  subdir: linux-64
+  build: b0_0
+  build_number: 0
+  sha256: '1111111111111111111111111111111111111111111111111111111111111111'
+  depends:
+  - bench-leaf >=2
+  - __glibc >=2.17
+- kind: conda
+  name: bench-leaf
+  version: 2.0.0
+  url: https://packages.example.invalid/bench/noarch/bench-leaf-2.0.0-b1_0.conda
+  subdir: noarch
+  build: b1_0
+  build_number: 0
+  sha256: '2222222222222222222222222222222222222222222222222222222222222222'

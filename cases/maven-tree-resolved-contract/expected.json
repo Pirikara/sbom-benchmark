@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "maven-records",
+      "ecosystem": "maven",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges",
+        "root_dependencies"
+      ],
+      "evidence": [
+        "input/dependency-tree.json"
+      ],
+      "coverage": "The project root is outside the dependency set. Its compile and test children are direct. Only the compile child depends on the runtime leaf.",
+      "packages": [
+        {
+          "name": "invalid.example:benchmark-mid",
+          "version": "2.0.0",
+          "declared_origins": [],
+          "id": "p1"
+        },
+        {
+          "name": "invalid.example:benchmark-leaf",
+          "version": "3.1.0",
+          "declared_origins": [],
+          "id": "p2"
+        },
+        {
+          "name": "invalid.example:benchmark-tests",
+          "version": "4.2.0",
+          "declared_origins": [],
+          "id": "p3"
+        }
+      ],
+      "dependencies": [
+        {
+          "relationship": "depends_on",
+          "from": "p1",
+          "to": "p2"
+        }
+      ],
+      "root_dependencies": [
+        {
+          "to": "p1",
+          "scope": "maven",
+          "name": "compile"
+        },
+        {
+          "to": "p3",
+          "scope": "maven",
+          "name": "test"
+        }
+      ]
+    }
+  ]
+}

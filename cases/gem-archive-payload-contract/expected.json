@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "gem-records",
+      "ecosystem": "gem",
+      "lifecycle": "artifact",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges",
+        "forbidden_packages",
+        "artifact_sha256"
+      ],
+      "evidence": [
+        "input/submission.gem",
+        "evidence/archive-members.json"
+      ],
+      "coverage": "An authored package built with gem build was renamed. Embedded metadata identifies the package. Its declared dependency is absent. SHA-256 covers the entire submitted archive.",
+      "packages": [
+        {
+          "name": "benchmark-parcel",
+          "version": "3.0.0.pre.2",
+          "declared_origins": [],
+          "artifact_sha256": "f45318f0f02668c82784401b0cf1554d0c81d62f1d2634b1e13ad4eeeb096ed5",
+          "id": "p1"
+        }
+      ],
+      "dependencies": [],
+      "forbidden_packages": [
+        {
+          "name": "benchmark-not-bundled",
+          "version": "1.2.3"
+        }
+      ]
+    }
+  ]
+}

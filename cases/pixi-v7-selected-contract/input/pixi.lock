@@ -1,0 +1,29 @@
+version: 7
+environments:
+  default:
+    channels:
+    - https://packages.example.invalid/bench/
+    packages:
+      linux-64:
+      - conda: https://packages.example.invalid/bench/linux-64/bench-core-1.0.0-b0_0.conda
+      - conda: https://packages.example.invalid/bench/noarch/bench-leaf-2.0.0-b1_0.conda
+  docs:
+    channels:
+    - https://packages.example.invalid/bench/
+    packages:
+      linux-64:
+      - pypi: https://packages.example.invalid/bench/bench_wheel-3.0.0-py3-none-any.whl
+packages:
+- conda: https://packages.example.invalid/bench/linux-64/bench-core-1.0.0-b0_0.conda
+  sha256: '1111111111111111111111111111111111111111111111111111111111111111'
+  depends:
+  - bench-leaf >=2
+  - __glibc >=2.17
+- conda: https://packages.example.invalid/bench/noarch/bench-leaf-2.0.0-b1_0.conda
+  sha256: '2222222222222222222222222222222222222222222222222222222222222222'
+- pypi: https://packages.example.invalid/bench/bench_wheel-3.0.0-py3-none-any.whl
+  name: bench-wheel
+  version: 3.0.0
+  sha256: '3333333333333333333333333333333333333333333333333333333333333333'
+platforms:
+- name: linux-64

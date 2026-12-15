@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "conda-lock-managers-contract",
+  "title": "Conda unified lock with pip records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/conda-lock.yml",
+        "sha256": "ddd6f62c1b27dc118cf9e258b2c35b954311a233210852d3d2e777cfcebc3a4c"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Manager fields split Conda and pip coordinates in a single platform lock. A virtual system requirement is not a locked package. Only explicitly locked download URLs are scored.",
+    "specifications": [
+      "https://github.com/conda/conda-lock"
+    ]
+  },
+  "limitations": [
+    "No resolution, installation or environment activation is evaluated."
+  ],
+  "evidence": [
+    {
+      "path": "input/conda-lock.yml",
+      "sha256": "ddd6f62c1b27dc118cf9e258b2c35b954311a233210852d3d2e777cfcebc3a4c",
+      "method": "authored fixture metadata",
+      "claim": "Manager fields split Conda and pip coordinates in a single platform lock. A virtual system requirement is not a locked package. Only explicitly locked download URLs are scored."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "5f34ee365934abb8d08638b3d2cac84ee9b34691f743ba6a836ed22d2030ff74"
+  }
+}
