@@ -2,7 +2,9 @@
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / 'cases'
@@ -75,6 +77,36 @@ def verify_bundler():
         yield file.parents[1]
 
 
+def verify_uv():
+    # Only this bounded model has the root -> core -> leaf shape.
+    uv = Path(sys.executable).parent / 'uv'
+    for home in sorted(CASES.glob('uv-interactions-*-contract')):
+        tree = command(uv, 'tree', '--no-config', '--offline', '--frozen', '--universal',
+                       '--all-groups', '--no-python-downloads', '--color', 'never',
+                       '--project', home / 'input', UV_PYTHON_DOWNLOADS='never')
+        lines = tree.splitlines()
+        if not lines or lines[0] != 'benchmark-app v0.1.0':
+            raise ValueError(f'{home.name}: unexpected uv root {lines[:1]}')
+        direct, edges, coordinates = set(), set(), set()
+        parent = None
+        for line in lines[1:]:
+            match = re.fullmatch(r'([│ ]{4})?[├└]── ([\w-]+) v(\S+)(?: \((?:extra|group): [^()]+\))?', line)
+            if not match:
+                raise ValueError(f'{home.name}: unexpected uv tree entry {line!r}')
+            indent, name, version = match.groups()
+            coord = name, version
+            coordinates.add(coord)
+            if indent:
+                if not parent:
+                    raise ValueError(f'{home.name}: missing uv parent for {line!r}')
+                edges.add((parent, coord))
+            else:
+                direct.add(coord)
+                parent = coord
+        check(home, 'pypi', coordinates, direct=direct, edges=edges)
+        yield home
+
+
 def verify_npm():
     files = {}
     for home in sorted(CASES.iterdir()):
@@ -105,7 +137,7 @@ def verify_npm():
 
 
 if __name__ == '__main__':
-    for name, reader in [('go', verify_go), ('bundler', verify_bundler), ('npm', verify_npm)]:
+    for name, reader in [('go', verify_go), ('bundler', verify_bundler), ('npm', verify_npm), ('uv', verify_uv)]:
         cases = set(reader())
         if not cases:
             raise ValueError(f'No {name} cases checked')

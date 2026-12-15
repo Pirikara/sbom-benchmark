@@ -137,7 +137,9 @@ package coordinates, URLs and Conda edges.
 CI also runs `python3 tools/verify_native.py` with Go, Ruby with Bundler and
 Node 22.19.0 (npm 10.9.3 with Arborist, including shrinkwrap support). The readers
 check Go requirements and replacements, Bundler lock entries and satisfiable
-links, and npm virtual trees. They compare direct targets where specified.
+links, npm virtual trees and the universal dependency trees in the uv
+interaction model (using the pinned uv CLI in the virtual environment).
+They compare direct targets where specified.
 These checks cover static records, without installing packages or resolving
 a fresh dependency graph. CI runs on pushes, pull requests, weekly schedules,
 and manual dispatch.
