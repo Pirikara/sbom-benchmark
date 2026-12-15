@@ -657,8 +657,15 @@ unscored unless a population explicitly defines them.
 | maven-tree | Resolved Maven JSON dependency tree | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [maven-tree-resolved-contract](../cases/maven-tree-resolved-contract/case.json) |
 | sbt | sbt Scala binary suffix and multiple artifacts | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [sbt-lock-cross-build-contract](../cases/sbt-lock-cross-build-contract/case.json) |
 | conda-lock | Conda unified lock with pip records | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [conda-lock-managers-contract](../cases/conda-lock-managers-contract/case.json) |
-| pixi | Pixi v6 selected package records | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [pixi-v6-selected-contract](../cases/pixi-v6-selected-contract/case.json) |
-| pixi | Pixi v7 selected package records | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [pixi-v7-selected-contract](../cases/pixi-v7-selected-contract/case.json) |
+| pixi | Pixi v6 selected package records | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [pixi-v6-environment-contract](../cases/pixi-v6-environment-contract/case.json) |
+| pixi | Pixi v7 selected package records | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [pixi-v7-environment-contract](../cases/pixi-v7-environment-contract/case.json) |
+
+The Pixi v6 and v7 environment cases supersede the two `-selected-` cases
+from `ec75008`. Rattler rejected scalar channels in both inputs and the v6
+package records lacked the Conda locator. The corrected cases retain the
+original expected files byte for byte. The validation suite now reads both
+locks and the unified conda-lock fixture through Rattler and checks the
+selected packages, distribution URLs and locked Conda edges offline.
 
 ## Scored fields by ecosystem
 

@@ -131,8 +131,16 @@ python3 -m unittest discover -s tests -v
 The checks include JSON Schema, JSON/TOML/YAML/XML fixture syntax, file integrity,
 and reference consistency. These commands validate repository data only. They do
 not download images, invoke SBOM producers, execute fixture code, or score a
-producer. The repository's CI does
-the same checks on pushes, pull requests, weekly schedules, and manual dispatch.
+producer. Rattler reads the selected Pixi and conda-lock environments and checks
+package coordinates, URLs and Conda edges.
+
+CI also runs `python3 tools/verify_native.py` with Go, Ruby with Bundler and
+Node 22.19.0 (npm 10.9.3 with Arborist, including shrinkwrap support). The readers
+check Go requirements and replacements, Bundler lock entries and satisfiable
+links, and npm virtual trees. They compare direct targets where specified.
+These checks cover static records, without installing packages or resolving
+a fresh dependency graph. CI runs on pushes, pull requests, weekly schedules,
+and manual dispatch.
 
 The corpus is maintained by Pirikara, who also develops Ravel. Expectations must
 be justified by input metadata, specifications, or independent observations;
