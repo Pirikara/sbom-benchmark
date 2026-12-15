@@ -124,7 +124,7 @@
     {
       "id": "node-24-arm64",
       "path": "cases/node-24-arm64/case.json",
-      "sha256": "80fa247d7ae70b4309c83fc8905be5215b988a80a3511f83e25754d5762e8e47"
+      "sha256": "ecfd4ac266def0143819ab5f6d8cb2845abff79473c3c0381c533e7848784aaa"
     },
     {
       "id": "npm-alias-lock-contract",
@@ -259,7 +259,7 @@
     {
       "id": "python-3.13-arm64",
       "path": "cases/python-3.13-arm64/case.json",
-      "sha256": "250ccb7560973142142143191707877f663f1e7ddc2178927492f8f01146262e"
+      "sha256": "7c345b2214a71805beb5fc91a23876456f4400b3aa00a781b63c230330e9bad9"
     },
     {
       "id": "python-installed-metadata-contract",
@@ -294,7 +294,7 @@
     {
       "id": "ruby-3.3-arm64",
       "path": "cases/ruby-3.3-arm64/case.json",
-      "sha256": "02b91c7b20d6e33ce57b6d7177a107ec254539d4354964ca6112132e1d91e6d2"
+      "sha256": "af58d6ce2ea7d1bfe42ce28157bb761e5b7799b3c01bff1bc7adc6f2ccb6d685"
     },
     {
       "id": "swift-v1-declared-origins-contract",

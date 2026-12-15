@@ -26,6 +26,13 @@ class CorpusTests(unittest.TestCase):
             with self.assertRaises(corpus.InvalidCorpus):
                 corpus.validate(self.root)
 
+    def test_installed_runtime_needs_matching_observed_version_and_command(self):
+        for patch in [{'version':'0.0.0'}, {'name':'python'}, {'evidence':'evidence/missing'}]:
+            self.reset_case('node-24-arm64')
+            self.change_expected(lambda ex: ex['installed_runtimes'][0].update(patch))
+            with self.assertRaises(corpus.InvalidCorpus):
+                corpus.validate(self.root)
+
     def test_runtime_claims_require_registered_scopes_and_sources(self):
         for patch in [{'scope':'not-a-project'}, {'input':'input/missing'}, {'selector':'line:9999'},
                       {'relation':'installed'}, {'selector':'not-a-selector'}]:

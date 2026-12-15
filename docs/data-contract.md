@@ -270,3 +270,14 @@ comparison. Score distinct records using exact set equality. Report missing,
 extra and unlocatable records, including for expected-empty cases.
 The metric does not resolve version ranges, evaluate user code, assert
 deployment, or grade additional platform or activation policies.
+
+## Installed runtime observations
+
+An observed OCI image may include an `installed_runtimes` array. Each row names an
+interpreter, its version, its observation time, and the registered output of its
+version command. The image manifest and platform apply to that observation.
+The target remains read-only and offline. A consumer matches a versioned installed
+runtime or its identifiable implementation in the final image. Repository
+requirements, tags, application package names and standard libraries embedded in
+unrelated binaries cannot establish that fact. This is a positive recall check.
+Other runtimes in the image are unscored.

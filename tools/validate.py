@@ -117,7 +117,7 @@ def validate(root):
     entries = catalog.get('cases')
     require(isinstance(entries, list) and entries, 'empty catalog')
     ids, paths = set(), set()
-    summary = {'cases': 0, 'observed_images': 0, 'authored_contracts': 0, 'populations': 0, 'coordinate_expectations': 0, 'unknown_version_expectations': 0, 'runtime_cases': 0, 'runtime_records': 0}
+    summary = {'cases': 0, 'observed_images': 0, 'authored_contracts': 0, 'populations': 0, 'coordinate_expectations': 0, 'unknown_version_expectations': 0, 'runtime_cases': 0, 'runtime_records': 0, 'installed_runtime_records': 0}
     for entry in entries:
         keys(entry, {'id','path','sha256'})
         cid = entry.get('id')
@@ -138,7 +138,7 @@ def validate(root):
         registered.add(str(expected_path.relative_to(home)))
         expected = load(expected_path)
         structure('expected', expected)
-        keys(expected, {'schema_version','populations','runtime_requirements'})
+        keys(expected, {'schema_version','populations','runtime_requirements','installed_runtimes'})
         require(expected.get('schema_version') == 1, 'unsupported expectations version')
         refs = case.get('evidence')
         require(isinstance(refs, list) and refs, 'missing evidence')
@@ -222,7 +222,17 @@ def validate(root):
             require(declared and declared == {f for f in directory.rglob('*') if f.is_file()}, 'fixture file inventory mismatch')
             summary['authored_contracts'] += 1
         populations = expected.get('populations')
-        require(isinstance(populations, list) and (populations or 'runtime_requirements' in expected), 'missing evaluation')
+        require(isinstance(populations, list) and (populations or 'runtime_requirements' in expected or 'installed_runtimes' in expected), 'missing evaluation')
+        if 'installed_runtimes' in expected:
+            require(target['kind'] == 'oci-image', 'installed runtimes require an observed image')
+            observations = {ref['path']: ref['method'] for ref in refs}
+            for runtime in expected['installed_runtimes']:
+                method = observations.get(runtime['evidence'])
+                require(isinstance(method, dict) and Path(method['entrypoint']).name == runtime['name'],
+                        'runtime evidence must identify its version command')
+                require((home/runtime['evidence']).read_text().splitlines() == [runtime['version']],
+                        'runtime version differs from its recorded output')
+            summary['installed_runtime_records'] += len(expected['installed_runtimes'])
         if 'runtime_requirements' in expected:
             require(target['kind'] == 'files' and target.get('layout', 'project') == 'project', 'runtime declarations require project files')
             for record in expected['runtime_requirements']:

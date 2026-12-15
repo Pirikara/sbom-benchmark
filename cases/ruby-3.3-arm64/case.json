@@ -11,7 +11,7 @@
   },
   "expectations": {
     "path": "expected.json",
-    "sha256": "8787870cf25f357ea4b54e3b80447906dd1e50c96503eee54f6af463f1dfc7aa"
+    "sha256": "356d1027fc444b8e64a51cca4ec6f09128419951d99b3d83434ed9eb1919bb02"
   },
   "provenance": {
     "observed_at": "2026-12-01T18:50:39.803232+00:00",
@@ -61,6 +61,19 @@
         ]
       },
       "claim": "independent installed inventory from the target image; no SBOM generator used"
+    },
+    {
+      "path": "evidence/runtime-version.txt",
+      "sha256": "3a9033fd235fad9bba91a448eb50a5a34c71327235bef4ce1e6d00d612ce27ee",
+      "method": {
+        "entrypoint": "ruby",
+        "arguments": [
+          "--disable-gems",
+          "-e",
+          "puts RUBY_VERSION"
+        ]
+      },
+      "claim": "Version reported by the runnable interpreter in this exact platform image."
     }
   ],
   "limitations": [

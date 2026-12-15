@@ -931,5 +931,13 @@
         }
       ]
     }
+  ],
+  "installed_runtimes": [
+    {
+      "name": "ruby",
+      "version": "3.3.14",
+      "evidence": "evidence/runtime-version.txt",
+      "observed_at": "2026-12-15T00:46:49+00:00"
+    }
   ]
 }
