@@ -33,6 +33,17 @@ class CorpusTests(unittest.TestCase):
             with self.assertRaises(corpus.InvalidCorpus):
                 corpus.validate(self.root)
 
+    def test_toolchain_version_commands_preserve_raw_output(self):
+        for case, name in [('go-1.26.11-arm64', 'go'), ('rustc-1.91.1-arm64', 'rustc')]:
+            record = json.loads((ROOT/'cases'/case/'expected.json').read_text())['installed_runtimes'][0]
+            case_data = json.loads((ROOT/'cases'/case/'case.json').read_text())
+            method = next(e['method'] for e in case_data['evidence'] if e['path'] == record['evidence'])
+            output = (ROOT/'cases'/case/record['evidence']).read_text()
+            self.assertTrue(corpus.matches_observed_version(name, record['version'], method, output))
+            for other in [output + 'extra line', 'prefix ' + output, record['version']]:
+                self.assertFalse(corpus.matches_observed_version(name, record['version'], method, other))
+            self.assertFalse(corpus.matches_observed_version(name, record['version'], {**method, 'arguments': []}, output))
+
     def test_runtime_claims_require_registered_scopes_and_sources(self):
         for patch in [{'scope':'not-a-project'}, {'input':'input/missing'}, {'selector':'line:9999'},
                       {'relation':'installed'}, {'selector':'not-a-selector'}]:

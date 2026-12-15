@@ -3275,6 +3275,21 @@
       "id": "runtime-unresolved-selectors-contract",
       "path": "cases/runtime-unresolved-selectors-contract/case.json",
       "sha256": "c48d3eabb47e3741d590f5a257eb1e8c733a5b2ee0c58b6cbffa3ba21b276fcf"
+    },
+    {
+      "id": "deno-2.2.2-arm64",
+      "path": "cases/deno-2.2.2-arm64/case.json",
+      "sha256": "ed435bd9b17a1c175caa8ca220efec2169a365d1c381d11741087ee7b06e77a7"
+    },
+    {
+      "id": "go-1.26.11-arm64",
+      "path": "cases/go-1.26.11-arm64/case.json",
+      "sha256": "123bf00aa3367243d0c2d9f8b3a2e025200e9573a1e06db4b08dc3f7bf7066f9"
+    },
+    {
+      "id": "rustc-1.91.1-arm64",
+      "path": "cases/rustc-1.91.1-arm64/case.json",
+      "sha256": "7cf229ac229dd8e4432912b86858e77b3663bbc917a398338eb782dd00bba378"
     }
   ]
 }

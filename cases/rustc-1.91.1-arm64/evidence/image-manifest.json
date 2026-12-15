@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.manifest.v1+json",
+  "config": {
+    "mediaType": "application/vnd.oci.image.config.v1+json",
+    "digest": "sha256:32bbb6eb1805400cdb6c1ca1399177e105265c71b2a6cb8e471b69c29980c6e2",
+    "size": 2936
+  },
+  "layers": [
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:0bd713040ebbdef7247f70b0753f8fb2f410e8eb358e95af409a8412b9847d78",
+      "size": 4195200
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:087f5806e4a886d5179ec1f75c57a34720024e0a33ebb895adfcdaa23a133938",
+      "size": 66542767
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:d534ef772508375335f951e9d5b7bc5ae113c5119c8e0386721c4efcabc0d2e9",
+      "size": 275312974
+    }
+  ],
+  "annotations": {
+    "com.docker.official-images.bashbrew.arch": "arm64v8",
+    "org.opencontainers.image.base.digest": "sha256:ed4a87b21407bf05ebacdb971243c59903b5b12e06c8e373de2b1b1955f5dd9e",
+    "org.opencontainers.image.base.name": "alpine:3.23",
+    "org.opencontainers.image.created": "2025-12-09T18:09:51Z",
+    "org.opencontainers.image.revision": "606fc92c104f66af9e7e5f2bea1bf2f5072d84b6",
+    "org.opencontainers.image.source": "https://github.com/rust-lang/docker-rust.git#606fc92c104f66af9e7e5f2bea1bf2f5072d84b6:stable/alpine3.23",
+    "org.opencontainers.image.url": "https://hub.docker.com/_/rust",
+    "org.opencontainers.image.version": "1-alpine3.23"
+  }
+}

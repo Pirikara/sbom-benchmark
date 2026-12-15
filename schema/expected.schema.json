@@ -726,7 +726,7 @@
       }
     },
     "installed_runtimes": {
-      "description": "Positive observations of runnable interpreters in a pinned image. Other software is unscored.",
+      "description": "Positive observations of runnable interpreters or toolchain executables in a pinned image. Other software is unscored.",
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,

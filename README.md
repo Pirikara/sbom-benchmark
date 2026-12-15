@@ -4,9 +4,9 @@ Versioned inputs, scoped expectations, and evidence for testing SBOM producers.
 Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
-The corpus contains seven immutable public container images with observed
-package-manager inventories, plus 648 independently authored, minimized metadata
-contracts. There are 655 cases in total. Package inventories cover 41 input families.
+The corpus contains ten immutable public container images with observed
+package inventories or executable versions, plus 648 independently authored, minimized metadata
+contracts. There are 658 cases in total. Package inventories cover 41 input families.
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -36,6 +36,9 @@ contracts are in [schema/](schema/); their semantics are in
 | Node 24 Alpine | linux/arm64 | APK and npm's global installation tree |
 | Composer 2.8 | linux/arm64 | APK and Composer PHAR runtime packages |
 | Published pggb 0.7.4 image | linux/amd64 | dpkg, system/venv Python, and R libraries |
+| Deno 2.2.2 | linux/arm64 | Deno executable version |
+| Go 1.26.11 Alpine | linux/arm64 | Go command version |
+| Rust 1.91.1 Alpine | linux/arm64 | rustc executable version |
 
 Image names describe the observed tags. **Use the digest and platform in the case,
 not these mutable tags.** Images remain at their upstream registries; image layers

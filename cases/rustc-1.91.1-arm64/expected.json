@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "installed_runtimes": [
+    {
+      "name": "rustc",
+      "version": "1.91.1",
+      "evidence": "evidence/runtime-version.txt",
+      "observed_at": "2026-12-15T02:02:14+00:00"
+    }
+  ]
+}

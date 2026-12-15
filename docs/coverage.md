@@ -1,7 +1,7 @@
 # Authored contract coverage
 
 These 648 cases are minimized first-party metadata fixtures, not real projects.
-The seven observed images remain a separate population. No scanner has been used
+The ten observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
 

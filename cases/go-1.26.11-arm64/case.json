@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "go-1.26.11-arm64",
+  "title": "go 1.26.11 on Linux arm64",
+  "category": "observed-image",
+  "target": {
+    "kind": "oci-image",
+    "reference": "golang@sha256:f00ba21309295da612e60611d28ad4c7b9424a74cb42b9fc7ecebaeb83c387a2",
+    "platform": "linux/arm64",
+    "config_digest": "sha256:d0a5f3e3d243428196e7270b6ebaaf49251c713bdf9b483299a696569868d1f1"
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "a648836eda390a1fa5f7115f6e2c163f150e5bd0c21109639cc5d73e1f9d96f2"
+  },
+  "provenance": {
+    "observed_at": "2026-12-15T02:02:10+00:00",
+    "observed_reference": "golang:1.26-alpine",
+    "index_reference": "golang@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab",
+    "oracle_network": "none",
+    "oracle_image_read_only": true,
+    "oracle_memory_bytes": 402653184,
+    "oracle_cpus": 1,
+    "oracle_tooling": "Version command of the installed executable."
+  },
+  "evidence": [
+    {
+      "path": "evidence/image-reference.json",
+      "sha256": "ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab",
+      "method": "OCI registry metadata",
+      "claim": "Immutable image reference and platform identity."
+    },
+    {
+      "path": "evidence/image-manifest.json",
+      "sha256": "f00ba21309295da612e60611d28ad4c7b9424a74cb42b9fc7ecebaeb83c387a2",
+      "method": "OCI registry metadata",
+      "claim": "Immutable image reference and platform identity."
+    },
+    {
+      "path": "evidence/runtime-version.txt",
+      "sha256": "14010ad50483875b1b7e2a0bad2721ed71bfe1ec91af7c936f2935ffb03311aa",
+      "method": {
+        "entrypoint": "go",
+        "arguments": [
+          "env",
+          "GOVERSION"
+        ]
+      },
+      "claim": "Version reported by the executable in this platform image."
+    }
+  ],
+  "limitations": [
+    "The observation covers the named executable on Linux arm64. Other installed software and compiler output are unscored."
+  ]
+}

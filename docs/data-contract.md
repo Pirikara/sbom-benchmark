@@ -274,10 +274,13 @@ deployment, or grade additional platform or activation policies.
 ## Installed runtime observations
 
 An observed OCI image may include an `installed_runtimes` array. Each row names an
-interpreter, its version, its observation time, and the registered output of its
+interpreter or toolchain executable, its version, its observation time, and the registered output of its
 version command. The image manifest and platform apply to that observation.
 The target remains read-only and offline. A consumer matches a versioned installed
 runtime or its identifiable implementation in the final image. Repository
 requirements, tags, application package names and standard libraries embedded in
 unrelated binaries cannot establish that fact. This is a positive recall check.
-Other runtimes in the image are unscored.
+Other runtimes in the image are unscored. The output file preserves the original
+command output. For `go env GOVERSION`, compare the value after the leading
+`go`. For `rustc --version`, compare the release field and retain the commit and
+date in the observation. The remaining observations print the version alone.
