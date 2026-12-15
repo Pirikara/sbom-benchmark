@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "python-sdist-metadata-contract",
+  "title": "Modern Python sdist with nested metadata",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/sample_lib-1.3.0rc1.tar.gz",
+        "sha256": "25431ce94279c0e7f292f3803c9604ec18e530270072590cf6982a270d9d576a"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Only the root PKG-INFO identifies the submitted distribution. An external requirement and nested test metadata do not establish additional distributions. SHA-256 covers the original archive bytes.",
+    "specifications": [
+      "https://packaging.python.org/en/latest/specifications/source-distribution-format/",
+      "https://packaging.python.org/en/latest/specifications/core-metadata/"
+    ]
+  },
+  "limitations": [
+    "Only static distribution metadata is scored. No build, installation or resolution is assumed."
+  ],
+  "evidence": [
+    {
+      "path": "input/sample_lib-1.3.0rc1.tar.gz",
+      "sha256": "25431ce94279c0e7f292f3803c9604ec18e530270072590cf6982a270d9d576a",
+      "method": "authored fixture metadata",
+      "claim": "Only the root PKG-INFO identifies the submitted distribution. An external requirement and nested test metadata do not establish additional distributions. SHA-256 covers the original archive bytes."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "a6d738a2592db4e6d73a13d01213a8b23b1f7a1b671dbedad314b493dc111cde"
+  }
+}

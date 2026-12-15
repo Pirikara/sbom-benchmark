@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "pypi",
+      "lifecycle": "artifact",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "artifact_sha256"
+      ],
+      "coverage": "The root PKG-INFO identifies one legacy distribution. The external requirement is not bundled. SHA-256 covers the original archive bytes.",
+      "evidence": [
+        "input/Legacy.Project-2.0.tar.bz2"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "legacy-project",
+          "version": "2.0",
+          "declared_origins": [],
+          "artifact_sha256": "956352f0ed0a082e04122eb0f19b880ce2340b6d612526d2add1210eae7bffc5"
+        }
+      ],
+      "dependencies": []
+    }
+  ]
+}

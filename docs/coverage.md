@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 671 cases are minimized first-party metadata fixtures, not real projects.
+These 674 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -20,6 +20,9 @@ unscored unless a population explicitly defines them.
 | pnpm | linked importer aliases and unused membership | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [pnpm-linked-members-contract](../cases/pnpm-linked-members-contract/case.json) |
 | yarn | Berry root resolution redirects a transitive request | coordinate_recall, coordinate_precision, dependency_edges | [yarn-berry-root-override-contract](../cases/yarn-berry-root-override-contract/case.json) |
 | poetry | Legacy lock 1.0 with a shared file table | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [poetry-v1-metadata-contract](../cases/poetry-v1-metadata-contract/case.json) |
+| sdist | Modern Python sdist with nested metadata | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, artifact_sha256 | [python-sdist-metadata-contract](../cases/python-sdist-metadata-contract/case.json) |
+| sdist | Legacy bzip2 Python sdist | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, artifact_sha256 | [python-sdist-legacy-contract](../cases/python-sdist-legacy-contract/case.json) |
+| sdist | Gzip Python sdist with legacy bzip2 suffix | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, artifact_sha256 | [python-sdist-compression-contract](../cases/python-sdist-compression-contract/case.json) |
 | egg | Zipped Python egg with external dependency | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, artifact_sha256 | [python-egg-metadata-contract](../cases/python-egg-metadata-contract/case.json) |
 | pnpm | v9 packages and snapshots describe a dependency edge | coordinate_recall, coordinate_precision, dependency_edges | [pnpm-v9-snapshots-contract](../cases/pnpm-v9-snapshots-contract/case.json) |
 | pnpm | two peer contexts retain all distinct package coordinates | coordinate_recall, coordinate_precision | [pnpm-peer-contexts-contract](../cases/pnpm-peer-contexts-contract/case.json) |
@@ -701,7 +704,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | npm | 220 | 209 | 149 | 202 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
 | nuget | 60 | 57 | 54 | 58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| pypi | 80 | 61 | 51 | 65 | 1 | 51 | 1 | 0 | 0 | 0 | 1 |
+| pypi | 83 | 64 | 51 | 68 | 1 | 51 | 1 | 0 | 0 | 0 | 4 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shards | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -744,7 +747,7 @@ cannot distinguish equal name/version pairs that differ only in Julia UUID or
 Conan context; this limitation is not claimed as covered by adding cases.
 
 
-The artifact populations cover names/versions of submitted JAR/WAR, Wheel,
+The artifact populations cover names/versions of submitted JAR/WAR, Wheel, Egg, Python sdist, Egg, Python sdist,
 NuGet, Debian, RPM, npm and RubyGems files, not installation or runtime reachability. JAR/WAR
 contracts include enclosing archives and physically nested libraries; dependency
 and containment edges are not yet scored there. Source-only requirements inside

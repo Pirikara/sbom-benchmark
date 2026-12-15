@@ -3435,6 +3435,21 @@
       "id": "nuget-central-opt-out-contract",
       "path": "cases/nuget-central-opt-out-contract/case.json",
       "sha256": "0290a4d8491df31d173770e0e116ec07dc25429a414b3c9fb9d69de318353ef7"
+    },
+    {
+      "id": "python-sdist-metadata-contract",
+      "path": "cases/python-sdist-metadata-contract/case.json",
+      "sha256": "c401c02d0e49521320e47a6aab5ab44648da13111da4708b0b7fa308a6e532bb"
+    },
+    {
+      "id": "python-sdist-legacy-contract",
+      "path": "cases/python-sdist-legacy-contract/case.json",
+      "sha256": "d7ba778f6b757b99de4cf5bc43afad728d837bd12d0fc9178f75d211dceab3f1"
+    },
+    {
+      "id": "python-sdist-compression-contract",
+      "path": "cases/python-sdist-compression-contract/case.json",
+      "sha256": "3491efa9c1c2bacf2c3db80730bee70d34b4470f484766cdbbdd684c26d49f2d"
     }
   ]
 }

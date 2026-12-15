@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "python-sdist-legacy-contract",
+  "title": "Legacy bzip2 Python sdist",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Legacy.Project-2.0.tar.bz2",
+        "sha256": "956352f0ed0a082e04122eb0f19b880ce2340b6d612526d2add1210eae7bffc5"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "The root PKG-INFO identifies one legacy distribution. The external requirement is not bundled. SHA-256 covers the original archive bytes.",
+    "specifications": [
+      "https://packaging.python.org/en/latest/specifications/source-distribution-format/",
+      "https://packaging.python.org/en/latest/specifications/core-metadata/"
+    ]
+  },
+  "limitations": [
+    "Legacy metadata specimen. This does not assert conformance to the modern sdist specification or installability."
+  ],
+  "evidence": [
+    {
+      "path": "input/Legacy.Project-2.0.tar.bz2",
+      "sha256": "956352f0ed0a082e04122eb0f19b880ce2340b6d612526d2add1210eae7bffc5",
+      "method": "authored fixture metadata",
+      "claim": "The root PKG-INFO identifies one legacy distribution. The external requirement is not bundled. SHA-256 covers the original archive bytes."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "a82582ccab6b25147ff70cd686df1d1e5606098a0ecbf3dea84b10b9252fe48c"
+  }
+}

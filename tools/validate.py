@@ -133,12 +133,18 @@ def fixture_file_limit(path):
         except (OSError, ValueError, RuntimeError, zipfile.BadZipFile) as error:
             raise InvalidCorpus('invalid ZIP fixture') from error
         return 65536
-    if suffix in {'.gem', '.tgz'}:
+    sdist = path.name.endswith(('.tar.gz', '.tar.bz2'))
+    if sdist or suffix in {'.gem', '.tgz'}:
         require(path.stat().st_size <= 65536, 'binary fixture is not minimized')
         import tarfile
         member = 'metadata.gz' if suffix == '.gem' else 'package/package.json'
+        mode = 'r:' if suffix == '.gem' else 'r:gz'
+        if sdist:
+            member = path.name.rsplit('.tar.', 1)[0] + '/PKG-INFO'
+            if path.read_bytes().startswith(b'BZh'):
+                mode = 'r:bz2'
         try:
-            with tarfile.open(path, 'r:' if suffix == '.gem' else 'r:gz') as archive:
+            with tarfile.open(path, mode) as archive:
                 entries = archive.getmembers()
                 require(len(entries) <= 64 and sum(e.size for e in entries) <= 65536 and
                         all(e.isfile() and e.size <= 8192 for e in entries), 'invalid package members')
