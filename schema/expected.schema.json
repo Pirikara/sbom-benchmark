@@ -37,7 +37,8 @@
               "hex",
               "rpm",
               "cocoapods",
-              "hackage"
+              "hackage",
+              "helm"
             ]
           },
           "lifecycle": {
@@ -760,6 +761,118 @@
           }
         }
       }
+    },
+    "tool_inventories": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": [
+              "java-compiler",
+              "dotnet-frameworks",
+              "dotnet-sdks"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "members": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 128,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "name",
+                "version"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "kind",
+          "evidence",
+          "members"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "workload_images": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "namespace": {
+            "type": "string",
+            "maxLength": 253
+          },
+          "workload": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "role": {
+            "enum": [
+              "containers",
+              "initContainers",
+              "ephemeralContainers"
+            ]
+          },
+          "container": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "image": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "api_version",
+          "kind",
+          "namespace",
+          "workload",
+          "role",
+          "container",
+          "image"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [
@@ -842,6 +955,16 @@
     {
       "required": [
         "installed_runtimes"
+      ]
+    },
+    {
+      "required": [
+        "tool_inventories"
+      ]
+    },
+    {
+      "required": [
+        "workload_images"
       ]
     }
   ]

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "installed_runtimes": [
+    {
+      "name": "java",
+      "version": "17.0.20.1+1",
+      "observed_at": "2026-12-15T04:17:02.311842+00:00",
+      "evidence": "evidence/runtime-version.txt"
+    }
+  ],
+  "tool_inventories": [
+    {
+      "kind": "java-compiler",
+      "evidence": "evidence/compiler.txt",
+      "members": [
+        {
+          "name": "javac",
+          "version": "17.0.20.1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+dependencies:
+- name: benchmark-leaf
+  repository: file://../leaf
+  version: 2.1.4
+digest: sha256:755e48d4a6290a402edb98697176f84a6a6eac8b3a22f5f2e04bb9c6f503b8e8
+generated: "2026-12-15T13:17:58.186539+09:00"

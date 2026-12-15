@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.manifest.v1+json",
+  "config": {
+    "mediaType": "application/vnd.oci.image.config.v1+json",
+    "digest": "sha256:7a778cdeeac4b03922576109e382c1804eac9e546e03efac7a99e8341193da64",
+    "size": 8738
+  },
+  "layers": [
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:7f2c2ca81066ea08302554fea387f3df4b714e7d98ea9c9d1994683b4668b905",
+      "size": 41145813
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:cedc468d06b2395acfbe15d469c1c490e32250dfff923a25b48590254da93297",
+      "size": 386
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:620882d435ac9cf6e52f25f90d718fcd5f16cf646910f84dc90281320baddc38",
+      "size": 19947789
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:626050637c596950412d8be37c4cd941c7f338585b723861114057857664cbca",
+      "size": 52390816
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:43ab484bff077aab5377166f418354e991752806cd2aca44c3c0fc7bea33f4b3",
+      "size": 160
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:731e0020a2fd6fdc710baf40611fe7144d87c8aa3c1b2eebc6d2e56f1bdcfbe5",
+      "size": 2464
+    }
+  ],
+  "annotations": {
+    "com.docker.official-images.bashbrew.arch": "arm64v8",
+    "org.opencontainers.image.base.digest": "sha256:7e7957462d7b6db141de67623f46135d82a6bc131bc2ff369aedfccfa91c0a1b",
+    "org.opencontainers.image.base.name": "ubuntu:26.04",
+    "org.opencontainers.image.created": "2026-11-11T23:22:04Z",
+    "org.opencontainers.image.revision": "a240a79c19afb3da535529e29ab3156d5c08a6e0",
+    "org.opencontainers.image.source": "https://github.com/adoptium/containers.git#a240a79c19afb3da535529e29ab3156d5c08a6e0:21/jre/ubuntu/resolute",
+    "org.opencontainers.image.url": "https://hub.docker.com/_/eclipse-temurin",
+    "org.opencontainers.image.version": "21.0.13_9-jre-resolute"
+  }
+}

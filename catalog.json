@@ -3290,6 +3290,51 @@
       "id": "rustc-1.91.1-arm64",
       "path": "cases/rustc-1.91.1-arm64/case.json",
       "sha256": "7cf229ac229dd8e4432912b86858e77b3663bbc917a398338eb782dd00bba378"
+    },
+    {
+      "id": "distroless-node22-arm64",
+      "path": "cases/distroless-node22-arm64/case.json",
+      "sha256": "ba92345480680192f318e762f0b2b3da52c066cb75477f5a1f7b97884bcbf5a7"
+    },
+    {
+      "id": "dotnet8-chiseled-arm64",
+      "path": "cases/dotnet8-chiseled-arm64/case.json",
+      "sha256": "952678c113dc8eea717816cab9286109b1efb8274a076369ff7a89607bce9ea7"
+    },
+    {
+      "id": "dotnet8-sdk-amd64",
+      "path": "cases/dotnet8-sdk-amd64/case.json",
+      "sha256": "8482182d1bdc3ef41b5506eab72f4c590a7970baf1192bb221e86039ad2c5f4c"
+    },
+    {
+      "id": "maven-jdk17-arm64",
+      "path": "cases/maven-jdk17-arm64/case.json",
+      "sha256": "8d233307fb8a7bb438e90a668da406f0226c00aa97df952ecd0ff6ee3072c44a"
+    },
+    {
+      "id": "temurin-jre-arm64",
+      "path": "cases/temurin-jre-arm64/case.json",
+      "sha256": "8ef1132ea7cca72da9f18ed43d4cb6cb720a9470b6f6a48ce5828a2080a40be7"
+    },
+    {
+      "id": "wolfi-python-arm64",
+      "path": "cases/wolfi-python-arm64/case.json",
+      "sha256": "5d4fbd18c2d6625823e5d6f23fcb1b61018a9af28d763ff957f0b7888f02f2fb"
+    },
+    {
+      "id": "helm-chart-manifest-contract",
+      "path": "cases/helm-chart-manifest-contract/case.json",
+      "sha256": "2384fa8fcb5c8c3b9e31dee07ac1c357f8e9494a2c3bdf5a733092b13253a5cd"
+    },
+    {
+      "id": "helm-chart-lock-contract",
+      "path": "cases/helm-chart-lock-contract/case.json",
+      "sha256": "46734089042e146a4aedebeaa8f6741900649c9d233193edf3f0ccaa0ef966e1"
+    },
+    {
+      "id": "kubernetes-rendered-list-contract",
+      "path": "cases/kubernetes-rendered-list-contract/case.json",
+      "sha256": "c8e689abddfdc130f6e28314a4c37c70961a40f35c96f4af30aee0e4953bd440"
     }
   ]
 }

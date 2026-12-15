@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "apk-installed",
+      "ecosystem": "apk",
+      "lifecycle": "installed",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": false,
+      "metrics": [
+        "coordinate_recall"
+      ],
+      "evidence": [
+        "evidence/apk.tsv"
+      ],
+      "coverage": "Installed records in the merged-/usr APK database.",
+      "packages": [
+        {
+          "id": "p-ca-certificates-bundle",
+          "name": "ca-certificates-bundle",
+          "version": "20261118-r0"
+        },
+        {
+          "id": "p-gdbm",
+          "name": "gdbm",
+          "version": "1.26-r10"
+        },
+        {
+          "id": "p-glibc-2.44",
+          "name": "glibc-2.44",
+          "version": "2.44-r35"
+        },
+        {
+          "id": "p-glibc-2.44-locale-posix",
+          "name": "glibc-2.44-locale-posix",
+          "version": "2.44-r35"
+        },
+        {
+          "id": "p-ld-linux-2.44",
+          "name": "ld-linux-2.44",
+          "version": "2.44-r35"
+        },
+        {
+          "id": "p-libbrotlicommon1",
+          "name": "libbrotlicommon1",
+          "version": "1.2.1-r4"
+        },
+        {
+          "id": "p-libbrotlidec1",
+          "name": "libbrotlidec1",
+          "version": "1.2.1-r4"
+        },
+        {
+          "id": "p-libbrotlienc1",
+          "name": "libbrotlienc1",
+          "version": "1.2.1-r4"
+        },
+        {
+          "id": "p-libbz2-1",
+          "name": "libbz2-1",
+          "version": "1.0.8-r31"
+        },
+        {
+          "id": "p-libexpat1",
+          "name": "libexpat1",
+          "version": "2.11.0-r0"
+        },
+        {
+          "id": "p-libffi",
+          "name": "libffi",
+          "version": "3.8.3-r0"
+        },
+        {
+          "id": "p-libgcc",
+          "name": "libgcc",
+          "version": "16.2.0-r5"
+        },
+        {
+          "id": "p-libstdc++",
+          "name": "libstdc++",
+          "version": "16.2.0-r5"
+        },
+        {
+          "id": "p-libuuid",
+          "name": "libuuid",
+          "version": "2.42.4-r4"
+        },
+        {
+          "id": "p-libzstd1",
+          "name": "libzstd1",
+          "version": "1.6.0-r0"
+        },
+        {
+          "id": "p-mpdecimal",
+          "name": "mpdecimal",
+          "version": "4.0.1-r7"
+        },
+        {
+          "id": "p-ncurses",
+          "name": "ncurses",
+          "version": "6.6.20261212-r0"
+        },
+        {
+          "id": "p-ncurses-terminfo-base",
+          "name": "ncurses-terminfo-base",
+          "version": "6.6.20261212-r0"
+        },
+        {
+          "id": "p-openssl-4.0-libcrypto",
+          "name": "openssl-4.0-libcrypto",
+          "version": "4.0.4-r4"
+        },
+        {
+          "id": "p-openssl-4.0-libssl",
+          "name": "openssl-4.0-libssl",
+          "version": "4.0.4-r4"
+        },
+        {
+          "id": "p-openssl-provider-legacy-allowed",
+          "name": "openssl-provider-legacy-allowed",
+          "version": "4.1.1-r1"
+        },
+        {
+          "id": "p-py3-pip-wheel",
+          "name": "py3-pip-wheel",
+          "version": "26.3.1-r0"
+        },
+        {
+          "id": "p-python-3.15",
+          "name": "python-3.15",
+          "version": "3.15.3_git20261211-r0"
+        },
+        {
+          "id": "p-python-3.15-base",
+          "name": "python-3.15-base",
+          "version": "3.15.3_git20261211-r0"
+        },
+        {
+          "id": "p-python-3.15-runtime",
+          "name": "python-3.15-runtime",
+          "version": "3.15.3_git20261211-r0"
+        },
+        {
+          "id": "p-readline",
+          "name": "readline",
+          "version": "8.3-r4"
+        },
+        {
+          "id": "p-sqlite-libs",
+          "name": "sqlite-libs",
+          "version": "3.55.0-r0"
+        },
+        {
+          "id": "p-wolfi-baselayout",
+          "name": "wolfi-baselayout",
+          "version": "20230201-r31"
+        },
+        {
+          "id": "p-wolfi-openssl-cbom",
+          "name": "wolfi-openssl-cbom",
+          "version": "1-r0"
+        },
+        {
+          "id": "p-xz",
+          "name": "xz",
+          "version": "5.8.5-r0"
+        },
+        {
+          "id": "p-zlib",
+          "name": "zlib",
+          "version": "1.4-r1"
+        }
+      ]
+    }
+  ],
+  "installed_runtimes": [
+    {
+      "name": "python",
+      "version": "3.15.3",
+      "observed_at": "2026-12-15T04:16:55.983462+00:00",
+      "evidence": "evidence/runtime-version.txt"
+    }
+  ]
+}

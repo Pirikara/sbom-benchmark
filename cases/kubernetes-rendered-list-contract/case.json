@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "kubernetes-rendered-list-contract",
+  "title": "Rendered Pod and CronJob with a shared immutable image",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "kubernetes",
+    "files": [
+      {
+        "path": "input/rendered.json",
+        "sha256": "26e7e713a93ede059460ca5220b4a939080dd0aa99dbf363d0e9d0a564cb74ab"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Three declared containers belong to two workloads and resolve to a single pinned linux/amd64 image. The ConfigMap contains ordinary text. The OCI config and manifest are the complete empty image.",
+    "specifications": [
+      "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/"
+    ]
+  },
+  "limitations": [
+    "Only the declarations in this fixture are scored."
+  ],
+  "evidence": [
+    {
+      "path": "input/rendered.json",
+      "sha256": "26e7e713a93ede059460ca5220b4a939080dd0aa99dbf363d0e9d0a564cb74ab",
+      "method": "authored fixture metadata",
+      "claim": "Three declared containers belong to two workloads and resolve to a single pinned linux/amd64 image. The ConfigMap contains ordinary text. The OCI config and manifest are the complete empty image."
+    },
+    {
+      "path": "evidence/manifest.json",
+      "sha256": "c5c3090c78a69c23565353b874b43eda3ad7c4cfcb855e839f3908ac5a11a9e6",
+      "method": "authored fixture metadata",
+      "claim": "Three declared containers belong to two workloads and resolve to a single pinned linux/amd64 image. The ConfigMap contains ordinary text. The OCI config and manifest are the complete empty image."
+    },
+    {
+      "path": "evidence/config.json",
+      "sha256": "dc570f145a7f2862c9ef3c30b8d6ae2feaceb0d364e4b2e08e67ae18815427d9",
+      "method": "authored fixture metadata",
+      "claim": "Three declared containers belong to two workloads and resolve to a single pinned linux/amd64 image. The ConfigMap contains ordinary text. The OCI config and manifest are the complete empty image."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "c8436ab151d51939cea56d6ea72a6f3d15bca6cfa65b1ba7993ebba509694210"
+  }
+}

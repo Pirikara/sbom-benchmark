@@ -284,3 +284,20 @@ Other runtimes in the image are unscored. The output file preserves the original
 command output. For `go env GOVERSION`, compare the value after the leading
 `go`. For `rustc --version`, compare the release field and retain the commit and
 date in the observation. The remaining observations print the version alone.
+
+### Image tool inventories and rendered workloads
+
+Each `tool_inventories` group is an exact set of implementation names and
+versions visible to its recorded command in the pinned image. An empty SDK
+listing is a successful observation. The group covers the invoked dotnet host
+or the javac command on the image PATH. It does not describe other architectures
+or installations outside that search path. A distribution package, language
+level or application dependency alone does not establish an installed tool.
+
+A files target with layout `kubernetes` has rendered workload declarations in
+its input directory. Each `workload_images` record identifies the resource API
+version, kind, literal namespace, resource name, Pod-spec container role, name
+and image. The expected set is closed. Consumers can verify containment and
+image resolution against the pinned manifest. The accompanying empty linux/amd64
+OCI manifest and config are evidence outside the scan input. They can be served
+on the case's loopback registry without registry credentials or a cluster.

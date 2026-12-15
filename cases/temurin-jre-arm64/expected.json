@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "installed_runtimes": [
+    {
+      "name": "java",
+      "version": "21.0.13+9-LTS",
+      "observed_at": "2026-12-15T04:17:00.347449+00:00",
+      "evidence": "evidence/runtime-version.txt"
+    }
+  ],
+  "tool_inventories": [
+    {
+      "kind": "java-compiler",
+      "evidence": "evidence/compiler.txt",
+      "members": []
+    }
+  ]
+}

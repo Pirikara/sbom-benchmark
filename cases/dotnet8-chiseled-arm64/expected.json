@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "populations": [],
+  "tool_inventories": [
+    {
+      "kind": "dotnet-frameworks",
+      "evidence": "evidence/shared-frameworks.txt",
+      "members": [
+        {
+          "name": "Microsoft.AspNetCore.App",
+          "version": "8.0.34"
+        },
+        {
+          "name": "Microsoft.NETCore.App",
+          "version": "8.0.34"
+        }
+      ]
+    },
+    {
+      "kind": "dotnet-sdks",
+      "evidence": "evidence/sdk-versions.txt",
+      "members": []
+    }
+  ]
+}

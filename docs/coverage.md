@@ -1,7 +1,7 @@
 # Authored contract coverage
 
-These 648 cases are minimized first-party metadata fixtures, not real projects.
-The ten observed images remain a separate population. No scanner has been used
+These 651 cases are minimized first-party metadata fixtures, not real projects.
+The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
 
@@ -1106,3 +1106,18 @@ their own timestamps and do not expand the 28 project declaration cases.
 | [Node](../cases/node-24-arm64/expected.json) | `process.versions.node` | 24.22.3 |
 | [Python](../cases/python-3.13-arm64/expected.json) | `platform.python_version()` | 3.13.18 |
 | [Ruby](../cases/ruby-3.3-arm64/expected.json) | `RUBY_VERSION` | 3.3.14 |
+
+### Deployment and image installation coverage
+
+| Target | Scored observation |
+| --- | --- |
+| [Wolfi Python](../cases/wolfi-python-arm64) | Installed APK database under `/usr/lib` and executable interpreter version |
+| [Distroless Node](../cases/distroless-node22-arm64) | Node in a nonstandard installation root |
+| [Chiseled ASP.NET](../cases/dotnet8-chiseled-arm64) and [Alpine .NET SDK](../cases/dotnet8-sdk-amd64) | Exact framework and SDK lists, including a runtime installation with no SDK |
+| [Temurin JRE](../cases/temurin-jre-arm64) and [Maven JDK](../cases/maven-jdk17-arm64) | Java runtime build, compiler version on PATH or its observed absence |
+| [Helm chart manifest](../cases/helm-chart-manifest-contract) and [chart lock](../cases/helm-chart-lock-contract) | Unknown version under a range, declared repository and independently locked version |
+| [Rendered Kubernetes List](../cases/kubernetes-rendered-list-contract) | A Pod and CronJob share a pinned image, including an init container and an image-like ConfigMap value outside the inventory |
+
+These cases exercise specific installation layouts and deployment declarations.
+Live clusters, admission-time mutations, managed cloud inventories and other CPU
+architectures are outside these observations.
