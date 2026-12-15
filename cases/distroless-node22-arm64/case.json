@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "distroless-node22-arm64",
+  "title": "distroless-node22-arm64",
+  "category": "observed-image",
+  "target": {
+    "kind": "oci-image",
+    "reference": "gcr.io/distroless/nodejs22-debian12@sha256:8eccf0727949d1b7a85bd652c186ff515797bdb26c40c913d7c3565347fec077",
+    "platform": "linux/arm64",
+    "config_digest": "sha256:c0b400159b9fa5ce16a382b0e0ed995b8a9d0466edc1858a2107409052b1f78a"
+  },
+  "evidence": [
+    {
+      "path": "evidence/image-manifest.json",
+      "sha256": "8eccf0727949d1b7a85bd652c186ff515797bdb26c40c913d7c3565347fec077",
+      "method": "OCI registry metadata",
+      "claim": "Exact directly addressed platform manifest and config identity."
+    },
+    {
+      "path": "evidence/image-reference.json",
+      "sha256": "8eccf0727949d1b7a85bd652c186ff515797bdb26c40c913d7c3565347fec077",
+      "method": "OCI registry metadata",
+      "claim": "Exact directly addressed platform manifest and config identity."
+    },
+    {
+      "path": "evidence/runtime-version.txt",
+      "sha256": "4137094e7792cb49fe1afddc3f87208f0ef4adfef7d3acd1def0198786d393c2",
+      "method": {
+        "entrypoint": "/nodejs/bin/node",
+        "arguments": [
+          "-p",
+          "process.versions.node"
+        ]
+      },
+      "claim": "The selected executable reports its implementation version."
+    }
+  ],
+  "provenance": {
+    "observed_at": "2026-12-15T04:16:57.022031+00:00",
+    "observed_reference": "gcr.io/distroless/nodejs22-debian12@sha256:8eccf0727949d1b7a85bd652c186ff515797bdb26c40c913d7c3565347fec077",
+    "index_reference": "gcr.io/distroless/nodejs22-debian12@sha256:8eccf0727949d1b7a85bd652c186ff515797bdb26c40c913d7c3565347fec077",
+    "oracle_network": "none",
+    "oracle_image_read_only": true,
+    "oracle_memory_bytes": 402653184,
+    "oracle_cpus": 1,
+    "oracle_tooling": "Direct observations from the digest-pinned image."
+  },
+  "limitations": [
+    "Only the recorded executable, package database, or installations visible to the invoked host are scored."
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "f5d1be88b062b203a2f937b160f3d5dc54fddfa5c755727b1f6e8179c716f356"
+  }
+}

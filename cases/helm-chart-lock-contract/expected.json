@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "chart-dependencies",
+      "ecosystem": "helm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision"
+      ],
+      "evidence": [
+        "input/Chart.lock"
+      ],
+      "coverage": "Direct dependency coordinates. The application version and dependency alias are not chart versions or extra packages.",
+      "packages": [
+        {
+          "id": "leaf",
+          "name": "benchmark-leaf",
+          "version": "2.1.4"
+        }
+      ]
+    }
+  ]
+}

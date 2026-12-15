@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "helm-chart-manifest-contract",
+  "title": "Helm chart manifest dependencies",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Chart.yaml",
+        "sha256": "2501c56ab6e171ad3fb6621b5593defafc11788feee933c2b132ea98e776b588"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "The authored v2 chart declares a repository and a range. The separate lock fixture was generated with Helm 3.19.0 using a local chart at version 2.1.4.",
+    "specifications": [
+      "https://helm.sh/docs/topics/charts/"
+    ]
+  },
+  "limitations": [
+    "Only the declarations in this fixture are scored."
+  ],
+  "evidence": [
+    {
+      "path": "input/Chart.yaml",
+      "sha256": "2501c56ab6e171ad3fb6621b5593defafc11788feee933c2b132ea98e776b588",
+      "method": "authored fixture metadata",
+      "claim": "The authored v2 chart declares a repository and a range. The separate lock fixture was generated with Helm 3.19.0 using a local chart at version 2.1.4."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "2a25e0d3e41eed82ecefaf1bc8a0a8c114053f11fd44e1af4b3859b2df7a29e8"
+  }
+}

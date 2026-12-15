@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "dotnet8-sdk-amd64",
+  "title": "dotnet8-sdk-amd64",
+  "category": "observed-image",
+  "target": {
+    "kind": "oci-image",
+    "reference": "mcr.microsoft.com/dotnet/sdk@sha256:65748e343ac590ef76aea06bca8b1f0b504ea0f7f1f218c8891e0fc77e100176",
+    "platform": "linux/amd64",
+    "config_digest": "sha256:5e56dd94b4c204b3200bed961df592f0e4643ded54f021814d9eb6ab8c264e73"
+  },
+  "evidence": [
+    {
+      "path": "evidence/image-manifest.json",
+      "sha256": "65748e343ac590ef76aea06bca8b1f0b504ea0f7f1f218c8891e0fc77e100176",
+      "method": "OCI registry metadata",
+      "claim": "Exact directly addressed platform manifest and config identity."
+    },
+    {
+      "path": "evidence/image-reference.json",
+      "sha256": "65748e343ac590ef76aea06bca8b1f0b504ea0f7f1f218c8891e0fc77e100176",
+      "method": "OCI registry metadata",
+      "claim": "Exact directly addressed platform manifest and config identity."
+    },
+    {
+      "path": "evidence/shared-frameworks.txt",
+      "sha256": "4bfeb0e1812cd6e30b5aa26dd50827760e97f5d5962ab3bfebc9520dd9c76f2c",
+      "method": {
+        "entrypoint": "/usr/share/dotnet/dotnet",
+        "arguments": [
+          "--list-runtimes"
+        ]
+      },
+      "claim": "All shared frameworks enumerated by this dotnet host."
+    },
+    {
+      "path": "evidence/sdk-versions.txt",
+      "sha256": "f5f73620add1219fd055862b6f88b0deefce263ca36e08d3583eff68e63a7869",
+      "method": {
+        "entrypoint": "/usr/share/dotnet/dotnet",
+        "arguments": [
+          "--list-sdks"
+        ]
+      },
+      "claim": "All SDKs enumerated by this dotnet host, including an empty list."
+    }
+  ],
+  "provenance": {
+    "observed_at": "2026-12-15T04:16:58.479207+00:00",
+    "observed_reference": "mcr.microsoft.com/dotnet/sdk@sha256:65748e343ac590ef76aea06bca8b1f0b504ea0f7f1f218c8891e0fc77e100176",
+    "index_reference": "mcr.microsoft.com/dotnet/sdk@sha256:65748e343ac590ef76aea06bca8b1f0b504ea0f7f1f218c8891e0fc77e100176",
+    "oracle_network": "none",
+    "oracle_image_read_only": true,
+    "oracle_memory_bytes": 402653184,
+    "oracle_cpus": 1,
+    "oracle_tooling": "Direct observations from the digest-pinned image."
+  },
+  "limitations": [
+    "Only the recorded executable, package database, or installations visible to the invoked host are scored."
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "5590b437c9e068224d456edfd4099175dd4f5c5e3766b8929df5f572c2049859"
+  }
+}

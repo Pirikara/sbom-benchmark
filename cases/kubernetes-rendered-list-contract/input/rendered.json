@@ -1,0 +1,64 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "worker",
+        "namespace": "build"
+      },
+      "spec": {
+        "initContainers": [
+          {
+            "name": "prepare",
+            "image": "localhost:5000/benchmark/empty@sha256:c5c3090c78a69c23565353b874b43eda3ad7c4cfcb855e839f3908ac5a11a9e6"
+          }
+        ],
+        "containers": [
+          {
+            "name": "app",
+            "image": "localhost:5000/benchmark/empty@sha256:c5c3090c78a69c23565353b874b43eda3ad7c4cfcb855e839f3908ac5a11a9e6"
+          }
+        ],
+        "restartPolicy": "Never"
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "CronJob",
+      "metadata": {
+        "name": "periodic"
+      },
+      "spec": {
+        "schedule": "0 1 * * *",
+        "jobTemplate": {
+          "spec": {
+            "template": {
+              "spec": {
+                "containers": [
+                  {
+                    "name": "job",
+                    "image": "localhost:5000/benchmark/empty@sha256:c5c3090c78a69c23565353b874b43eda3ad7c4cfcb855e839f3908ac5a11a9e6"
+                  }
+                ],
+                "restartPolicy": "Never"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "settings"
+      },
+      "data": {
+        "image": "ignored.example.invalid/other:3"
+      }
+    }
+  ]
+}

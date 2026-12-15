@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.manifest.v1+json",
+  "config": {
+    "mediaType": "application/vnd.oci.image.config.v1+json",
+    "digest": "sha256:b43cbf70bce1159bccab710baa1d56609597cb4683c65809f07889ee35dbe728",
+    "size": 9762
+  },
+  "layers": [
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:8a38824eedc553ba80cf1eb7df278a003340f7409fd4b9002bce07db8840a9a2",
+      "size": 28941580
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:edd6ec6656abdc3161b9d6adbeb466bed802f2d67481b41fc307601fae98f8b2",
+      "size": 24153050
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:11c0c2c7dc0d4190ed78e1982856d25230397c871d01fae24f5f4940bf8ea567",
+      "size": 144656885
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:fa6832a42b4266fc0d62819d3060c02b875ce1b0ad32eac13fc9fbcfd295871d",
+      "size": 159
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:ee61ff9b7b5ffa4feae5a7dec779ad7c13c3a448c9d04659e811b70a0560dcc8",
+      "size": 2465
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:b515ec74f4e67d84fb09e8575081a3fe2e1de2312f5c87498fd30650e7a46321",
+      "size": 24995229
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:bb3a0f99eabbef528bcd55d33f472db68a355cc4699888416b5ad348b1e8d0fb",
+      "size": 9359731
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:cf3094dd75567816198836b597eb5e0dea4cf60f563b05d2549bd320dadcce68",
+      "size": 846
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:dac6aecb37808d403d4b1e4d19b10c8ccee401090b1efc24deb011a8d03c44a7",
+      "size": 354
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:cb363c1a2bf016b80abe354556d8268b7a76e230c351298583fe565151a9dba5",
+      "size": 154
+    }
+  ],
+  "annotations": {
+    "com.docker.official-images.bashbrew.arch": "arm64v8",
+    "org.opencontainers.image.base.digest": "sha256:4f9dc6e3784a6419dcc87825b7be67c19911c0fdee2018e90fb013026a4bcdf0",
+    "org.opencontainers.image.base.name": "eclipse-temurin:17-jdk-noble",
+    "org.opencontainers.image.created": "2026-09-25T23:24:28Z",
+    "org.opencontainers.image.revision": "1efa2614402e9645749d6e235c93ada60762b267",
+    "org.opencontainers.image.source": "https://github.com/carlossg/docker-maven.git#1efa2614402e9645749d6e235c93ada60762b267:eclipse-temurin-17-noble",
+    "org.opencontainers.image.url": "https://hub.docker.com/_/maven",
+    "org.opencontainers.image.version": "3.9.16-eclipse-temurin-17-noble"
+  }
+}

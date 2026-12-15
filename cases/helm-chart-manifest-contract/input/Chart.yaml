@@ -1,0 +1,10 @@
+apiVersion: v2
+name: benchmark-app
+version: 0.1.0
+appVersion: "9.4"
+dependencies:
+  - name: benchmark-leaf
+    alias: cache
+    version: "~2.1.0"
+    condition: cache.enabled
+    repository: https://charts.example.invalid/stable

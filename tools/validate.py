@@ -28,6 +28,8 @@ def matches_observed_version(name, version, method, output):
     if not isinstance(method, dict) or Path(method.get('entrypoint', '')).name != name:
         return False
     lines = output.splitlines()
+    if name == 'java' and method.get('arguments') == ['--version']:
+        return len(lines) == 3 and re.fullmatch(r'.*Runtime Environment .*\(build ' + re.escape(version) + r'\)', lines[1]) is not None
     if len(lines) != 1:
         return False
     if name == 'go' and method.get('arguments') == ['env', 'GOVERSION']:
@@ -35,6 +37,34 @@ def matches_observed_version(name, version, method, output):
     if name == 'rustc' and method.get('arguments') == ['--version']:
         return re.fullmatch(r'rustc ' + re.escape(version) + r' \([a-f0-9]{9,40} \d{4}-\d{2}-\d{2}\)', lines[0]) is not None
     return lines[0] == version
+
+
+def observed_members(kind, method, output):
+    command = PurePosixPath(method['entrypoint']).name
+    args = method['arguments']
+    lines = output.splitlines()
+    if kind == 'java-compiler':
+        probe = 'if command -v javac >/dev/null; then exec javac -version; else echo absent; fi'
+        if command != 'sh' or args != ['-ec', probe]:
+            raise ValueError('unexpected javac observation command')
+        if lines == ['absent']:
+            return []
+        pattern = r'(javac) (\S+)'
+    elif command == 'dotnet' and kind == 'dotnet-sdks' and args == ['--list-sdks']:
+        pattern = r'(\S+) \[/[^\]]*/sdk\]'
+    elif command == 'dotnet' and kind == 'dotnet-frameworks' and args == ['--list-runtimes']:
+        pattern = r'(\S+) (\S+) \[/[^\]]*/shared/\1\]'
+    else:
+        raise ValueError('unexpected installation observation command')
+    if kind == 'java-compiler' and len(lines) != 1:
+        raise ValueError('expected one javac observation')
+    values = []
+    for line in lines:
+        match = re.fullmatch(pattern, line)
+        if not match:
+            raise ValueError('unexpected installation observation line')
+        values.append(('dotnet-sdk', match[1]) if kind == 'dotnet-sdks' else match.groups())
+    return sorted(set(values))
 
 
 def keys(value, allowed, required=()):
@@ -151,7 +181,7 @@ def validate(root):
         registered.add(str(expected_path.relative_to(home)))
         expected = load(expected_path)
         structure('expected', expected)
-        keys(expected, {'schema_version','populations','runtime_requirements','installed_runtimes'})
+        keys(expected, {'schema_version','populations','runtime_requirements','installed_runtimes','tool_inventories','workload_images'})
         require(expected.get('schema_version') == 1, 'unsupported expectations version')
         refs = case.get('evidence')
         require(isinstance(refs, list) and refs, 'missing evidence')
@@ -197,7 +227,7 @@ def validate(root):
             summary['observed_images'] += 1
         else:
             keys(target, {'kind','directory','files','layout'})
-            require(target.get('layout','project') in {'project','rootfs','installed-prefix'}, 'unknown fixture layout')
+            require(target.get('layout','project') in {'project','rootfs','installed-prefix','kubernetes'}, 'unknown fixture layout')
             keys(provenance, {'authored_by','basis','specifications'})
             require(case.get('category') == 'authored-contract' and target.get('kind') == 'files', 'unknown case category')
             require(text(provenance.get('authored_by')) and text(provenance.get('basis')), 'missing authored provenance')
@@ -235,7 +265,29 @@ def validate(root):
             require(declared and declared == {f for f in directory.rglob('*') if f.is_file()}, 'fixture file inventory mismatch')
             summary['authored_contracts'] += 1
         populations = expected.get('populations')
-        require(isinstance(populations, list) and (populations or 'runtime_requirements' in expected or 'installed_runtimes' in expected), 'missing evaluation')
+        require(isinstance(populations, list) and (populations or 'runtime_requirements' in expected or 'installed_runtimes' in expected or 'tool_inventories' in expected or 'workload_images' in expected), 'missing evaluation')
+        if 'tool_inventories' in expected:
+            require(target['kind'] == 'oci-image', 'installation observations require an image')
+            methods = {r['path']: r['method'] for r in refs}
+            inventories = expected['tool_inventories']
+            require(len({r['kind'] for r in inventories}) == len(inventories), 'duplicate installation inventory')
+            for group in inventories:
+                method = methods.get(group['evidence'])
+                require(isinstance(method, dict), 'missing installation observation')
+                try:
+                    pairs = observed_members(group['kind'], method, (home/group['evidence']).read_text())
+                except ValueError as exc:
+                    raise InvalidCorpus(str(exc)) from exc
+                require(pairs == sorted((m['name'], m['version']) for m in group['members']), 'installation inventory differs from observation')
+        if target.get('layout') == 'kubernetes' or 'workload_images' in expected:
+            require(target.get('layout') == 'kubernetes' and expected.get('workload_images'), 'missing workload declarations')
+            require({'evidence/manifest.json','evidence/config.json'} <= evidence_paths, 'missing workload image evidence')
+            manifest = load(home/'evidence/manifest.json')
+            require(manifest['config']['digest'] == 'sha256:'+digest(home/'evidence/config.json') and
+                    manifest['config']['size'] == (home/'evidence/config.json').stat().st_size and manifest['layers'] == [],
+                    'inconsistent empty fixture image')
+            image = 'localhost:5000/benchmark/empty@sha256:'+digest(home/'evidence/manifest.json')
+            require(all(r['image'] == image for r in expected['workload_images']), 'unexpected fixture image')
         if 'installed_runtimes' in expected:
             require(target['kind'] == 'oci-image', 'installed runtimes require an observed image')
             observations = {ref['path']: ref['method'] for ref in refs}
@@ -264,7 +316,7 @@ def validate(root):
             pid = pop.get('id')
             require(text(pid) and pid not in population_ids, 'duplicate/invalid population id')
             population_ids.add(pid)
-            require(pop.get('ecosystem') in {'apk', 'deb', 'pypi', 'npm', 'gem', 'composer', 'r', 'golang', 'cargo', 'nuget', 'swift', 'maven', 'conda', 'jsr', 'conan', 'pub', 'julia', 'hex', 'rpm', 'cocoapods', 'hackage'}, 'unknown ecosystem')
+            require(pop.get('ecosystem') in {'apk', 'deb', 'pypi', 'npm', 'gem', 'composer', 'r', 'golang', 'cargo', 'nuget', 'swift', 'maven', 'conda', 'jsr', 'conan', 'pub', 'julia', 'hex', 'rpm', 'cocoapods', 'hackage','helm'}, 'unknown ecosystem')
             require(pop.get('lifecycle') in {'installed', 'installed-metadata', 'resolved-declaration', 'declared', 'declared-project', 'artifact'}, 'unknown lifecycle')
             require(pop.get('identity_fields') == ['name', 'version'] and pop.get('comparison') == 'distinct-coordinates', 'undefined comparison')
             require(isinstance(pop.get('closed_world'), bool) and text(pop.get('coverage')), 'missing population boundary')

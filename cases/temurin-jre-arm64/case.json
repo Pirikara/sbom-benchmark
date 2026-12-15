@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "temurin-jre-arm64",
+  "title": "temurin-jre-arm64",
+  "category": "observed-image",
+  "target": {
+    "kind": "oci-image",
+    "reference": "eclipse-temurin@sha256:4a541e56af0ae9a1ff20cdbf43e400864542116b0e7804b37f51be4c574f2057",
+    "platform": "linux/arm64",
+    "config_digest": "sha256:7a778cdeeac4b03922576109e382c1804eac9e546e03efac7a99e8341193da64"
+  },
+  "evidence": [
+    {
+      "path": "evidence/image-manifest.json",
+      "sha256": "4a541e56af0ae9a1ff20cdbf43e400864542116b0e7804b37f51be4c574f2057",
+      "method": "OCI registry metadata",
+      "claim": "Exact directly addressed platform manifest and config identity."
+    },
+    {
+      "path": "evidence/image-reference.json",
+      "sha256": "4a541e56af0ae9a1ff20cdbf43e400864542116b0e7804b37f51be4c574f2057",
+      "method": "OCI registry metadata",
+      "claim": "Exact directly addressed platform manifest and config identity."
+    },
+    {
+      "path": "evidence/runtime-version.txt",
+      "sha256": "4197203582ec25762fb8413546e9cadb93f162524195732630c57fe04570fd5f",
+      "method": {
+        "entrypoint": "java",
+        "arguments": [
+          "--version"
+        ]
+      },
+      "claim": "The selected executable reports its implementation version."
+    },
+    {
+      "path": "evidence/compiler.txt",
+      "sha256": "7925d3e9a9613a093e5eb4054b32aa39de910d2b03ba7e8046c3b4550b8de1e4",
+      "method": {
+        "entrypoint": "sh",
+        "arguments": [
+          "-ec",
+          "if command -v javac >/dev/null; then exec javac -version; else echo absent; fi"
+        ]
+      },
+      "claim": "The javac command on the default image PATH, including its absence."
+    }
+  ],
+  "provenance": {
+    "observed_at": "2026-12-15T04:17:00.347449+00:00",
+    "observed_reference": "eclipse-temurin@sha256:4a541e56af0ae9a1ff20cdbf43e400864542116b0e7804b37f51be4c574f2057",
+    "index_reference": "eclipse-temurin@sha256:4a541e56af0ae9a1ff20cdbf43e400864542116b0e7804b37f51be4c574f2057",
+    "oracle_network": "none",
+    "oracle_image_read_only": true,
+    "oracle_memory_bytes": 402653184,
+    "oracle_cpus": 1,
+    "oracle_tooling": "Direct observations from the digest-pinned image."
+  },
+  "limitations": [
+    "Only the recorded executable, package database, or installations visible to the invoked host are scored."
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "ad001544efb15314506c064107bbc566b80e7747cb821e1da5e6b06878922743"
+  }
+}

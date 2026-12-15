@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "wolfi-python-arm64",
+  "title": "wolfi-python-arm64",
+  "category": "observed-image",
+  "target": {
+    "kind": "oci-image",
+    "reference": "cgr.dev/chainguard/python@sha256:51dfd6b1678bd60b3ea20b3c4fe828d2d959f145f61c99def19c8d05f27b0e00",
+    "platform": "linux/arm64",
+    "config_digest": "sha256:6af173d0b9391f5b1f4d3c38ccb18bc7256f6ce429af8f5508f07cf917672602"
+  },
+  "evidence": [
+    {
+      "path": "evidence/image-manifest.json",
+      "sha256": "51dfd6b1678bd60b3ea20b3c4fe828d2d959f145f61c99def19c8d05f27b0e00",
+      "method": "OCI registry metadata",
+      "claim": "Exact directly addressed platform manifest and config identity."
+    },
+    {
+      "path": "evidence/image-reference.json",
+      "sha256": "51dfd6b1678bd60b3ea20b3c4fe828d2d959f145f61c99def19c8d05f27b0e00",
+      "method": "OCI registry metadata",
+      "claim": "Exact directly addressed platform manifest and config identity."
+    },
+    {
+      "path": "evidence/apk.tsv",
+      "sha256": "c567e8099646612d64426423ec5ed2df38c386180f043cf9cd374279a0e82084",
+      "method": {
+        "entrypoint": "/usr/bin/python",
+        "arguments": [
+          "-I",
+          "-c",
+          "import pathlib; records=pathlib.Path(\"/usr/lib/apk/db/installed\").read_text().strip().split(\"\\n\\n\"); print(\"\\n\".join(sorted(next(x[2:] for x in r.splitlines() if x.startswith(\"P:\"))+\"\\t\"+next(x[2:] for x in r.splitlines() if x.startswith(\"V:\")) for r in records)))"
+        ]
+      },
+      "claim": "Installed APK name and version records in /usr/lib/apk/db/installed."
+    },
+    {
+      "path": "evidence/runtime-version.txt",
+      "sha256": "585d6112e66cdcc99c5be6df30294c57bcbd9490e5b5f33056784852f68d8135",
+      "method": {
+        "entrypoint": "/usr/bin/python",
+        "arguments": [
+          "-I",
+          "-c",
+          "import platform; print(platform.python_version())"
+        ]
+      },
+      "claim": "The selected executable reports its implementation version."
+    }
+  ],
+  "provenance": {
+    "observed_at": "2026-12-15T04:16:55.983462+00:00",
+    "observed_reference": "cgr.dev/chainguard/python@sha256:51dfd6b1678bd60b3ea20b3c4fe828d2d959f145f61c99def19c8d05f27b0e00",
+    "index_reference": "cgr.dev/chainguard/python@sha256:51dfd6b1678bd60b3ea20b3c4fe828d2d959f145f61c99def19c8d05f27b0e00",
+    "oracle_network": "none",
+    "oracle_image_read_only": true,
+    "oracle_memory_bytes": 402653184,
+    "oracle_cpus": 1,
+    "oracle_tooling": "Direct observations from the digest-pinned image."
+  },
+  "limitations": [
+    "Only the recorded executable, package database, or installations visible to the invoked host are scored."
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "7a95c2cc36ab5c4b342e9af54717ddf134541271444b02c9bb2febcf418f353b"
+  }
+}

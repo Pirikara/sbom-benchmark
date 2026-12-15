@@ -87,7 +87,8 @@
               "enum": [
                 "project",
                 "rootfs",
-                "installed-prefix"
+                "installed-prefix",
+                "kubernetes"
               ]
             }
           },
@@ -399,7 +400,8 @@
                 "enum": [
                   "project",
                   "rootfs",
-                  "installed-prefix"
+                  "installed-prefix",
+                  "kubernetes"
                 ]
               }
             },
