@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "pypi",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins"
+      ],
+      "coverage": "A legacy Poetry lock identifies two distributions and a pinned dependency. File hashes under metadata.files do not establish a registry URL.",
+      "evidence": [
+        "input/poetry.lock"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-core",
+          "version": "1.2.3",
+          "declared_origins": []
+        },
+        {
+          "id": "p2",
+          "name": "benchmark-leaf",
+          "version": "2.3.4",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "p1",
+          "to": "p2",
+          "relationship": "depends_on"
+        }
+      ]
+    }
+  ]
+}

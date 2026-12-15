@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "yarn-berry-root-override-contract",
+  "title": "Berry root resolution redirects a transitive request",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package.json",
+        "sha256": "9e59ca3dfa574866448e6ff81b8fc1703da8f7974f5cee11c2289d824f86793f"
+      },
+      {
+        "path": "input/yarn.lock",
+        "sha256": "5b928d68209a67c5ca3884aeab8171e7e270a0a85b82352f584254835fef916a"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "The root pins benchmark-leaf to 2.1.0. Its locked parent still requests 1.0.0. Only the override descriptor has a record. Membership in the lock alone does not make the unused record reachable.",
+    "specifications": [
+      "https://yarnpkg.com/configuration/manifest#resolutions"
+    ]
+  },
+  "limitations": [
+    "No resolution, installation or environment activation is evaluated."
+  ],
+  "evidence": [
+    {
+      "path": "input/package.json",
+      "sha256": "9e59ca3dfa574866448e6ff81b8fc1703da8f7974f5cee11c2289d824f86793f",
+      "method": "authored fixture metadata",
+      "claim": "The root pins benchmark-leaf to 2.1.0. Its locked parent still requests 1.0.0. Only the override descriptor has a record. Membership in the lock alone does not make the unused record reachable."
+    },
+    {
+      "path": "input/yarn.lock",
+      "sha256": "5b928d68209a67c5ca3884aeab8171e7e270a0a85b82352f584254835fef916a",
+      "method": "authored fixture metadata",
+      "claim": "The root pins benchmark-leaf to 2.1.0. Its locked parent still requests 1.0.0. Only the override descriptor has a record. Membership in the lock alone does not make the unused record reachable."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "1525b04a2a342112d11f5a899dfccf7570b8bffd7a74fd0fa95a8b7fb077a30f"
+  }
+}

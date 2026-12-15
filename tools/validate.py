@@ -119,7 +119,7 @@ def text(value):
 def fixture_file_limit(path):
     """Allow small binary metadata contracts without relaxing text limits."""
     suffix = path.suffix.lower()
-    if suffix in {'.jar', '.war', '.whl', '.nupkg'}:
+    if suffix in {'.jar', '.war', '.whl', '.egg', '.nupkg'}:
         require(path.stat().st_size <= 65536, 'binary fixture is not minimized')
         try:
             with zipfile.ZipFile(path) as archive:
