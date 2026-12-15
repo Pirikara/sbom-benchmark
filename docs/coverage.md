@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 663 cases are minimized first-party metadata fixtures, not real projects.
+These 664 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -17,6 +17,7 @@ unscored unless a population explicitly defines them.
 | npm | locked dev and platform-optional records remain visible | coordinate_recall, coordinate_precision | [npm-dev-optional-records-contract](../cases/npm-dev-optional-records-contract/case.json) |
 | npm | shrinkwrap records carry declared distribution URLs | coordinate_recall, coordinate_precision, declared_distribution_urls | [npm-shrinkwrap-contract](../cases/npm-shrinkwrap-contract/case.json) |
 | npm | installed scoped metadata is independent of ordinary README text | coordinate_recall, coordinate_precision, forbidden_packages | [npm-installed-scoped-package-contract](../cases/npm-installed-scoped-package-contract/case.json) |
+| pnpm | linked importer aliases and unused membership | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [pnpm-linked-members-contract](../cases/pnpm-linked-members-contract/case.json) |
 | pnpm | v9 packages and snapshots describe a dependency edge | coordinate_recall, coordinate_precision, dependency_edges | [pnpm-v9-snapshots-contract](../cases/pnpm-v9-snapshots-contract/case.json) |
 | pnpm | two peer contexts retain all distinct package coordinates | coordinate_recall, coordinate_precision | [pnpm-peer-contexts-contract](../cases/pnpm-peer-contexts-contract/case.json) |
 | pnpm | v6 slash-prefixed scoped package keys | coordinate_recall, coordinate_precision, dependency_edges | [pnpm-v6-scoped-key-contract](../cases/pnpm-v6-scoped-key-contract/case.json) |
@@ -690,7 +691,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 95 | 91 | 75 | 93 | 0 | 0 | 1 | 0 | 0 | 14 | 0 |
-| npm | 218 | 207 | 148 | 201 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
+| npm | 219 | 208 | 149 | 202 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
 | nuget | 56 | 53 | 50 | 54 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pypi | 78 | 59 | 51 | 63 | 1 | 51 | 1 | 0 | 0 | 0 | 0 |

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "npm-records",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges",
+        "root_dependencies"
+      ],
+      "evidence": [
+        "input/package.json",
+        "input/packages/core/package.json",
+        "input/packages/leaf/package.json",
+        "input/packages/unused/package.json",
+        "input/pnpm-lock.yaml",
+        "input/pnpm-workspace.yaml"
+      ],
+      "coverage": "pnpm 10.33.0 generated the v9 lock offline with --lockfile-only --ignore-scripts. The root links core, whose relative alias links leaf. Each target manifest supplies its own name and version. The unused importer has no inbound dependency.",
+      "packages": [
+        {
+          "id": "p1",
+          "name": "@benchmark/core",
+          "version": "1.2.3",
+          "declared_origins": []
+        },
+        {
+          "id": "p2",
+          "name": "@benchmark/leaf",
+          "version": "2.0.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "p1",
+          "to": "p2",
+          "relationship": "depends_on"
+        }
+      ],
+      "root_dependencies": [
+        {
+          "to": "p1",
+          "scope": "node",
+          "name": "prod"
+        }
+      ]
+    }
+  ]
+}
