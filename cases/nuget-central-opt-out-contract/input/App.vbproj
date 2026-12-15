@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Benchmark.Core"><Version>[2.3.4]</Version></PackageReference>
+    <PackageReference Include="Benchmark.Range" Version="[1.0,2.0)" />
+  </ItemGroup>
+</Project>

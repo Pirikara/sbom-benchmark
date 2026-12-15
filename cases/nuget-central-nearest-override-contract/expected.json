@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "nuget",
+      "lifecycle": "declared",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies"
+      ],
+      "coverage": "The nearest central file applies. A project VersionOverride supersedes the managed version. Neither parent versions nor shadowed versions are dependencies.",
+      "evidence": [
+        "input/Directory.Packages.props",
+        "input/src/Directory.Packages.props",
+        "input/src/app/App.csproj"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark.core",
+          "version": "1.0.0",
+          "declared_origins": []
+        },
+        {
+          "id": "p2",
+          "name": "benchmark.extra",
+          "version": "3.0.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [],
+      "root_dependencies": [
+        {
+          "to": "p1",
+          "scope": "nuget",
+          "name": "net8.0"
+        },
+        {
+          "to": "p2",
+          "scope": "nuget",
+          "name": "net8.0"
+        }
+      ]
+    }
+  ]
+}

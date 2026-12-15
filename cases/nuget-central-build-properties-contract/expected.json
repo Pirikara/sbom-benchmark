@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "nuget",
+      "lifecycle": "declared",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies"
+      ],
+      "coverage": "The build props enable central management. The explicit version references a literal property. The unbracketed number is only a minimum, so its exact version is unknown.",
+      "evidence": [
+        "input/App.csproj",
+        "input/Directory.Build.props",
+        "input/Directory.Packages.props"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark.core",
+          "version": "1.0.0-beta.1",
+          "declared_origins": []
+        },
+        {
+          "id": "p2",
+          "name": "benchmark.range",
+          "version": null,
+          "declared_origins": [],
+          "version_status": "unknown"
+        }
+      ],
+      "dependencies": [],
+      "root_dependencies": [
+        {
+          "to": "p1",
+          "scope": "nuget",
+          "name": "net8.0"
+        },
+        {
+          "to": "p2",
+          "scope": "nuget",
+          "name": "net8.0"
+        }
+      ]
+    }
+  ]
+}

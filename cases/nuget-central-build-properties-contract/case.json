@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "nuget-central-build-properties-contract",
+  "title": "NuGet declarations with central build properties",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/App.csproj",
+        "sha256": "9af9fcfcfad8bbe4c904a132389fc9deb2a4a6ef9f3db3013ec70fa9ad67dc8e"
+      },
+      {
+        "path": "input/Directory.Build.props",
+        "sha256": "1e2c523801e0c84e145ccb6a5654bdbd95288948359e1e28c90dc770f820194e"
+      },
+      {
+        "path": "input/Directory.Packages.props",
+        "sha256": "dfa092f39bf459d0f5cf67d05528db3e0284b8fb492d1b3142ba76b21f7af31d"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "6fa34ea2b48baa6672cd8c8beab8b00f4ade568ac3a673c1081b15a3dc5c4698"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management",
+      "https://learn.microsoft.com/en-us/nuget/concepts/package-versioning",
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files"
+    ],
+    "basis": "The build props enable central management. The explicit version references a literal property. The unbracketed number is only a minimum, so its exact version is unknown."
+  },
+  "evidence": [
+    {
+      "path": "input/App.csproj",
+      "sha256": "9af9fcfcfad8bbe4c904a132389fc9deb2a4a6ef9f3db3013ec70fa9ad67dc8e",
+      "method": "authored fixture metadata",
+      "claim": "The build props enable central management. The explicit version references a literal property. The unbracketed number is only a minimum, so its exact version is unknown."
+    },
+    {
+      "path": "input/Directory.Build.props",
+      "sha256": "1e2c523801e0c84e145ccb6a5654bdbd95288948359e1e28c90dc770f820194e",
+      "method": "authored fixture metadata",
+      "claim": "The build props enable central management. The explicit version references a literal property. The unbracketed number is only a minimum, so its exact version is unknown."
+    },
+    {
+      "path": "input/Directory.Packages.props",
+      "sha256": "dfa092f39bf459d0f5cf67d05528db3e0284b8fb492d1b3142ba76b21f7af31d",
+      "method": "authored fixture metadata",
+      "claim": "The build props enable central management. The explicit version references a literal property. The unbracketed number is only a minimum, so its exact version is unknown."
+    }
+  ],
+  "limitations": [
+    "Static declarations for net8.0. No restore, installation, feed attribution, transitive resolution or evaluation of arbitrary MSBuild code."
+  ]
+}

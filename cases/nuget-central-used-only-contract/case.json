@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "nuget-central-used-only-contract",
+  "title": "NuGet declarations with central used only",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Directory.Packages.props",
+        "sha256": "40af74b01929f561a791958bea900ce299b2dc708045893f92651586979b9d30"
+      },
+      {
+        "path": "input/src/App.csproj",
+        "sha256": "738e08ea7331fe853268b3b00195b540b0e5bb5b0bedf72bfa9457bd54092300"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "1daf3d979f05e1d0a997632fa65b5213b547f66886690c6a5929e9167ded8179"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management",
+      "https://learn.microsoft.com/en-us/nuget/concepts/package-versioning",
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files"
+    ],
+    "basis": "Only the referenced central package and the global development reference are direct dependencies. A private asset is still a reference. A version entry alone adds no package."
+  },
+  "evidence": [
+    {
+      "path": "input/Directory.Packages.props",
+      "sha256": "40af74b01929f561a791958bea900ce299b2dc708045893f92651586979b9d30",
+      "method": "authored fixture metadata",
+      "claim": "Only the referenced central package and the global development reference are direct dependencies. A private asset is still a reference. A version entry alone adds no package."
+    },
+    {
+      "path": "input/src/App.csproj",
+      "sha256": "738e08ea7331fe853268b3b00195b540b0e5bb5b0bedf72bfa9457bd54092300",
+      "method": "authored fixture metadata",
+      "claim": "Only the referenced central package and the global development reference are direct dependencies. A private asset is still a reference. A version entry alone adds no package."
+    }
+  ],
+  "limitations": [
+    "Static declarations for net8.0. No restore, installation, feed attribution, transitive resolution or evaluation of arbitrary MSBuild code."
+  ]
+}

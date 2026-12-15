@@ -3415,6 +3415,26 @@
       "id": "python-egg-metadata-contract",
       "path": "cases/python-egg-metadata-contract/case.json",
       "sha256": "60122ad003fe6861a6ec168eba2e097fe8a1c7778f8c8488e9a0a044779f8ee0"
+    },
+    {
+      "id": "nuget-central-used-only-contract",
+      "path": "cases/nuget-central-used-only-contract/case.json",
+      "sha256": "2ca54470d277d742a83be5360228ec457c806d458933b5ee956dec8a94ef2cbc"
+    },
+    {
+      "id": "nuget-central-nearest-override-contract",
+      "path": "cases/nuget-central-nearest-override-contract/case.json",
+      "sha256": "2f386dbc42a6c7c3daaf0f5e4ab87572cc40308463945b2fbc281742ff7e28ad"
+    },
+    {
+      "id": "nuget-central-build-properties-contract",
+      "path": "cases/nuget-central-build-properties-contract/case.json",
+      "sha256": "54bbfd14e857cd1d7bc2666869e2b6157cac1a181f49e4cf5574f4fcc8e27ff2"
+    },
+    {
+      "id": "nuget-central-opt-out-contract",
+      "path": "cases/nuget-central-opt-out-contract/case.json",
+      "sha256": "0290a4d8491df31d173770e0e116ec07dc25429a414b3c9fb9d69de318353ef7"
     }
   ]
 }

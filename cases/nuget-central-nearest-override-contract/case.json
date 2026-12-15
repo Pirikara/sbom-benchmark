@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "nuget-central-nearest-override-contract",
+  "title": "NuGet declarations with central nearest override",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Directory.Packages.props",
+        "sha256": "e777e2ae1daed46c2679e40dda9940cfdb6a593b298a306da366d45d012d4973"
+      },
+      {
+        "path": "input/src/Directory.Packages.props",
+        "sha256": "c895e2b062c2b1fa8abc657c4e2adffe4f88cc49238856ddc3edaf07b65d8219"
+      },
+      {
+        "path": "input/src/app/App.csproj",
+        "sha256": "53aa5e3072e5fc26bb1c25bd8d1b6a52289f98bb669a345c44c16e1296437244"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "6bb6e20b8692464e8681d8fe6a6fce5cd9dd9d18db82376f7d62f52e2f337270"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management",
+      "https://learn.microsoft.com/en-us/nuget/concepts/package-versioning",
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files"
+    ],
+    "basis": "The nearest central file applies. A project VersionOverride supersedes the managed version. Neither parent versions nor shadowed versions are dependencies."
+  },
+  "evidence": [
+    {
+      "path": "input/Directory.Packages.props",
+      "sha256": "e777e2ae1daed46c2679e40dda9940cfdb6a593b298a306da366d45d012d4973",
+      "method": "authored fixture metadata",
+      "claim": "The nearest central file applies. A project VersionOverride supersedes the managed version. Neither parent versions nor shadowed versions are dependencies."
+    },
+    {
+      "path": "input/src/Directory.Packages.props",
+      "sha256": "c895e2b062c2b1fa8abc657c4e2adffe4f88cc49238856ddc3edaf07b65d8219",
+      "method": "authored fixture metadata",
+      "claim": "The nearest central file applies. A project VersionOverride supersedes the managed version. Neither parent versions nor shadowed versions are dependencies."
+    },
+    {
+      "path": "input/src/app/App.csproj",
+      "sha256": "53aa5e3072e5fc26bb1c25bd8d1b6a52289f98bb669a345c44c16e1296437244",
+      "method": "authored fixture metadata",
+      "claim": "The nearest central file applies. A project VersionOverride supersedes the managed version. Neither parent versions nor shadowed versions are dependencies."
+    }
+  ],
+  "limitations": [
+    "Static declarations for net8.0. No restore, installation, feed attribution, transitive resolution or evaluation of arbitrary MSBuild code."
+  ]
+}

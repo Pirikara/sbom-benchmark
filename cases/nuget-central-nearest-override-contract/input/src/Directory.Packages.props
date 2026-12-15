@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Benchmark.Core" Version="[1.0.0]" />
+    <PackageVersion Include="Benchmark.Extra" Version="[2.0.0]" />
+  </ItemGroup>
+</Project>
