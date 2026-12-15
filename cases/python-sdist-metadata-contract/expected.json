@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "pypi",
+      "lifecycle": "artifact",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "artifact_sha256"
+      ],
+      "coverage": "Only the root PKG-INFO identifies the submitted distribution. An external requirement and nested test metadata do not establish additional distributions. SHA-256 covers the original archive bytes.",
+      "evidence": [
+        "input/sample_lib-1.3.0rc1.tar.gz"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "sample-lib",
+          "version": "1.3.0rc1",
+          "declared_origins": [],
+          "artifact_sha256": "25431ce94279c0e7f292f3803c9604ec18e530270072590cf6982a270d9d576a"
+        }
+      ],
+      "dependencies": []
+    }
+  ]
+}
