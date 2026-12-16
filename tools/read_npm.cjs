@@ -14,7 +14,7 @@ async function readLocks(files) {
       version: node.version,
       dependencies: [...node.edgesOut.values()]
         .filter(edge => edge.type !== 'workspace' && edge.to)
-        .map(edge => edge.to.target.location),
+        .map(edge => ({ location: edge.to.target.location, type: edge.type })),
     }))
   }
   process.stdout.write(JSON.stringify(results))

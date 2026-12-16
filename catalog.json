@@ -3500,6 +3500,41 @@
       "id": "nuget-archive-embedded-jars-contract",
       "path": "cases/nuget-archive-embedded-jars-contract/case.json",
       "sha256": "e0726d8d752db2e39eb133d923dfafcfed27e7a4f13b503187c26b9b488b7dd3"
+    },
+    {
+      "id": "bun-disconnected-record-contract",
+      "path": "cases/bun-disconnected-record-contract/case.json",
+      "sha256": "daf7f45bfe622af2e9255ec456585c0f0b312c1cc0248c6329530311d4ec3877"
+    },
+    {
+      "id": "bun-platform-lists-contract",
+      "path": "cases/bun-platform-lists-contract/case.json",
+      "sha256": "a32eca72c764882b55145c3cb32a990eebbcfe87a54b8a7202a206d426bc7c0d"
+    },
+    {
+      "id": "npm-optional-precedence-contract",
+      "path": "cases/npm-optional-precedence-contract/case.json",
+      "sha256": "b8c6a75292423a70bc0bce58be3d11cb51ecd1f06c9c0f3e0c9c7a4dd6f966e2"
+    },
+    {
+      "id": "pnpm-named-catalog-contract",
+      "path": "cases/pnpm-named-catalog-contract/case.json",
+      "sha256": "eb1ed86936aeb4cc5f0036307fed6249fa951f06a518539a7b98a06f89e64054"
+    },
+    {
+      "id": "go-exact-over-fallback-contract",
+      "path": "cases/go-exact-over-fallback-contract/case.json",
+      "sha256": "a6ecc3ae5ab7ec918fc881632aea09bfead6d8f828f61e713d66b9d16bdd2d49"
+    },
+    {
+      "id": "bun-workspace-nested-contract",
+      "path": "cases/bun-workspace-nested-contract/case.json",
+      "sha256": "73af720761a96623d7abd576b12b4332de5e3e8295db2b189ff41bead0f321ce"
+    },
+    {
+      "id": "cargo-unused-patch-contract",
+      "path": "cases/cargo-unused-patch-contract/case.json",
+      "sha256": "3a99406c76959365f7aeb7ac8cdebfcf40cc80860eda1b3b0e6a13ce432de0d2"
     }
   ]
 }

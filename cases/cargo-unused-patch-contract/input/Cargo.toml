@@ -1,0 +1,10 @@
+[package]
+name = "benchmark-app"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+benchmark-core = "=1.0.0"
+
+[patch.crates-io]
+benchmark-core = { git = "https://code.example.invalid/benchmark-core.git" }

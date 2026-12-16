@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "pnpm-named-catalog-contract",
+  "title": "pnpm: Default and named catalog specifiers retain the locked versions and distinct root scopes.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package.json",
+        "sha256": "c9ababda94dccae601d458aa61e1af29778f28588cec005a44dd57237750ff00"
+      },
+      {
+        "path": "input/pnpm-lock.yaml",
+        "sha256": "224d684ce2f718ae32ec84bab887fa20cc8ce276fcb69794a96d32ba4daa88be"
+      },
+      {
+        "path": "input/pnpm-workspace.yaml",
+        "sha256": "85fbe6ff3fc09e95dc0681180327292db015096629fe23242409066f8e25d977"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "fe0ae1b97537386ef351282c80028e4d67bb93d44f678d3736bc1882b49217ca"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://pnpm.io/catalogs",
+      "https://pnpm.io/settings#lockfile"
+    ],
+    "basis": "Independently authored minimal metadata from the cited format semantics. Package names, reserved source locators, revisions and integrity placeholders are fictional. No real project, third-party fixture or SBOM producer output is copied or used as gold."
+  },
+  "evidence": [
+    {
+      "path": "input/package.json",
+      "sha256": "c9ababda94dccae601d458aa61e1af29778f28588cec005a44dd57237750ff00",
+      "method": "authored fixture metadata",
+      "claim": "Default and named catalog specifiers retain the locked versions and distinct root scopes."
+    },
+    {
+      "path": "input/pnpm-lock.yaml",
+      "sha256": "224d684ce2f718ae32ec84bab887fa20cc8ce276fcb69794a96d32ba4daa88be",
+      "method": "authored fixture metadata",
+      "claim": "Default and named catalog specifiers retain the locked versions and distinct root scopes."
+    },
+    {
+      "path": "input/pnpm-workspace.yaml",
+      "sha256": "85fbe6ff3fc09e95dc0681180327292db015096629fe23242409066f8e25d977",
+      "method": "authored fixture metadata",
+      "claim": "Default and named catalog specifiers retain the locked versions and distinct root scopes."
+    }
+  ],
+  "limitations": [
+    "Static metadata contract, not a real project, measured installation or full format conformance suite.",
+    "Potential root and package references are scored without claiming activation, runtime reachability or an installed dependency graph.",
+    "Only explicit declared registry/download/VCS origins are compared. Local paths, inferred defaults and actual acquisition provenance are outside the origin metric.",
+    "Package hashes, licenses, PURL conformance, source authenticity and physical placement are unscored. Integrity fields and content hashes are placeholders."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "bun-workspace-nested-contract",
+  "title": "bun: A referenced workspace uses its nested package while the root uses the hoisted version.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/bun.lock",
+        "sha256": "5a2a137f0f0fd73d4dd2e6f062e371580d9241afb96a82e13920d4e48861dc69"
+      },
+      {
+        "path": "input/package.json",
+        "sha256": "b69b4797fe9103b231bc384c33ae8f8582eb40b568e5eb1c0f92c45683f9eb2c"
+      },
+      {
+        "path": "input/packages/core/package.json",
+        "sha256": "2fdfd9279f2d6a86e47f4439acbfa1b60c6568cb50d8745a02b192286ebddebb"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "ab7d554fc6850bcec5e67a1af2cd8cd2f83e7dbdd313900c91290c9ce50a35ed"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://bun.com/docs/pm/lockfile",
+      "https://github.com/oven-sh/bun/blob/8b442ad85c8ca2ef6c6e60a50bd382849cd62d54/src/install/lockfile/bun.lock.rs",
+      "https://bun.com/docs/pm/workspaces"
+    ],
+    "basis": "Independently authored minimal metadata from the cited format semantics. Package names, reserved source locators, revisions and integrity placeholders are fictional. No real project, third-party fixture or SBOM producer output is copied or used as gold."
+  },
+  "evidence": [
+    {
+      "path": "input/bun.lock",
+      "sha256": "5a2a137f0f0fd73d4dd2e6f062e371580d9241afb96a82e13920d4e48861dc69",
+      "method": "authored fixture metadata",
+      "claim": "A referenced workspace uses its nested package while the root uses the hoisted version."
+    },
+    {
+      "path": "input/package.json",
+      "sha256": "b69b4797fe9103b231bc384c33ae8f8582eb40b568e5eb1c0f92c45683f9eb2c",
+      "method": "authored fixture metadata",
+      "claim": "A referenced workspace uses its nested package while the root uses the hoisted version."
+    },
+    {
+      "path": "input/packages/core/package.json",
+      "sha256": "2fdfd9279f2d6a86e47f4439acbfa1b60c6568cb50d8745a02b192286ebddebb",
+      "method": "authored fixture metadata",
+      "claim": "A referenced workspace uses its nested package while the root uses the hoisted version."
+    }
+  ],
+  "limitations": [
+    "Static metadata contract, not a real project, measured installation or full format conformance suite.",
+    "Potential root and package references are scored without claiming activation, runtime reachability or an installed dependency graph.",
+    "Only explicit declared registry/download/VCS origins are compared. Local paths, inferred defaults and actual acquisition provenance are outside the origin metric.",
+    "Package hashes, licenses, PURL conformance, source authenticity and physical placement are unscored. Integrity fields and content hashes are placeholders."
+  ]
+}

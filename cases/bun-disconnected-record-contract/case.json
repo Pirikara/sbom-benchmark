@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "bun-disconnected-record-contract",
+  "title": "bun: A deliberately stale lock retains an isolated record without a root or package reference.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/bun.lock",
+        "sha256": "86b0c4557aa426c30c501695ec3416a728db60c9a7cf3bbdd8348011b5f4fbc7"
+      },
+      {
+        "path": "input/package.json",
+        "sha256": "0094364c13b4c64ab1faebe7719946d90ca67bb0588961c7ae392caa7607d15a"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "4e034e20550f0dae96b44e92addfd4df76056dbca4e17bd8c54820474865127b"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://bun.com/docs/pm/lockfile",
+      "https://github.com/oven-sh/bun/blob/8b442ad85c8ca2ef6c6e60a50bd382849cd62d54/src/install/lockfile/bun.lock.rs"
+    ],
+    "basis": "Independently authored minimal metadata from the cited format semantics. Package names, reserved source locators, revisions and integrity placeholders are fictional. No real project, third-party fixture or SBOM producer output is copied or used as gold."
+  },
+  "evidence": [
+    {
+      "path": "input/bun.lock",
+      "sha256": "86b0c4557aa426c30c501695ec3416a728db60c9a7cf3bbdd8348011b5f4fbc7",
+      "method": "authored fixture metadata",
+      "claim": "A deliberately stale lock retains an isolated record without a root or package reference."
+    },
+    {
+      "path": "input/package.json",
+      "sha256": "0094364c13b4c64ab1faebe7719946d90ca67bb0588961c7ae392caa7607d15a",
+      "method": "authored fixture metadata",
+      "claim": "A deliberately stale lock retains an isolated record without a root or package reference."
+    }
+  ],
+  "limitations": [
+    "Static metadata contract, not a real project, measured installation or full format conformance suite.",
+    "Potential root and package references are scored without claiming activation, runtime reachability or an installed dependency graph.",
+    "Only explicit declared registry/download/VCS origins are compared. Local paths, inferred defaults and actual acquisition provenance are outside the origin metric.",
+    "Package hashes, licenses, PURL conformance, source authenticity and physical placement are unscored. Integrity fields and content hashes are placeholders."
+  ]
+}

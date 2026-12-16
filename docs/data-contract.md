@@ -119,7 +119,9 @@ Only evaluate metrics listed in a population's `metrics`.
 - `coordinate_precision`: intersection divided by emitted coordinates within that
   **closed** population. It is forbidden when `closed_world` is false.
 - `dependency_edges`: exact directed `depends_on` pairs between the population-local
-  IDs in `dependencies`, after mapping output identities. This says nothing about
+  IDs in `dependencies`, after mapping output identities. In Node lockfiles,
+  include optional references to locked targets even if inactive on the host.
+  A peer constraint alone does not establish a dependency. This says nothing about
   roots or edges outside the explicitly closed contract.
 - `declared_distribution_urls`: exact decoded URLs from expected package records.
   These are metadata declarations, not inferred defaults or download attestations.

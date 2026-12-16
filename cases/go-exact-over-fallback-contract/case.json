@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "go-exact-over-fallback-contract",
+  "title": "go: The version-specific replacement wins over a wildcard for the same required module.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/go.mod",
+        "sha256": "d253d069b36eca413641e9768a744f6f903cc91438631097df75109cce6d1dd7"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "39cb1a3d9d4b35f2410da5e91aaab76ce6f3becd2ad7d16404455222cd6a9066"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://go.dev/ref/mod#go-mod-file-replace"
+    ],
+    "basis": "Independently authored minimal metadata from the cited format semantics. Package names, reserved source locators, revisions and integrity placeholders are fictional. No real project, third-party fixture or SBOM producer output is copied or used as gold."
+  },
+  "evidence": [
+    {
+      "path": "input/go.mod",
+      "sha256": "d253d069b36eca413641e9768a744f6f903cc91438631097df75109cce6d1dd7",
+      "method": "authored fixture metadata",
+      "claim": "The version-specific replacement wins over a wildcard for the same required module."
+    }
+  ],
+  "limitations": [
+    "Static metadata contract, not a real project, measured installation or full format conformance suite.",
+    "Potential root and package references are scored without claiming activation, runtime reachability or an installed dependency graph.",
+    "Only explicit declared registry/download/VCS origins are compared. Local paths, inferred defaults and actual acquisition provenance are outside the origin metric.",
+    "Package hashes, licenses, PURL conformance, source authenticity and physical placement are unscored. Integrity fields and content hashes are placeholders."
+  ]
+}

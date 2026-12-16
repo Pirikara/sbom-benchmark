@@ -1,0 +1,5 @@
+catalog:
+  benchmark-core: ^1.0.0
+catalogs:
+  tools:
+    benchmark-leaf: ^2.0.0
