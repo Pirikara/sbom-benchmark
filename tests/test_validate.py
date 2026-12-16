@@ -85,6 +85,14 @@ class CorpusTests(unittest.TestCase):
         with self.assertRaisesRegex(corpus.InvalidCorpus,'omit packages'):
             corpus.validate(self.root)
 
+    def test_bundler_selectors_bind_to_the_spec_and_single_registry(self):
+        for patch in [{'pointer':'/lines/4'}, {'pointer':'/lines/03'}, {'pointer':'/lines/2'},
+                      {'declared_origins':[{'kind':'declared_registry','url':'https://native.example.invalid/'}]}]:
+            self.reset_case('bundler-paired-platforms-contract')
+            self.change_expected(lambda d: d['populations'][0]['source_records'][0].update(patch))
+            with self.assertRaises(corpus.InvalidCorpus):
+                corpus.validate(self.root)
+
     def test_record_dependencies_require_registered_unique_endpoints(self):
         for mode in ['dangling', 'duplicate', 'missing-source-metric']:
             self.reset_case('pnpm-interactions-01-contract')

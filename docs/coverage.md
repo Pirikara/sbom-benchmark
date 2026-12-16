@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 695 cases are minimized first-party metadata fixtures, not real projects.
+These 697 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -69,6 +69,8 @@ unscored unless a population explicitly defines them.
 | cargo | dependency disambiguation by package version | coordinate_recall, coordinate_precision, dependency_edges | [cargo-v3-two-versions-contract](../cases/cargo-v3-two-versions-contract/case.json) |
 | composer | production and development package arrays | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [composer-lock-dev-contract](../cases/composer-lock-dev-contract/case.json) |
 | composer | Composer v2 installed.json package records | coordinate_recall, coordinate_precision, dependency_edges, recorded_origins | [composer-installed-runtime-contract](../cases/composer-installed-runtime-contract/case.json) |
+| bundler | Native dependencies within each locked platform | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [bundler-paired-platforms-contract](../cases/bundler-paired-platforms-contract/case.json) |
+| bundler | Generic Ruby fallback and an exact native match | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [bundler-ruby-fallback-contract](../cases/bundler-ruby-fallback-contract/case.json) |
 | bundler | locked transitive gem dependency | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [bundler-registry-contract](../cases/bundler-registry-contract/case.json) |
 | bundler | platform-specific variants share one name/version coordinate | coordinate_recall, coordinate_precision | [bundler-platform-variants-contract](../cases/bundler-platform-variants-contract/case.json) |
 | nuget | central used only | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-central-used-only-contract](../cases/nuget-central-used-only-contract/case.json) |
@@ -717,7 +719,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conda | 4 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | deb | 6 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| gem | 20 | 16 | 13 | 15 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| gem | 22 | 18 | 15 | 17 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | golang | 78 | 76 | 76 | 76 | 0 | 0 | 0 | 76 | 0 | 0 | 0 |
 | hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1110,8 +1112,10 @@ platform (ruby/native), and dependency target (present/missing). Native artifact
 platform suffixes are separate from the release version. The lock's direct
 dependencies are declared roots; Gemfile groups cannot be inferred from them.
 Separate cases distinguish valid empty lock state and a contradictory numeric
-pin. Multi-platform activation, ambiguous/multiple registry attribution, source
-record occurrence graphs, and full RubyGems prerelease semantics remain gaps.
+pin. Two more contracts check spec-line links across native variants and
+generic Ruby fallback, with one registry per GEM section. Host activation,
+multiple remotes in one section, and full RubyGems prerelease semantics
+remain gaps.
 
 These models use independent fictional metadata, not real projects or producer
 outputs. Their minimized input shapes and labels are checked by data-only tests.

@@ -72,8 +72,18 @@ def verify_bundler():
     # LockfileParser uses the Gemfile location to interpret PATH entries.
     rows = json.loads(command('ruby', ROOT / 'tools/read_bundler.rb', *paths,
                               BUNDLE_GEMFILE=str(ROOT / 'Gemfile')))
+    record_files = [file for file in paths if 'record_dependencies' in population(file.parents[1], 'gem')['metrics']]
+    details = json.loads(command('ruby', ROOT / 'tools/read_bundler.rb', '--records', *record_files,
+                                 BUNDLE_GEMFILE=str(ROOT / 'Gemfile')))
     for file in paths:
         metadata = rows[str(file)]
+        if file in record_files:
+            pop = population(file.parents[1], 'gem')
+            records = details[str(file)]
+            expected = {(e['from']['pointer'], e['to']['pointer']) for e in pop['record_dependencies']}
+            if (set(records['records']) != {r['pointer'] for r in pop['source_records']} or
+                    {tuple(e) for e in records['record_edges']} != expected):
+                raise ValueError(f'{file.parents[1].name}: Bundler platform selections differ')
         coords = {tuple(p) for p in metadata['packages']}
         direct = {p for p in coords if p[0] in metadata['direct']}
         edges = {(tuple(a), tuple(b)) for a, b in metadata['edges']}

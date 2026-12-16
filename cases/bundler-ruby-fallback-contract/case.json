@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "bundler-ruby-fallback-contract",
+  "title": "Generic Ruby fallback and an exact native match",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Gemfile.lock",
+        "sha256": "0a6282148a8a8204526b3b7bc3b84e200566ba8e9c503eb60213d255cfe9a543"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "5779afcebd8c6e0ce680ca15e410673094a3e48986acf069f539a80f7d9f0c96"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://bundler.io/man/gemfile.5.html",
+      "https://github.com/rubygems/rubygems/blob/master/bundler/lib/bundler/lockfile_parser.rb",
+      "https://guides.rubygems.org/specification-reference/#platform",
+      "https://github.com/rubygems/rubygems/blob/c1d111e22cb9c666d251cea4ed0d15ad570e1d36/bundler/lib/bundler/match_platform.rb"
+    ],
+    "basis": "Independently authored minimal metadata from the cited format semantics. Package names, reserved source locators, revisions and integrity placeholders are fictional. No real project, third-party fixture or SBOM producer output is copied or used as gold."
+  },
+  "evidence": [
+    {
+      "path": "input/Gemfile.lock",
+      "sha256": "0a6282148a8a8204526b3b7bc3b84e200566ba8e9c503eb60213d255cfe9a543",
+      "method": "authored fixture metadata",
+      "claim": "The Linux core and leaf match each other. The generic core and leaf form a second pair on Ruby and Darwin. Each registry declaration belongs to its own GEM section."
+    }
+  ],
+  "limitations": [
+    "Static metadata contract, not a real project, measured installation or full format conformance suite.",
+    "Potential root and package references are scored without claiming activation, runtime reachability or an installed dependency graph.",
+    "Only explicit declared registry/download/VCS origins are compared. Local paths, inferred defaults and actual acquisition provenance are outside the origin metric.",
+    "Package hashes, licenses, PURL conformance, source authenticity and physical placement are unscored. Integrity fields and content hashes are placeholders.",
+    "Score potential links across the listed platforms. Environment activation, Gemfile groups, force_ruby_platform and installation are unscored."
+  ]
+}

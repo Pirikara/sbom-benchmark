@@ -153,7 +153,12 @@ Only evaluate metrics listed in a population's `metrics`.
   A record's origins must be included in the package-level origin union, and
   every expected package must have a record. The current contracts use npm v3
   `packages`, Cargo/uv/Poetry `package` entries, pnpm v6 package/v9 snapshot
-  entries and Yarn Berry entries. YAML mapping keys use RFC 6901 escaping;
+  entries, Yarn Berry entries and Bundler GEM spec lines. For Gemfile.lock,
+  `/lines/N` addresses the zero-based physical line in the hashed input,
+  including blank lines and comments in the count. Each spec inherits its
+  own GEM section's single remote. The two platform contracts compare the
+  union of same-target spec pairs over PLATFORMS, preferring the exact native
+  variant before the generic Ruby variant. They do not select a host. YAML mapping keys use RFC 6901 escaping;
   `/0/snapshots/foo` addresses document zero. Yarn Classic is not a YAML source
   record format. This does not assert actual installed
   placement, source authenticity, or occurrence-level dependency edges.
