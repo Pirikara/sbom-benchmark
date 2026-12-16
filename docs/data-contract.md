@@ -177,8 +177,12 @@ Only evaluate metrics listed in a population's `metrics`.
   direct dependency nor a package-to-package edge, and does not assert that a
   configuration was activated. Empty configurations introduce no package;
   their names are unscored, and an entirely empty locked inventory can use
-  `empty_inventory`. Current inputs are unified `gradle.lockfile` and
-  `buildscript-gradle.lockfile`; legacy/custom lock formats are outside this metric.
+  `empty_inventory`. For Gradle, take configurations from each unified lock
+  (`gradle.lockfile` or `buildscript-gradle.lockfile`). In the same project,
+  `gradle/dependency-locks/<configuration>.lockfile` supplies only configurations
+  absent from the corresponding unified lock, including its explicit empty list.
+  A legacy `buildscript-` prefix selects the buildscript context and is stripped
+  from the configuration name. Custom locations are unscored.
 - `empty_inventory`: an explicit closed negative population with `packages: []`
   and no other metrics. No package may be emitted inside that population.
   Unclassified package records prevent a pass. Recall and precision are not

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "gradle-legacy-configurations-contract",
+  "title": "Gradle per-configuration project and buildscript locks",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/gradle/dependency-locks/compileClasspath.lockfile",
+        "sha256": "6ba9eb6e5a97d525809efda266247a8532b1cf18ee1aa9f25016080ccea8cc37"
+      },
+      {
+        "path": "input/gradle/dependency-locks/runtimeClasspath.lockfile",
+        "sha256": "50856472040ceb70dc2e3d22cc97dcc3cf089a38182714c2e9b0c23a621aaaae"
+      },
+      {
+        "path": "input/gradle/dependency-locks/buildscript-classpath.lockfile",
+        "sha256": "6ba9eb6e5a97d525809efda266247a8532b1cf18ee1aa9f25016080ccea8cc37"
+      },
+      {
+        "path": "input/gradle/dependency-locks/annotationProcessor.lockfile",
+        "sha256": "049b5ef63819ec4ec4f6fb2784e0d2c74e91823e49105653125180cdde44ba57"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "6e522dba8f8d2b51f923748c286edae44920eb5fa589e6ca69fc16fbf86f11a0"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://docs.gradle.org/6.7/userguide/dependency_locking.html#lock_state_location_and_format",
+      "https://docs.gradle.org/8.14.7/userguide/dependency_locking.html#migrating_your_legacy_lockfile"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited specifications and upstream serialization source. Package names, UUIDs, revisions and reserved locators are fictional. No real project, third-party fixture or producer output is copied. Expected coordinates, edges and origins are set from input fields before running a producer."
+  },
+  "evidence": [
+    {
+      "path": "input/gradle/dependency-locks/compileClasspath.lockfile",
+      "sha256": "6ba9eb6e5a97d525809efda266247a8532b1cf18ee1aa9f25016080ccea8cc37",
+      "method": "authored fixture metadata",
+      "claim": "Read the configuration from each filename. Remove the buildscript prefix only in the buildscript context. A header alone records no packages."
+    },
+    {
+      "path": "input/gradle/dependency-locks/runtimeClasspath.lockfile",
+      "sha256": "50856472040ceb70dc2e3d22cc97dcc3cf089a38182714c2e9b0c23a621aaaae",
+      "method": "authored fixture metadata",
+      "claim": "Read the configuration from each filename. Remove the buildscript prefix only in the buildscript context. A header alone records no packages."
+    },
+    {
+      "path": "input/gradle/dependency-locks/buildscript-classpath.lockfile",
+      "sha256": "6ba9eb6e5a97d525809efda266247a8532b1cf18ee1aa9f25016080ccea8cc37",
+      "method": "authored fixture metadata",
+      "claim": "Read the configuration from each filename. Remove the buildscript prefix only in the buildscript context. A header alone records no packages."
+    },
+    {
+      "path": "input/gradle/dependency-locks/annotationProcessor.lockfile",
+      "sha256": "049b5ef63819ec4ec4f6fb2784e0d2c74e91823e49105653125180cdde44ba57",
+      "method": "authored fixture metadata",
+      "claim": "Read the configuration from each filename. Remove the buildscript prefix only in the buildscript context. A header alone records no packages."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Coordinate identity collapses placement; configuration memberships retain the input file boundary.",
+    "Only default project and buildscript locations are evaluated. Custom paths, settings scripts, dependency resolution and configuration activation are unscored.",
+    "Empty origins reject unsupported explicit acquisition URLs; separately labeled ecosystem inference is not acquisition evidence.",
+    "PURL correctness, package hashes, licenses, installed contents and runtime reachability are unscored."
+  ]
+}

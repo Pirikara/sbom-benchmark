@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 692 cases are minimized first-party metadata fixtures, not real projects.
+These 695 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -107,6 +107,9 @@ unscored unless a population explicitly defines them.
 | swift | registry identity and original SCM do not establish a registry URL | coordinate_recall, coordinate_precision, declared_origins | [swift-v3-registry-origin-boundary-contract](../cases/swift-v3-registry-origin-boundary-contract/case.json) |
 | conan | explicit graph nodes and host/build contexts | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [conan-v1-host-build-contract](../cases/conan-v1-host-build-contract/case.json) |
 | conan | retained candidates do not establish a selected graph | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [conan-v2-candidate-set-contract](../cases/conan-v2-candidate-set-contract/case.json) |
+| gradle | per-configuration project and buildscript locks | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-legacy-configurations-contract](../cases/gradle-legacy-configurations-contract/case.json) |
+| gradle | per-configuration fallback during migration | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-partial-migration-contract](../cases/gradle-partial-migration-contract/case.json) |
+| gradle | explicit empty lock state overrides stale records | empty_inventory | [gradle-migrated-empty-contract](../cases/gradle-migrated-empty-contract/case.json) |
 | gradle | configuration-specific module versions and empty configurations | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [gradle-configurations-contract](../cases/gradle-configurations-contract/case.json) |
 | pub | hosted, Git subdirectory and local locked records | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [pub-hosted-git-path-contract](../cases/pub-hosted-git-path-contract/case.json) |
 | pub | a legacy scalar hosted description has no explicit locator | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [pub-legacy-hosted-contract](../cases/pub-legacy-hosted-contract/case.json) |
@@ -722,7 +725,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| maven | 97 | 91 | 75 | 93 | 0 | 0 | 1 | 0 | 0 | 14 | 0 |
+| maven | 99 | 93 | 75 | 95 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
 | npm | 227 | 215 | 155 | 208 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
 | nuget | 62 | 58 | 54 | 58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -762,8 +765,8 @@ current cases does not close these gaps.
 | OS database variants | RPM Berkeley DB and NDB |
 
 Within the newly represented families, Mix path dependencies need manifest/source
-analysis because upstream Path SCM does not lock them. Gradle legacy locks,
-Julia weak dependencies / manifest 2.1 registry records, and Pub SDK records
+analysis because upstream Path SCM does not lock them. Julia weak dependencies,
+Manifest 2.1 registry records and Pub SDK records
 also remain outside these basic contracts. Coordinate identity in schema v1
 cannot distinguish equal name/version pairs that differ only in Julia UUID or
 Conan context; this limitation is not claimed as covered by adding cases.
@@ -1046,10 +1049,12 @@ into a project-wide configuration union. Comment-only module lookalikes and the
 order, configuration order, blank lines and LF/CRLF while retaining identical
 expectations and a prerelease version. A valid empty lock tests false positives.
 
-These are unified lock inventories. No dependency/direct-root edges or explicit
-acquisition URL can be derived from their module/configuration lists. Legacy
-per-configuration locks, settings-script/custom lock locations, build-script
-execution, selected configuration activation, and hashes/licenses remain gaps.
+Three separate cases cover legacy locks and migration. A unified record, including
+an explicit empty configuration, supersedes only the corresponding legacy lock
+in the same project and build context. Unmigrated configurations retain their
+own files as evidence. These inventories establish neither dependency edges
+nor acquisition URLs. Settings scripts, custom locations, build execution,
+configuration activation and hashes/licenses remain unscored.
 
 ## Poetry manifest scopes
 

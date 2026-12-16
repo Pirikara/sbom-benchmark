@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "maven",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "configuration_memberships"
+      ],
+      "coverage": "Read the configuration from each filename. Remove the buildscript prefix only in the buildscript context. A header alone records no packages.",
+      "evidence": [
+        "input/gradle/dependency-locks/compileClasspath.lockfile",
+        "input/gradle/dependency-locks/runtimeClasspath.lockfile",
+        "input/gradle/dependency-locks/buildscript-classpath.lockfile",
+        "input/gradle/dependency-locks/annotationProcessor.lockfile"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "invalid.example:benchmark-core",
+          "version": "2.0",
+          "declared_origins": []
+        },
+        {
+          "id": "p2",
+          "name": "invalid.example:benchmark-leaf",
+          "version": "3.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [],
+      "configuration_memberships": [
+        {
+          "package": "p1",
+          "input": "input/gradle/dependency-locks/compileClasspath.lockfile",
+          "configurations": [
+            "compileClasspath"
+          ]
+        },
+        {
+          "package": "p1",
+          "input": "input/gradle/dependency-locks/runtimeClasspath.lockfile",
+          "configurations": [
+            "runtimeClasspath"
+          ]
+        },
+        {
+          "package": "p1",
+          "input": "input/gradle/dependency-locks/buildscript-classpath.lockfile",
+          "configurations": [
+            "classpath"
+          ]
+        },
+        {
+          "package": "p2",
+          "input": "input/gradle/dependency-locks/runtimeClasspath.lockfile",
+          "configurations": [
+            "runtimeClasspath"
+          ]
+        }
+      ]
+    }
+  ]
+}

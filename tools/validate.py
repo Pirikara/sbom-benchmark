@@ -447,9 +447,15 @@ def validate(root):
                     keys(membership, {'package','input','configurations'}, {'package','input','configurations'})
                     require(membership['package'] in pkg_ids and membership['input'] in inputs
                             and membership['input'] in pop['evidence'], 'unregistered configuration membership')
-                    require(PurePosixPath(membership['input']).name in {'gradle.lockfile','buildscript-gradle.lockfile'},
-                            'unsupported configuration input')
+                    source = PurePosixPath(membership['input'])
                     names = membership['configurations']
+                    if source.parent.parts[-2:] == ('gradle', 'dependency-locks'):
+                        config = source.stem.removeprefix('buildscript-')
+                        require(source.suffix == '.lockfile' and names == [config],
+                                'configuration must match the legacy lock filename')
+                    else:
+                        require(source.name in {'gradle.lockfile','buildscript-gradle.lockfile'},
+                                'unsupported configuration input')
                     require(isinstance(names, list) and 0 < len(names) <= 32
                             and all(text(n) and not re.search(r'[\s,=]', n) for n in names)
                             and len(names) == len(set(names)), 'invalid configuration names')
