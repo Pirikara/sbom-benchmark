@@ -1,6 +1,7 @@
 """Read the authored archive layouts without using a scanner."""
 import csv
 import gzip
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -13,8 +14,8 @@ from zipfile import ZipFile
 from tools.validate import InvalidCorpus, validate_archive
 
 
-def fixture(fmt):
-    base = Path(__file__).resolve().parents[1]/'cases'/(fmt+'-physical-containment-contract')
+def fixture(fmt, suffix="-physical-containment-contract"):
+    base = Path(__file__).resolve().parents[1]/'cases'/(fmt+suffix)
     pop, = json.loads((base/'expected.json').read_text())['populations']
     file, = (base/'input').iterdir()
     return file.read_bytes(), pop
@@ -52,6 +53,45 @@ class ArchiveRelationships(unittest.TestCase):
                                  [(r['name'], r['version']) for r in pop['archive_references'] if r['kind']=='locked'])
                 manifest = tomllib.loads(files['fixture_host-1.0.0/Cargo.toml'].decode())
                 self.assertEqual(manifest['dependencies']['renamed'], {'package':'leaf','version':'2'})
+
+    def test_embedded_jars(self):
+        for fmt in ['gem-archive', 'nuget-archive']:
+            raw, pop = fixture(fmt, '-embedded-jars-contract')
+            if fmt == 'gem-archive':
+                outer = members(raw)
+                meta = gzip.decompress(outer['metadata.gz']).decode()
+                files = {'data.tar.gz!/'+k:v for k,v in members(outer['data.tar.gz']).items()}
+                self.assertIn('jar org.example, bridge, 2.0.0', meta)
+                self.assertIn('jar org.example:util, 2.0.0', meta)
+                self.assertIn('jar org.example:absent, 2.0.0', meta)
+                self.assertFalse(any('absent' in k for k in files))
+                self.assertEqual([r['name'] for r in pop['archive_references']],
+                                 ['org.example:bridge', 'org.example:util', 'org.example:absent'])
+            else:
+                files = unzip(raw)
+                self.assertEqual(files['lib/one/shared.jar'], files['lib/two/shared.jar'])
+            jars = pop['embedded_jars']
+            self.assertCountEqual([j['path'] for j in jars], [p for p in files if p.endswith('.jar')])
+            for j in jars:
+                raw = files[j['path']]
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), j['sha256'])
+                contents = unzip(raw)
+                if j['path'].endswith('/opaque.jar'):
+                    self.assertEqual((j['name'], j['version']), ('opaque.jar', None))
+                    self.assertEqual(list(contents), ['META-INF/MANIFEST.MF'])
+                elif fmt == 'gem-archive':
+                    name = j['path'].split('/')[-3]
+                    self.assertEqual(j['path'], f'data.tar.gz!/lib/org/example/{name}/2.0.0/{name}-2.0.0.jar')
+                    self.assertEqual((j['name'], j['version']), ('org.example:'+name, '2.0.0'))
+                    if name == 'bridge':
+                        self.assertIn('META-INF/maven/org.example/foreign/pom.properties', contents)
+                else:
+                    self.assertIn(b'version=2.0.0', contents['META-INF/maven/org.example/shared/pom.properties'])
+                    self.assertEqual((j['name'], j['version']), ('org.example:shared', '2.0.0'))
+            for edit in [dict(path=jars[1]['path']), dict(path='../other.jar'),
+                         dict(owner='missing'), dict(name='org.example:guessed')]:
+                with self.assertRaises(InvalidCorpus):
+                    validate_archive(dict(pop, embedded_jars=[dict(jars[0], **edit), *jars[1:]]), {'p1'})
 
     def test_nested_archives(self):
         for fmt in ['jar', 'war', 'nuget-archive', 'gem-archive']:

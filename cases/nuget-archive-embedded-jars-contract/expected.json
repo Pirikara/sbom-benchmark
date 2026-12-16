@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "archive",
+      "ecosystem": "nuget",
+      "lifecycle": "artifact",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "archive_references",
+        "embedded_jars"
+      ],
+      "coverage": "Two paths carry the same Maven descriptor and bytes. One manifest-only JAR has no coordinate.",
+      "evidence": [
+        "input/host.nupkg"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "host",
+          "version": "1.0.0"
+        }
+      ],
+      "archive_references": [],
+      "embedded_jars": [
+        {
+          "owner": "p1",
+          "path": "lib/opaque.jar",
+          "sha256": "5f011688eed8acb4f47d57ce3d76f39f832a312ff7e8f702e0a7b48fbf5ab140",
+          "name": "opaque.jar",
+          "version": null
+        },
+        {
+          "owner": "p1",
+          "path": "lib/one/shared.jar",
+          "sha256": "af8479ee7bab3cf4de67b51c16b1c015d3932f0d4aa1b0ae8e30649ad9ac0e82",
+          "name": "org.example:shared",
+          "version": "2.0.0"
+        },
+        {
+          "owner": "p1",
+          "path": "lib/two/shared.jar",
+          "sha256": "af8479ee7bab3cf4de67b51c16b1c015d3932f0d4aa1b0ae8e30649ad9ac0e82",
+          "name": "org.example:shared",
+          "version": "2.0.0"
+        }
+      ]
+    }
+  ]
+}

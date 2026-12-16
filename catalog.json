@@ -3490,6 +3490,16 @@
       "id": "war-physical-containment-contract",
       "path": "cases/war-physical-containment-contract/case.json",
       "sha256": "44097383c00ec1c9a6dc4344cd5b2c41b73f65f9104ca83f0133d6aeaa9e03c6"
+    },
+    {
+      "id": "gem-archive-embedded-jars-contract",
+      "path": "cases/gem-archive-embedded-jars-contract/case.json",
+      "sha256": "50ff0e55384c25e6bf05b20d41a655af85831321fd502d7ba4bf59f5d17e2b7d"
+    },
+    {
+      "id": "nuget-archive-embedded-jars-contract",
+      "path": "cases/nuget-archive-embedded-jars-contract/case.json",
+      "sha256": "e0726d8d752db2e39eb133d923dfafcfed27e7a4f13b503187c26b9b488b7dd3"
     }
   ]
 }

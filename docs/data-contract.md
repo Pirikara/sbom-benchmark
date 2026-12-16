@@ -323,6 +323,14 @@ sets after mapping package IDs to the population's distinct coordinates.
   and `to`. Only the closest packaged owner counts. A nested payload can be
   present even when classpath use is conditional. Containment alone leaves
   dependency resolution unspecified.
+- `embedded_jars` lists each immediate Java archive carried by a package of
+  another ecosystem. Compare the owner ID, full member path (use `!/` across
+  archive boundaries), lowercase SHA-256 of the JAR bytes, name and version.
+  Use `groupId:artifactId` with an established version or the basename and a
+  null version for an unidentified file. Preserve identical copies at different
+  paths. A literal JRuby requirement matching the complete Maven layout
+  identifies the enclosing artifact even when it contains a foreign descriptor.
+  The metric makes no claim about classpath use or registry of origin.
 - `archive_references` lists records by `owner` package ID, relative member
   `path`, `ecosystem`, `name` and `kind`. A `declared` record may include a
   literal `requirement`. A `locked` record requires an exact `version`.

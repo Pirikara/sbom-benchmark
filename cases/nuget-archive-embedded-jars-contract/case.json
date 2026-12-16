@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "nuget-archive-embedded-jars-contract",
+  "title": "NuGet archives with repeated Java payloads and an unnamed library",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/host.nupkg",
+        "sha256": "34f0d8150020d0a6e777e12cbe388a7798c676fa370d816cdb43a0d09557ff46"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Two paths carry the same Maven descriptor and bytes. One manifest-only JAR has no coordinate.",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/reference/nuspec",
+      "https://docs.oracle.com/en/java/javase/21/docs/specs/jar/jar.html"
+    ]
+  },
+  "limitations": [
+    "Static archive metadata and payload evidence only. No build, resolution, installation or runtime use is implied."
+  ],
+  "evidence": [
+    {
+      "path": "input/host.nupkg",
+      "sha256": "34f0d8150020d0a6e777e12cbe388a7798c676fa370d816cdb43a0d09557ff46",
+      "method": "authored fixture metadata",
+      "claim": "Two paths carry the same Maven descriptor and bytes. One manifest-only JAR has no coordinate."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "1d022f5156decaa8dd8efa8d03a6c519dcb0c3363427c5c67c77d33de23c03db"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "gem-archive-embedded-jars-contract",
+  "title": "JRuby declarations with matching payloads and conflicting inner metadata",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/host.gem",
+        "sha256": "d63bf03569e05b6083f73a88d97aa1c3f66f65c40616f73dbfa9cfc69678cceb"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Two literal declarations agree with full Maven paths. The bridge JAR contains a foreign descriptor. The absent declaration has no payload.",
+    "specifications": [
+      "https://guides.rubygems.org/what-is-a-gem/",
+      "https://github.com/jruby/jar-dependencies",
+      "https://maven.apache.org/repositories/layout.html",
+      "https://docs.oracle.com/en/java/javase/21/docs/specs/jar/jar.html"
+    ]
+  },
+  "limitations": [
+    "Static archive metadata and payload evidence only. No build, resolution, installation or runtime use is implied."
+  ],
+  "evidence": [
+    {
+      "path": "input/host.gem",
+      "sha256": "d63bf03569e05b6083f73a88d97aa1c3f66f65c40616f73dbfa9cfc69678cceb",
+      "method": "authored fixture metadata",
+      "claim": "Two literal declarations agree with full Maven paths. The bridge JAR contains a foreign descriptor. The absent declaration has no payload."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "6b08412ffa3d95d62c5433793d206572c42bbf5535abfd572961728825bb52d6"
+  }
+}
