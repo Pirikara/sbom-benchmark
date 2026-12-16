@@ -1,0 +1,5 @@
+# yarn lockfile v1
+
+"benchmark-core@>= 1.2.0-alpha":
+  version "1.2.0-beta.1"
+  resolved "https://archives.example.invalid/benchmark-core/-/benchmark-core-1.2.0-beta.1.tgz"

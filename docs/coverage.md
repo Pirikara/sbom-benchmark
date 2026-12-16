@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 691 cases are minimized first-party metadata fixtures, not real projects.
+These 692 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -29,6 +29,7 @@ unscored unless a population explicitly defines them.
 | npm | shrinkwrap records carry declared distribution URLs | coordinate_recall, coordinate_precision, declared_distribution_urls | [npm-shrinkwrap-contract](../cases/npm-shrinkwrap-contract/case.json) |
 | npm | installed scoped metadata is independent of ordinary README text | coordinate_recall, coordinate_precision, forbidden_packages | [npm-installed-scoped-package-contract](../cases/npm-installed-scoped-package-contract/case.json) |
 | pnpm | linked importer aliases and unused membership | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [pnpm-linked-members-contract](../cases/pnpm-linked-members-contract/case.json) |
+| yarn | A prerelease on a different version tuple cannot displace the matching external pin. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [yarn-classic-prerelease-workspace-contract](../cases/yarn-classic-prerelease-workspace-contract/case.json) |
 | yarn | Berry root resolution redirects a transitive request | coordinate_recall, coordinate_precision, dependency_edges | [yarn-berry-root-override-contract](../cases/yarn-berry-root-override-contract/case.json) |
 | poetry | Legacy lock 1.0 with a shared file table | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [poetry-v1-metadata-contract](../cases/poetry-v1-metadata-contract/case.json) |
 | gem-archive | JRuby declarations with matching payloads and conflicting inner metadata | coordinate_recall, coordinate_precision, archive_references, embedded_jars | [gem-archive-embedded-jars-contract](../cases/gem-archive-embedded-jars-contract/case.json) |
@@ -722,7 +723,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 97 | 91 | 75 | 93 | 0 | 0 | 1 | 0 | 0 | 14 | 0 |
-| npm | 226 | 214 | 154 | 207 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
+| npm | 227 | 215 | 155 | 208 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
 | nuget | 62 | 58 | 54 | 58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pypi | 86 | 67 | 51 | 68 | 1 | 51 | 1 | 0 | 0 | 0 | 4 |

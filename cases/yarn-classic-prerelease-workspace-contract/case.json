@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "yarn-classic-prerelease-workspace-contract",
+  "title": "yarn: A prerelease on a different version tuple cannot displace the matching external pin.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package.json",
+        "sha256": "cfbd1d420059cc56b52f2905750676064cd73e87a93cab7bf13b146d26023e35"
+      },
+      {
+        "path": "input/packages/consumer/package.json",
+        "sha256": "b8ec6146428fd21f8d6ef6e21256e19d36c28eb3dcac3d7098b5e768924baeed"
+      },
+      {
+        "path": "input/packages/core/package.json",
+        "sha256": "43d2de53218e39bbfb75c70f5497098e53e7f1650cca56ad009edf5e2fdaa482"
+      },
+      {
+        "path": "input/yarn.lock",
+        "sha256": "301541b1ff4c68cfd5fb43457a7402a9156b141e4270065ae363300140ef7846"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "e632511f884f2227df49705fd99f4ebb2ff714c2f869047db331737fd3432f36"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://classic.yarnpkg.com/en/docs/workspaces/",
+      "https://github.com/yarnpkg/yarn/blob/v1.22.22/src/workspace-layout.js",
+      "https://github.com/npm/node-semver#prerelease-tags"
+    ],
+    "basis": "Independently authored minimal metadata from the cited format semantics. Package names, reserved source locators, revisions and integrity placeholders are fictional. No real project, third-party fixture or SBOM producer output is copied or used as gold."
+  },
+  "evidence": [
+    {
+      "path": "input/package.json",
+      "sha256": "cfbd1d420059cc56b52f2905750676064cd73e87a93cab7bf13b146d26023e35",
+      "method": "authored fixture metadata",
+      "claim": "A prerelease on a different version tuple cannot displace the matching external pin."
+    },
+    {
+      "path": "input/packages/consumer/package.json",
+      "sha256": "b8ec6146428fd21f8d6ef6e21256e19d36c28eb3dcac3d7098b5e768924baeed",
+      "method": "authored fixture metadata",
+      "claim": "A prerelease on a different version tuple cannot displace the matching external pin."
+    },
+    {
+      "path": "input/packages/core/package.json",
+      "sha256": "43d2de53218e39bbfb75c70f5497098e53e7f1650cca56ad009edf5e2fdaa482",
+      "method": "authored fixture metadata",
+      "claim": "A prerelease on a different version tuple cannot displace the matching external pin."
+    },
+    {
+      "path": "input/yarn.lock",
+      "sha256": "301541b1ff4c68cfd5fb43457a7402a9156b141e4270065ae363300140ef7846",
+      "method": "authored fixture metadata",
+      "claim": "A prerelease on a different version tuple cannot displace the matching external pin."
+    }
+  ],
+  "limitations": [
+    "Static metadata contract, not a real project, measured installation or full format conformance suite.",
+    "Potential root and package references are scored without claiming activation, runtime reachability or an installed dependency graph.",
+    "Only explicit declared registry/download/VCS origins are compared. Local paths, inferred defaults and actual acquisition provenance are outside the origin metric.",
+    "Package hashes, licenses, PURL conformance, source authenticity and physical placement are unscored. Integrity fields and content hashes are placeholders."
+  ]
+}

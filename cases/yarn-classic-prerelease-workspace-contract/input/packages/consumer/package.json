@@ -1,0 +1,7 @@
+{
+  "name": "benchmark-consumer",
+  "version": "1.0.0",
+  "dependencies": {
+    "benchmark-core": ">= 1.2.0-alpha"
+  }
+}
