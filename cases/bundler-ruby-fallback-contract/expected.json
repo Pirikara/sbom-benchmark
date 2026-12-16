@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "gem",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies",
+        "source_records",
+        "record_dependencies"
+      ],
+      "coverage": "The Linux core and leaf match each other. The generic core and leaf form a second pair on Ruby and Darwin. Each registry declaration belongs to its own GEM section.",
+      "evidence": [
+        "input/Gemfile.lock"
+      ],
+      "packages": [
+        {
+          "id": "core",
+          "name": "benchmark-core",
+          "version": "1.2.3",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://gems.example.invalid/"
+            }
+          ]
+        },
+        {
+          "id": "leaf",
+          "name": "benchmark-leaf",
+          "version": "2.4.0",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://native.example.invalid/"
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "core",
+          "to": "leaf",
+          "relationship": "depends_on"
+        }
+      ],
+      "root_dependencies": [
+        {
+          "to": "core",
+          "scope": "bundler",
+          "name": "declared"
+        }
+      ],
+      "source_records": [
+        {
+          "input": "input/Gemfile.lock",
+          "pointer": "/lines/3",
+          "package": "core",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://gems.example.invalid/"
+            }
+          ]
+        },
+        {
+          "input": "input/Gemfile.lock",
+          "pointer": "/lines/5",
+          "package": "core",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://gems.example.invalid/"
+            }
+          ]
+        },
+        {
+          "input": "input/Gemfile.lock",
+          "pointer": "/lines/11",
+          "package": "leaf",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://native.example.invalid/"
+            }
+          ]
+        },
+        {
+          "input": "input/Gemfile.lock",
+          "pointer": "/lines/12",
+          "package": "leaf",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://native.example.invalid/"
+            }
+          ]
+        }
+      ],
+      "record_dependencies": [
+        {
+          "from": {
+            "input": "input/Gemfile.lock",
+            "pointer": "/lines/3"
+          },
+          "to": {
+            "input": "input/Gemfile.lock",
+            "pointer": "/lines/11"
+          },
+          "relationship": "depends_on"
+        },
+        {
+          "from": {
+            "input": "input/Gemfile.lock",
+            "pointer": "/lines/5"
+          },
+          "to": {
+            "input": "input/Gemfile.lock",
+            "pointer": "/lines/12"
+          },
+          "relationship": "depends_on"
+        }
+      ]
+    }
+  ]
+}

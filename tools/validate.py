@@ -104,6 +104,23 @@ def load(path):
         raise InvalidCorpus(str(error)) from error
 
 
+def bundler_records(path):
+    """Decode the single-remote GEM sections used by the line-record contracts."""
+    rows = {}
+    remotes, in_gem, in_specs = [], False, False
+    for number, line in enumerate(path.read_text().splitlines()):
+        if line and not line.startswith(' '):
+            remotes, in_gem, in_specs = [], line == 'GEM', False
+        elif in_gem and line.startswith('  remote: '):
+            remotes.append(line.removeprefix('  remote: '))
+        elif in_gem and line == '  specs:':
+            in_specs = True
+        elif in_specs and (match := re.fullmatch(r'    ([^ ()]+) \(([^() -]+)(?:-[^() ]+)?\)', line)):
+            require(len(remotes) == 1, 'expected one registry for Bundler spec')
+            rows[str(number)] = {'name': match[1], 'version': match[2], 'registry': remotes[0]}
+    return {'lines': rows}
+
+
 def file_ref(root, ref):
     require(isinstance(ref, dict) and isinstance(ref.get('sha256'), str) and re.fullmatch(r'[0-9a-f]{64}', ref['sha256']), 'missing SHA-256')
     path = relative(root, ref.get('path'))
@@ -477,7 +494,14 @@ def validate(root):
                     path = relative(home, record['input'])
                     require(path.suffix in {'.json','.lock','.yaml'}, 'unsupported source-record format')
                     try:
-                        value = list(yaml.safe_load_all(path.read_text())) if path.suffix == '.yaml' or path.name == 'yarn.lock' else load(path) if path.suffix == '.json' else tomllib.loads(path.read_text())
+                        if path.name == 'Gemfile.lock':
+                            require(pop['ecosystem'] == 'gem' and re.fullmatch(r'/lines/(0|[1-9][0-9]*)', record['pointer']),
+                                    'invalid Bundler record selector')
+                            value = bundler_records(path)
+                        elif path.suffix == '.yaml' or path.name == 'yarn.lock':
+                            value = list(yaml.safe_load_all(path.read_text()))
+                        else:
+                            value = load(path) if path.suffix == '.json' else tomllib.loads(path.read_text())
                         for token in record['pointer'].split('/')[1:]:
                             token = token.replace('~1','/').replace('~0','~')
                             value = value[int(token)] if isinstance(value,list) else value[token]
@@ -487,7 +511,10 @@ def validate(root):
                         if name is None and pop['ecosystem'] == 'npm' and 'node_modules/' in token:
                             name = token.rsplit('node_modules/',1)[1]
                         version = value.get('version')
-                        if pop['ecosystem'] == 'npm' and path.name == 'pnpm-lock.yaml':
+                        if path.name == 'Gemfile.lock':
+                            require(record['declared_origins'] == [{'kind':'declared_registry','url':value['registry']}],
+                                    'Bundler origin differs from the owning GEM section')
+                        elif pop['ecosystem'] == 'npm' and path.name == 'pnpm-lock.yaml':
                             base = token.lstrip('/').split('(',1)[0]
                             name, separator, version = base.rpartition('@')
                             require(bool(separator), 'invalid pnpm record identity')

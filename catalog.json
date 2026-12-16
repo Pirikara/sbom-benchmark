@@ -3555,6 +3555,16 @@
       "id": "gradle-migrated-empty-contract",
       "path": "cases/gradle-migrated-empty-contract/case.json",
       "sha256": "275e68f5cdc5b7ebcc11ca8777719a0d621c3c0b2428c370bb82ebd23124c070"
+    },
+    {
+      "id": "bundler-paired-platforms-contract",
+      "path": "cases/bundler-paired-platforms-contract/case.json",
+      "sha256": "cb3e90d60601cc2d5f79e94eef278a16285a06de8c565ee3012984b18b03c326"
+    },
+    {
+      "id": "bundler-ruby-fallback-contract",
+      "path": "cases/bundler-ruby-fallback-contract/case.json",
+      "sha256": "5b67a84b6c84abcd21190418df731eeb13275d4977f6db8d80516dc03ce3f515"
     }
   ]
 }
