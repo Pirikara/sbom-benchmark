@@ -3535,6 +3535,11 @@
       "id": "cargo-unused-patch-contract",
       "path": "cases/cargo-unused-patch-contract/case.json",
       "sha256": "3a99406c76959365f7aeb7ac8cdebfcf40cc80860eda1b3b0e6a13ce432de0d2"
+    },
+    {
+      "id": "yarn-classic-prerelease-workspace-contract",
+      "path": "cases/yarn-classic-prerelease-workspace-contract/case.json",
+      "sha256": "4c7d0d9280f6cffdba9b2b78ac454504d7b37d07fef392576acd1edc4da9bd65"
     }
   ]
 }

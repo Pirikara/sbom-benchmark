@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies"
+      ],
+      "coverage": "A prerelease on a different version tuple cannot displace the matching external pin. The population includes external packages and their potential direct declarations across projects. Local workspace applications are excluded.",
+      "evidence": [
+        "input/package.json",
+        "input/packages/consumer/package.json",
+        "input/packages/core/package.json",
+        "input/yarn.lock"
+      ],
+      "packages": [
+        {
+          "id": "core",
+          "name": "benchmark-core",
+          "version": "1.2.0-beta.1",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://archives.example.invalid/benchmark-core/-/benchmark-core-1.2.0-beta.1.tgz"
+            }
+          ]
+        }
+      ],
+      "dependencies": [],
+      "root_dependencies": [
+        {
+          "to": "core",
+          "scope": "node",
+          "name": "prod"
+        }
+      ]
+    }
+  ]
+}
