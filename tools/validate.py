@@ -163,7 +163,7 @@ def fixture_file_limit(path):
 
 
 def validate_archive(pop, ids):
-    for field in ('containment_edges', 'archive_references'):
+    for field in ('embedded_jars','containment_edges', 'archive_references'):
         enabled = field in pop['metrics']
         require(enabled == (field in pop), 'inconsistent archive metric')
         if enabled:
@@ -179,6 +179,16 @@ def validate_archive(pop, ids):
             require(child not in visited, 'cyclic containment')
             visited.add(child)
             child = parents[child]
+    paths = set()
+    for jar in pop.get('embedded_jars', []):
+        member = PurePosixPath(jar['path'])
+        require(jar['owner'] in ids and jar['path'] not in paths, 'unknown owner or duplicate JAR path')
+        paths.add(jar['path'])
+        require(not member.is_absolute() and '..' not in member.parts and str(member) == jar['path']
+                and chr(92) not in jar['path'], 'invalid JAR path')
+        require((jar['version'] is None and jar['name'] == member.name)
+                or (text(jar['version']) and len(jar['name'].split(':')) == 2
+                    and all(text(x) for x in jar['name'].split(':'))), 'invalid JAR identity')
     for ref in pop.get('archive_references', []):
         require(ref['owner'] in ids and all(text(v) for v in ref.values()), 'invalid archive owner or value')
         member = PurePosixPath(ref['path'])
@@ -357,7 +367,7 @@ def validate(root):
             summary['runtime_records'] += len(expected['runtime_requirements'])
         population_ids = set()
         for pop in populations:
-            keys(pop, {'id','ecosystem','lifecycle','identity_fields','comparison','closed_world','metrics','coverage','evidence','packages','dependencies','forbidden_packages','source_records','root_dependencies','replacements','record_dependencies','configuration_memberships','containment_edges','archive_references'})
+            keys(pop, {'id','ecosystem','lifecycle','identity_fields','comparison','closed_world','metrics','coverage','evidence','packages','dependencies','forbidden_packages','source_records','root_dependencies','replacements','record_dependencies','configuration_memberships','embedded_jars','containment_edges','archive_references'})
             pid = pop.get('id')
             require(text(pid) and pid not in population_ids, 'duplicate/invalid population id')
             population_ids.add(pid)
@@ -366,7 +376,7 @@ def validate(root):
             require(pop.get('identity_fields') == ['name', 'version'] and pop.get('comparison') == 'distinct-coordinates', 'undefined comparison')
             require(isinstance(pop.get('closed_world'), bool) and text(pop.get('coverage')), 'missing population boundary')
             metrics = pop.get('metrics', [])
-            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'artifact_sha256','coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','recorded_origins','forbidden_packages','source_records','empty_inventory','root_dependencies','go_replacements','record_dependencies','configuration_memberships','containment_edges','archive_references'}, 'invalid metrics')
+            require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'artifact_sha256','coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','recorded_origins','forbidden_packages','source_records','empty_inventory','root_dependencies','go_replacements','record_dependencies','configuration_memberships','embedded_jars','containment_edges','archive_references'}, 'invalid metrics')
             require('recorded_origins' not in metrics or pop.get('lifecycle') in {'installed','installed-metadata'}, 'recorded origins require installed metadata')
             require('coordinate_precision' not in metrics or pop['closed_world'], 'precision on an open population')
             require(case['category'] != 'observed-image' or not pop['closed_world'], 'observed populations are open in schema v1')

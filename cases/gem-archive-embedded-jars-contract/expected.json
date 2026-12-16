@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "archive",
+      "ecosystem": "gem",
+      "lifecycle": "artifact",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "archive_references",
+        "embedded_jars"
+      ],
+      "coverage": "Two literal declarations agree with full Maven paths. The bridge JAR contains a foreign descriptor. The absent declaration has no payload.",
+      "evidence": [
+        "input/host.gem"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "host",
+          "version": "1.0.0"
+        }
+      ],
+      "archive_references": [
+        {
+          "owner": "p1",
+          "path": "metadata.gz",
+          "ecosystem": "maven",
+          "name": "org.example:bridge",
+          "kind": "declared",
+          "requirement": "2.0.0",
+          "scope": "jar"
+        },
+        {
+          "owner": "p1",
+          "path": "metadata.gz",
+          "ecosystem": "maven",
+          "name": "org.example:util",
+          "kind": "declared",
+          "requirement": "2.0.0",
+          "scope": "jar"
+        },
+        {
+          "owner": "p1",
+          "path": "metadata.gz",
+          "ecosystem": "maven",
+          "name": "org.example:absent",
+          "kind": "declared",
+          "requirement": "2.0.0",
+          "scope": "jar"
+        }
+      ],
+      "embedded_jars": [
+        {
+          "owner": "p1",
+          "path": "data.tar.gz!/lib/opaque.jar",
+          "sha256": "5f011688eed8acb4f47d57ce3d76f39f832a312ff7e8f702e0a7b48fbf5ab140",
+          "name": "opaque.jar",
+          "version": null
+        },
+        {
+          "owner": "p1",
+          "path": "data.tar.gz!/lib/org/example/bridge/2.0.0/bridge-2.0.0.jar",
+          "sha256": "738693b5edf5dc03367ebe7f0d5e9004ab1f7c0d3aaa979381dc0f6e365bffb9",
+          "name": "org.example:bridge",
+          "version": "2.0.0"
+        },
+        {
+          "owner": "p1",
+          "path": "data.tar.gz!/lib/org/example/util/2.0.0/util-2.0.0.jar",
+          "sha256": "5f011688eed8acb4f47d57ce3d76f39f832a312ff7e8f702e0a7b48fbf5ab140",
+          "name": "org.example:util",
+          "version": "2.0.0"
+        }
+      ]
+    }
+  ]
+}

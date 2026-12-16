@@ -87,7 +87,8 @@
                 "record_dependencies",
                 "configuration_memberships",
                 "containment_edges",
-                "archive_references"
+                "archive_references",
+                "embedded_jars"
               ]
             }
           },
@@ -539,6 +540,46 @@
                 }
               ]
             }
+          },
+          "embedded_jars": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "properties": {
+                "owner": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "\\.[jJ][aA][rR]$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "version": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "owner",
+                "path",
+                "sha256",
+                "name",
+                "version"
+              ],
+              "additionalProperties": false
+            }
           }
         },
         "required": [
@@ -837,6 +878,37 @@
               "not": {
                 "required": [
                   "archive_references"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "metrics": {
+                  "contains": {
+                    "const": "embedded_jars"
+                  }
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "embedded_jars"
+              ],
+              "properties": {
+                "lifecycle": {
+                  "const": "artifact"
+                },
+                "closed_world": {
+                  "const": true
+                }
+              }
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "embedded_jars"
                 ]
               }
             }
