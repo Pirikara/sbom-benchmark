@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "gradle-migrated-empty-contract",
+  "title": "Gradle explicit empty lock state overrides stale records",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/gradle.lockfile",
+        "sha256": "b69c1f4dd0c60ff350e06489456a55182d8089a56eb25d1c100a1f4fb8ffc30a"
+      },
+      {
+        "path": "input/buildscript-gradle.lockfile",
+        "sha256": "cc1db83c851e45a0b0e61ad70dd325eefc58d053a823317cf17016ee40ea4c41"
+      },
+      {
+        "path": "input/gradle/dependency-locks/runtimeClasspath.lockfile",
+        "sha256": "f7c968a1e3960cae21fe312f3c39aee911d7b9d7c13def1477267984b795678b"
+      },
+      {
+        "path": "input/gradle/dependency-locks/buildscript-classpath.lockfile",
+        "sha256": "b09067fbeb70fae2ef5ff954bf94f50ddacde3b91124371a0715628bfda19734"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "66fe219a5435638bf2aeb3a87c8d0858b71bb6547a30727f9a0e4b48615e1a3e"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://docs.gradle.org/6.7/userguide/dependency_locking.html#lock_state_location_and_format",
+      "https://docs.gradle.org/8.14.7/userguide/dependency_locking.html#migrating_your_legacy_lockfile"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited specifications and upstream serialization source. Package names, UUIDs, revisions and reserved locators are fictional. No real project, third-party fixture or producer output is copied. Expected coordinates, edges and origins are set from input fields before running a producer."
+  },
+  "evidence": [
+    {
+      "path": "input/gradle.lockfile",
+      "sha256": "b69c1f4dd0c60ff350e06489456a55182d8089a56eb25d1c100a1f4fb8ffc30a",
+      "method": "authored fixture metadata",
+      "claim": "Both unified locks explicitly clear the configurations with old pins. No fallback may restore those packages."
+    },
+    {
+      "path": "input/buildscript-gradle.lockfile",
+      "sha256": "cc1db83c851e45a0b0e61ad70dd325eefc58d053a823317cf17016ee40ea4c41",
+      "method": "authored fixture metadata",
+      "claim": "Both unified locks explicitly clear the configurations with old pins. No fallback may restore those packages."
+    },
+    {
+      "path": "input/gradle/dependency-locks/runtimeClasspath.lockfile",
+      "sha256": "f7c968a1e3960cae21fe312f3c39aee911d7b9d7c13def1477267984b795678b",
+      "method": "authored fixture metadata",
+      "claim": "Both unified locks explicitly clear the configurations with old pins. No fallback may restore those packages."
+    },
+    {
+      "path": "input/gradle/dependency-locks/buildscript-classpath.lockfile",
+      "sha256": "b09067fbeb70fae2ef5ff954bf94f50ddacde3b91124371a0715628bfda19734",
+      "method": "authored fixture metadata",
+      "claim": "Both unified locks explicitly clear the configurations with old pins. No fallback may restore those packages."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Coordinate identity collapses placement; configuration memberships retain the input file boundary.",
+    "Only default project and buildscript locations are evaluated. Custom paths, settings scripts, dependency resolution and configuration activation are unscored.",
+    "Empty origins reject unsupported explicit acquisition URLs; separately labeled ecosystem inference is not acquisition evidence.",
+    "PURL correctness, package hashes, licenses, installed contents and runtime reachability are unscored."
+  ]
+}

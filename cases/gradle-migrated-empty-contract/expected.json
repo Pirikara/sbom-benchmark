@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "maven",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "empty_inventory"
+      ],
+      "coverage": "Both unified locks explicitly clear the configurations with old pins. No fallback may restore those packages.",
+      "evidence": [
+        "input/gradle.lockfile",
+        "input/buildscript-gradle.lockfile",
+        "input/gradle/dependency-locks/runtimeClasspath.lockfile",
+        "input/gradle/dependency-locks/buildscript-classpath.lockfile"
+      ],
+      "packages": []
+    }
+  ]
+}

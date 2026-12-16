@@ -3540,6 +3540,21 @@
       "id": "yarn-classic-prerelease-workspace-contract",
       "path": "cases/yarn-classic-prerelease-workspace-contract/case.json",
       "sha256": "4c7d0d9280f6cffdba9b2b78ac454504d7b37d07fef392576acd1edc4da9bd65"
+    },
+    {
+      "id": "gradle-legacy-configurations-contract",
+      "path": "cases/gradle-legacy-configurations-contract/case.json",
+      "sha256": "945d4bca74d0823fff3e6744700cf30499058372d648b4aa960fb4d849d104d4"
+    },
+    {
+      "id": "gradle-partial-migration-contract",
+      "path": "cases/gradle-partial-migration-contract/case.json",
+      "sha256": "971d7722a94e1375773c86415d703ac01749a815acab433d7ca701e513232e31"
+    },
+    {
+      "id": "gradle-migrated-empty-contract",
+      "path": "cases/gradle-migrated-empty-contract/case.json",
+      "sha256": "275e68f5cdc5b7ebcc11ca8777719a0d621c3c0b2428c370bb82ebd23124c070"
     }
   ]
 }

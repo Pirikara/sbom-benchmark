@@ -107,3 +107,37 @@ class GradleInteractions(unittest.TestCase):
         population = read(home/'expected.json')['populations'][0]
         self.assertEqual(population['packages'], [])
         self.assertEqual(population['metrics'], ['empty_inventory'])
+
+
+class GradleMigration(unittest.TestCase):
+    def test_effective_configuration_memberships(self):
+        for slug in ('legacy-configurations', 'partial-migration', 'migrated-empty'):
+            with self.subTest(case=slug):
+                home = ROOT / 'cases' / f'gradle-{slug}-contract'
+                # A unified record owns a configuration even when its set is empty.
+                owners = {}
+                for lock in (home / 'input').rglob('*.lockfile'):
+                    if lock.parent.name == 'dependency-locks':
+                        continue
+                    for row in lock.read_text().splitlines():
+                        if not row or row.startswith('#'):
+                            continue
+                        key, names = row.split('=')
+                        for config in filter(None, names.split(',')):
+                            records = owners.setdefault((lock, config), set())
+                            if key != 'empty':
+                                records.add((key, lock))
+                for lock in (home / 'input').rglob('gradle/dependency-locks/*.lockfile'):
+                    build = lock.stem.startswith('buildscript-')
+                    unified = lock.parents[2] / ('buildscript-gradle.lockfile' if build else 'gradle.lockfile')
+                    config = lock.stem.removeprefix('buildscript-')
+                    owners.setdefault((unified, config), {(line, lock) for line in lock.read_text().splitlines()
+                                                         if line and not line.startswith('#')})
+                actual = {(coordinate, lock.relative_to(home).as_posix(), config)
+                          for (_, config), rows in owners.items() for coordinate, lock in rows}
+                pop = read(home / 'expected.json')['populations'][0]
+                packages = {p['id']: p['name'] + ':' + p['version'] for p in pop['packages']}
+                self.assertEqual(set(packages.values()), {row[0] for row in actual})
+                self.assertEqual(actual, {(packages[m['package']], m['input'], config)
+                                          for m in pop.get('configuration_memberships', [])
+                                          for config in m['configurations']})
