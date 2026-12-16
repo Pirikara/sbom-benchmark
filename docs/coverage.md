@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 684 cases are minimized first-party metadata fixtures, not real projects.
+These 691 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -15,6 +15,13 @@ unscored unless a population explicitly defines them.
 
 | Input family | Condition | Asserted metrics | Case |
 | --- | --- | --- | --- |
+| bun | A deliberately stale lock retains an isolated record without a root or package reference. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-disconnected-record-contract](../cases/bun-disconnected-record-contract/case.json) |
+| bun | An optional target with OS and CPU lists and a libc constraint stays in the lock graph regardless of host. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-platform-lists-contract](../cases/bun-platform-lists-contract/case.json) |
+| npm | A matching optional declaration takes precedence over the same ordinary requirement. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [npm-optional-precedence-contract](../cases/npm-optional-precedence-contract/case.json) |
+| pnpm | Default and named catalog specifiers retain the locked versions and distinct root scopes. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [pnpm-named-catalog-contract](../cases/pnpm-named-catalog-contract/case.json) |
+| go | The version-specific replacement wins over a wildcard for the same required module. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, go_replacements, root_dependencies | [go-exact-over-fallback-contract](../cases/go-exact-over-fallback-contract/case.json) |
+| bun | A referenced workspace uses its nested package while the root uses the hoisted version. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-workspace-nested-contract](../cases/bun-workspace-nested-contract/case.json) |
+| cargo | An unused patch candidate does not replace the locked registry dependency. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [cargo-unused-patch-contract](../cases/cargo-unused-patch-contract/case.json) |
 | npm | npm alias lock contract | coordinate_recall, coordinate_precision, dependency_edges, declared_distribution_urls | [npm-alias-lock-contract](../cases/npm-alias-lock-contract/case.json) |
 | python | python installed metadata contract | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [python-installed-metadata-contract](../cases/python-installed-metadata-contract/case.json) |
 | npm | nested copies retain two versions of one dependency | coordinate_recall, coordinate_precision, dependency_edges | [npm-v1-nested-versions-contract](../cases/npm-v1-nested-versions-contract/case.json) |
@@ -700,7 +707,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | Ecosystem | Coordinates | Package edges | Root declarations | Declared origins | Recorded origins | Source records | Empty inventories | Go replacements | Record edges | Configuration memberships | Archive SHA-256 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | apk | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cargo | 53 | 53 | 48 | 51 | 0 | 49 | 0 | 0 | 0 | 0 | 0 |
+| cargo | 54 | 54 | 49 | 52 | 0 | 49 | 0 | 0 | 0 | 0 | 0 |
 | cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | composer | 18 | 17 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -708,14 +715,14 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | deb | 6 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | gem | 20 | 16 | 13 | 15 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| golang | 77 | 75 | 75 | 75 | 0 | 0 | 0 | 75 | 0 | 0 | 0 |
+| golang | 78 | 76 | 76 | 76 | 0 | 0 | 0 | 76 | 0 | 0 | 0 |
 | hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | helm | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 97 | 91 | 75 | 93 | 0 | 0 | 1 | 0 | 0 | 14 | 0 |
-| npm | 221 | 209 | 149 | 202 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
+| npm | 226 | 214 | 154 | 207 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
 | nuget | 62 | 58 | 54 | 58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pypi | 86 | 67 | 51 | 68 | 1 | 51 | 1 | 0 | 0 | 0 | 4 |

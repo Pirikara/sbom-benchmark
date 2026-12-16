@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "golang",
+      "lifecycle": "declared",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies",
+        "go_replacements"
+      ],
+      "coverage": "The version-specific replacement wins over a wildcard for the same required module.",
+      "evidence": [
+        "input/go.mod"
+      ],
+      "packages": [
+        {
+          "id": "core",
+          "name": "modules.example.invalid/benchmark-core",
+          "version": "v1.2.3",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [],
+      "root_dependencies": [
+        {
+          "to": "core",
+          "scope": "go",
+          "name": "direct"
+        }
+      ],
+      "replacements": [
+        {
+          "package": "core",
+          "kind": "module",
+          "target": "modules.example.invalid/benchmark-exact",
+          "version": "v1.5.0"
+        }
+      ]
+    }
+  ]
+}

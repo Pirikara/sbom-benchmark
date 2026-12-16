@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "npm-optional-precedence-contract",
+  "title": "npm: A matching optional declaration takes precedence over the same ordinary requirement.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package-lock.json",
+        "sha256": "5e686a46a6cfc26cbd9da4d3fcbde4c5a8cf39047602715c0ab4a9cc097de34e"
+      },
+      {
+        "path": "input/package.json",
+        "sha256": "84d6f425dc72c8424e69e5cb7c3a257fe3740567be33e9b890fc7ad3c7d9b8ae"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "829073638d36074b6098a6e055d9d676daaf28446114e234a9d54e9aea58d8e3"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#optionaldependencies",
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/"
+    ],
+    "basis": "Independently authored minimal metadata from the cited format semantics. Package names, reserved source locators, revisions and integrity placeholders are fictional. No real project, third-party fixture or SBOM producer output is copied or used as gold."
+  },
+  "evidence": [
+    {
+      "path": "input/package-lock.json",
+      "sha256": "5e686a46a6cfc26cbd9da4d3fcbde4c5a8cf39047602715c0ab4a9cc097de34e",
+      "method": "authored fixture metadata",
+      "claim": "A matching optional declaration takes precedence over the same ordinary requirement."
+    },
+    {
+      "path": "input/package.json",
+      "sha256": "84d6f425dc72c8424e69e5cb7c3a257fe3740567be33e9b890fc7ad3c7d9b8ae",
+      "method": "authored fixture metadata",
+      "claim": "A matching optional declaration takes precedence over the same ordinary requirement."
+    }
+  ],
+  "limitations": [
+    "Static metadata contract, not a real project, measured installation or full format conformance suite.",
+    "Potential root and package references are scored without claiming activation, runtime reachability or an installed dependency graph.",
+    "Only explicit declared registry/download/VCS origins are compared. Local paths, inferred defaults and actual acquisition provenance are outside the origin metric.",
+    "Package hashes, licenses, PURL conformance, source authenticity and physical placement are unscored. Integrity fields and content hashes are placeholders."
+  ]
+}

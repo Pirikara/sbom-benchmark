@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "cargo",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies"
+      ],
+      "coverage": "An unused patch candidate does not replace the locked registry dependency.",
+      "evidence": [
+        "input/Cargo.lock",
+        "input/Cargo.toml"
+      ],
+      "packages": [
+        {
+          "id": "core",
+          "name": "benchmark-core",
+          "version": "1.0.0",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://github.com/rust-lang/crates.io-index"
+            }
+          ]
+        }
+      ],
+      "dependencies": [],
+      "root_dependencies": [
+        {
+          "to": "core",
+          "scope": "cargo",
+          "name": "normal"
+        }
+      ]
+    }
+  ]
+}

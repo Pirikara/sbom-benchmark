@@ -25,7 +25,7 @@ def population(home, ecosystem):
     return matches[0]
 
 
-def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None):
+def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None, scopes=None):
     pop = population(home, ecosystem)
     ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
 
@@ -38,6 +38,8 @@ def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None
         compare('edges', edges, {(ids[e['from']], ids[e['to']]) for e in pop['dependencies']})
     if 'root_dependencies' in pop['metrics']:
         compare('root targets', direct, {ids[e['to']] for e in pop['root_dependencies']})
+        if scopes is not None:
+            compare('root scopes', scopes, {(ids[e['to']], e['name']) for e in pop['root_dependencies']})
     if replacements is not None and 'go_replacements' in pop['metrics']:
         compare('replacements', replacements,
                 {(ids[r['package']], r['target'], r['version']) for r in pop['replacements']})
@@ -50,15 +52,17 @@ def verify_go():
         for file in (home / 'input').rglob('go.mod'):
             doc = json.loads(command('go', 'mod', 'edit', '-json', file,
                                      GOPROXY='off', GOWORK='off', GOTOOLCHAIN='local'))
+            by_version = {(r['Old']['Path'], r['Old'].get('Version')): r['New']
+                          for r in doc.get('Replace') or []}
             for req in doc.get('Require') or []:
                 coord = req['Path'], req['Version']
                 coordinates.add(coord)
                 if not req.get('Indirect'):
                     direct.add(coord)
-                for replacement in doc.get('Replace') or []:
-                    old, new = replacement['Old'], replacement['New']
-                    if (old['Path'], old.get('Version', coord[1])) == coord:
-                        replacements.add((coord, new['Path'], new.get('Version')))
+                # An exact replacement takes priority over a path-only fallback.
+                new = by_version.get(coord) or by_version.get((coord[0], None))
+                if new:
+                    replacements.add((coord, new['Path'], new.get('Version')))
         check(home, 'golang', coordinates, direct=direct, replacements=replacements)
         yield home
 
@@ -118,21 +122,23 @@ def verify_npm():
     parsed = json.loads(command('node', ROOT / 'tools/read_npm.cjs', npm,
                                 *(p for paths in files.values() for p in paths)))
     for home, paths in files.items():
-        coords, edges, direct = set(), set(), set()
+        coords, edges, direct, scopes = set(), set(), set(), set()
         for path in paths:
             nodes = parsed[str(path)]
-            targets = {dest for node in nodes for dest in node['dependencies']}
+            targets = {dest['location'] for node in nodes for dest in node['dependencies']}
             packages = {n['location']: (n['name'], n['version'] or None) for n in nodes
                         if n['location'] and ('node_modules' in Path(n['location']).parts or n['location'] in targets)}
             coords.update(packages.values())
             for node in nodes:
-                for target in node['dependencies']:
+                for edge in node['dependencies']:
+                    target = edge['location']
                     if target in packages:
                         if node['location'] in packages:
                             edges.add((packages[node['location']], packages[target]))
                         elif not node['location']:
                             direct.add(packages[target])
-        check(home, 'npm', coords, direct=direct, edges=edges)
+                            scopes.add((packages[target], edge['type']))
+        check(home, 'npm', coords, direct=direct, edges=edges, scopes=scopes)
         yield home
 
 

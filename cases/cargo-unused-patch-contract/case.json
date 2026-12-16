@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "cargo-unused-patch-contract",
+  "title": "cargo: An unused patch candidate does not replace the locked registry dependency.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Cargo.lock",
+        "sha256": "b98520d4ac067c35eddd107621ebdc6dc9caaea8aecd2d5a82851cf2cfd8c0d2"
+      },
+      {
+        "path": "input/Cargo.toml",
+        "sha256": "1e63a958e1299f3284cbd2051deeff2f42d9ebceff081d56d5da249e46941217"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "f1d9256b53e527e45b4b49adf851a35eafb30e5999c8069b073272c6ff830e23"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://doc.rust-lang.org/cargo/reference/overriding-dependencies.html#the-patch-section"
+    ],
+    "basis": "Independently authored minimal metadata from the cited format semantics. Package names, reserved source locators, revisions and integrity placeholders are fictional. No real project, third-party fixture or SBOM producer output is copied or used as gold."
+  },
+  "evidence": [
+    {
+      "path": "input/Cargo.lock",
+      "sha256": "b98520d4ac067c35eddd107621ebdc6dc9caaea8aecd2d5a82851cf2cfd8c0d2",
+      "method": "authored fixture metadata",
+      "claim": "An unused patch candidate does not replace the locked registry dependency."
+    },
+    {
+      "path": "input/Cargo.toml",
+      "sha256": "1e63a958e1299f3284cbd2051deeff2f42d9ebceff081d56d5da249e46941217",
+      "method": "authored fixture metadata",
+      "claim": "An unused patch candidate does not replace the locked registry dependency."
+    }
+  ],
+  "limitations": [
+    "Static metadata contract, not a real project, measured installation or full format conformance suite.",
+    "Potential root and package references are scored without claiming activation, runtime reachability or an installed dependency graph.",
+    "Only explicit declared registry/download/VCS origins are compared. Local paths, inferred defaults and actual acquisition provenance are outside the origin metric.",
+    "Package hashes, licenses, PURL conformance, source authenticity and physical placement are unscored. Integrity fields and content hashes are placeholders."
+  ]
+}

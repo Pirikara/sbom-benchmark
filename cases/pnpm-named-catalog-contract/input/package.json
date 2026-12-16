@@ -1,0 +1,9 @@
+{
+  "name": "benchmark-app",
+  "dependencies": {
+    "benchmark-core": "catalog:"
+  },
+  "devDependencies": {
+    "benchmark-leaf": "catalog:tools"
+  }
+}
