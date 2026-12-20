@@ -1,0 +1,25 @@
+[[package]]
+name = "benchmark-core"
+version = "1.0.0"
+description = "Authored fixture"
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+files = []
+
+[package.dependencies]
+benchmark-leaf = ">=2,<3"
+
+[[package]]
+name = "benchmark-leaf"
+version = "1.0.0"
+description = "Authored fixture"
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+files = []
+
+[metadata]
+lock-version = "2.1"
+python-versions = ">=3.10"
+content-hash = "0000000000000000000000000000000000000000000000000000000000000000"

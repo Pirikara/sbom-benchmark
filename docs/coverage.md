@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 697 cases are minimized first-party metadata fixtures, not real projects.
+These 700 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -697,6 +697,9 @@ unscored unless a population explicitly defines them.
 | conda-lock | Conda unified lock with pip records | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [conda-lock-managers-contract](../cases/conda-lock-managers-contract/case.json) |
 | pixi | Pixi v6 selected package records | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [pixi-v6-environment-contract](../cases/pixi-v6-environment-contract/case.json) |
 | pixi | Pixi v7 selected package records | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [pixi-v7-environment-contract](../cases/pixi-v7-environment-contract/case.json) |
+| apk | Fuzzy constraints end at version component boundaries | coordinate_recall, coordinate_precision, dependency_edges | [apk-fuzzy-boundary-contract](../cases/apk-fuzzy-boundary-contract/case.json) |
+| poetry | Marker-specific ranges select distinct locked releases | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies | [poetry-range-forks-contract](../cases/poetry-range-forks-contract/case.json) |
+| poetry | Sole locked version outside the required range | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies | [poetry-range-mismatch-contract](../cases/poetry-range-mismatch-contract/case.json) |
 
 The Pixi v6 and v7 environment cases supersede the two `-selected-` cases
 from `ec75008`. Rattler rejected scalar channels in both inputs and the v6
@@ -712,7 +715,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 
 | Ecosystem | Coordinates | Package edges | Root declarations | Declared origins | Recorded origins | Source records | Empty inventories | Go replacements | Record edges | Configuration memberships | Archive SHA-256 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| apk | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| apk | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | cargo | 54 | 54 | 49 | 52 | 0 | 49 | 0 | 0 | 0 | 0 | 0 |
 | cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | composer | 18 | 17 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -731,7 +734,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | npm | 227 | 215 | 155 | 208 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
 | nuget | 62 | 58 | 54 | 58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| pypi | 86 | 67 | 51 | 68 | 1 | 51 | 1 | 0 | 0 | 0 | 4 |
+| pypi | 88 | 69 | 53 | 68 | 1 | 51 | 1 | 0 | 0 | 0 | 4 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shards | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
