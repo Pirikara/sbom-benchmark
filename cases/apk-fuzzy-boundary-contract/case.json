@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "apk-fuzzy-boundary-contract",
+  "title": "Fuzzy constraints end at version component boundaries",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "rootfs",
+    "files": [
+      {
+        "path": "input/etc/os-release",
+        "sha256": "4a39cdef919fba8f27bcc43b1a56924f2a034bc41174192ea5b1beccd9891b8d"
+      },
+      {
+        "path": "input/lib/apk/db/installed",
+        "sha256": "0b1ad5e1555e772b7700c8e1f95bec5f96e6c866be55bec872ee63a455e1d4d3"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "a2dc26b3f1cd863ac27db15dff4c106ec14dac9c1855c86d0ab2bddb3bc8fa5b"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata. Both targets are installed at 1.37.0-r20. Only the leaf satisfies its dependency. The other record does not satisfy ~1.3 even though its spelling starts with 1.3.",
+    "specifications": [
+      "https://wiki.alpinelinux.org/wiki/Alpine_Package_Keeper"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/etc/os-release",
+      "sha256": "4a39cdef919fba8f27bcc43b1a56924f2a034bc41174192ea5b1beccd9891b8d",
+      "method": "authored fixture metadata",
+      "claim": "Both targets are installed at 1.37.0-r20. Only the leaf satisfies its dependency. The other record does not satisfy ~1.3 even though its spelling starts with 1.3."
+    },
+    {
+      "path": "input/lib/apk/db/installed",
+      "sha256": "0b1ad5e1555e772b7700c8e1f95bec5f96e6c866be55bec872ee63a455e1d4d3",
+      "method": "authored fixture metadata",
+      "claim": "Both targets are installed at 1.37.0-r20. Only the leaf satisfies its dependency. The other record does not satisfy ~1.3 even though its spelling starts with 1.3."
+    }
+  ],
+  "limitations": [
+    "Synthetic installed metadata. Only numeric fuzzy constraints with a component boundary are evaluated, without solving an installation.",
+    "Synthetic checksum fields distinguish records for apk readers and do not attest to any package archive."
+  ]
+}

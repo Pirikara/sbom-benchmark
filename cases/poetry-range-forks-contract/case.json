@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "poetry-range-forks-contract",
+  "title": "Marker-specific ranges select distinct locked releases",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/poetry.lock",
+        "sha256": "fafac10f969e18489ecb791282f6fec2015d2909910ae2610778ae968e94ad37"
+      },
+      {
+        "path": "input/pyproject.toml",
+        "sha256": "baf84b34d24e638da69e719e7223332e0edf769de638e94b4d3169f203653868"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "43b597af4a60aefc55197bd3f81aa95a616ea69620f7d004b28abb90f3bb41c9"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata. Each conditional range selects one different locked leaf. Both potential edges are in scope.",
+    "specifications": [
+      "https://python-poetry.org/docs/dependency-specification/",
+      "https://python-poetry.org/docs/managing-dependencies/",
+      "https://packaging.python.org/en/latest/specifications/dependency-specifiers/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/poetry.lock",
+      "sha256": "fafac10f969e18489ecb791282f6fec2015d2909910ae2610778ae968e94ad37",
+      "method": "authored fixture metadata",
+      "claim": "Each conditional range selects one different locked leaf. Both potential edges are in scope."
+    },
+    {
+      "path": "input/pyproject.toml",
+      "sha256": "baf84b34d24e638da69e719e7223332e0edf769de638e94b4d3169f203653868",
+      "method": "authored fixture metadata",
+      "claim": "Each conditional range selects one different locked leaf. Both potential edges are in scope."
+    }
+  ],
+  "limitations": [
+    "Static lock records and satisfiable dependency targets only. No installation, lock freshness, marker equivalence or execution is asserted."
+  ]
+}

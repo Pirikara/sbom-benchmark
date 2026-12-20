@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "python-records",
+      "ecosystem": "pypi",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "root_dependencies"
+      ],
+      "coverage": "Deliberately inconsistent metadata. Retain both records but no edge from core to leaf because 1.0.0 fails >=2,<3.",
+      "evidence": [
+        "input/poetry.lock",
+        "input/pyproject.toml"
+      ],
+      "packages": [
+        {
+          "id": "core",
+          "name": "benchmark-core",
+          "version": "1.0.0"
+        },
+        {
+          "id": "lower",
+          "name": "benchmark-leaf",
+          "version": "1.0.0"
+        }
+      ],
+      "dependencies": [],
+      "root_dependencies": [
+        {
+          "to": "core",
+          "scope": "base",
+          "name": ""
+        }
+      ]
+    }
+  ]
+}

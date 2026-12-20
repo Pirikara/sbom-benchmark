@@ -3565,6 +3565,21 @@
       "id": "bundler-ruby-fallback-contract",
       "path": "cases/bundler-ruby-fallback-contract/case.json",
       "sha256": "5b67a84b6c84abcd21190418df731eeb13275d4977f6db8d80516dc03ce3f515"
+    },
+    {
+      "id": "apk-fuzzy-boundary-contract",
+      "path": "cases/apk-fuzzy-boundary-contract/case.json",
+      "sha256": "4becc87274ae6746e4e033fcb1d8f800fcd2f35676c0b10abbfa38af732c37fe"
+    },
+    {
+      "id": "poetry-range-forks-contract",
+      "path": "cases/poetry-range-forks-contract/case.json",
+      "sha256": "69d0195fc6f8a02b4f83bf650a7f44a1debea2af4add897912b2b6648c55f85b"
+    },
+    {
+      "id": "poetry-range-mismatch-contract",
+      "path": "cases/poetry-range-mismatch-contract/case.json",
+      "sha256": "6780c78aef407b1289f3c0b2dd6f9b856c011bbf5a30fe67b950db2beeaa3b1b"
     }
   ]
 }

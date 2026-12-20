@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "python-records",
+      "ecosystem": "pypi",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "root_dependencies"
+      ],
+      "coverage": "Each conditional range selects one different locked leaf. Both potential edges are in scope.",
+      "evidence": [
+        "input/poetry.lock",
+        "input/pyproject.toml"
+      ],
+      "packages": [
+        {
+          "id": "core",
+          "name": "benchmark-core",
+          "version": "1.0.0"
+        },
+        {
+          "id": "lower",
+          "name": "benchmark-leaf",
+          "version": "1.0.0"
+        },
+        {
+          "id": "upper",
+          "name": "benchmark-leaf",
+          "version": "2.0.0"
+        }
+      ],
+      "dependencies": [
+        {
+          "relationship": "depends_on",
+          "from": "core",
+          "to": "lower"
+        },
+        {
+          "relationship": "depends_on",
+          "from": "core",
+          "to": "upper"
+        }
+      ],
+      "root_dependencies": [
+        {
+          "to": "core",
+          "scope": "base",
+          "name": ""
+        }
+      ]
+    }
+  ]
+}
