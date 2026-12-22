@@ -1,6 +1,6 @@
 # Data validation only; no SBOM producers or target project dependencies.
 jsonschema==4.26.0
 PyYAML==6.0.4
-py-rattler==0.30.0
+py-rattler==0.30.2
 uv==0.13.15
 packaging==26.0
