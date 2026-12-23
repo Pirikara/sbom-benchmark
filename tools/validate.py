@@ -318,7 +318,7 @@ def validate(root):
                 require(input_bytes <= 131072, 'authored fixture input exceeds 128 KiB; minimize it')
                 require(fp.is_relative_to(directory), 'fixture file outside input directory')
                 require(fp not in declared, 'duplicate fixture file')
-                if fp.suffix == '.toml' or fp.name in {'Cargo.lock','uv.lock','poetry.lock'}:
+                if fp.name.endswith(('.toml', '.py.lock', '.pyw.lock')) or fp.name in {'Cargo.lock','uv.lock','poetry.lock'}:
                     try: tomllib.loads(fp.read_text())
                     except (ValueError,UnicodeError) as error: raise InvalidCorpus('invalid TOML fixture: '+str(fp)) from error
                 elif fp.name.endswith('.sbt.lock') or fp.suffix == '.json' or fp.name in {'Pipfile.lock','bun.lock','deno.lock','renv.lock','Package.resolved','conan.lock'}:

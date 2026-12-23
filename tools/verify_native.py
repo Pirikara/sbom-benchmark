@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / 'cases'
@@ -92,8 +93,32 @@ def verify_bundler():
 
 
 def verify_uv():
-    # Only this bounded model has the root -> core -> leaf shape.
     uv = Path(sys.executable).parent / 'uv'
+    # The script lock stands alone. Provide an empty metadata block so the
+    # frozen reader gets every dependency exclusively from the copied lock.
+    home = CASES / 'uv-script-manifest-contract'
+    with tempfile.TemporaryDirectory() as tmp:
+        script = Path(tmp) / 'daily.py'
+        script.write_text('# /// script\n# dependencies = []\n# ///\n')
+        script.with_suffix('.py.lock').write_bytes((home / 'input/daily.py.lock').read_bytes())
+        tree = command(uv, 'tree', '--no-config', '--offline', '--frozen', '--universal',
+                       '--no-python-downloads', '--color', 'never', '--script', script)
+    direct, edges, coordinates = set(), set(), set()
+    parent = None
+    for line in tree.splitlines():
+        match = re.fullmatch(r'([├└]── )?([\w-]+) v(\S+)', line)
+        if not match or (match[1] and not parent):
+            raise ValueError(f'{home.name}: unexpected script tree entry {line!r}')
+        coord = match[2], match[3]
+        coordinates.add(coord)
+        if match[1]:
+            edges.add((parent, coord))
+        else:
+            direct.add(coord)
+            parent = coord
+    check(home, 'pypi', coordinates, direct=direct, edges=edges)
+    yield home
+
     for home in sorted(CASES.glob('uv-interactions-*-contract')):
         tree = command(uv, 'tree', '--no-config', '--offline', '--frozen', '--universal',
                        '--all-groups', '--no-python-downloads', '--color', 'never',

@@ -327,6 +327,11 @@
       "sha256": "a75b5be6b5c989a9527653e3296bfabfbf60f08e65cb5100460703d7b638ea28"
     },
     {
+      "id": "uv-script-manifest-contract",
+      "path": "cases/uv-script-manifest-contract/case.json",
+      "sha256": "9e7d2b8d6c85977e101ebd43c5db620733e03cdb7607df62245e4fc75fdd30c9"
+    },
+    {
       "id": "yarn-berry-npm-contract",
       "path": "cases/yarn-berry-npm-contract/case.json",
       "sha256": "c22bec99834a813b4782d8d912a4aea2bd68d5202491d8245380b278ae720269"
