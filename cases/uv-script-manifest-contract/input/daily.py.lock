@@ -1,0 +1,25 @@
+version = 1
+revision = 3
+requires-python = ">=3.11"
+
+[manifest]
+requirements = [
+    { name = "benchmark-report", specifier = "==1.2.0" },
+    { name = "benchmark-terminal", marker = "sys_platform == 'win32'" },
+]
+
+[[package]]
+name = "benchmark-codec"
+version = "2.0.1"
+source = { registry = "https://pypi.org/simple" }
+
+[[package]]
+name = "benchmark-report"
+version = "1.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [{ name = "benchmark-codec" }]
+
+[[package]]
+name = "benchmark-terminal"
+version = "3.0.0"
+source = { registry = "https://pypi.org/simple" }

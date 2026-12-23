@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 701 independently authored, minimized metadata
-contracts. There are 717 cases in total. Package inventories cover 56 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 702 independently authored, minimized metadata
+contracts. There are 718 cases in total. Package inventories cover 56 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -138,7 +138,7 @@ CI also runs `python3 tools/verify_native.py` with Go, Ruby with Bundler and
 Node 22.19.0 (npm 10.9.3 with Arborist, including shrinkwrap support). The readers
 check Go requirements and replacements, Bundler lock entries and satisfiable
 links, npm virtual trees and the universal dependency trees in the uv
-interaction model (using the pinned uv CLI in the virtual environment).
+interaction model and standalone script lock (using the pinned uv CLI in the virtual environment).
 They compare direct targets where specified.
 These checks cover static records, without installing packages or resolving
 a fresh dependency graph. CI runs on pushes, pull requests, weekly schedules,

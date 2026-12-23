@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "uv-script-manifest-contract",
+  "title": "uv script manifest without a project package",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/daily.py.lock",
+        "sha256": "90f648e2bdd176fe04a7b15b5333f456d6b1dbdd1595f33d6450e2571999532f"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "5478a3d5b9245736fce7f58390c9d57c0b2f4c3bafae0737fee639e10887fe99"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Independently authored fictional metadata, not copied projects, upstream fixtures or SBOM output. Expected identities, scopes and locators follow literal input records.",
+    "specifications": [
+      "https://docs.astral.sh/uv/guides/scripts/#locking-dependencies",
+      "https://packaging.python.org/en/latest/specifications/dependency-specifiers/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/daily.py.lock",
+      "sha256": "90f648e2bdd176fe04a7b15b5333f456d6b1dbdd1595f33d6450e2571999532f",
+      "method": "authored fixture metadata",
+      "claim": "The manifest identifies both direct requirements. The package records establish versions, indexes and the report to codec edge."
+    }
+  ],
+  "limitations": [
+    "Static lock only. Script freshness, installation and marker activation are unscored."
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "python-records",
+      "ecosystem": "pypi",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "source_records",
+        "root_dependencies"
+      ],
+      "coverage": "All three packages from one script lock. Both manifest requirements are direct, including the conditional one. Only the report package declares the codec.",
+      "evidence": [
+        "input/daily.py.lock"
+      ],
+      "packages": [
+        {
+          "id": "codec",
+          "name": "benchmark-codec",
+          "version": "2.0.1",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://pypi.org/simple"
+            }
+          ]
+        },
+        {
+          "id": "report",
+          "name": "benchmark-report",
+          "version": "1.2.0",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://pypi.org/simple"
+            }
+          ]
+        },
+        {
+          "id": "terminal",
+          "name": "benchmark-terminal",
+          "version": "3.0.0",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://pypi.org/simple"
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "relationship": "depends_on",
+          "from": "report",
+          "to": "codec"
+        }
+      ],
+      "source_records": [
+        {
+          "package": "codec",
+          "input": "input/daily.py.lock",
+          "pointer": "/package/0",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://pypi.org/simple"
+            }
+          ]
+        },
+        {
+          "package": "report",
+          "input": "input/daily.py.lock",
+          "pointer": "/package/1",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://pypi.org/simple"
+            }
+          ]
+        },
+        {
+          "package": "terminal",
+          "input": "input/daily.py.lock",
+          "pointer": "/package/2",
+          "declared_origins": [
+            {
+              "kind": "declared_registry",
+              "url": "https://pypi.org/simple"
+            }
+          ]
+        }
+      ],
+      "root_dependencies": [
+        {
+          "to": "report",
+          "scope": "base",
+          "name": ""
+        },
+        {
+          "to": "terminal",
+          "scope": "base",
+          "name": ""
+        }
+      ]
+    }
+  ]
+}
