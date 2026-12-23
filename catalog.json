@@ -3580,6 +3580,11 @@
       "id": "poetry-range-mismatch-contract",
       "path": "cases/poetry-range-mismatch-contract/case.json",
       "sha256": "6780c78aef407b1289f3c0b2dd6f9b856c011bbf5a30fe67b950db2beeaa3b1b"
+    },
+    {
+      "id": "swift-v2-git-trailing-slash-contract",
+      "path": "cases/swift-v2-git-trailing-slash-contract/case.json",
+      "sha256": "3aaeb0587dd0f4ca962db020435650000d5bf767d87ac2e0ad4f679c715f04d1"
     }
   ]
 }
