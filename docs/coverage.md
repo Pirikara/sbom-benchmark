@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 700 cases are minimized first-party metadata fixtures, not real projects.
+These 701 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -106,6 +106,7 @@ unscored unless a population explicitly defines them.
 | nuget | flat records do not identify feeds or package edges | coordinate_recall, coordinate_precision, declared_origins | [nuget-packages-config-origins-contract](../cases/nuget-packages-config-origins-contract/case.json) |
 | swift | release and branch pins preserve separate version and revision | coordinate_recall, coordinate_precision, declared_origins | [swift-v1-declared-origins-contract](../cases/swift-v1-declared-origins-contract/case.json) |
 | swift | semantic release and revision-only pins preserve their locators | coordinate_recall, coordinate_precision, declared_origins | [swift-v2-declared-origins-contract](../cases/swift-v2-declared-origins-contract/case.json) |
+| swift | mixed-case repository names and trailing slashes on Git locations | coordinate_recall, coordinate_precision, declared_origins | [swift-v2-git-trailing-slash-contract](../cases/swift-v2-git-trailing-slash-contract/case.json) |
 | swift | registry identity and original SCM do not establish a registry URL | coordinate_recall, coordinate_precision, declared_origins | [swift-v3-registry-origin-boundary-contract](../cases/swift-v3-registry-origin-boundary-contract/case.json) |
 | conan | explicit graph nodes and host/build contexts | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [conan-v1-host-build-contract](../cases/conan-v1-host-build-contract/case.json) |
 | conan | retained candidates do not establish a selected graph | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [conan-v2-candidate-set-contract](../cases/conan-v2-candidate-set-contract/case.json) |
@@ -738,7 +739,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shards | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| swift | 4 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| swift | 5 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | wordpress | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NuGet origin assertions currently reject unsupported feed attribution; they do
