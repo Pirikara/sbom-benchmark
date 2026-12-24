@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "pear-records",
+      "ecosystem": "pear",
+      "lifecycle": "installed-metadata",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "forbidden_packages"
+      ],
+      "coverage": "Only package records in .registry count. Use the top-level name and version.release, excluding API versions, nested requirements and backups.",
+      "evidence": [
+        "input/usr/local/lib/php/.registry/bench_core.reg",
+        "input/usr/local/lib/php/.registry/.channel.pecl.php.net/bench_ext.reg",
+        "input/opt/php/.registry/.channel.packages.example.invalid/bench_alt.reg",
+        "input/opt/php/.registry/retired.reg.bak"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "Bench_Core",
+          "version": "1.4.3"
+        },
+        {
+          "id": "p2",
+          "name": "bench_ext",
+          "version": "2.0.0RC1"
+        },
+        {
+          "id": "p3",
+          "name": "Bench_Alt",
+          "version": "3.0.2"
+        }
+      ],
+      "forbidden_packages": [
+        {
+          "name": "Bench_Core",
+          "version": "1.4.0"
+        },
+        {
+          "name": "Retired",
+          "version": "0.9.0"
+        },
+        {
+          "name": "Bench_Declared",
+          "version": "1.0.0"
+        }
+      ]
+    }
+  ]
+}

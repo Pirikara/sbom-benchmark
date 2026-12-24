@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 702 cases are minimized first-party metadata fixtures, not real projects.
+These 703 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -693,6 +693,7 @@ unscored unless a population explicitly defines them.
 | shards | Crystal Shards v1 Git identity | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [shards-v1-git-contract](../cases/shards-v1-git-contract/case.json) |
 | shards | Crystal Shards v2 Git identity | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [shards-v2-git-contract](../cases/shards-v2-git-contract/case.json) |
 | github-actions | Action subpath and reusable workflow | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, forbidden_packages | [github-actions-uses-contract](../cases/github-actions-uses-contract/case.json) |
+| pear | PEAR and PECL releases, custom channel and ignored backup | coordinate_recall, coordinate_precision, forbidden_packages | [pear-installed-channels-contract](../cases/pear-installed-channels-contract/case.json) |
 | wordpress | WordPress plugin dependencies by slug | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [wordpress-plugin-headers-contract](../cases/wordpress-plugin-headers-contract/case.json) |
 | maven-tree | Resolved Maven JSON dependency tree | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [maven-tree-resolved-contract](../cases/maven-tree-resolved-contract/case.json) |
 | sbt | sbt Scala binary suffix and multiple artifacts | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [sbt-lock-cross-build-contract](../cases/sbt-lock-cross-build-contract/case.json) |
@@ -736,6 +737,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | npm | 227 | 215 | 155 | 208 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
 | nuget | 62 | 58 | 54 | 58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pypi | 89 | 70 | 54 | 69 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

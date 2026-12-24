@@ -3590,6 +3590,11 @@
       "id": "swift-v2-git-trailing-slash-contract",
       "path": "cases/swift-v2-git-trailing-slash-contract/case.json",
       "sha256": "3aaeb0587dd0f4ca962db020435650000d5bf767d87ac2e0ad4f679c715f04d1"
+    },
+    {
+      "id": "pear-installed-channels-contract",
+      "path": "cases/pear-installed-channels-contract/case.json",
+      "sha256": "29daef8f34b345e9d70b3d647824f29d3e8a661d2ce5fb4e67569b065b90140c"
     }
   ]
 }
