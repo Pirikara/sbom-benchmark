@@ -7,7 +7,7 @@ recorded in each case descriptor and expectations document.
 
 Two more archive populations check six embedded JAR occurrences by owner, path, digest and identity.
 
-Eight artifact populations check physical containment and archive references separately. The package edge column counts dependency assertions only.
+Eight artifact populations check physical containment and archive references separately. The WAR includes both a provided library and a launcher JAR outside the library directories. The package edge column counts dependency assertions only.
 
 The table describes assertions, not complete support for every feature of a format.
 Peer occurrences, marker activation, installation, and archive authenticity are
