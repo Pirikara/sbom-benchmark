@@ -10,13 +10,13 @@
     "files": [
       {
         "path": "input/host.war",
-        "sha256": "986f629269a94afcdabd0064253b0be771a321d1f199fed8cc3d53917e8d6b1a"
+        "sha256": "ff0a8a9d4fec6dbac5b831ecefe516d49cf20c86de127a17c4644f9884ea9e08"
       }
     ]
   },
   "provenance": {
     "authored_by": "Pirikara",
-    "basis": "One nested JAR physically exists. The POM-only external dependency is not present. Runtime classpath behavior is out of scope.",
+    "basis": "The WAR contains a provided library and a launcher outside the standard library directories. Each JAR carries its own Maven descriptor. The dependency named only in the outer POM is absent. Runtime classpath behavior is out of scope.",
     "specifications": [
       "https://docs.spring.io/spring-boot/specification/executable-jar/nested-jars.html"
     ]
@@ -27,13 +27,13 @@
   "evidence": [
     {
       "path": "input/host.war",
-      "sha256": "986f629269a94afcdabd0064253b0be771a321d1f199fed8cc3d53917e8d6b1a",
+      "sha256": "ff0a8a9d4fec6dbac5b831ecefe516d49cf20c86de127a17c4644f9884ea9e08",
       "method": "authored fixture metadata",
-      "claim": "One nested JAR physically exists. The POM-only external dependency is not present. Runtime classpath behavior is out of scope."
+      "claim": "The WAR contains a provided library and a launcher outside the standard library directories. Each JAR carries its own Maven descriptor. The dependency named only in the outer POM is absent. Runtime classpath behavior is out of scope."
     }
   ],
   "expectations": {
     "path": "expected.json",
-    "sha256": "f2dc4d702fdc5ed678d179df700e94ab54e8b1356824b9f116c277ebce052848"
+    "sha256": "9a029ffae98f975db32018334fa8e8ff5bda0617ba19f82b88b7be43827c2665"
   }
 }

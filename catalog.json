@@ -3494,7 +3494,7 @@
     {
       "id": "war-physical-containment-contract",
       "path": "cases/war-physical-containment-contract/case.json",
-      "sha256": "44097383c00ec1c9a6dc4344cd5b2c41b73f65f9104ca83f0133d6aeaa9e03c6"
+      "sha256": "99dad5654c0700b462e5ef3707195bd06bdbd1ea9247eeedd41030db6128d230"
     },
     {
       "id": "gem-archive-embedded-jars-contract",
