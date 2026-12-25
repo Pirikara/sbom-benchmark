@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 703 cases are minimized first-party metadata fixtures, not real projects.
+These 704 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -32,6 +32,7 @@ unscored unless a population explicitly defines them.
 | yarn | A prerelease on a different version tuple cannot displace the matching external pin. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [yarn-classic-prerelease-workspace-contract](../cases/yarn-classic-prerelease-workspace-contract/case.json) |
 | yarn | Berry root resolution redirects a transitive request | coordinate_recall, coordinate_precision, dependency_edges | [yarn-berry-root-override-contract](../cases/yarn-berry-root-override-contract/case.json) |
 | poetry | Legacy lock 1.0 with a shared file table | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [poetry-v1-metadata-contract](../cases/poetry-v1-metadata-contract/case.json) |
+| gem-installed | RubyGems runtime and development declarations with legacy fallbacks | coordinate_recall, coordinate_precision, dependency_edges | [gem-installed-compatibility-contract](../cases/gem-installed-compatibility-contract/case.json) |
 | gem-archive | JRuby declarations with matching payloads and conflicting inner metadata | coordinate_recall, coordinate_precision, archive_references, embedded_jars | [gem-archive-embedded-jars-contract](../cases/gem-archive-embedded-jars-contract/case.json) |
 | nuget-archive | NuGet archives with repeated Java payloads and an unnamed library | coordinate_recall, coordinate_precision, archive_references, embedded_jars | [nuget-archive-embedded-jars-contract](../cases/nuget-archive-embedded-jars-contract/case.json) |
 | sdist | sdist physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [sdist-physical-containment-contract](../cases/sdist-physical-containment-contract/case.json) |
@@ -725,7 +726,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conda | 4 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | deb | 6 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| gem | 22 | 18 | 15 | 17 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
+| gem | 23 | 19 | 15 | 17 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | golang | 78 | 76 | 76 | 76 | 0 | 0 | 0 | 76 | 0 | 0 | 0 |
 | hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
