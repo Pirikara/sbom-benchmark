@@ -782,10 +782,11 @@ cannot distinguish equal name/version pairs that differ only in Julia UUID or
 Conan context; this limitation is not claimed as covered by adding cases.
 
 
-The artifact populations cover names/versions of submitted JAR/WAR, Wheel, Egg, Python sdist, Egg, Python sdist,
-NuGet, Debian, RPM, npm and RubyGems files, not installation or runtime reachability. JAR/WAR
-contracts include enclosing archives and physically nested libraries; dependency
-and containment edges are not yet scored there. Source-only requirements inside
+Artifact populations cover names and versions of JAR, WAR, Wheel, Egg, Python sdist,
+NuGet, Debian, RPM, npm and RubyGems files. The JAR and WAR containment contracts
+score physical membership separately from dependency declarations. The JAR case
+includes a group-prefixed library with a POM and no Maven properties.
+Runtime classpath behavior remains unscored. Source-only requirements inside
 POM, METADATA, nuspec and control files are not additional bundled artifacts.
 The RPM SQLite contract is an isolated two-package database built from first-party
 empty-payload specs and queried independently with RPM. It is not an OS snapshot.
