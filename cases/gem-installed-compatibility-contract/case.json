@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "gem-installed-compatibility-contract",
+  "title": "Typed RubyGems dependencies with legacy compatibility branches",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "rootfs",
+    "files": [
+      {
+        "path": "input/usr/local/lib/ruby/gems/2.5.0/specifications/bench-reader-1.2.0.gemspec",
+        "sha256": "eab2acd53a53b9b16d72ad0c92f60c0c4db217bba560654192d4fb1be1b79369"
+      },
+      {
+        "path": "input/usr/local/lib/ruby/gems/2.5.0/specifications/bench-codec-1.3.0.gemspec",
+        "sha256": "e1a5c994fc48225646b151cc6eb1d3dba2389b5a3d0a9879787c05cb672c9271"
+      },
+      {
+        "path": "input/usr/local/lib/ruby/gems/2.5.0/specifications/bench-tests-1.4.0.gemspec",
+        "sha256": "0d8a2e7ca8a2cbd6e61aca041499a60925a8137d6a5012799609d071868181b2"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Fictional installed specifications with the RubyGems 1.2 or newer runtime and development API. Both compatibility branches repeat the combined dependency list.",
+    "specifications": [
+      "https://guides.rubygems.org/specification-reference/"
+    ]
+  },
+  "limitations": [
+    "The scope assumes support for typed dependencies. Installed metadata does not establish gem activation or file presence."
+  ],
+  "evidence": [
+    {
+      "path": "input/usr/local/lib/ruby/gems/2.5.0/specifications/bench-reader-1.2.0.gemspec",
+      "sha256": "eab2acd53a53b9b16d72ad0c92f60c0c4db217bba560654192d4fb1be1b79369",
+      "method": "authored fixture metadata",
+      "claim": "Three installed gem specifications. Only bench-reader requires bench-codec at runtime. The development declarations and untyped fallback branches must not introduce runtime edges."
+    },
+    {
+      "path": "input/usr/local/lib/ruby/gems/2.5.0/specifications/bench-codec-1.3.0.gemspec",
+      "sha256": "e1a5c994fc48225646b151cc6eb1d3dba2389b5a3d0a9879787c05cb672c9271",
+      "method": "authored fixture metadata",
+      "claim": "Three installed gem specifications. Only bench-reader requires bench-codec at runtime. The development declarations and untyped fallback branches must not introduce runtime edges."
+    },
+    {
+      "path": "input/usr/local/lib/ruby/gems/2.5.0/specifications/bench-tests-1.4.0.gemspec",
+      "sha256": "0d8a2e7ca8a2cbd6e61aca041499a60925a8137d6a5012799609d071868181b2",
+      "method": "authored fixture metadata",
+      "claim": "Three installed gem specifications. Only bench-reader requires bench-codec at runtime. The development declarations and untyped fallback branches must not introduce runtime edges."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "3364fdc0982c6d6a159f3a14743b27e64e9f137008296dbf05c1d5ea148aa925"
+  }
+}

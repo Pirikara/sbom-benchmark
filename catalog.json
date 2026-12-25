@@ -3595,6 +3595,11 @@
       "id": "pear-installed-channels-contract",
       "path": "cases/pear-installed-channels-contract/case.json",
       "sha256": "29daef8f34b345e9d70b3d647824f29d3e8a661d2ce5fb4e67569b065b90140c"
+    },
+    {
+      "id": "gem-installed-compatibility-contract",
+      "path": "cases/gem-installed-compatibility-contract/case.json",
+      "sha256": "a56962770c694ffb6e5adcfe9179949cc40b2ca82cc2579905fcd2f41665fe94"
     }
   ]
 }
