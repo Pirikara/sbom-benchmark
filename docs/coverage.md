@@ -1,13 +1,13 @@
 # Authored contract coverage
 
-These 700 cases are minimized first-party metadata fixtures, not real projects.
+These 704 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
 
 Two more archive populations check six embedded JAR occurrences by owner, path, digest and identity.
 
-Eight artifact populations check physical containment and archive references separately. The package edge column counts dependency assertions only.
+Eight artifact populations check physical containment and archive references separately. The WAR includes both a provided library and a launcher JAR outside the library directories. The package edge column counts dependency assertions only.
 
 The table describes assertions, not complete support for every feature of a format.
 Peer occurrences, marker activation, installation, and archive authenticity are
@@ -32,6 +32,7 @@ unscored unless a population explicitly defines them.
 | yarn | A prerelease on a different version tuple cannot displace the matching external pin. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [yarn-classic-prerelease-workspace-contract](../cases/yarn-classic-prerelease-workspace-contract/case.json) |
 | yarn | Berry root resolution redirects a transitive request | coordinate_recall, coordinate_precision, dependency_edges | [yarn-berry-root-override-contract](../cases/yarn-berry-root-override-contract/case.json) |
 | poetry | Legacy lock 1.0 with a shared file table | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [poetry-v1-metadata-contract](../cases/poetry-v1-metadata-contract/case.json) |
+| gem-installed | RubyGems runtime and development declarations with legacy fallbacks | coordinate_recall, coordinate_precision, dependency_edges | [gem-installed-compatibility-contract](../cases/gem-installed-compatibility-contract/case.json) |
 | gem-archive | JRuby declarations with matching payloads and conflicting inner metadata | coordinate_recall, coordinate_precision, archive_references, embedded_jars | [gem-archive-embedded-jars-contract](../cases/gem-archive-embedded-jars-contract/case.json) |
 | nuget-archive | NuGet archives with repeated Java payloads and an unnamed library | coordinate_recall, coordinate_precision, archive_references, embedded_jars | [nuget-archive-embedded-jars-contract](../cases/nuget-archive-embedded-jars-contract/case.json) |
 | sdist | sdist physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [sdist-physical-containment-contract](../cases/sdist-physical-containment-contract/case.json) |
@@ -57,6 +58,7 @@ unscored unless a population explicitly defines them.
 | deno | Deno v4 npm specifiers and package records | coordinate_recall, coordinate_precision, dependency_edges | [deno-v4-npm-contract](../cases/deno-v4-npm-contract/case.json) |
 | deno | Deno JSR package identities have their own ecosystem | coordinate_recall, coordinate_precision | [deno-v4-jsr-contract](../cases/deno-v4-jsr-contract/case.json) |
 | deno | multiple resolved versions remain distinct | coordinate_recall, coordinate_precision | [deno-v4-two-npm-versions-contract](../cases/deno-v4-two-npm-versions-contract/case.json) |
+| uv | Script lock with conditional direct requirements and a transitive package, without a project root | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-script-manifest-contract](../cases/uv-script-manifest-contract/case.json) |
 | uv | registry packages and dependency references | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [uv-registry-dependency-contract](../cases/uv-registry-dependency-contract/case.json) |
 | uv | alternative versions with mutually exclusive Python markers | coordinate_recall, coordinate_precision, declared_origins | [uv-environment-forks-contract](../cases/uv-environment-forks-contract/case.json) |
 | poetry | main and dev groups both have concrete locked records | coordinate_recall, coordinate_precision, dependency_edges | [poetry-v2-groups-contract](../cases/poetry-v2-groups-contract/case.json) |
@@ -106,6 +108,7 @@ unscored unless a population explicitly defines them.
 | nuget | flat records do not identify feeds or package edges | coordinate_recall, coordinate_precision, declared_origins | [nuget-packages-config-origins-contract](../cases/nuget-packages-config-origins-contract/case.json) |
 | swift | release and branch pins preserve separate version and revision | coordinate_recall, coordinate_precision, declared_origins | [swift-v1-declared-origins-contract](../cases/swift-v1-declared-origins-contract/case.json) |
 | swift | semantic release and revision-only pins preserve their locators | coordinate_recall, coordinate_precision, declared_origins | [swift-v2-declared-origins-contract](../cases/swift-v2-declared-origins-contract/case.json) |
+| swift | mixed-case repository names and trailing slashes on Git locations | coordinate_recall, coordinate_precision, declared_origins | [swift-v2-git-trailing-slash-contract](../cases/swift-v2-git-trailing-slash-contract/case.json) |
 | swift | registry identity and original SCM do not establish a registry URL | coordinate_recall, coordinate_precision, declared_origins | [swift-v3-registry-origin-boundary-contract](../cases/swift-v3-registry-origin-boundary-contract/case.json) |
 | conan | explicit graph nodes and host/build contexts | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [conan-v1-host-build-contract](../cases/conan-v1-host-build-contract/case.json) |
 | conan | retained candidates do not establish a selected graph | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [conan-v2-candidate-set-contract](../cases/conan-v2-candidate-set-contract/case.json) |
@@ -691,6 +694,7 @@ unscored unless a population explicitly defines them.
 | shards | Crystal Shards v1 Git identity | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [shards-v1-git-contract](../cases/shards-v1-git-contract/case.json) |
 | shards | Crystal Shards v2 Git identity | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [shards-v2-git-contract](../cases/shards-v2-git-contract/case.json) |
 | github-actions | Action subpath and reusable workflow | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, forbidden_packages | [github-actions-uses-contract](../cases/github-actions-uses-contract/case.json) |
+| pear | PEAR and PECL releases, custom channel and ignored backup | coordinate_recall, coordinate_precision, forbidden_packages | [pear-installed-channels-contract](../cases/pear-installed-channels-contract/case.json) |
 | wordpress | WordPress plugin dependencies by slug | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [wordpress-plugin-headers-contract](../cases/wordpress-plugin-headers-contract/case.json) |
 | maven-tree | Resolved Maven JSON dependency tree | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [maven-tree-resolved-contract](../cases/maven-tree-resolved-contract/case.json) |
 | sbt | sbt Scala binary suffix and multiple artifacts | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [sbt-lock-cross-build-contract](../cases/sbt-lock-cross-build-contract/case.json) |
@@ -722,7 +726,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conda | 4 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | deb | 6 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| gem | 22 | 18 | 15 | 17 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
+| gem | 23 | 19 | 15 | 17 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | golang | 78 | 76 | 76 | 76 | 0 | 0 | 0 | 76 | 0 | 0 | 0 |
 | hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -734,11 +738,12 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | npm | 227 | 215 | 155 | 208 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
 | nuget | 62 | 58 | 54 | 58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| pypi | 88 | 69 | 53 | 68 | 1 | 51 | 1 | 0 | 0 | 0 | 4 |
+| pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| pypi | 89 | 70 | 54 | 69 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shards | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| swift | 4 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| swift | 5 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | wordpress | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NuGet origin assertions currently reject unsupported feed attribution; they do
@@ -777,10 +782,11 @@ cannot distinguish equal name/version pairs that differ only in Julia UUID or
 Conan context; this limitation is not claimed as covered by adding cases.
 
 
-The artifact populations cover names/versions of submitted JAR/WAR, Wheel, Egg, Python sdist, Egg, Python sdist,
-NuGet, Debian, RPM, npm and RubyGems files, not installation or runtime reachability. JAR/WAR
-contracts include enclosing archives and physically nested libraries; dependency
-and containment edges are not yet scored there. Source-only requirements inside
+Artifact populations cover names and versions of JAR, WAR, Wheel, Egg, Python sdist,
+NuGet, Debian, RPM, npm and RubyGems files. The JAR and WAR containment contracts
+score physical membership separately from dependency declarations. The JAR case
+includes a group-prefixed library with a POM and no Maven properties.
+Runtime classpath behavior remains unscored. Source-only requirements inside
 POM, METADATA, nuspec and control files are not additional bundled artifacts.
 The RPM SQLite contract is an isolated two-package database built from first-party
 empty-payload specs and queried independently with RPM. It is not an OS snapshot.

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "pear-installed-channels-contract",
+  "title": "PEAR and PECL registrations across three channels",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "rootfs",
+    "files": [
+      {
+        "path": "input/usr/local/lib/php/.registry/bench_core.reg",
+        "sha256": "69c4914df5739b190f7c4092b46e12a202fcc5685c0f5ee0b95711774ac5964a"
+      },
+      {
+        "path": "input/usr/local/lib/php/.registry/.channel.pecl.php.net/bench_ext.reg",
+        "sha256": "5d0a4239222d393ae5ac5ffef6e2717d092eb2b4e7e985dd456874210fa7d8ca"
+      },
+      {
+        "path": "input/opt/php/.registry/.channel.packages.example.invalid/bench_alt.reg",
+        "sha256": "847443aa5b574ff3b995fbebc5eb2f6d29f61e42fb38e0129571fd4d5071d19c"
+      },
+      {
+        "path": "input/opt/php/.registry/retired.reg.bak",
+        "sha256": "7cc39a90cce62931de5625884c13b68fbbc441754d9174fd757679be36f12835"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Original fictional package arrays serialized with PHP 8.5.8. Channel-specific filenames follow the PEAR registry layout.",
+    "specifications": [
+      "https://pear.php.net/manual/en/core.ppm.pear-registry.php",
+      "https://www.php.net/manual/en/function.serialize.php"
+    ]
+  },
+  "limitations": [
+    "Registration metadata does not confirm payload bytes, active PHP extensions or a resolved dependency graph. Channel identity is not a transport URL."
+  ],
+  "evidence": [
+    {
+      "path": "input/usr/local/lib/php/.registry/bench_core.reg",
+      "sha256": "69c4914df5739b190f7c4092b46e12a202fcc5685c0f5ee0b95711774ac5964a",
+      "method": "authored fixture metadata",
+      "claim": "Only package records in .registry count. Use the top-level name and version.release, excluding API versions, nested requirements and backups."
+    },
+    {
+      "path": "input/usr/local/lib/php/.registry/.channel.pecl.php.net/bench_ext.reg",
+      "sha256": "5d0a4239222d393ae5ac5ffef6e2717d092eb2b4e7e985dd456874210fa7d8ca",
+      "method": "authored fixture metadata",
+      "claim": "Only package records in .registry count. Use the top-level name and version.release, excluding API versions, nested requirements and backups."
+    },
+    {
+      "path": "input/opt/php/.registry/.channel.packages.example.invalid/bench_alt.reg",
+      "sha256": "847443aa5b574ff3b995fbebc5eb2f6d29f61e42fb38e0129571fd4d5071d19c",
+      "method": "authored fixture metadata",
+      "claim": "Only package records in .registry count. Use the top-level name and version.release, excluding API versions, nested requirements and backups."
+    },
+    {
+      "path": "input/opt/php/.registry/retired.reg.bak",
+      "sha256": "7cc39a90cce62931de5625884c13b68fbbc441754d9174fd757679be36f12835",
+      "method": "authored fixture metadata",
+      "claim": "Only package records in .registry count. Use the top-level name and version.release, excluding API versions, nested requirements and backups."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "74dd39e2494dedd7eaa9e3b12186f8a6edb8f23990173008d528b240753d45ca"
+  }
+}

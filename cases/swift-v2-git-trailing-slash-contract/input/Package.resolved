@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "pins": [
+    {
+      "identity": "quartzlib",
+      "kind": "remoteSourceControl",
+      "location": "https://code.example.invalid/ExampleTeam/QuartzLib.git/",
+      "state": {
+        "version": "3.1.0",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      }
+    },
+    {
+      "identity": "pinekit",
+      "kind": "remoteSourceControl",
+      "location": "https://code.example.invalid/ExampleTeam/PineKit.git/",
+      "state": {
+        "revision": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+      }
+    }
+  ]
+}

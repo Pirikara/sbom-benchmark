@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "swift-v2-git-trailing-slash-contract",
+  "title": "SwiftPM v2: mixed-case repository names and trailing slashes on Git locations",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Package.resolved",
+        "sha256": "343b6b560d0d26c8c91792807209386d5f6df9616a714f7d5f4f21a5c01ce75a"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "fbf718401534ee984a62a68e099afd3118ac97fbcce101d07a4795b7abcf001a"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "specifications": [
+      "https://github.com/swiftlang/swift-package-manager/blob/237cd2fe1946eb6c38391a0974144bd320d668d6/Sources/PackageGraph/ResolvedPackagesStore.swift",
+      "https://github.com/swiftlang/swift-package-manager/blob/237cd2fe1946eb6c38391a0974144bd320d668d6/Sources/PackageModel/PackageIdentity.swift"
+    ],
+    "basis": "Independently authored minimized contract derived from the cited format specifications and upstream serialization source. Names, reserved locators and placeholder revisions are fictional. No real project, third-party fixture or scanner output is copied. Expectations are reviewed against the declarations before scanning."
+  },
+  "evidence": [
+    {
+      "path": "input/Package.resolved",
+      "sha256": "343b6b560d0d26c8c91792807209386d5f6df9616a714f7d5f4f21a5c01ce75a",
+      "method": "authored fixture metadata",
+      "claim": "Two remote pins retain their exact Git locations, including the trailing slash. The pin identity is lowercase. Only the first state records a release version. Both states record revisions."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Origins are declared metadata, not evidence of downloaded bytes or an installation source. Empty origin arrays do not forbid separately labeled inference.",
+    "Distinct coordinates collapse placements. Target activation, root edges, artifact authenticity, PURL completeness and VCS implementation type are unscored.",
+    "Two remote pins retain their exact Git locations, including the trailing slash. The pin identity is lowercase. Only the first state records a release version. Both states record revisions."
+  ]
+}

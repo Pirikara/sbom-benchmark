@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "installed-gems",
+      "ecosystem": "gem",
+      "lifecycle": "installed-metadata",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges"
+      ],
+      "coverage": "Three installed gem specifications. Only bench-reader requires bench-codec at runtime. The development declarations and untyped fallback branches must not introduce runtime edges.",
+      "evidence": [
+        "input/usr/local/lib/ruby/gems/2.5.0/specifications/bench-reader-1.2.0.gemspec",
+        "input/usr/local/lib/ruby/gems/2.5.0/specifications/bench-codec-1.3.0.gemspec",
+        "input/usr/local/lib/ruby/gems/2.5.0/specifications/bench-tests-1.4.0.gemspec"
+      ],
+      "packages": [
+        {
+          "id": "bench-reader",
+          "name": "bench-reader",
+          "version": "1.2.0"
+        },
+        {
+          "id": "bench-codec",
+          "name": "bench-codec",
+          "version": "1.3.0"
+        },
+        {
+          "id": "bench-tests",
+          "name": "bench-tests",
+          "version": "1.4.0"
+        }
+      ],
+      "dependencies": [
+        {
+          "relationship": "depends_on",
+          "from": "bench-reader",
+          "to": "bench-codec"
+        }
+      ]
+    }
+  ]
+}

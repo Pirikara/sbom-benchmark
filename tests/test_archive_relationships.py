@@ -94,7 +94,7 @@ class ArchiveRelationships(unittest.TestCase):
                     validate_archive(dict(pop, embedded_jars=[dict(jars[0], **edit), *jars[1:]]), {'p1'})
 
     def test_nested_archives(self):
-        for fmt in ['jar', 'war', 'nuget-archive', 'gem-archive']:
+        for fmt in ['nuget-archive', 'gem-archive']:
             raw, pop = fixture(fmt)
             if fmt == 'gem-archive':
                 gem = members(raw)
@@ -102,14 +102,49 @@ class ArchiveRelationships(unittest.TestCase):
                 self.assertIn(b'name: leaf', gzip.decompress(members(nested)['metadata.gz']))
             else:
                 files = unzip(raw)
-                nested, = [unzip(v) for k,v in files.items() if k.endswith(('.jar','.nupkg'))]
-                if fmt == 'nuget-archive':
-                    self.assertEqual(ElementTree.fromstring(nested['Leaf.nuspec']).findtext('metadata/version'), '2.0.0')
-                else:
-                    self.assertIn(b'version=2.0.0', nested['META-INF/maven/org.example/leaf/pom.properties'])
+                nested, = [unzip(v) for k,v in files.items() if k.endswith('.nupkg')]
+                self.assertEqual(ElementTree.fromstring(nested['Leaf.nuspec']).findtext('metadata/version'), '2.0.0')
             self.assertEqual(pop['containment_edges'], [{'from':'p1','to':'p2'}])
             self.assertEqual(pop['packages'][1]['version'], '2.0.0')
             self.assertEqual([r['kind'] for r in pop['archive_references']], ['declared'])
+
+    def test_jar_with_group_prefixed_pom_only_member(self):
+        raw, pop = fixture('jar')
+        jars = {k: unzip(v) for k, v in unzip(raw).items() if k.endswith('.jar')}
+        leaf = jars.pop('BOOT-INF/lib/leaf.jar')
+        self.assertIn(b'version=2.0.0', leaf['META-INF/maven/org.example/leaf/pom.properties'])
+        (path, contents), = jars.items()
+        (descriptor, data), = contents.items()
+        pom = ElementTree.fromstring(data)
+        group, artifact, version = (pom.findtext('{*}'+k) for k in ('groupId','artifactId','version'))
+        self.assertEqual(descriptor, f'META-INF/maven/{group}/{artifact}/pom.xml')
+        self.assertEqual(path, f'BOOT-INF/lib/{group}.{artifact}-{version}.jar')
+        self.assertEqual([(p['id'], p['name'], p['version']) for p in pop['packages']],
+                         [('p1','org.example:host','1.0.0'), ('p2','org.example:leaf','2.0.0'),
+                          ('p3',f'{group}:{artifact}',version)])
+        self.assertEqual(pop['containment_edges'], [{'from':'p1','to':'p2'}, {'from':'p1','to':'p3'}])
+        self.assertEqual([r['kind'] for r in pop['archive_references']], ['declared'])
+
+    def test_war_includes_auxiliary_jar_outside_classpath(self):
+        raw, pop = fixture('war')
+        files = unzip(raw)
+        jars = {name for name in files if name.endswith('.jar')}
+        self.assertEqual(jars, {'WEB-INF/lib-provided/leaf.jar', 'support/startup.jar'})
+        by_id = {p['id']: (p['name'], p['version']) for p in pop['packages']}
+        self.assertEqual(by_id['p1'], ('org.example:host', '1.0.0'))
+        self.assertEqual(len(by_id), 3)
+        self.assertCountEqual(pop['containment_edges'], [
+            {'from': 'p1', 'to': 'p2'}, {'from': 'p1', 'to': 'p3'}])
+        for member, key in [('WEB-INF/lib-provided/leaf.jar', 'p2'),
+                            ('support/startup.jar', 'p3')]:
+            jar = unzip(files[member])
+            descriptor, = [k for k in jar if k.endswith('/pom.properties')]
+            props = dict(line.split('=', 1) for line in jar[descriptor].decode().splitlines())
+            self.assertEqual(descriptor, 'META-INF/maven/{groupId}/{artifactId}/pom.properties'.format(**props))
+            self.assertEqual(by_id[key], (props['groupId']+':'+props['artifactId'], props['version']))
+        self.assertEqual(by_id['p2'], ('org.example:leaf', '2.0.0'))
+        self.assertEqual(by_id['p3'], ('org.example:launcher', '3.1.0'))
+        self.assertEqual([r['kind'] for r in pop['archive_references']], ['declared'])
 
     def test_scoped_node_modules_parentage(self):
         raw, pop = fixture('npm-archive')

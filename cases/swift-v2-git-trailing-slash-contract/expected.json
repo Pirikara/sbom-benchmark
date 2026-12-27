@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "swift",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins"
+      ],
+      "coverage": "Two remote pins retain their exact Git locations, including the trailing slash. The pin identity is lowercase. Only the first state records a release version. Both states record revisions.",
+      "evidence": [
+        "input/Package.resolved"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "quartzlib",
+          "version": "3.1.0",
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://code.example.invalid/ExampleTeam/QuartzLib.git/",
+              "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "name": "pinekit",
+          "version": null,
+          "version_status": "unknown",
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://code.example.invalid/ExampleTeam/PineKit.git/",
+              "revision": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

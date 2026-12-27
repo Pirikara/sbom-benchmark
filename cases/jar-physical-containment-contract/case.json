@@ -10,13 +10,13 @@
     "files": [
       {
         "path": "input/host.jar",
-        "sha256": "9ee47657ce030a8aa2956692e5e658654d73f8f4cb229efcbbb43fd42085ad8a"
+        "sha256": "4293d783959b7ccab5b22d49090cbc948d387542c281494216274fb53d1585ed"
       }
     ]
   },
   "provenance": {
     "authored_by": "Pirikara",
-    "basis": "One nested JAR physically exists. The POM-only external dependency is not present. Runtime classpath behavior is out of scope.",
+    "basis": "The two bundled JARs carry Maven properties and a standalone Maven POM respectively. The second filename includes the group ID and a dotted artifact ID. The external dependency declared by the host is absent. Runtime classpath behavior is out of scope.",
     "specifications": [
       "https://docs.spring.io/spring-boot/specification/executable-jar/nested-jars.html"
     ]
@@ -27,13 +27,13 @@
   "evidence": [
     {
       "path": "input/host.jar",
-      "sha256": "9ee47657ce030a8aa2956692e5e658654d73f8f4cb229efcbbb43fd42085ad8a",
+      "sha256": "4293d783959b7ccab5b22d49090cbc948d387542c281494216274fb53d1585ed",
       "method": "authored fixture metadata",
-      "claim": "One nested JAR physically exists. The POM-only external dependency is not present. Runtime classpath behavior is out of scope."
+      "claim": "The two bundled JARs carry Maven properties and a standalone Maven POM respectively. The second filename includes the group ID and a dotted artifact ID. The external dependency declared by the host is absent. Runtime classpath behavior is out of scope."
     }
   ],
   "expectations": {
     "path": "expected.json",
-    "sha256": "64bbd38ee810d01b626a9137c1faf15a8bba889aecc091dc3bb60792bb467a69"
+    "sha256": "221e89b509a2250aa2df4d6f12d17c23166929eb1099010a5a8b7d9396d1d7be"
   }
 }

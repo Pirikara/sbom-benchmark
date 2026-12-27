@@ -17,7 +17,7 @@
         "containment_edges",
         "archive_references"
       ],
-      "coverage": "One nested JAR physically exists. The POM-only external dependency is not present. Runtime classpath behavior is out of scope.",
+      "coverage": "The WAR contains a provided library and a launcher outside the standard library directories. Each JAR carries its own Maven descriptor. The dependency named only in the outer POM is absent. Runtime classpath behavior is out of scope.",
       "evidence": [
         "input/host.war"
       ],
@@ -31,12 +31,21 @@
           "id": "p2",
           "name": "org.example:leaf",
           "version": "2.0.0"
+        },
+        {
+          "id": "p3",
+          "name": "org.example:launcher",
+          "version": "3.1.0"
         }
       ],
       "containment_edges": [
         {
           "from": "p1",
           "to": "p2"
+        },
+        {
+          "from": "p1",
+          "to": "p3"
         }
       ],
       "archive_references": [
