@@ -15,7 +15,8 @@ Keep claims narrow enough that the input and evidence actually establish them.
 5. Label manually authored contracts separately from real-world observations.
    Reduce regression conditions to first-party fixtures with fictional names; do
    not import a real project or its large lockfiles just to increase the count.
-   Authored inputs are limited to 16 files, 8 KiB per file and 32 KiB per case.
+   Authored inputs are limited to 16 files, 8 KiB per text file and 32 KiB per
+   text-only case. See the [binary limits](docs/data-contract.md#identity-and-reproducibility).
    A larger regression must be reduced before submission.
 6. Register all files and hashes, and add the descriptor to the catalog.
 7. Install the pinned data-validation dependencies, then run the offline validator and tests. Review the case against its cited input
@@ -29,9 +30,20 @@ oracle commands are provenance data, not executable benchmark runner scripts.
 
 ## Changes and review
 
-A new version, platform, prepared environment, or updated upstream input is a new
-case. Do not refresh a mutable tag in place. Correct an expectation only with
-specific evidence, explain the correction, and retain it in Git history.
+Use a new ID for changed input bytes (including syntax repairs), new test
+conditions, platforms, prepared environments or observation times. Never refresh
+a mutable tag in place. For a correction to an expectation on unchanged input,
+explain the evidence, affected fields and review in the PR. Keep the old
+revision in Git. Record both commit and ID when comparing results.
+
+PR validation reports changes to existing IDs separately from additions.
+Run `python3 tools/case_changes.py BASE HEAD` to compare two commits locally.
+The report flags differences for review and does not decide whether an
+expectation correction is justified.
+
+When using a generator, record its version, invocation and minimization steps,
+then cross-check the final bytes. For hand-written inputs, document the basis
+for the expected interpretation, including any intentional inconsistencies.
 
 A disagreement with a scanner is an investigation lead. The scanner, its test
 fixtures, and agreement between multiple tools do not determine the expected answer.
