@@ -107,12 +107,32 @@ class YarnBerryGraph(unittest.TestCase):
 
 
 class PnpmGraph(unittest.TestCase):
+    def test_v6_shared_leaf_keeps_both_slash_prefixed_peer_records(self):
+        core = ('@benchmark/core', '1.0.0')
+        leaf = ('benchmark-leaf', '1.0.0')
+        variants = [f'/@benchmark/core@1.0.0(peer@{v}.0.0)' for v in (1, 2)]
+        target = '/benchmark-leaf@1.0.0'
+        graph = {
+            'lockfileVersion': '6.0',
+            'records': [(key, *core, None) for key in variants] + [(target, *leaf, None)],
+            'edges': [(key, target) for key in variants],
+            'roots': [], 'links': [],
+        }
+        _, edges, _, records, links = verify_native.node_lock_graph(Path('pnpm-lock.yaml'), graph)
+        self.assertEqual(edges, {(core, leaf)})
+        source = 'input/pnpm-lock.yaml'
+        end = (source, '/0/packages/~1benchmark-leaf@1.0.0')
+        starts = {(source, f'/0/packages/~1@benchmark~1core@1.0.0(peer@{v}.0.0)') for v in (1, 2)}
+        self.assertEqual(links, {(start, end) for start in starts})
+        self.assertEqual({(path, ptr) for path, ptr, _, _ in records}, starts | {end})
+
     def test_same_coordinate_with_another_peer_fails_only_the_record_edge(self):
         home = verify_native.CASES/'pnpm-bridge-peer-v1-contract'
         bridge = 'benchmark-bridge@1.0.0(benchmark-peer@1.0.0)'
         first = '@benchmark/core@1.2.3(benchmark-peer@1.0.0)'
         second = '@benchmark/core@1.2.3(benchmark-peer@2.0.0)'
         graph = {
+            'lockfileVersion': '9.0',
             'records': [(bridge, 'benchmark-bridge', '1.0.0', None),
                         (first, '@benchmark/core', '1.2.3', None),
                         (second, '@benchmark/core', '1.2.3', None),

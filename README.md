@@ -184,10 +184,11 @@ Five readers run by default.
   inventory, package edges and sources remain outside this check.
 
 The optional pnpm reader uses `@pnpm/lockfile.fs` and `@pnpm/deps.path`
-to read v9 locks. It checks importer scopes, aliases, explicit tarball URLs
-and snapshot links with their peer suffixes intact. In the link-only workspace,
-referenced members supply names and versions from their own manifests.
-The v6 locks and the basis for package exclusions remain outside this check.
+to read v6 and v9 locks. It checks importer scopes, aliases, explicit tarball
+URLs and record links. Links preserve peer suffixes and use the original
+slash-prefixed `packages` keys in v6 and `snapshots` keys in v9. In the
+link-only workspace, referenced members supply names and versions from their
+own manifests. The basis for package exclusions remains outside this check.
 
 The Yarn Berry reader uses `@yarnpkg/core` and `@yarnpkg/parsers` for the
 v8 and v10 locks. It preserves grouped keys as single records and follows
