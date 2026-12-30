@@ -1,0 +1,12 @@
+version = 4
+
+[[package]]
+name = "benchmark-app"
+version = "0.1.0"
+dependencies = ["benchmark-unused"]
+
+[[package]]
+name = "benchmark-unused"
+version = "9.9.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"

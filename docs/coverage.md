@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 771 cases are minimized first-party metadata fixtures, not real projects.
+These 772 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -62,6 +62,7 @@ unscored unless a population explicitly defines them.
 | cargo | Only core 1.2.3 is optional across two aliases of the same crate. | coordinate_recall, coordinate_precision, root_dependencies | [cargo-alias-lower-optional-contract](../cases/cargo-alias-lower-optional-contract/case.json) |
 | cargo | Only core 2.4.0 is optional across two aliases of the same crate. | coordinate_recall, coordinate_precision, root_dependencies | [cargo-alias-higher-optional-contract](../cases/cargo-alias-higher-optional-contract/case.json) |
 | cargo | A workspace member inherits core and leaves the other workspace dependency unused. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, forbidden_packages | [cargo-workspace-inherited-contract](../cases/cargo-workspace-inherited-contract/case.json) |
+| cargo | A workspace member inherits the other pin and leaves core unused. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, forbidden_packages | [cargo-workspace-unused-inherited-contract](../cases/cargo-workspace-unused-inherited-contract/case.json) |
 | npm | npm alias lock contract | coordinate_recall, coordinate_precision, dependency_edges, declared_distribution_urls | [npm-alias-lock-contract](../cases/npm-alias-lock-contract/case.json) |
 | python | python installed metadata contract | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [python-installed-metadata-contract](../cases/python-installed-metadata-contract/case.json) |
 | npm | nested copies retain two versions of one dependency | coordinate_recall, coordinate_precision, dependency_edges | [npm-v1-nested-versions-contract](../cases/npm-v1-nested-versions-contract/case.json) |
@@ -804,7 +805,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | Ecosystem | Coordinates | Package edges | Root declarations | Declared origins | Recorded origins | Source records | Empty inventories | Go replacements | Record edges | Configuration memberships | Archive SHA-256 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | apk | 8 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cargo | 61 | 59 | 54 | 57 | 0 | 51 | 0 | 0 | 2 | 0 | 0 |
+| cargo | 62 | 60 | 55 | 58 | 0 | 51 | 0 | 0 | 2 | 0 | 0 |
 | cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | composer | 23 | 22 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1139,10 +1140,16 @@ constant. Only the record-level edges distinguish the two locks.
 
 A separate pair keeps the virtual workspace and lock fixed while one member
 switches from a direct version pin to `workspace = true`. Both declarations
-give the same normal root. The unused workspace dependency stays outside the
-inventory. The TOML test checks the member's declaration and the Cargo reader
-checks the external lock inventory. In a patch pair, changing the exact
-requirement moves one Git revision from `patch.unused` to the lock's
+give the same normal root. The [other inherited pin contrast](../cases/cargo-workspace-unused-inherited-contract/case.json)
+keeps the workspace manifest unchanged and switches the member's inherited
+dependency to the other workspace pin. The lock inventory and normal root
+follow that dependency, and core becomes the excluded coordinate. In all
+three cases, the Cargo reader checks exclusions against exact default-registry pins in
+[`[workspace.dependencies]`](https://doc.rust-lang.org/cargo/reference/workspaces.html#the-dependencies-table)
+that are unused by member manifests and absent from the lock.
+
+In a patch pair, changing the exact requirement moves one Git revision from
+`patch.unused` to the lock's
 `package` array in place of the registry release. The lock determines the
 selected source. General patch resolution, inherited package metadata, glob
 membership, selected features and occurrence-level member graphs remain gaps.

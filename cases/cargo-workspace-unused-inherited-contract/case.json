@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "cargo-workspace-unused-inherited-contract",
+  "title": "A workspace member inherits the other pin and leaves core unused",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Cargo.toml",
+        "sha256": "a20468420c36bbf7c7cb27e4557a0c0627eb86c8f08a9267e837ba85f3fd1ced"
+      },
+      {
+        "path": "input/app/Cargo.toml",
+        "sha256": "7e86081c9415028cc7261c47f273c19586f8d63987d7094a9f96d91e43cd9f7f"
+      },
+      {
+        "path": "input/Cargo.lock",
+        "sha256": "16fc32412aec4fab606066ef5edde777be5e05bdbe6ca6b8efe644da5055f758"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "fd8e0d26dd43de37906fdd143c07fefcbc8bdea8e5176729d3b927eced23e813"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "First-party contrast derived from cargo-workspace-inherited-contract with Python 3.12.13. The workspace manifest was copied byte-for-byte, one member dependency key changed, and the synthetic lock was updated with the corresponding app dependency and exact external registry record. The placeholder checksum and registry locator are retained.",
+    "specifications": [
+      "https://doc.rust-lang.org/cargo/reference/workspaces.html#the-dependencies-table",
+      "https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#inheriting-a-dependency-from-a-workspace",
+      "https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/Cargo.toml",
+      "sha256": "a20468420c36bbf7c7cb27e4557a0c0627eb86c8f08a9267e837ba85f3fd1ced",
+      "method": "authored literal metadata",
+      "claim": "The unchanged virtual workspace offers two exact registry dependency pins."
+    },
+    {
+      "path": "input/app/Cargo.toml",
+      "sha256": "7e86081c9415028cc7261c47f273c19586f8d63987d7094a9f96d91e43cd9f7f",
+      "method": "authored literal metadata",
+      "claim": "The member inherits benchmark-unused alone. No member uses the benchmark-core pin."
+    },
+    {
+      "path": "input/Cargo.lock",
+      "sha256": "16fc32412aec4fab606066ef5edde777be5e05bdbe6ca6b8efe644da5055f758",
+      "method": "authored literal metadata",
+      "claim": "The application points to benchmark-unused 9.9.9, the sole external registry record."
+    }
+  ],
+  "limitations": [
+    "This is static metadata with a placeholder checksum. No compilation, resolution, active features or artifact integrity is asserted."
+  ]
+}

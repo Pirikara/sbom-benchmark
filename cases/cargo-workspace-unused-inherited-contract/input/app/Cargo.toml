@@ -1,0 +1,7 @@
+[package]
+name = "benchmark-app"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+benchmark-unused = { workspace = true }
