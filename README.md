@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 768 independently authored, minimized metadata
-contracts. There are 784 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 769 independently authored, minimized metadata
+contracts. There are 785 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -168,6 +168,9 @@ Six readers run by default.
 
 - Go checks requirements and replacements before build list selection.
   For workspace cases it compares the member list with the input modules.
+  When both an `exclude` directive and checksum history are present, it checks
+  exclusions against explicit excluded versions, `go.sum` entries and versioned
+  replacement destinations that are absent from the requirements.
 - Bundler checks lock entries, satisfiable links and each gem's single
   registry remote or Git URL and revision. Local paths contribute no remote.
   Each entry in `DEPENDENCIES` is compared with its matching locked versions

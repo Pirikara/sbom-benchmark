@@ -150,11 +150,23 @@ def verify_rattler():
                             edges=edges if ecosystem == 'conda' else None, origins=sources)
 
 
+def go_checksum_history(file):
+    if not file.is_file():
+        return set()
+    history = set()
+    for line in file.read_text().splitlines():
+        if line.strip():
+            module, version, _ = line.split()
+            history.add((module, version.removesuffix('/go.mod')))
+    return history
+
+
 def verify_go():
     # Check literal requirements. Vendor contracts also assert agreement with go.mod.
     env = dict(GOPROXY='off', GOWORK='off', GOTOOLCHAIN='local')
     for home in sorted(CASES.glob('go-*-contract')):
         coordinates, direct, replacements = set(), set(), set()
+        excluded, history = set(), set()
         modules = sorted((home / 'input').rglob('go.mod'))
         work = home / 'input/go.work'
         if work.is_file():
@@ -164,6 +176,8 @@ def verify_go():
                 raise ValueError(f'{home.name}: workspace members differ from the input modules')
         for file in modules:
             doc = json.loads(command('go', 'mod', 'edit', '-json', file, **env))
+            excluded.update((e['Path'], e['Version']) for e in doc.get('Exclude') or [])
+            history.update(go_checksum_history(file.with_name('go.sum')))
             by_version = {(r['Old']['Path'], r['Old'].get('Version')): r['New']
                           for r in doc.get('Replace') or []}
             for req in doc.get('Require') or []:
@@ -175,7 +189,12 @@ def verify_go():
                 new = by_version.get(coord) or by_version.get((coord[0], None))
                 if new:
                     replacements.add((coord, new['Path'], new.get('Version')))
-        yield check(home, 'golang', coordinates, direct=direct, replacements=replacements)
+        forbidden = None
+        # Both metadata sources are present in the contracts with literal exclusion evidence.
+        if excluded and history:
+            replacement_targets = {(target, version) for _, target, version in replacements if version is not None}
+            forbidden = (excluded | history | replacement_targets) - coordinates
+        yield check(home, 'golang', coordinates, direct=direct, replacements=replacements, forbidden=forbidden)
 
 
 def verify_bundler():

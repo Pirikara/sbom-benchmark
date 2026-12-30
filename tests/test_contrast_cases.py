@@ -132,6 +132,29 @@ class ContrastCases(unittest.TestCase):
             controls.append((lock, pop))
         self.assertEqual(*controls)
 
+    def test_go_checksum_history_alone_does_not_declare_a_dependency(self):
+        control = CASES/'go-interactions-04-contract'
+        changed = CASES/'go-sum-required-module-contract'
+        name, version = 'modules.example.invalid/benchmark-unused', 'v1.8.0'
+        history = (control/'input/go.sum').read_bytes()
+        self.assertEqual(history, (changed/'input/go.sum').read_bytes())
+        self.assertEqual(history.split()[:2], [name.encode(), version.encode()])
+        original = (control/'input/go.mod').read_text()
+        self.assertNotIn(name, original)
+        self.assertEqual((changed/'input/go.mod').read_text(),
+                         original.replace('\n)\n', f'\n {name} {version}\n)\n', 1))
+
+        before, after = population(control), population(changed)
+        self.assertEqual(after['packages'], before['packages'] +
+                         [dict(id='history', name=name, version=version, declared_origins=[])])
+        self.assertEqual(after['root_dependencies'], before['root_dependencies'] +
+                         [dict(to='history', scope='go', name='direct')])
+        self.assertEqual(before['forbidden_packages'], [dict(name=name, version=version)] +
+                         after['forbidden_packages'])
+        self.assertTrue(after['forbidden_packages'])
+        for field in ('metrics', 'dependencies', 'replacements'):
+            self.assertEqual(before[field], after[field])
+
     def test_go_workspace_indirect_marker_belongs_to_one_version(self):
         controls = []
         for direct in ('lower', 'higher'):

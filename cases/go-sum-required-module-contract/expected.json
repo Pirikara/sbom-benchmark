@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "go-records",
+      "ecosystem": "golang",
+      "lifecycle": "declared",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies",
+        "go_replacements",
+        "forbidden_packages"
+      ],
+      "coverage": "Declared requirements and direct root targets in go.mod with adjacent checksum history.",
+      "packages": [
+        {
+          "id": "core",
+          "name": "modules.example.invalid/benchmark-core",
+          "version": "v1.2.3",
+          "declared_origins": []
+        },
+        {
+          "id": "leaf",
+          "name": "modules.example.invalid/benchmark-leaf",
+          "version": "v1.4.0",
+          "declared_origins": []
+        },
+        {
+          "id": "history",
+          "name": "modules.example.invalid/benchmark-unused",
+          "version": "v1.8.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [],
+      "root_dependencies": [
+        {
+          "to": "core",
+          "scope": "go",
+          "name": "direct"
+        },
+        {
+          "to": "history",
+          "scope": "go",
+          "name": "direct"
+        }
+      ],
+      "replacements": [],
+      "forbidden_packages": [
+        {
+          "name": "modules.example.invalid/benchmark-core",
+          "version": "v1.0.0"
+        }
+      ],
+      "evidence": [
+        "input/go.mod",
+        "input/go.sum"
+      ]
+    }
+  ]
+}

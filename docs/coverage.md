@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 768 cases are minimized first-party metadata fixtures, not real projects.
+These 769 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -434,6 +434,7 @@ unscored unless a population explicitly defines them.
 | go | go interaction: none, single, direct, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-02-contract](../cases/go-interactions-02-contract/case.json) |
 | go | go interaction: none, single, direct, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-03-contract](../cases/go-interactions-03-contract/case.json) |
 | go | go interaction: none, single, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-04-contract](../cases/go-interactions-04-contract/case.json) |
+| go | Go checksum history with a direct requirement | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-sum-required-module-contract](../cases/go-sum-required-module-contract/case.json) |
 | go | go interaction: none, single, indirect, absent, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-05-contract](../cases/go-interactions-05-contract/case.json) |
 | go | go interaction: none, single, indirect, absent, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-06-contract](../cases/go-interactions-06-contract/case.json) |
 | go | go interaction: none, single, indirect, extra, absent | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-interactions-07-contract](../cases/go-interactions-07-contract/case.json) |
@@ -809,7 +810,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | deb | 8 | 4 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | gem | 30 | 25 | 17 | 21 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| golang | 81 | 77 | 79 | 77 | 0 | 0 | 0 | 77 | 0 | 0 | 0 |
+| golang | 82 | 78 | 80 | 78 | 0 | 0 | 0 | 78 | 0 | 0 | 0 |
 | hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | helm | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1094,6 +1095,14 @@ record must not introduce dependencies. No package-to-package edges can be
 proven from these manifests; root assertions cover only direct require records.
 Workspace members are inventoried independently, without interpreting an
 effective go.work replacement graph. External resolutions are not run.
+
+The [checksum history contrast](../cases/go-sum-required-module-contract/case.json)
+keeps `go.sum` byte-identical to the single-module control and adds one direct
+`require`. The previous checksum-only module enters the declaration inventory
+while the older excluded core version stays outside it. The Go reader checks
+exclusion claims against literal evidence in cases with both an `exclude`
+directive and checksum history, including versioned replacement destinations
+absent from any member's requirements.
 
 Three focused vendor contracts add `vendor/modules.txt`, corresponding tiny
 first-party Go package stubs and adjacent go.mod/go.sum metadata, for no/module/
