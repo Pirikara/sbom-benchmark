@@ -3895,6 +3895,16 @@
       "id": "gem-archive-without-nested-gem-contract",
       "path": "cases/gem-archive-without-nested-gem-contract/case.json",
       "sha256": "ab0525b3f7b22feedf59142b5fc905526713d1a8dacd02af4d2029f4b178e43b"
+    },
+    {
+      "id": "bundler-direct-core-v1-contract",
+      "path": "cases/bundler-direct-core-v1-contract/case.json",
+      "sha256": "4cc7e54ca0ecb45daebfaf50374ae200fb255ac23a3b5539178343327c0be0d1"
+    },
+    {
+      "id": "bundler-direct-core-v2-contract",
+      "path": "cases/bundler-direct-core-v2-contract/case.json",
+      "sha256": "681827008eb412e06029ac8db37f3bc9f15116e676fadd47b31d0e435e56f9ed"
     }
   ]
 }

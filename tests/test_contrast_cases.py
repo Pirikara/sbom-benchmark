@@ -144,6 +144,24 @@ class ContrastCases(unittest.TestCase):
             controls.append((lock, pop))
         self.assertEqual(*controls)
 
+    def test_bundler_switches_only_the_exact_direct_version(self):
+        controls = []
+        for i, version in enumerate(('1.2.3', '2.0.0'), 1):
+            home = CASES/f'bundler-direct-core-v{i}-contract'
+            lock = (home/'input/Gemfile.lock').read_text()
+            before, declaration = lock.split('\nDEPENDENCIES\n')
+            roots, after = declaration.split('\nBUNDLED WITH\n')
+            self.assertEqual(roots, f'  benchmark-core (= {version})\n')
+            pop = population(home)
+            root, = pop.pop('root_dependencies')
+            packages = {p['id']: p for p in pop['packages']}
+            self.assertEqual((packages[root['to']]['name'], packages[root['to']]['version']),
+                             ('benchmark-core', version))
+            self.assertEqual((root['scope'], root['name']), ('bundler', 'declared'))
+            self.assertEqual(pop['dependencies'], [])
+            controls.append((before, after, pop))
+        self.assertEqual(*controls)
+
     def test_uv_platform_indexes_swap_only_record_origins(self):
         markers = ["sys_platform == 'win32'", "sys_platform != 'win32'"]
         controls = []

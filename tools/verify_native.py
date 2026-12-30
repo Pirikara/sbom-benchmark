@@ -191,9 +191,10 @@ def verify_bundler():
             path = file.relative_to(file.parents[1]).as_posix()
             records = {(path, pointer, tuple(c), tuple(o) if o else None) for c, o, pointer in packages}
             record_edges = {((path, a), (path, b)) for a, b in metadata['record_edges']}
-        direct = {p for p in coords if p[0] in metadata['direct']}
+        direct = {tuple(c) for c in metadata['direct']}
         edges = {(tuple(a), tuple(b)) for a, b in metadata['edges']}
         yield check(file.parents[1], 'gem', coords, direct=direct, edges=edges,
+                    scopes={(c, 'bundler', 'declared') for c in direct},
                     records=records, record_edges=record_edges, origins=origins)
 
 
