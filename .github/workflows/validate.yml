@@ -43,6 +43,7 @@ jobs:
           dotnet --version
           dotnet build
       - name: Cross-check package answers with independent readers
+        shell: bash
         run: |
           go version
           rustc --version
@@ -55,8 +56,12 @@ jobs:
           node --version
           npm --version
           .venv/bin/uv --version
-          .venv/bin/python tools/verify_native.py --details \
+          .venv/bin/python tools/verify_native.py --details --rattler \
             --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks \
             --nuget-reader tools/nuget-reader/bin/Debug/net10.0/NuGetReader.dll \
             --composer-phar "$(command -v composer)" \
-            --maven-home "${maven_bin%/bin/mvn}"
+            --maven-home "${maven_bin%/bin/mvn}" | tee "$RUNNER_TEMP/reader-checks.jsonl"
+      - name: Summarize independent reader coverage
+        shell: bash
+        run: |
+          .venv/bin/python tools/reader_coverage.py "$RUNNER_TEMP/reader-checks.jsonl" | tee -a "$GITHUB_STEP_SUMMARY"

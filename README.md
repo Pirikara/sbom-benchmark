@@ -145,11 +145,13 @@ and run
 ```sh
 cargo build --locked --manifest-path tools/cargo-reader/Cargo.toml
 (cd tools/nuget-reader && dotnet build)
-python3 tools/verify_native.py --details \
+details="$(mktemp)"
+python3 tools/verify_native.py --details --rattler \
   --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks \
   --nuget-reader tools/nuget-reader/bin/Debug/net10.0/NuGetReader.dll \
   --composer-phar "$(command -v composer)" \
-  --maven-home "$MAVEN_HOME"
+  --maven-home "$MAVEN_HOME" > "$details" &&
+  python3 tools/reader_coverage.py "$details"
 ```
 
 The Cargo and NuGet helpers require separate builds. Cargo uses its own lockfile and
@@ -187,12 +189,27 @@ direct coordinates and root scopes for six local parent and BOM applications.
 The resolver reads only fixture POMs, with plugin processing disabled. It
 does not run a Maven build or resolve transitive dependencies.
 
-Use `--details` to
-see the exact fields compared for each population and the fields outside that
-reader's scope. These fields do not indicate support by a producer.
-These checks cover static records, without installing packages or resolving
-a fresh dependency graph. CI runs on pushes, pull requests, weekly schedules,
-and manual dispatch.
+### Independent reader coverage
+
+CI publishes a summary after the readers succeed. The `--details` JSON lines
+in the job log or local `$details` file identify the reader, case, population,
+checked fields and fields outside its scope. Use output from the same checkout.
+`--rattler` includes the Pixi and conda-lock checks in this report. Omitting a
+reader leaves its cases in the denominator.
+
+- **Any field** counts an authored case if a reader checked at least one
+  scored field. **All fields** requires every scored field of every package
+  population in that case. Explicit empty inventories count. Observed images
+  and cases without package populations are excluded.
+- Each case counts once overall. Each ecosystem row considers just the
+  populations in that ecosystem, so a mixed case can appear in multiple rows.
+- Field rates use only populations scoring that field. Exact coordinate
+  comparison covers recall and precision together. Root targets and scopes
+  count separately. Checking a record pointer alone does not verify its source.
+
+These rates describe the scope of automated checks on static metadata. They
+do not estimate producer accuracy or establish the correctness of every answer.
+CI runs on pushes, pull requests, weekly schedules and manual dispatch.
 
 The corpus is maintained by Pirikara, who also develops Ravel. Expectations must
 be justified by input metadata, specifications, or independent observations;

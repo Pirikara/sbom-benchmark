@@ -4,6 +4,8 @@ These 744 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
+The [independent reader summary](../README.md#independent-reader-coverage)
+reports which package assertions the validation job cross-checks.
 
 Two more archive populations check six embedded JAR occurrences by owner, path, digest and identity.
 

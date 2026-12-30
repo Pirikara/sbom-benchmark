@@ -28,7 +28,7 @@ def population(home, ecosystem):
 
 
 def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None, scopes=None,
-          records=None, record_edges=None, bundler_records=False):
+          records=None, record_edges=None, bundler_records=False, origins=None):
     pop = population(home, ecosystem)
     ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
 
@@ -55,39 +55,84 @@ def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None
         compare('replacements', replacements,
                 {(ids[r['package']], r['target'], r['version']) for r in pop['replacements']})
         checked.add('go_replacements')
+
     if bundler_records:
         checked.update({'record_dependencies', 'source_pointers'})
-    if records is not None:
-        def origin(o):
-            if 'subdirectory' in o:
-                raise ValueError(f'{home.name}: the record reader cannot establish a VCS subdirectory')
-            return o['kind'], o['url'], o.get('revision')
 
+    def origin(o):
+        if 'subdirectory' in o:
+            raise ValueError(f'{home.name}: the record reader cannot establish a VCS subdirectory')
+        return o['kind'], o['url'], o.get('revision')
+
+    if records is not None:
         if 'source_records' in pop['metrics']:
             expected_records = set()
             for r in pop['source_records']:
-                origins = r['declared_origins']
-                if len(origins) > 1 or (not origins and ecosystem != 'npm'):
+                sources = r['declared_origins']
+                if len(sources) > 1 or (not sources and ecosystem != 'npm'):
                     raise ValueError(f'{home.name}: unsupported number of sources per record')
-                source = origin(origins[0]) if origins else None
+                source = origin(sources[0]) if sources else None
                 expected_records.add((r['input'], r['pointer'], ids[r['package']], source))
             compare('source records', records, expected_records)
             checked.add('source_records')
-        if 'declared_origins' in pop['metrics']:
-            compare('declared origins', {(coord, o) for _, _, coord, o in records if o is not None},
-                    {(ids[p['id']], origin(o)) for p in pop['packages'] for o in p['declared_origins']})
-            checked.add('declared_origins')
+        origins = {(coord, o) for _, _, coord, o in records if o is not None}
         if 'declared_distribution_urls' in pop['metrics']:
             compare('distribution URLs', {(coord, o) for _, _, coord, o in records},
                     {(ids[p['id']], ('download_url', p['declared_distribution_url'], None))
                      for p in pop['packages']})
             checked.add('declared_distribution_urls')
+    if origins is not None and 'declared_origins' in pop['metrics']:
+        compare('declared origins', origins,
+                {(ids[p['id']], origin(o)) for p in pop['packages'] for o in p['declared_origins']})
+        checked.add('declared_origins')
     if record_edges is not None and 'record_dependencies' in pop['metrics']:
         compare('record dependencies', record_edges,
                 {tuple((e[k]['input'], e[k]['pointer']) for k in ('from', 'to')) for e in pop['record_dependencies']})
         checked.add('record_dependencies')
     return {'case': home.name, 'population': pop['id'], 'checked': sorted(checked),
             'outside_reader_scope': sorted(remaining - checked)}
+
+
+def rattler_graph(path):
+    from rattler import CondaLockedBinaryPackage, LockFile, MatchSpec, PypiLockedPackage
+
+    origins, edges = {}, set()
+    for _, environment in LockFile.from_path(path).environments():
+        for platform in environment.platforms():
+            binaries = []
+            for item in environment.packages(platform):
+                if isinstance(item, CondaLockedBinaryPackage):
+                    binaries.append(item)
+                    ecosystem = 'conda'
+                elif isinstance(item, PypiLockedPackage):
+                    ecosystem = 'pypi'
+                else:
+                    raise ValueError(f'unhandled package type {type(item)}')
+                coord = str(item.name), str(item.version)
+                origins.setdefault(ecosystem, set()).add((coord, ('download_url', str(item.location), None)))
+            for source in binaries:
+                for dependency in source.package_record.depends:
+                    if dependency.startswith('__'):
+                        continue  # Virtual system constraints are outside the package set.
+                    candidates = [p for p in binaries if p.satisfies(MatchSpec(dependency))]
+                    if len(candidates) != 1:
+                        raise ValueError(f'unresolved or ambiguous dependency {dependency}')
+                    target = candidates[0]
+                    edges.add(((str(source.name), str(source.version)), (str(target.name), str(target.version))))
+    return origins, edges
+
+
+def verify_rattler():
+    for name in ('conda-lock.yml', 'pixi.lock'):
+        for path in sorted(CASES.glob('*/input/' + name)):
+            home = path.parents[1]
+            origins, edges = rattler_graph(path)
+            ecosystems = {p['ecosystem'] for p in read(home/'expected.json')['populations']}
+            if set(origins) != ecosystems:
+                raise ValueError(f'{home.name}: environments and expected ecosystems differ')
+            for ecosystem, sources in sorted(origins.items()):
+                yield check(home, ecosystem, {coord for coord, _ in sources}, direct=None,
+                            edges=edges if ecosystem == 'conda' else None, origins=sources)
 
 
 def verify_go():
@@ -371,9 +416,9 @@ LIMITS = {
     'root_scopes': 'Direct targets are compared without reconstructing their scopes.',
     'root_dependencies': 'The lock reader does not evaluate Cargo.toml declarations.',
     'source_records': 'The reader does not verify each source location and its origins together.',
-    'declared_origins': 'Origin checks cover Cargo sources and explicit npm v3 and Composer downloads and Git revisions.',
+    'declared_origins': 'Origin checks cover Cargo, npm v3, Composer and Rattler lock records with supported sources.',
     'declared_distribution_urls': 'Standalone URL checks require supported lock records with explicit URLs.',
-    'dependency_edges': 'Go and Maven declarations do not supply a transitive dependency graph.',
+    'dependency_edges': 'Go and Maven declarations and Rattler PyPI records are checked without package edges.',
     'forbidden_packages': 'The reader checks the inventory, not the basis for each exclusion.',
 }
 
@@ -385,6 +430,7 @@ if __name__ == '__main__':
     parser.add_argument('--nuget-reader', type=Path, help='path to the compiled NuGetReader.dll helper')
     parser.add_argument('--composer-phar', type=Path, help='path to a trusted Composer 2 PHAR')
     parser.add_argument('--maven-home', type=Path, help='Maven 3 installation containing lib/ for the model reader')
+    parser.add_argument('--rattler', action='store_true', help='check Pixi and conda-lock with py-rattler')
     args = parser.parse_args()
     readers = [('go', verify_go), ('bundler', verify_bundler), ('npm', verify_npm), ('uv', verify_uv)]
     if args.cargo_reader:
@@ -395,6 +441,8 @@ if __name__ == '__main__':
         readers.append(('composer', lambda: verify_composer(args.composer_phar.resolve())))
     if args.maven_home:
         readers.append(('maven', lambda: verify_maven(args.maven_home.resolve())))
+    if args.rattler:
+        readers.append(('rattler', verify_rattler))
     for name, reader in readers:
         rows = list(reader())
         if not rows:
