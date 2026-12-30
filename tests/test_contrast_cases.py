@@ -325,6 +325,34 @@ class ContrastCases(unittest.TestCase):
             controls.append((manifest, lock, pop))
         self.assertEqual(*controls)
 
+    def test_poetry_git_branches_swap_only_resolved_revisions(self):
+        controls = []
+        url = 'https://code.example.invalid/core.git'
+        for stable, other in [('a', 'b'), ('b', 'a')]:
+            home = CASES/f'poetry-stable-revision-{stable}-contract'
+            manifest = (home/'input/pyproject.toml').read_bytes()
+            declarations = tomllib.loads(manifest.decode())['tool']['poetry']['dependencies']
+            lock = tomllib.loads((home/'input/poetry.lock').read_text())
+            pop = population(home)
+            pkg, = pop['packages']
+            records = {r['pointer']: r for r in pop.pop('source_records')}
+            self.assertEqual(set(records), {'/package/0', '/package/1'})
+            self.assertCountEqual(pkg['declared_origins'], [
+                dict(kind='vcs', url=url, revision=letter*40) for letter in ('a', 'b')])
+            branches = [('stable', '<', stable), ('next', '>=', other)]
+            rows = zip(branches, declarations[pkg['name']], lock['package'], strict=True)
+            for i, ((branch, op, letter), dep, row) in enumerate(rows):
+                self.assertEqual(dep, dict(git=url, branch=branch, python=op+'3.12'))
+                self.assertEqual(row['markers'], f"python_version {op} '3.12'")
+                self.assertEqual((row['name'], row['version']), (pkg['name'], pkg['version']))
+                self.assertEqual(row['source'].pop('resolved_reference'), letter*40)
+                self.assertEqual(row['source'], dict(type='git', url=url, reference=branch))
+                record = records[f'/package/{i}']
+                self.assertEqual((record['input'], record['package']), ('input/poetry.lock', pkg['id']))
+                self.assertEqual(record['declared_origins'], [dict(kind='vcs', url=url, revision=letter*40)])
+            controls.append((manifest, lock, pop))
+        self.assertEqual(*controls)
+
     def test_poetry_includes_change_direct_roots_with_identical_lock_groups(self):
         controls = []
         for variant, included in [('transitive', ['lint']), ('direct', ['lint', 'test'])]:

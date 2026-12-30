@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 760 independently authored, minimized metadata
-contracts. There are 776 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 762 independently authored, minimized metadata
+contracts. There are 778 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -182,10 +182,13 @@ Five readers run by default.
   and source. It checks the entry's position and explicit registry, direct
   URL or Git URL with a full revision. Standalone project locks without a
   manifest are outside this check.
-- `poetry-core` reads base declarations, extras and groups, including
-  optional and included groups. Each requirement must match one candidate
-  from `poetry.lock`. This checks direct targets and scopes only. The locked
-  inventory, package edges and sources remain outside this check.
+- Poetry's `Locker` reads package entries in file order, including standalone
+  locks. The reader checks explicit registry and archive URLs and resolved
+  Git revisions. It adds an edge for a matching locked dependency, omits
+  unsatisfied ranges and rejects ambiguous matches. Where a manifest is
+  present, `poetry-core` reads base declarations, extras and groups, including
+  optional and included groups. Each direct requirement must match one locked
+  package. The checks do not evaluate markers or lock freshness.
 
 The optional pnpm reader uses `@pnpm/lockfile.fs` and `@pnpm/deps.path`
 to read v6 and v9 locks. It checks importer scopes, aliases, explicit tarball

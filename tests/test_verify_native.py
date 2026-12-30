@@ -59,10 +59,10 @@ class RootScopes(unittest.TestCase):
             verify_native.check(home, 'pypi', {core}, direct={core}, scopes={(core, 'group', 'tools')})
 
 
-class PoetryRoots(unittest.TestCase):
+class PoetryGraph(unittest.TestCase):
     def test_group_inclusion_and_extra_forks_preserve_each_direct_target(self):
         def roots(case):
-            return verify_native.poetry_scopes(verify_native.CASES/case/'input')
+            return verify_native.poetry_graph(verify_native.CASES/case/'input/poetry.lock')[2]
 
         self.assertEqual(roots('poetry-pinned-extra-forks-contract'), {
             (('benchmark-core', v), 'extra', 'feature') for v in ('1.0.0', '2.0.0')})
@@ -76,10 +76,41 @@ class PoetryRoots(unittest.TestCase):
             manifest = verify_native.CASES/'poetry-range-forks-contract/input/pyproject.toml'
             (path/'pyproject.toml').write_bytes(manifest.read_bytes())
             for versions, count in [(('2.0.0',), 0), (('1.0.0', '1.5.0'), 2)]:
-                (path/'poetry.lock').write_text(''.join(
-                    f'[[package]]\nname = "benchmark-core"\nversion = "{v}"\n' for v in versions))
+                rows = ''.join(f'[[package]]\nname = "benchmark-core"\nversion = "{v}"\n'
+                               'optional = false\npython-versions = "*"\nfiles = []\n' for v in versions)
+                (path/'poetry.lock').write_text(rows + '[metadata]\nlock-version = "2.1"\n')
                 with self.assertRaisesRegex(ValueError, f'expected one locked target .*got {count}'):
-                    verify_native.poetry_scopes(path)
+                    verify_native.poetry_graph(path/'poetry.lock')
+
+    def test_transitive_ranges_can_exclude_or_ambiguously_match_locked_packages(self):
+        cases = verify_native.CASES
+        coords, edges, _, _ = verify_native.poetry_graph(cases/'poetry-range-mismatch-contract/input/poetry.lock')
+        self.assertEqual(len(coords), 2)
+        self.assertEqual(edges, set())
+        with tempfile.TemporaryDirectory() as tmp:
+            lock = Path(tmp)/'poetry.lock'
+            text = (cases/'poetry-range-forks-contract/input/poetry.lock').read_text()
+            lock.write_text(text.replace('>=1,<2', '>=1,<3'))
+            with self.assertRaisesRegex(ValueError, 'expected one locked target .*got 2'):
+                verify_native.poetry_graph(lock)
+
+    def test_git_records_use_the_resolved_revision_at_each_position(self):
+        home = verify_native.CASES/'poetry-stable-revision-a-contract'
+        other = verify_native.CASES/'poetry-stable-revision-b-contract'
+        coords, edges, scopes, records = verify_native.poetry_graph(home/'input/poetry.lock')
+        self.assertEqual(len(coords), 1)
+        self.assertEqual(len(records), 2)
+        verify_native.check(home, 'pypi', coords, direct=coords, edges=edges, scopes=scopes, records=records)
+        with self.assertRaisesRegex(ValueError, 'source records'):
+            verify_native.check(other, 'pypi', coords, direct=coords, edges=edges, scopes=scopes, records=records)
+
+    def test_requested_branch_alone_is_not_a_resolved_revision(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lock = Path(tmp)/'poetry.lock'
+            text = (verify_native.CASES/'poetry-stable-revision-a-contract/input/poetry.lock').read_text()
+            lock.write_text('\n'.join(line for line in text.splitlines() if not line.startswith('resolved_reference')))
+            with self.assertRaisesRegex(ValueError, 'incomplete Poetry source'):
+                verify_native.poetry_graph(lock)
 
 
 class MavenModels(unittest.TestCase):

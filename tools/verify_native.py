@@ -218,41 +218,72 @@ def verify_composer(phar):
                     edges=edges, scopes={(c, 'composer', s) for c, s in scopes}, records=records)
 
 
-def poetry_scopes(directory):
+def poetry_origin(package):
+    kind, url = package.source_type, package.source_url
+    if package.source_subdirectory is not None:
+        raise ValueError(f'Unsupported Poetry source subdirectory for {package.name}')
+    if kind is None and url is None:
+        return None
+    if kind == 'legacy' and url:
+        return 'declared_registry', url, None
+    if kind == 'url' and url:
+        return 'download_url', url, None
+    if kind == 'git' and url and package.source_resolved_reference:
+        return 'vcs', url, package.source_resolved_reference
+    raise ValueError(f'Unsupported or incomplete Poetry source for {package.name}')
+
+
+def poetry_graph(path):
     from poetry.core.factory import Factory
-    from poetry.core.packages.package import Package
+    from poetry.packages.locker import Locker
 
-    project = Factory().create_poetry(cwd=directory).package
-    # Only use the lock as a candidate pool. Locked groups include transitive
-    # packages, so they cannot establish which groups declare a direct root.
-    candidates = []
-    for row in tomllib.loads((directory/'poetry.lock').read_text())['package']:
-        source = row.get('source', {})
-        candidates.append(Package(row['name'], row['version'], source_type=source.get('type'),
-                                  source_url=source.get('url'), source_reference=source.get('reference'),
-                                  source_resolved_reference=source.get('resolved_reference'),
-                                  source_subdirectory=source.get('subdirectory')))
+    project = Factory().create_poetry(cwd=path.parent) if (path.parent/'pyproject.toml').is_file() else None
+    locker = Locker(path, project.pyproject.data if project else {})
+    packages = locker.locked_repository().packages
 
-    def target(dep):
-        matches = [p for p in candidates if p.satisfies(dep)]
+    def coordinate(package):
+        return package.name, str(package.version)
+
+    def target(dep, *, direct=True):
+        matches = [p for p in packages if p.satisfies(dep)]
+        # A transitive range can deliberately exclude the only locked candidate.
+        if not matches and not direct:
+            return None
         if len(matches) != 1:
-            raise ValueError(f'{directory.parent.name}: expected one locked target for {dep}, got {len(matches)}')
-        return matches[0].name, str(matches[0].version)
+            raise ValueError(f'{path}: expected one locked target for {dep}, got {len(matches)}')
+        return coordinate(matches[0])
 
-    scopes = {(target(dep), 'extra', name) for name, deps in project.extras.items() for dep in deps}
-    for name in project.dependency_group_names(include_optional=True):
-        for dep in project.dependency_group(name).dependencies:
-            if name != 'main':
-                scopes.add((target(dep), 'group', name))
-            elif not dep.is_optional():
-                scopes.add((target(dep), 'base', ''))
-    return scopes
+    # Locker adds one package per [[package]] in file order. Keep each
+    # position and its own resolved source before combining equal releases.
+    records, edges = set(), set()
+    for index, package in enumerate(packages):
+        coord = coordinate(package)
+        records.add(('input/poetry.lock', f'/package/{index}', coord, poetry_origin(package)))
+        for dep in package.requires:
+            dest = target(dep, direct=False)
+            if dest is not None:
+                edges.add((coord, dest))
+
+    # Locked groups also contain transitive packages. Only the manifest
+    # establishes which packages are direct dependencies in each group.
+    scopes = None
+    if project:
+        root = project.package
+        scopes = {(target(dep), 'extra', name) for name, deps in root.extras.items() for dep in deps}
+        for name in root.dependency_group_names(include_optional=True):
+            for dep in root.dependency_group(name).dependencies:
+                if name != 'main':
+                    scopes.add((target(dep), 'group', name))
+                elif not dep.is_optional():
+                    scopes.add((target(dep), 'base', ''))
+    return {coordinate(p) for p in packages}, edges, scopes, records
 
 
 def verify_poetry():
-    for manifest in sorted(CASES.glob('poetry-*-contract/input/pyproject.toml')):
-        scopes = poetry_scopes(manifest.parent)
-        yield check(manifest.parents[1], 'pypi', None, direct={c for c, _, _ in scopes}, scopes=scopes)
+    for path in sorted(CASES.glob('poetry-*-contract/input/poetry.lock')):
+        coords, edges, scopes, records = poetry_graph(path)
+        direct = {c for c, _, _ in scopes} if scopes is not None else None
+        yield check(path.parents[1], 'pypi', coords, direct=direct, scopes=scopes, edges=edges, records=records)
 
 
 def uv_source(source):
@@ -564,13 +595,13 @@ def verify_cargo(reader):
 
 
 LIMITS = {
-    'coordinates': 'The Poetry manifest reader matches direct declarations only, without checking the full lock inventory.',
+    'coordinates': 'The reader does not establish the full package inventory.',
     'root_scopes': 'Direct targets are compared without reconstructing their scopes.',
     'root_dependencies': 'The reader lacks a matching project manifest.',
     'source_records': 'The reader does not verify each source location and its origins together.',
-    'declared_origins': 'Origin checks cover Bundler, Cargo, npm v3, pnpm v6/v9, Yarn Berry, uv, Composer and Rattler locks with supported sources.',
+    'declared_origins': 'Origin checks cover Bundler, Cargo, npm v3, pnpm v6/v9, Yarn Berry, uv, Poetry, Composer and Rattler locks with supported sources.',
     'declared_distribution_urls': 'Standalone URL checks require supported lock records with explicit URLs.',
-    'dependency_edges': 'Go, Maven and Poetry declarations and Rattler PyPI records are checked without package edges.',
+    'dependency_edges': 'Go and Maven declarations and Rattler PyPI records are checked without package edges.',
     'forbidden_packages': 'The reader checks the inventory, not the basis for each exclusion.',
 }
 
