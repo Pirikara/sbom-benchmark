@@ -6,4 +6,5 @@ publish = false
 
 [dependencies]
 cargo-lock = "11.1.0"
+cargo_toml = "1.0.1"
 serde_json = "1"

@@ -3830,6 +3830,26 @@
       "id": "go-workspace-higher-direct-contract",
       "path": "cases/go-workspace-higher-direct-contract/case.json",
       "sha256": "def978d04bc0872481bde2192a9afd85f13415f4e668f3660e0022d365507223"
+    },
+    {
+      "id": "cargo-alias-lower-optional-contract",
+      "path": "cases/cargo-alias-lower-optional-contract/case.json",
+      "sha256": "84c6893c0d5f47d4912bceca0f0a071717fc224851b4ee6b7368a6bf9eff5739"
+    },
+    {
+      "id": "cargo-alias-higher-optional-contract",
+      "path": "cases/cargo-alias-higher-optional-contract/case.json",
+      "sha256": "4283eb225df7ff4b3fe9efca01c2106369a396bcd12748a2cd933088ffab9b3a"
+    },
+    {
+      "id": "poetry-lint-direct-leaf-contract",
+      "path": "cases/poetry-lint-direct-leaf-contract/case.json",
+      "sha256": "569b968c988dd0dd3b41df65b35d010137a1da666eef32e9c9bf7f6c89c3771c"
+    },
+    {
+      "id": "poetry-test-direct-leaf-contract",
+      "path": "cases/poetry-test-direct-leaf-contract/case.json",
+      "sha256": "e3ff977a438dfd7601e4fe333dff19f9d92d767b882db3eb54357d36b9eee5be"
     }
   ]
 }

@@ -1,10 +1,12 @@
-//! Read supplied locks as data. Never invoke Cargo in a fixture directory.
+//! Read supplied locks and manifests as data. Never invoke Cargo in a fixture directory.
+mod roots;
+
 use cargo_lock::{Dependency, Lockfile};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use std::error::Error;
 
-fn read(path: &str) -> Result<Vec<Value>, Box<dyn Error>> {
+fn read(path: &str) -> Result<Value, Box<dyn Error>> {
     let lock = Lockfile::load(path)?;
     // Preserve the index in the unfiltered package array for record pointers.
     let mut ids = BTreeMap::new();
@@ -38,7 +40,12 @@ fn read(path: &str) -> Result<Vec<Value>, Box<dyn Error>> {
             "origin": origin, "targets": targets
         }));
     }
-    Ok(records)
+    let roots = roots::read(
+        &std::path::Path::new(path).with_file_name("Cargo.toml"),
+        &lock,
+        &ids,
+    )?;
+    Ok(json!({"records": records, "roots": roots}))
 }
 
 fn main() -> Result<(), Box<dyn Error>> {

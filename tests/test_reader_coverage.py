@@ -2,6 +2,7 @@
 import unittest
 
 from tools import reader_coverage as report
+from tools import verify_native
 
 
 def row(case, population, checked, missing=()):
@@ -53,6 +54,16 @@ class ReaderCoverage(unittest.TestCase):
         cases, fields = report.coverage(inventory, [partial, other])
         self.assertEqual(fields['source_records'], (1, 1))
         self.assertEqual(cases['All'], (1, 1, 0))
+
+    def test_poetry_root_check_leaves_the_locked_inventory_unverified(self):
+        case = 'poetry-lint-direct-leaf-contract'
+        result = next(r for r in verify_native.verify_poetry() if r['case'] == case)
+        key = case, result['population']
+        inventory = {key: report.inventory(report.ROOT)[key]}
+        cases, fields = report.coverage(inventory, [result])
+        self.assertEqual(cases['All'], (1, 1, 0))
+        self.assertEqual(fields, {'coordinates': (1, 0), 'dependency_edges': (1, 0),
+                                  'root_targets': (1, 1), 'root_scopes': (1, 1)})
 
     def test_unknown_population_or_inconsistent_scope_fails(self):
         inventory = {('case', 'p'): ('npm', {'coordinates', 'dependency_edges'})}
