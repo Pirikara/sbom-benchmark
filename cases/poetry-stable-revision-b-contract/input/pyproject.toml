@@ -1,0 +1,11 @@
+[tool.poetry]
+name = "benchmark-app"
+version = "0.1.0"
+authors = []
+
+[tool.poetry.dependencies]
+python = ">=3.10"
+benchmark-core = [
+  { git = "https://code.example.invalid/core.git", branch = "stable", python = "<3.12" },
+  { git = "https://code.example.invalid/core.git", branch = "next", python = ">=3.12" },
+]

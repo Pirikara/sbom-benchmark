@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "poetry-stable-revision-b-contract",
+  "title": "The stable branch locks revision B and the next branch locks revision A for the same release.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pyproject.toml",
+        "sha256": "7da74dc06bc3ec3cf0295fc5643e765f5998516b214e0f7dcaead757bf063577"
+      },
+      {
+        "path": "input/poetry.lock",
+        "sha256": "3668250a1b09a85074fc6b7a514656cead793796e667c16e7858b11c0a6a35f7"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "19f8927d5106a73f40511cac43ce2046837e77102b03febacab63adc8cb05623"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Each branch has a disjoint Python constraint. The locked Git origin uses the resolved_reference on that package entry. The two branch names are requested references.",
+    "specifications": [
+      "https://python-poetry.org/docs/dependency-specification/#git-dependencies",
+      "https://python-poetry.org/docs/dependency-specification/#multiple-constraints-dependencies",
+      "https://github.com/python-poetry/poetry/blob/2.5.0/src/poetry/packages/locker.py"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pyproject.toml",
+      "sha256": "7da74dc06bc3ec3cf0295fc5643e765f5998516b214e0f7dcaead757bf063577",
+      "method": "authored literal metadata",
+      "claim": "The two constraints on benchmark-core select the stable branch below Python 3.12 and the next branch from 3.12 onward."
+    },
+    {
+      "path": "input/poetry.lock",
+      "sha256": "3668250a1b09a85074fc6b7a514656cead793796e667c16e7858b11c0a6a35f7",
+      "method": "authored literal metadata",
+      "claim": "The stable record at /package/0 resolves to forty b characters and next at /package/1 to forty a characters. Both declare version 1.2.3 in the same Git repository."
+    }
+  ],
+  "limitations": [
+    "The Git revisions and content hash are fictional. Only declared lock metadata and potential roots are scored. Freshness, marker activation, remote contents and installation are outside this case."
+  ]
+}

@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 760 cases are minimized first-party metadata fixtures, not real projects.
+These 762 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -98,6 +98,8 @@ unscored unless a population explicitly defines them.
 | poetry | main and dev groups both have concrete locked records | coordinate_recall, coordinate_precision, dependency_edges | [poetry-v2-groups-contract](../cases/poetry-v2-groups-contract/case.json) |
 | poetry | The check group has a transitive leaf dependency through included groups. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [poetry-include-transitive-contract](../cases/poetry-include-transitive-contract/case.json) |
 | poetry | The check group has a direct leaf dependency through included groups. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [poetry-include-direct-contract](../cases/poetry-include-direct-contract/case.json) |
+| poetry | The stable branch locks revision A and the next branch locks revision B for the same release. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [poetry-stable-revision-a-contract](../cases/poetry-stable-revision-a-contract/case.json) |
+| poetry | The stable branch locks revision B and the next branch locks revision A for the same release. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [poetry-stable-revision-b-contract](../cases/poetry-stable-revision-b-contract/case.json) |
 | poetry | Both groups lock leaf but only lint requires it directly. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies | [poetry-lint-direct-leaf-contract](../cases/poetry-lint-direct-leaf-contract/case.json) |
 | poetry | Both groups lock leaf but only test requires it directly. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies | [poetry-test-direct-leaf-contract](../cases/poetry-test-direct-leaf-contract/case.json) |
 | poetry | multiple versions and their marker declarations | coordinate_recall, coordinate_precision | [poetry-marker-forks-contract](../cases/poetry-marker-forks-contract/case.json) |
@@ -798,7 +800,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| pypi | 99 | 76 | 64 | 73 | 1 | 54 | 1 | 0 | 0 | 0 | 4 |
+| pypi | 101 | 78 | 66 | 75 | 1 | 56 | 1 | 0 | 0 | 0 | 4 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shards | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1188,6 +1190,12 @@ model. Existing dedicated fork contracts remain unchanged.
 A separate pair keeps `poetry.lock` identical. The leaf always belongs to
 `check` through a dependency of the lint tool. Adding `test` to the Poetry
 `include-groups` list also makes the leaf a direct root of `check`.
+
+A second pair keeps the manifest and requested Git branches fixed. The
+`stable` branch applies below Python 3.12 and `next` applies from 3.12
+onward. Both lock entries have the same name, version and repository URL.
+Exchanging the two `resolved_reference` values changes only the revision
+at each source record. The package-level set of origins stays the same.
 
 
 ## Bun and Deno declaration interactions

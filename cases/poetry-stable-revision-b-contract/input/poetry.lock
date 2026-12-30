@@ -1,0 +1,36 @@
+[[package]]
+name = "benchmark-core"
+version = "1.2.3"
+description = "Authored fixture"
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+markers = "python_version < '3.12'"
+files = []
+
+[package.source]
+type = "git"
+url = "https://code.example.invalid/core.git"
+reference = "stable"
+resolved_reference = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+
+[[package]]
+name = "benchmark-core"
+version = "1.2.3"
+description = "Authored fixture"
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+markers = "python_version >= '3.12'"
+files = []
+
+[package.source]
+type = "git"
+url = "https://code.example.invalid/core.git"
+reference = "next"
+resolved_reference = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+
+[metadata]
+lock-version = "2.1"
+python-versions = ">=3.10"
+content-hash = "0000000000000000000000000000000000000000000000000000000000000000"
