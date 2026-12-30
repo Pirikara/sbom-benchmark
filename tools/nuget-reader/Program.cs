@@ -1,11 +1,18 @@
 using System.Text.Json;
 using NuGet.ProjectModel;
 
-// Read existing assets only. Never load the project or invoke a restore.
-var format = new LockFileFormat();
-var results = args.ToDictionary(path => path, path =>
+// Read existing restore metadata only. Never load the project or invoke a restore.
+var results = args.ToDictionary(path => path, path => Path.GetFileName(path) switch
 {
-    var file = format.Read(path);
+    "project.assets.json" => ReadAssets(path),
+    "packages.lock.json" => ReadPackagesLock(path),
+    _ => throw new InvalidDataException($"Unsupported NuGet input: {path}")
+});
+Console.Write(JsonSerializer.Serialize(results));
+
+static object ReadAssets(string path)
+{
+    var file = new LockFileFormat().Read(path);
     if (file.Version != 3 || file.Targets.Count == 0)
         throw new InvalidDataException($"Expected v3 assets with targets in {path}");
 
@@ -26,5 +33,34 @@ var results = args.ToDictionary(path => path, path =>
             })
         })
     };
-});
-Console.Write(JsonSerializer.Serialize(results));
+}
+
+static object ReadPackagesLock(string path)
+{
+    var file = PackagesLockFileFormat.Read(path);
+    if (file.Version is not (1 or 2) || file.Targets.Count == 0)
+        throw new InvalidDataException($"Expected a v1 or v2 package lock with targets in {path}");
+
+    return new
+    {
+        targets = file.Targets.Select(target => new
+        {
+            framework = target.TargetFramework.GetShortFolderName(),
+            rid = target.RuntimeIdentifier,
+            direct = target.Dependencies.Where(dep => dep.Type == PackageDependencyType.Direct)
+                .Select(dep => dep.Id),
+            libraries = target.Dependencies.Select(dep => new
+            {
+                type = dep.Type switch
+                {
+                    PackageDependencyType.Direct or PackageDependencyType.Transitive => "package",
+                    PackageDependencyType.Project => "project",
+                    _ => throw new InvalidDataException($"Unsupported dependency type {dep.Type} in {path}")
+                },
+                name = dep.Id,
+                version = dep.ResolvedVersion?.ToNormalizedString(),
+                dependencies = dep.Dependencies.Select(child => child.Id)
+            })
+        })
+    };
+}

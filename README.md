@@ -164,9 +164,11 @@ Git URLs with revisions and omitted sources at each scored location. Only a
 `resolved` value present in the original lock counts as explicit. The Cargo
 reader checks external coordinates, edges and requested source and record facts.
 It leaves manifest roots and activation to separate checks.
-NuGet.ProjectModel reads `project.assets.json` and checks package coordinates,
-dependencies within each target and root packages by framework and runtime
-identifier. This check excludes feeds and `packages.lock.json`. Use `--details` to
+NuGet.ProjectModel reads `project.assets.json` v3 and `packages.lock.json` v1/v2.
+It checks package coordinates, dependencies within each target and root packages
+by framework and runtime identifier where scored. Roots come from framework
+groups in assets or `Direct` entries in locks, plus recorded project-to-package
+links. Feed origins remain outside this check. Use `--details` to
 see the exact fields compared for each population and the fields outside that
 reader's scope. These fields do not indicate support by a producer.
 These checks cover static records, without installing packages or resolving

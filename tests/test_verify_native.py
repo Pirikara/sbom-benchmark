@@ -48,7 +48,25 @@ def target(framework, version, rid=None):
     }
 
 
-class NuGetAssets(unittest.TestCase):
+class NuGetGraph(unittest.TestCase):
+    def test_lock_direct_entries_belong_to_their_target_and_keep_incoming_edges(self):
+        first = dict(target('net8.0', '1.0.0'), direct=['CORE'])
+        second = dict(target('net9.0', '1.0.0'), direct=['Core', 'leaf'])
+        for item in (first, second):
+            item['libraries'][2]['version'] = None  # Project entries have no resolved package version.
+        coords, edges, roots = verify_native.nuget_graph({'targets': [first, second]})
+        core, leaf, tools = ('core', '1.0.0'), ('leaf', '1.0.0'), ('tools', '5.0.0')
+        self.assertEqual(coords, {core, leaf, tools})
+        self.assertEqual(edges, {(core, leaf)})
+        self.assertEqual(roots, {(core, 'net8.0'), (core, 'net9.0'), (leaf, 'net9.0'),
+                                 (tools, 'net8.0'), (tools, 'net9.0')})
+
+    def test_lock_package_requires_a_resolved_version(self):
+        item = dict(target('net8.0', '1.0.0'), direct=['Core'])
+        item['libraries'][1]['version'] = None
+        with self.assertRaisesRegex(ValueError, 'net8.0: missing package version for leaf'):
+            verify_native.nuget_graph({'targets': [item]})
+
     def test_versions_and_project_roots_are_resolved_per_target(self):
         assets = {
             'groups': {'net8.0': ['CORE >= 1.0.0', 'Bridge >= 0.1.0'], 'net9.0': ['Core >= 2.0.0']},
