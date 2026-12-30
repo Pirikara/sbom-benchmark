@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "go-records",
+      "ecosystem": "golang",
+      "lifecycle": "declared",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "root_dependencies"
+      ],
+      "coverage": "Both literal core requirements across the workspace members and the single unannotated direct target. Workspace members are outside the external inventory.",
+      "evidence": [
+        "input/a/go.mod",
+        "input/b/go.mod",
+        "input/go.work"
+      ],
+      "packages": [
+        {
+          "id": "lower",
+          "name": "modules.example.invalid/benchmark-core",
+          "version": "v1.2.3"
+        },
+        {
+          "id": "higher",
+          "name": "modules.example.invalid/benchmark-core",
+          "version": "v1.4.0"
+        }
+      ],
+      "root_dependencies": [
+        {
+          "to": "higher",
+          "scope": "go",
+          "name": "direct"
+        }
+      ]
+    }
+  ]
+}

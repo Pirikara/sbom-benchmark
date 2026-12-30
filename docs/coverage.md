@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 748 cases are minimized first-party metadata fixtures, not real projects.
+These 750 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -94,6 +94,8 @@ unscored unless a population explicitly defines them.
 | pipenv | default and development lock records | coordinate_recall, coordinate_precision | [pipenv-default-develop-contract](../cases/pipenv-default-develop-contract/case.json) |
 | pip | constraints alone do not introduce dependencies | coordinate_recall, coordinate_precision, forbidden_packages | [requirements-includes-constraints-contract](../cases/requirements-includes-constraints-contract/case.json) |
 | go | direct and indirect require declarations | coordinate_recall, coordinate_precision | [go-direct-indirect-contract](../cases/go-direct-indirect-contract/case.json) |
+| go | Only the lower core version is required directly across the workspace. | coordinate_recall, coordinate_precision, root_dependencies | [go-workspace-lower-direct-contract](../cases/go-workspace-lower-direct-contract/case.json) |
+| go | Only the higher core version is required directly across the workspace. | coordinate_recall, coordinate_precision, root_dependencies | [go-workspace-higher-direct-contract](../cases/go-workspace-higher-direct-contract/case.json) |
 | go | pseudo-versions and toolchain directives have different roles | coordinate_recall, coordinate_precision | [go-pseudo-version-contract](../cases/go-pseudo-version-contract/case.json) |
 | cargo | registry and Git-sourced package records | coordinate_recall, coordinate_precision, dependency_edges | [cargo-v4-git-contract](../cases/cargo-v4-git-contract/case.json) |
 | cargo | dependency disambiguation by package version | coordinate_recall, coordinate_precision, dependency_edges | [cargo-v3-two-versions-contract](../cases/cargo-v3-two-versions-contract/case.json) |
@@ -775,7 +777,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | deb | 8 | 4 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | gem | 25 | 21 | 15 | 19 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| golang | 79 | 77 | 77 | 77 | 0 | 0 | 0 | 77 | 0 | 0 | 0 |
+| golang | 81 | 77 | 79 | 77 | 0 | 0 | 0 | 77 | 0 | 0 | 0 |
 | hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | helm | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

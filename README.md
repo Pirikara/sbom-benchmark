@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 748 independently authored, minimized metadata
-contracts. There are 764 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 750 independently authored, minimized metadata
+contracts. There are 766 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -162,19 +162,22 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-The four readers enabled by default
-check Go requirements and replacements, Bundler lock entries and satisfiable
-links, npm virtual trees and universal uv project and script trees (using the
-pinned uv CLI in the virtual environment). For frozen project trees the uv
-reader checks each direct target with its base, extra or group scope and
-label. The standalone script check covers targets without scope labels.
-Bundler associates each locked gem with its single registry remote or Git URL
-and revision. Local paths contribute no remote. The two platform contracts
-with record edges also check the gem and registry at each spec line.
-For v3 npm locks, Arborist and npm-package-arg distinguish download URLs,
-Git URLs with revisions and omitted sources at each scored location. Only a
-`resolved` value present in the original lock counts as explicit. The Cargo
-reader checks external coordinates, edges and requested source and record facts.
+Four readers run by default.
+
+- Go checks requirements and replacements before build list selection.
+  For workspace cases it compares the member list with the input modules.
+- Bundler checks lock entries, satisfiable links and each gem's single
+  registry remote or Git URL and revision. Local paths contribute no remote.
+  The two platform contracts with record edges also check the gem and
+  registry at each spec line.
+- npm checks virtual trees. For v3 locks, Arborist and npm-package-arg
+  distinguish download URLs, Git URLs with revisions and omitted sources at
+  each scored location. Only a `resolved` value in the lock counts as explicit.
+- The pinned uv CLI reads frozen universal project and script trees.
+  Project checks compare each direct target with its base, extra or group
+  scope and label. The script check covers targets without scope labels.
+
+The Cargo reader checks external coordinates, edges and requested source and record facts.
 It leaves manifest roots and activation to separate checks.
 NuGet.ProjectModel reads `project.assets.json` v3 and `packages.lock.json` v1/v2.
 It checks package coordinates, dependencies within each target and root packages

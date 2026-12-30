@@ -26,6 +26,27 @@ def status_records(status):
 
 
 class ContrastCases(unittest.TestCase):
+    def test_go_workspace_indirect_marker_belongs_to_one_version(self):
+        controls = []
+        for direct in ('lower', 'higher'):
+            home = CASES/f'go-workspace-{direct}-direct-contract'
+            work = (home/'input/go.work').read_text()
+            members = work.split('use (')[1].split(')')[0].split()
+            self.assertEqual(members, ['./a', './b'])
+            pop = population(home)
+            packages = {pkg['id']: pkg for pkg in pop['packages']}
+            self.assertEqual({pkg['name'] for pkg in packages.values()}, {'modules.example.invalid/benchmark-core'})
+            modules = []
+            for member, key, version in zip(members, ('lower', 'higher'), ('v1.2.3', 'v1.4.0'), strict=True):
+                mod = (home/'input'/member/'go.mod').read_text()
+                self.assertEqual(packages[key]['version'], version)
+                requirement = f"require {packages[key]['name']} {version}"
+                self.assertEqual(mod.splitlines()[-1], requirement if key == direct else requirement + ' // indirect')
+                modules.append(mod.replace(' // indirect', ''))
+            self.assertEqual(pop.pop('root_dependencies'), [dict(to=direct, scope='go', name='direct')])
+            controls.append((work, modules, pop))
+        self.assertEqual(*controls)
+
     def test_bundler_each_gem_uses_its_own_remote(self):
         controls = []
         for first, second in [('east', 'west'), ('west', 'east')]:

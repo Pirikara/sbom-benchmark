@@ -3820,6 +3820,16 @@
       "id": "bundler-core-west-contract",
       "path": "cases/bundler-core-west-contract/case.json",
       "sha256": "9e38d3f93d5abf954e47a64ffb2fb910f336c6a45e39cbe2b448b7657fb5891b"
+    },
+    {
+      "id": "go-workspace-lower-direct-contract",
+      "path": "cases/go-workspace-lower-direct-contract/case.json",
+      "sha256": "6b29ac1cfc23db968f630c4ef8571334ed6fcd793b7a9af6bb1f60a24a4f1f9a"
+    },
+    {
+      "id": "go-workspace-higher-direct-contract",
+      "path": "cases/go-workspace-higher-direct-contract/case.json",
+      "sha256": "def978d04bc0872481bde2192a9afd85f13415f4e668f3660e0022d365507223"
     }
   ]
 }

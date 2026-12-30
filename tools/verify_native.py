@@ -135,11 +135,18 @@ def verify_rattler():
 
 def verify_go():
     # Check literal requirements. Vendor contracts also assert agreement with go.mod.
+    env = dict(GOPROXY='off', GOWORK='off', GOTOOLCHAIN='local')
     for home in sorted(CASES.glob('go-*-contract')):
         coordinates, direct, replacements = set(), set(), set()
-        for file in (home / 'input').rglob('go.mod'):
-            doc = json.loads(command('go', 'mod', 'edit', '-json', file,
-                                     GOPROXY='off', GOWORK='off', GOTOOLCHAIN='local'))
+        modules = sorted((home / 'input').rglob('go.mod'))
+        work = home / 'input/go.work'
+        if work.is_file():
+            workspace = json.loads(command('go', 'work', 'edit', '-json', work, **env))
+            members = [work.parent / use['DiskPath'] / 'go.mod' for use in workspace.get('Use') or []]
+            if sorted(members) != modules:
+                raise ValueError(f'{home.name}: workspace members differ from the input modules')
+        for file in modules:
+            doc = json.loads(command('go', 'mod', 'edit', '-json', file, **env))
             by_version = {(r['Old']['Path'], r['Old'].get('Version')): r['New']
                           for r in doc.get('Replace') or []}
             for req in doc.get('Require') or []:
