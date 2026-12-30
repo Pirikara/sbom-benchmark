@@ -3945,6 +3945,11 @@
       "id": "npm-missing-exact-target-locked-contract",
       "path": "cases/npm-missing-exact-target-locked-contract/case.json",
       "sha256": "b16f3b0544fe8d7fb5d658f07934e9fe0136ac9483f46d77d83576ce9319b2ac"
+    },
+    {
+      "id": "war-without-launcher-containment-contract",
+      "path": "cases/war-without-launcher-containment-contract/case.json",
+      "sha256": "278efcc4179fa499644a7ba37b6e12e82ad29dc2c0ad069f2bb56b244519d092"
     }
   ]
 }
