@@ -1,0 +1,14 @@
+GEM
+  remote: https://gems.example.invalid/
+  specs:
+    benchmark-core (1.2.3)
+    benchmark-core (2.0.0)
+
+PLATFORMS
+  ruby
+
+DEPENDENCIES
+  benchmark-core (= 2.0.0)
+
+BUNDLED WITH
+   4.0.20

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "bundler-direct-core-v1-contract",
+  "title": "The exact root requirement matches only core 1.2.3.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Gemfile.lock",
+        "sha256": "177992ee26b81cf6717aee7f402f30bdc1970b63babce6ae69f756afc1d23622"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "cba19f06e5335c0e88c78d33699bc05ec8aaa352daf0f8074595da269f85dd52"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Independently authored lock metadata retains a second same-name record to isolate whether a direct version constraint is respected.",
+    "specifications": [
+      "https://ruby-doc.org/3.4/stdlibs/bundler/Bundler/LockfileParser.html",
+      "https://guides.rubygems.org/patterns/#pessimistic-version-constraint"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/Gemfile.lock",
+      "sha256": "177992ee26b81cf6717aee7f402f30bdc1970b63babce6ae69f756afc1d23622",
+      "method": "authored literal metadata",
+      "claim": "The specs retain both versions. DEPENDENCIES pins the declared root to 1.2.3."
+    }
+  ],
+  "limitations": [
+    "A static declaration contract with both candidates retained by design. Gemfile groups, platform activation and physical installation are outside its scope."
+  ]
+}

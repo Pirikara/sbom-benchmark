@@ -65,6 +65,14 @@ puts JSON.generate(ARGV.to_h do |path|
       end
     end
   end
-  [path, { packages: packages, edges: edges, direct: lock.dependencies.keys,
+  # Keep the potential targets across the locked platform variants.
+  direct = lock.dependencies.values.flat_map do |dependency|
+    lock.specs.filter_map do |spec|
+      if dependency.matches_spec?(spec) && (!dependency.source || dependency.source == spec.source)
+        coords.fetch(spec)
+      end
+    end
+  end
+  [path, { packages: packages, edges: edges, direct: direct.uniq,
            record_edges: platform && platform[:record_edges] }]
 end)

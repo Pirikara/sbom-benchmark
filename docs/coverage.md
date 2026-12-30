@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 763 cases are minimized first-party metadata fixtures, not real projects.
+These 765 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -121,6 +121,8 @@ unscored unless a population explicitly defines them.
 | composer | Composer v2 installed.json package records | coordinate_recall, coordinate_precision, dependency_edges, recorded_origins | [composer-installed-runtime-contract](../cases/composer-installed-runtime-contract/case.json) |
 | bundler | Native dependencies within each locked platform | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [bundler-paired-platforms-contract](../cases/bundler-paired-platforms-contract/case.json) |
 | bundler | Generic Ruby fallback and an exact native match | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [bundler-ruby-fallback-contract](../cases/bundler-ruby-fallback-contract/case.json) |
+| bundler | The exact root requirement matches only core 1.2.3. | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [bundler-direct-core-v1-contract](../cases/bundler-direct-core-v1-contract/case.json) |
+| bundler | The exact root requirement matches only core 2.0.0. | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [bundler-direct-core-v2-contract](../cases/bundler-direct-core-v2-contract/case.json) |
 | bundler | locked transitive gem dependency | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [bundler-registry-contract](../cases/bundler-registry-contract/case.json) |
 | bundler | Core is locked to the east registry and leaf to the west registry. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [bundler-core-east-contract](../cases/bundler-core-east-contract/case.json) |
 | bundler | Core is locked to the west registry and leaf to the east registry. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [bundler-core-west-contract](../cases/bundler-core-west-contract/case.json) |
@@ -793,7 +795,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conda | 4 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | deb | 8 | 4 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| gem | 26 | 22 | 15 | 19 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
+| gem | 28 | 24 | 17 | 21 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | golang | 81 | 77 | 79 | 77 | 0 | 0 | 0 | 77 | 0 | 0 | 0 |
 | hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1249,6 +1251,9 @@ Bundler covers all 12 assignments of core source (registry/Git/path), leaf
 platform (ruby/native), and dependency target (present/missing). Native artifact
 platform suffixes are separate from the release version. The lock's direct
 dependencies are declared roots; Gemfile groups cannot be inferred from them.
+The direct version pair keeps both locked records and switches the exact
+version in `DEPENDENCIES`. The package inventory and edges stay fixed while
+the declared root target moves to the matching version.
 Separate cases distinguish valid empty lock state and a contradictory numeric
 pin. Two more contracts check spec-line links across native variants and
 generic Ruby fallback, with one registry per GEM section. Host activation,
