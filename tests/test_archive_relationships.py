@@ -178,6 +178,18 @@ class ArchiveRelationships(unittest.TestCase):
         self.assertEqual(by_id['p3'], ('org.example:launcher', '3.1.0'))
         self.assertEqual([r['kind'] for r in pop['archive_references']], ['declared'])
 
+    def test_removing_auxiliary_war_jar_preserves_the_outer_declaration(self):
+        original, before = fixture('war')
+        reduced, after = fixture('war', '-without-launcher-containment-contract')
+        files = unzip(original)
+        removed = unzip(files.pop('support/startup.jar'))
+        self.assertEqual(unzip(reduced), files)
+        self.assertIn(b'artifactId=launcher', removed['META-INF/maven/org.example/launcher/pom.properties'])
+        self.assertEqual(after['packages'], [p for p in before['packages'] if p['id'] != 'p3'])
+        self.assertEqual(after['containment_edges'], [edge for edge in before['containment_edges'] if edge['to'] != 'p3'])
+        self.assertEqual(after['archive_references'], before['archive_references'])
+        self.assertEqual(after['metrics'], before['metrics'])
+
     def test_scoped_node_modules_parentage(self):
         raw, pop = fixture('npm-archive')
         files = members(raw)

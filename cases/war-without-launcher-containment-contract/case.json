@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "war-without-launcher-containment-contract",
+  "title": "WAR without its auxiliary launcher retains its declared dependency",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/host.war",
+        "sha256": "986f629269a94afcdabd0064253b0be771a321d1f199fed8cc3d53917e8d6b1a"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "First-party contrast derived from war-physical-containment-contract. Python 3.12.13 zipfile copied every ZipInfo and member payload in order except support/startup.jar. The archive comment, surviving entry metadata, outer Maven descriptors and remaining nested JAR bytes were preserved.",
+    "specifications": [
+      "https://docs.spring.io/spring-boot/specification/executable-jar/nested-jars.html"
+    ]
+  },
+  "limitations": [
+    "Static archive metadata and payload evidence only. No build, resolution, installation or runtime use is implied."
+  ],
+  "evidence": [
+    {
+      "path": "input/host.war",
+      "sha256": "986f629269a94afcdabd0064253b0be771a321d1f199fed8cc3d53917e8d6b1a",
+      "method": "authored fixture metadata",
+      "claim": "The WAR retains the provided library and outer Maven descriptors. The auxiliary launcher was removed from the ZIP entries. The outer POM still declares its external dependency."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "725562325404f412b82a244f880370c8437953b0825a130ecb223893cc672b66"
+  }
+}

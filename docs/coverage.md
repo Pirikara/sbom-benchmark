@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 773 cases are minimized first-party metadata fixtures, not real projects.
+These 774 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -87,6 +87,7 @@ unscored unless a population explicitly defines them.
 | nuget-archive | nuget-archive physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [nuget-archive-physical-containment-contract](../cases/nuget-archive-physical-containment-contract/case.json) |
 | jar | jar physical payload and separate dependency records | coordinate_recall, coordinate_precision, containment_edges, archive_references | [jar-physical-containment-contract](../cases/jar-physical-containment-contract/case.json) |
 | war | war physical payload and separate dependency records | coordinate_recall, coordinate_precision, containment_edges, archive_references | [war-physical-containment-contract](../cases/war-physical-containment-contract/case.json) |
+| war | WAR without its auxiliary launcher retains its declared dependency | coordinate_recall, coordinate_precision, containment_edges, archive_references | [war-without-launcher-containment-contract](../cases/war-without-launcher-containment-contract/case.json) |
 | sdist | Modern Python sdist with nested metadata | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, artifact_sha256 | [python-sdist-metadata-contract](../cases/python-sdist-metadata-contract/case.json) |
 | sdist | Legacy bzip2 Python sdist | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, artifact_sha256 | [python-sdist-legacy-contract](../cases/python-sdist-legacy-contract/case.json) |
 | sdist | Gzip Python sdist with legacy bzip2 suffix | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, artifact_sha256 | [python-sdist-compression-contract](../cases/python-sdist-compression-contract/case.json) |
@@ -820,7 +821,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| maven | 107 | 101 | 82 | 103 | 0 | 0 | 2 | 0 | 0 | 17 | 0 |
+| maven | 108 | 101 | 82 | 103 | 0 | 0 | 2 | 0 | 0 | 17 | 0 |
 | npm | 242 | 229 | 166 | 218 | 0 | 143 | 4 | 0 | 91 | 0 | 1 |
 | nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -871,8 +872,14 @@ Conan context; this limitation is not claimed as covered by adding cases.
 Artifact populations cover names and versions of JAR, WAR, Wheel, Egg, Python sdist,
 NuGet, Debian, RPM, npm and RubyGems files. The JAR and WAR containment contracts
 score physical membership separately from dependency declarations. The JAR case
-includes a group-prefixed library with a POM and no Maven properties.
-Runtime classpath behavior remains unscored. Source-only requirements inside
+includes a group-prefixed library identified by its POM. The
+[WAR contrast without the launcher](../cases/war-without-launcher-containment-contract/case.json)
+removes just `support/startup.jar`, preserving the provided library, outer
+metadata and direct dependency declaration. The common CI report includes all
+three JAR/WAR cases. The reader identifies packaged JARs by their archive bytes
+and [Maven descriptors](https://maven.apache.org/shared/maven-archiver/#pom-properties-content)
+wherever they are stored, and reads direct POM declarations as literal metadata.
+Source-only requirements inside
 POM, METADATA, nuspec and control files are not additional bundled artifacts.
 The RPM SQLite contract is an isolated two-package database built from first-party
 empty-payload specs and queried independently with RPM. It is not an OS snapshot.

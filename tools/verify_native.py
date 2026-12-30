@@ -282,7 +282,11 @@ def check_rubygems(home, graph):
     # locked resolution or explicit acquisition source in these archives.
     row = check(home, 'gem', coordinates, direct=None, edges=set(), origins=set(),
                 forbidden=observed.pop('forbidden_packages'))
-    pop = population(home, 'gem')
+    return check_archive_fields(home, 'gem', row, observed)
+
+
+def check_archive_fields(home, ecosystem, row, observed):
+    pop = population(home, ecosystem)
     ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
     expected = {
         'archive_references': {
@@ -320,6 +324,82 @@ def verify_rubygems():
         coords = {tuple(c) for c in graph['coordinates']}
         edges = {(tuple(a), tuple(b)) for a, b in graph['edges']}
         yield check(home, 'gem', coords, direct=None, edges=edges)
+
+
+def maven_pom_fields(node, namespace):
+    return tuple(node.findtext(namespace + field, '').strip() for field in ('groupId', 'artifactId', 'version'))
+
+
+def maven_archive_metadata(archive, names, source):
+    identities, poms = set(), {}
+    for name in names:
+        match = re.fullmatch(r'META-INF/maven/([^/]+)/([^/]+)/pom\.(properties|xml)', name)
+        if not match:
+            continue
+        raw = archive.read(name)
+        if match[3] == 'properties':
+            lines = [line.strip() for line in raw.decode('utf-8').splitlines()]
+            pairs = [line.split('=', 1) for line in lines if line and not line.startswith(('#', '!'))]
+            props = {key.strip(): value.strip() for key, value in pairs}
+            if len(props) != len(pairs):
+                raise ValueError(f'{source}: duplicate Maven properties in {name}')
+            fields = tuple(props.get(key, '') for key in ('groupId', 'artifactId', 'version'))
+        else:
+            pom = ET.fromstring(raw)
+            namespace = pom.tag.removesuffix('project')
+            if pom.tag != namespace + 'project' or namespace not in ('', '{http://maven.apache.org/POM/4.0.0}'):
+                raise ValueError(f'{source}: unsupported Maven descriptor {name}')
+            fields = maven_pom_fields(pom, namespace)
+            poms[name] = pom, namespace
+        group, artifact, version = fields
+        if fields[:2] != (match[1], match[2]) or not version or any('${' in field for field in fields):
+            raise ValueError(f'{source}: nonliteral or inconsistent Maven coordinates in {name}')
+        identities.add((f'{group}:{artifact}', version))
+    if len(identities) != 1:
+        raise ValueError(f'{source}: expected one Maven archive identity')
+    owner, = identities
+    return owner, poms
+
+
+def jvm_archive(path):
+    coordinates, containment, references = set(), set(), set()
+
+    def visit(archive, source):
+        names = archive.namelist()
+        if len(set(names)) != len(names):
+            raise ValueError(f'{source}: duplicate ZIP member name')
+        owner, poms = maven_archive_metadata(archive, names, source)
+        if owner in coordinates:
+            raise ValueError(f'{source}: ambiguous Maven archive coordinate {owner}')
+        coordinates.add(owner)
+
+        for member, (pom, namespace) in poms.items():
+            for dep in pom.findall(f'{namespace}dependencies/{namespace}dependency'):
+                group, artifact, requirement = maven_pom_fields(dep, namespace)
+                scope = dep.findtext(namespace + 'scope', '').strip()
+                if not group or not artifact or any('${' in v for v in (group, artifact, requirement, scope)):
+                    raise ValueError(f'{source}: nonliteral Maven dependency in {member}')
+                references.add((owner, member, 'maven', f'{group}:{artifact}', 'declared', requirement, '', scope))
+
+        for name in names:
+            if name.endswith('.jar'):
+                with ZipFile(BytesIO(archive.read(name))) as child:
+                    target = visit(child, f'{source}!/{name}')
+                containment.add((owner, target))
+        return owner
+
+    with ZipFile(path) as archive:
+        visit(archive, str(path))
+    return coordinates, {'archive_references': references, 'containment_edges': containment}
+
+
+def verify_jvm_archives():
+    for kind in ('jar', 'war'):
+        for home in sorted(CASES.glob(f'{kind}-*-containment-contract')):
+            path, = (home / 'input').glob(f'*.{kind}')
+            coordinates, observed = jvm_archive(path)
+            row = check(home, 'maven', coordinates, direct=None)
+            yield check_archive_fields(home, 'maven', row, observed)
 
 
 def composer_graph(lock):
@@ -860,7 +940,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     readers = [('go', verify_go), ('bundler', verify_bundler), ('rubygems', verify_rubygems),
                ('npm', verify_npm), ('uv', verify_uv),
-               ('poetry', verify_poetry), ('gradle', verify_gradle)]
+               ('poetry', verify_poetry), ('gradle', verify_gradle), ('jvm-archives', verify_jvm_archives)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:
