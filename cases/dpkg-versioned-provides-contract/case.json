@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "dpkg-versioned-provides-contract",
+  "title": "A versioned Provides entry leaves the installed package inventory unchanged.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "rootfs",
+    "files": [
+      {
+        "path": "input/etc/os-release",
+        "sha256": "280140cdebf52d2d404ced30b19da6302fc144948fe503228f24583c554d0d4d"
+      },
+      {
+        "path": "input/var/lib/dpkg/status",
+        "sha256": "27a73cc6e45ea7db3e40d22ec6adf4e4b699b8aa156e012aea079b521de4355b"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "52f4297a4c216a9fa2a641c4dc51d5cdae986cf7d38284259aa9fa374c707f85"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Derived from dpkg-epoch-status-contract by adding a single Provides field to the leaf. Its capability version is distinct from the installed package version.",
+    "specifications": [
+      "https://www.debian.org/doc/debian-policy/ap-pkg-controlfiles.html",
+      "https://www.debian.org/doc/debian-policy/ch-relationships.html#virtual-packages-provides"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/etc/os-release",
+      "sha256": "280140cdebf52d2d404ced30b19da6302fc144948fe503228f24583c554d0d4d",
+      "method": "authored literal metadata",
+      "claim": "The rootfs metadata identifies the same Debian environment as the control."
+    },
+    {
+      "path": "input/var/lib/dpkg/status",
+      "sha256": "27a73cc6e45ea7db3e40d22ec6adf4e4b699b8aa156e012aea079b521de4355b",
+      "method": "authored literal metadata",
+      "claim": "The leaf record provides benchmark-virtual at version 1.0. Only core and leaf have installed status."
+    }
+  ],
+  "limitations": [
+    "The fixture contains static status records. It does not test dependency resolution through virtual names or selection among providers."
+  ]
+}

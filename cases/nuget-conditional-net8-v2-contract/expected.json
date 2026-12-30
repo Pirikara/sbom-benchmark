@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "nuget-records",
+      "ecosystem": "nuget",
+      "lifecycle": "declared",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies"
+      ],
+      "coverage": "The project references one ID for both target frameworks. Each target has one exact central version. The declarations establish no package-to-package edges or feed origins.",
+      "evidence": [
+        "input/Directory.Packages.props",
+        "input/src/App.csproj"
+      ],
+      "packages": [
+        {
+          "id": "v1",
+          "name": "benchmark.core",
+          "version": "1.0.0",
+          "declared_origins": []
+        },
+        {
+          "id": "v2",
+          "name": "benchmark.core",
+          "version": "2.0.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [],
+      "root_dependencies": [
+        {
+          "to": "v2",
+          "scope": "nuget",
+          "name": "net8.0"
+        },
+        {
+          "to": "v1",
+          "scope": "nuget",
+          "name": "net9.0"
+        }
+      ]
+    }
+  ]
+}

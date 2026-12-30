@@ -20,6 +20,64 @@ def population(home):
 
 
 class ContrastCases(unittest.TestCase):
+    def test_pyproject_include_changes_only_the_check_group_target(self):
+        controls = []
+        for included in ['base', 'qa']:
+            home = CASES/f'pyproject-include-{included}-contract'
+            manifest = tomllib.loads((home/'input/pyproject.toml').read_text())
+            groups = manifest['dependency-groups']
+            self.assertEqual(groups.pop('check'), [{'include-group': included}])
+            self.assertEqual(set(groups), {'base', 'qa'})
+            requirements = {}
+            for group, entries in groups.items():
+                requirement, = entries
+                name, version = requirement.split('==')
+                requirements[group] = (name, version)
+
+            pop = population(home)
+            self.assertIn('root_dependencies', pop['metrics'])
+            ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
+            self.assertEqual(set(ids.values()), set(requirements.values()))
+            requirements['check'] = requirements[included]
+            self.assertCountEqual([(ids[r['to']], r['scope'], r['name']) for r in pop.pop('root_dependencies')],
+                                  [(coord, 'group', group) for group, coord in requirements.items()])
+            controls.append((manifest, pop))
+        self.assertEqual(*controls)
+
+    def test_cargo_member_inherits_only_the_dependency_it_uses(self):
+        controls = []
+        for variant in ['direct', 'inherited']:
+            home = CASES/f'cargo-workspace-{variant}-contract'
+            workspace = (home/'input/Cargo.toml').read_bytes()
+            lock = (home/'input/Cargo.lock').read_bytes()
+            ws = tomllib.loads(workspace.decode())['workspace']
+            self.assertEqual(ws['members'], ['app'])
+            available = ws['dependencies']
+            self.assertEqual(set(available), {'benchmark-core', 'benchmark-unused'})
+            member = tomllib.loads((home/'input/app/Cargo.toml').read_text())
+            (name, spec), = member.pop('dependencies').items()
+            self.assertEqual(name, 'benchmark-core')
+            if variant == 'inherited':
+                self.assertEqual(spec, {'workspace': True})
+                spec = available[name]
+            self.assertEqual(spec, '=1.0.0')
+
+            project, external = tomllib.loads(lock.decode())['package']
+            self.assertEqual(project['name'], member['package']['name'])
+            self.assertEqual(project['dependencies'], [name])
+            self.assertEqual((external['name'], external['version']), (name, spec[1:]))
+            pop = population(home)
+            self.assertIn('root_dependencies', pop['metrics'])
+            self.assertIn('forbidden_packages', pop['metrics'])
+            self.assertEqual(len(pop['packages']), 1)
+            pkg, = pop['packages']
+            self.assertEqual((pkg['name'], pkg['version']), (name, external['version']))
+            self.assertEqual(pop['root_dependencies'], [dict(to=pkg['id'], scope='cargo', name='normal')])
+            unused = available['benchmark-unused'].removeprefix('=')
+            self.assertEqual(pop['forbidden_packages'], [dict(name='benchmark-unused', version=unused)])
+            controls.append((workspace, member, lock, pop))
+        self.assertEqual(*controls)
+
     def test_cargo_record_selection_survives_coordinate_collapse(self):
         results = []
         for variant, destinations in [('registry', [2, 3]), ('git', [3, 2])]:
@@ -144,6 +202,29 @@ class ContrastCases(unittest.TestCase):
                    for r, other in [(a, b), (b, a)]}
         with self.assertRaisesRegex(ValueError, 'source records'):
             verify_native.check(home, 'npm', {coord}, direct=set(), records=records)
+
+    def test_dpkg_provides_does_not_add_an_installed_package(self):
+        control = CASES/'dpkg-epoch-status-contract'
+        home = CASES/'dpkg-versioned-provides-contract'
+        self.assertEqual((control/'input/etc/os-release').read_bytes(), (home/'input/etc/os-release').read_bytes())
+        path = 'input/var/lib/dpkg/status'
+        status = (home/path).read_text()
+        provides = 'Provides: benchmark-virtual (= 1.0)\n'
+        self.assertEqual(status.count(provides), 1)
+        self.assertEqual(status.replace(provides, ''), (control/path).read_text())
+
+        # These minimized status paragraphs have only single-line fields.
+        records = [dict(line.split(': ', 1) for line in block.splitlines())
+                   for block in status.strip().split('\n\n')]
+        provider, = [r for r in records if 'Provides' in r]
+        self.assertEqual(provider['Package'], 'benchmark-leaf')
+        installed = {(r['Package'], r['Version']) for r in records if r['Status'] == 'install ok installed'}
+        pop = population(home)
+        self.assertEqual({(p['name'], p['version']) for p in pop['packages']}, installed)
+        original = population(control)
+        self.assertCountEqual(pop.pop('forbidden_packages'), original.pop('forbidden_packages') +
+                              [dict(name='benchmark-virtual', version='1.0')])
+        self.assertEqual(dict(pop, coverage=original['coverage']), original)
 
     def test_go_version_specific_replacement_must_match_the_requirement(self):
         results = []

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "nuget-conditional-net8-v1-contract",
+  "title": "Central package versions assign Benchmark.Core 1.0.0 to net8.0 and 2.0.0 to net9.0.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Directory.Packages.props",
+        "sha256": "087b5ff0fca0f712fe5bb4b3c7abdb166cc92a7c46a2bd3780cb981fd015bf64"
+      },
+      {
+        "path": "input/src/App.csproj",
+        "sha256": "6c9197358bf5b51bcc04af7a49b82653e47b92b99f9f37818c77cffcbcb44504"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "3697f6519f7863964276e745da0f00a08a9b558a336b0be1b0aa413eccaaeada"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "The project and both TargetFramework equality conditions are fixed. The pair exchanges the two bracketed version pins without changing the coordinate set.",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management",
+      "https://learn.microsoft.com/en-us/nuget/concepts/package-versioning#version-ranges"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/Directory.Packages.props",
+      "sha256": "087b5ff0fca0f712fe5bb4b3c7abdb166cc92a7c46a2bd3780cb981fd015bf64",
+      "method": "authored literal metadata",
+      "claim": "Central package versions assign Benchmark.Core 1.0.0 to net8.0 and 2.0.0 to net9.0."
+    },
+    {
+      "path": "input/src/App.csproj",
+      "sha256": "6c9197358bf5b51bcc04af7a49b82653e47b92b99f9f37818c77cffcbcb44504",
+      "method": "authored literal metadata",
+      "claim": "One unversioned PackageReference applies across both declared frameworks."
+    }
+  ],
+  "limitations": [
+    "Static equality conditions only. No MSBuild execution, restore, host selection or general condition evaluation."
+  ]
+}

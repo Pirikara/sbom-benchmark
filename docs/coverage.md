@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 716 cases are minimized first-party metadata fixtures, not real projects.
+These 723 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -34,6 +34,8 @@ unscored unless a population explicitly defines them.
 | go | The wildcard replacement applies when the version-specific rule names a different release. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements | [go-exact-miss-fallback-contract](../cases/go-exact-miss-fallback-contract/case.json) |
 | bun | A referenced workspace uses its nested package while the root uses the hoisted version. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-workspace-nested-contract](../cases/bun-workspace-nested-contract/case.json) |
 | cargo | An unused patch candidate does not replace the locked registry dependency. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [cargo-unused-patch-contract](../cases/cargo-unused-patch-contract/case.json) |
+| cargo | A workspace member pins core directly and leaves the other workspace dependency unused. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, forbidden_packages | [cargo-workspace-direct-contract](../cases/cargo-workspace-direct-contract/case.json) |
+| cargo | A workspace member inherits core and leaves the other workspace dependency unused. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, forbidden_packages | [cargo-workspace-inherited-contract](../cases/cargo-workspace-inherited-contract/case.json) |
 | npm | npm alias lock contract | coordinate_recall, coordinate_precision, dependency_edges, declared_distribution_urls | [npm-alias-lock-contract](../cases/npm-alias-lock-contract/case.json) |
 | python | python installed metadata contract | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [python-installed-metadata-contract](../cases/python-installed-metadata-contract/case.json) |
 | npm | nested copies retain two versions of one dependency | coordinate_recall, coordinate_precision, dependency_edges | [npm-v1-nested-versions-contract](../cases/npm-v1-nested-versions-contract/case.json) |
@@ -91,18 +93,23 @@ unscored unless a population explicitly defines them.
 | nuget | central nearest override | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-central-nearest-override-contract](../cases/nuget-central-nearest-override-contract/case.json) |
 | nuget | central build properties | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-central-build-properties-contract](../cases/nuget-central-build-properties-contract/case.json) |
 | nuget | central opt out | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-central-opt-out-contract](../cases/nuget-central-opt-out-contract/case.json) |
+| nuget | Central package versions assign Benchmark.Core 1.0.0 to net8.0 and 2.0.0 to net9.0. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-conditional-net8-v1-contract](../cases/nuget-conditional-net8-v1-contract/case.json) |
+| nuget | Central package versions assign Benchmark.Core 2.0.0 to net8.0 and 1.0.0 to net9.0. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-conditional-net8-v2-contract](../cases/nuget-conditional-net8-v2-contract/case.json) |
 | nuget | framework-specific selected versions | coordinate_recall, coordinate_precision | [nuget-lock-frameworks-contract](../cases/nuget-lock-frameworks-contract/case.json) |
 | nuget | package and project entries in the same assets target | coordinate_recall, coordinate_precision | [nuget-assets-project-boundary-contract](../cases/nuget-assets-project-boundary-contract/case.json) |
 | swift | resolved identities and exact tagged versions | coordinate_recall, coordinate_precision | [swift-v3-pins-contract](../cases/swift-v3-pins-contract/case.json) |
 | maven | literal version properties in dependency declarations | coordinate_recall, coordinate_precision | [maven-property-version-contract](../cases/maven-property-version-contract/case.json) |
 | apk | two installed records and one dependency declaration | coordinate_recall, coordinate_precision, dependency_edges | [apk-v2-installed-records-contract](../cases/apk-v2-installed-records-contract/case.json) |
 | dpkg | epoch preservation and configuration-only records | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [dpkg-epoch-status-contract](../cases/dpkg-epoch-status-contract/case.json) |
+| dpkg | A versioned Provides entry leaves the installed package inventory unchanged. | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [dpkg-versioned-provides-contract](../cases/dpkg-versioned-provides-contract/case.json) |
 | renv | repository and Git package records | coordinate_recall, coordinate_precision, declared_origins | [renv-source-records-contract](../cases/renv-source-records-contract/case.json) |
 | conda | Conda prefix records and build strings | coordinate_recall, coordinate_precision, recorded_origins, dependency_edges | [conda-installed-prefix-contract](../cases/conda-installed-prefix-contract/case.json) |
 | gemspec | a dynamic root version remains unknown | coordinate_recall, coordinate_precision | [gemspec-unknown-root-version-contract](../cases/gemspec-unknown-root-version-contract/case.json) |
 | python | single-file egg-info carries installed metadata | coordinate_recall, coordinate_precision | [python-legacy-egg-info-contract](../cases/python-legacy-egg-info-contract/case.json) |
 | pyproject | Static PEP 621 dependencies, optional declarations, and unresolved direct sources without a lockfile | coordinate_recall, coordinate_precision, forbidden_packages | [pyproject-static-declarations-contract](../cases/pyproject-static-declarations-contract/case.json) |
 | pyproject | PEP 735 groups, normalized include names, and repeated includes | coordinate_recall, coordinate_precision | [pyproject-dependency-groups-contract](../cases/pyproject-dependency-groups-contract/case.json) |
+| pyproject | The check group includes base while both original groups keep their own requirements. | coordinate_recall, coordinate_precision, root_dependencies | [pyproject-include-base-contract](../cases/pyproject-include-base-contract/case.json) |
+| pyproject | The check group includes qa while both original groups keep their own requirements. | coordinate_recall, coordinate_precision, root_dependencies | [pyproject-include-qa-contract](../cases/pyproject-include-qa-contract/case.json) |
 | pip | Conventional development and optional requirements filenames | coordinate_recall, coordinate_precision, forbidden_packages | [requirements-named-entrypoints-contract](../cases/requirements-named-entrypoints-contract/case.json) |
 | maven | Version ranges and unresolved properties retain versionless declarations | coordinate_recall, coordinate_precision | [maven-version-requirements-contract](../cases/maven-version-requirements-contract/case.json) |
 | pip | Git refs, source subdirectories and URL semicolons | coordinate_recall, coordinate_precision, declared_origins | [requirements-direct-origins-contract](../cases/requirements-direct-origins-contract/case.json) |
@@ -733,12 +740,12 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | Ecosystem | Coordinates | Package edges | Root declarations | Declared origins | Recorded origins | Source records | Empty inventories | Go replacements | Record edges | Configuration memberships | Archive SHA-256 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | apk | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cargo | 56 | 56 | 49 | 54 | 0 | 51 | 0 | 0 | 2 | 0 | 0 |
+| cargo | 58 | 58 | 51 | 56 | 0 | 51 | 0 | 0 | 2 | 0 | 0 |
 | cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | composer | 18 | 17 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conda | 4 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| deb | 6 | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| deb | 7 | 3 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | gem | 23 | 19 | 15 | 17 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | golang | 79 | 77 | 77 | 77 | 0 | 0 | 0 | 77 | 0 | 0 | 0 |
@@ -749,10 +756,10 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 102 | 96 | 78 | 98 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
 | npm | 233 | 221 | 159 | 210 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
-| nuget | 62 | 58 | 54 | 58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| nuget | 64 | 60 | 56 | 60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| pypi | 89 | 70 | 54 | 69 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
+| pypi | 91 | 70 | 56 | 69 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shards | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -928,10 +935,13 @@ projects the outer root references when lock metadata does not say. Input-record
 project identities and physical graph placement are not asserted. Feed mappings
 only restrict eligible endpoints: no per-package acquisition records are supplied.
 Therefore the origin assertions are negative, not positive feed provenance.
-Four standalone cases check static central package declarations, including
-nearest-file selection, overrides, local properties and opting out.
-MSBuild evaluation, restore execution, conditional central management, private-assets
-flow, framework activation and installed package-cache sources remain gaps.
+Four single-framework cases check nearest-file selection, overrides, local
+properties and opting out of central package management. Two more exchange
+the exact central versions assigned to net8.0 and net9.0. Only the root
+targets by framework distinguish the answers. The test reads literal
+TargetFramework equality conditions. General MSBuild evaluation, restore,
+private-assets flow, framework activation and installed package-cache sources
+remain outside its scope.
 
 
 ## Finite-model coverage and statistical limits
@@ -1029,9 +1039,13 @@ The two source-qualified record cases exchange the targets selected by two
 parents. The distinct coordinates, package edges and source records stay
 constant. Only the record-level edges distinguish the two locks.
 
-Literal members and literal package versions are supplied. Workspace inheritance,
-glob membership, inherited dependencies, patch/replace resolution, selected
-features and occurrence-level member graphs remain outside these contracts.
+A separate pair keeps the virtual workspace and lock fixed while one member
+switches from a direct version pin to `workspace = true`. Both declarations
+give the same normal root. The unused workspace dependency stays outside the
+inventory. The TOML test checks the member's declaration and the Cargo reader
+checks the external lock inventory. Inherited package metadata, glob membership,
+patch/replace resolution, selected features and occurrence-level member graphs
+remain outside these contracts.
 
 The Go/Cargo expansion brought the six models to 324 full assignments and 640
 three-factor tuples. Those Go/Cargo models added 120 assignments; vendor contributes three

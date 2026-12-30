@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "pypi-records",
+      "ecosystem": "pypi",
+      "lifecycle": "declared",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "root_dependencies"
+      ],
+      "coverage": "All exact requirements in the three dependency groups. The including group gets its own root target while the included group retains its original target.",
+      "evidence": [
+        "input/pyproject.toml"
+      ],
+      "packages": [
+        {
+          "id": "core",
+          "name": "benchmark-core",
+          "version": "1.2.3"
+        },
+        {
+          "id": "tests",
+          "name": "benchmark-tests",
+          "version": "2.0.0"
+        }
+      ],
+      "root_dependencies": [
+        {
+          "to": "core",
+          "scope": "group",
+          "name": "base"
+        },
+        {
+          "to": "tests",
+          "scope": "group",
+          "name": "qa"
+        },
+        {
+          "to": "tests",
+          "scope": "group",
+          "name": "check"
+        }
+      ]
+    }
+  ]
+}

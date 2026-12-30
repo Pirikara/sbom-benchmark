@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "pyproject-include-qa-contract",
+  "title": "The check group includes qa while both original groups keep their own requirements.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pyproject.toml",
+        "sha256": "5cf79d72836d034ecc452bbe1628db05f0d8123ca9831a049f13cef738cb69c7"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "670c0978b83c6fe858dd95e0f6eeb104b695eb89d244852a335df7bb70c55981"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "The two authored PEP 735 declarations differ only in the included group name. Expanding the include assigns the selected requirement to check without changing the package inventory.",
+    "specifications": [
+      "https://packaging.python.org/en/latest/specifications/dependency-groups/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pyproject.toml",
+      "sha256": "5cf79d72836d034ecc452bbe1628db05f0d8123ca9831a049f13cef738cb69c7",
+      "method": "authored literal metadata",
+      "claim": "The check group includes qa while both original groups keep their own requirements."
+    }
+  ],
+  "limitations": [
+    "Only one level of literal includes is covered. Group activation, installation and dependency resolution are unscored."
+  ]
+}
