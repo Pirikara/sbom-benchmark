@@ -75,6 +75,48 @@ class ContrastCases(unittest.TestCase):
         self.assertEqual(packages, {'': manifest, 'node_modules/'+pkg['name']: {'version': pkg['version']}})
         self.assertEqual(pop['root_dependencies'], [dict(to=pkg['id'], scope='node', name='prod')])
 
+    def test_npm_pair_moves_one_git_source_between_equal_coordinates(self):
+        results = []
+        for side, other in [('left', 'right'), ('right', 'left')]:
+            home = CASES/f'npm-record-git-{side}-contract'
+            lock = read(home/'input/package-lock.json')
+            packages = lock['packages']
+            top = 'node_modules/benchmark-shared'
+            nested = f'node_modules/benchmark-{side}/{top}'
+            omitted = f'node_modules/benchmark-{other}/{top}'
+            self.assertNotIn('resolved', packages[omitted])
+            git = packages[nested].pop('resolved')
+            self.assertEqual(packages[nested], packages[omitted])
+            pop = population(home)
+            shared, = [p for p in pop['packages'] if p['name'] == 'benchmark-shared']
+            download, vcs = shared['declared_origins']
+            self.assertEqual(download, dict(kind='download_url', url=packages[top]['resolved']))
+            self.assertEqual(vcs['kind'], 'vcs')
+            self.assertEqual(git, 'git+{url}#{revision}'.format(**vcs))
+            records = pop.pop('source_records')
+            self.assertEqual(len(records), 5)
+            origins = {r['pointer']: r['declared_origins'] for r in records if r['package'] == shared['id']}
+            self.assertEqual(origins, {'/packages/' + key.replace('/', '~1'): values
+                                       for key, values in [(top, [download]), (nested, [vcs]), (omitted, [])]})
+            results.append((lock, pop))
+        self.assertEqual(*results)
+
+    def test_npm_record_reader_requires_the_empty_record_at_its_location(self):
+        home = CASES/'npm-record-git-left-contract'
+        other = population(CASES/'npm-record-git-right-contract')
+        ids = {p['id']: (p['name'], p['version']) for p in other['packages']}
+        records = set()
+        for r in other['source_records']:
+            sources = [(o['kind'], o['url'], o.get('revision')) for o in r['declared_origins']]
+            records.add((r['input'], r['pointer'], ids[r['package']], sources[0] if sources else None))
+        with self.assertRaisesRegex(ValueError, 'source records'):
+            verify_native.check(home, 'npm', set(ids.values()), direct=None, records=records)
+        same = CASES/'npm-record-git-right-contract'
+        verify_native.check(same, 'npm', set(ids.values()), direct=None, records=records)
+        missing = {r for r in records if r[2] != ids['shared'] or r[3] is not None}
+        with self.assertRaisesRegex(ValueError, 'source records'):
+            verify_native.check(same, 'npm', set(ids.values()), direct=None, records=missing)
+
     def test_npm_record_reader_rejects_swapped_mirrors(self):
         home = CASES/'npm-workspace-split-sources-contract'
         pop = population(home)

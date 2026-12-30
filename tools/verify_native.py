@@ -66,14 +66,15 @@ def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None
         if 'source_records' in pop['metrics']:
             expected_records = set()
             for r in pop['source_records']:
-                if len(r['declared_origins']) != 1:
-                    raise ValueError(f'{home.name}: expected one explicit source per record')
-                expected_records.add((r['input'], r['pointer'], ids[r['package']], origin(r['declared_origins'][0])))
+                origins = r['declared_origins']
+                if len(origins) > 1 or (not origins and ecosystem != 'npm'):
+                    raise ValueError(f'{home.name}: unsupported number of sources per record')
+                source = origin(origins[0]) if origins else None
+                expected_records.add((r['input'], r['pointer'], ids[r['package']], source))
             compare('source records', records, expected_records)
             checked.add('source_records')
-        # The npm record reader covers locks with explicit per-record downloads.
-        if 'declared_origins' in pop['metrics'] and (ecosystem == 'cargo' or 'source_records' in checked):
-            compare('declared origins', {(coord, o) for _, _, coord, o in records},
+        if 'declared_origins' in pop['metrics']:
+            compare('declared origins', {(coord, o) for _, _, coord, o in records if o is not None},
                     {(ids[p['id']], origin(o)) for p in pop['packages'] for o in p['declared_origins']})
             checked.add('declared_origins')
     if record_edges is not None and 'record_dependencies' in pop['metrics']:
@@ -181,6 +182,15 @@ def verify_uv():
         yield check(home, 'pypi', coordinates, direct=direct, edges=edges)
 
 
+def npm_origin(entry, node):
+    # Arborist can infer a source. Only the original lock can establish presence.
+    if 'resolved' not in entry:
+        return None
+    if not node['origin'] or entry['resolved'] != node['resolved']:
+        raise ValueError(f"{node['location']}: unsupported or inconsistent npm resolved source")
+    return tuple(node['origin'])
+
+
 def verify_npm():
     files = {}
     for home in sorted(CASES.iterdir()):
@@ -193,7 +203,14 @@ def verify_npm():
                                 *(p for paths in files.values() for p in paths)))
     for home, paths in files.items():
         coords, edges, direct, scopes = set(), set(), set(), set()
-        records = set()
+        metrics = population(home, 'npm')['metrics']
+        locks = {path: read(path) for path in paths}
+        records = None
+        if ('declared_origins' in metrics or 'source_records' in metrics) and all(
+                lock.get('lockfileVersion') == 3 for lock in locks.values()):
+            records = set()
+        elif 'source_records' in metrics:
+            raise ValueError(f'{home.name}: npm source records require v3 locks')
         for path in paths:
             nodes = parsed[str(path)]
             targets = {dest['location'] for node in nodes for dest in node['dependencies']}
@@ -202,10 +219,10 @@ def verify_npm():
             coords.update(packages.values())
             for node in nodes:
                 location = node['location']
-                if location in packages:
+                if records is not None and location in packages:
                     pointer = '/packages/' + location.replace('~', '~0').replace('/', '~1')
                     records.add((path.relative_to(home).as_posix(), pointer, packages[location],
-                                 ('download_url', node.get('resolved'), None)))
+                                 npm_origin(locks[path]['packages'][location], node)))
                 for edge in node['dependencies']:
                     target = edge['location']
                     if target in packages:
@@ -215,6 +232,50 @@ def verify_npm():
                             direct.add(packages[target])
                             scopes.add((packages[target], edge['type']))
         yield check(home, 'npm', coords, direct=direct, edges=edges, scopes=scopes, records=records)
+
+
+def nuget_graph(assets):
+    coordinates, edges, scopes = set(), set(), set()
+    for target in assets['targets']:
+        framework = target['framework']
+        name = framework + ('/' + target['rid'] if target['rid'] else '')
+        # Resolve IDs inside this target before merging shared coordinates.
+        libraries = {}
+        for lib in target['libraries']:
+            key = lib['name'].lower()
+            if key in libraries or lib['type'] not in {'project', 'package'}:
+                raise ValueError(f'{name}: ambiguous or unsupported library {key}')
+            libraries[key] = lib
+        packages = {key: (key, lib['version']) for key, lib in libraries.items() if lib['type'] == 'package'}
+        coordinates.update(packages.values())
+
+        # RID-specific targets share the framework's project dependency group.
+        roots = {item.split()[0].lower() for item in assets['groups'][framework]}
+        for key, lib in libraries.items():
+            for child in lib['dependencies']:
+                dest = child.lower()
+                if dest not in libraries:
+                    raise ValueError(f'{name}: missing dependency {dest}')
+                if key not in packages:
+                    roots.add(dest)
+                elif dest in packages:
+                    edges.add((packages[key], packages[dest]))
+        for root in roots:
+            if root not in libraries:
+                raise ValueError(f'{name}: missing root {root}')
+            if root in packages:
+                scopes.add((packages[root], name))
+    return coordinates, edges, scopes
+
+
+def verify_nuget(reader):
+    paths = sorted(CASES.glob('*/input/**/project.assets.json'))
+    parsed = json.loads(command('dotnet', reader, *paths))
+    for path in paths:
+        home = CASES / path.relative_to(CASES).parts[0]
+        coordinates, edges, scopes = nuget_graph(parsed[str(path)])
+        yield check(home, 'nuget', coordinates, direct={coord for coord, _ in scopes},
+                    edges=edges, scopes=scopes)
 
 
 def verify_cargo(reader):
@@ -238,7 +299,7 @@ LIMITS = {
     'root_scopes': 'Direct targets are compared without reconstructing their scopes.',
     'root_dependencies': 'The lock reader does not evaluate Cargo.toml declarations.',
     'source_records': 'The reader does not verify each source location and its origins together.',
-    'declared_origins': 'Origin checks are limited to Cargo sources and explicit npm record URLs.',
+    'declared_origins': 'Origin checks cover Cargo sources and explicit npm v3 downloads and Git revisions.',
     'declared_distribution_urls': 'Standalone distribution URL assertions are outside the record checks.',
     'dependency_edges': 'Go requirements do not supply a transitive dependency graph.',
     'forbidden_packages': 'The reader checks the inventory, not the basis for each exclusion.',
@@ -249,10 +310,13 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--details', action='store_true', help='list the scope of each population check')
     parser.add_argument('--cargo-reader', type=Path, help='path to the compiled read-corpus-locks helper')
+    parser.add_argument('--nuget-reader', type=Path, help='path to the compiled NuGetReader.dll helper')
     args = parser.parse_args()
     readers = [('go', verify_go), ('bundler', verify_bundler), ('npm', verify_npm), ('uv', verify_uv)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
+    if args.nuget_reader:
+        readers.append(('nuget', lambda: verify_nuget(args.nuget_reader.resolve())))
     for name, reader in readers:
         rows = list(reader())
         if not rows:

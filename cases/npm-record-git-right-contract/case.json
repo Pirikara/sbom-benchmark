@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "npm-record-git-right-contract",
+  "title": "The shared package declares an archive at the top level, Git under right and no source under left.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package-lock.json",
+        "sha256": "ace89ba38fdfb68fd6e3718f791ac5b8089317af1fc8aef2d9d701f781f03e23"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "08b085b0ff5cc0180bc5f9b01d2a5c1746f75e715a1f26b57154bba9225cd588"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Fictional npm v3 metadata. The pair moves one Git resolved value between nested records. The repository URL and commit are separate facts. An omitted resolved contributes no explicit origin, even for a coordinate with other sources.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json/",
+      "https://www.rfc-editor.org/rfc/rfc6901"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package-lock.json",
+      "sha256": "ace89ba38fdfb68fd6e3718f791ac5b8089317af1fc8aef2d9d701f781f03e23",
+      "method": "authored literal metadata",
+      "claim": "The shared package declares an archive at the top level, Git under right and no source under left."
+    }
+  ],
+  "limitations": [
+    "This contract checks static declarations only. Root dependencies, installability and the actual source of installed bytes are unscored."
+  ]
+}

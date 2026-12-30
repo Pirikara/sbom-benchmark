@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "npm-resolved-declaration",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "source_records"
+      ],
+      "coverage": "All five non-root records and both package edges. Three placements of benchmark-shared have one coordinate. Only the two explicit resolved values contribute to its origin union.",
+      "evidence": [
+        "input/package-lock.json"
+      ],
+      "packages": [
+        {
+          "id": "shared",
+          "name": "benchmark-shared",
+          "version": "1.0.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror.example.invalid/benchmark-shared-1.0.0.tgz"
+            },
+            {
+              "kind": "vcs",
+              "url": "https://code.example.invalid/team/benchmark-shared.git",
+              "revision": "0123456789abcdef0123456789abcdef01234567"
+            }
+          ]
+        },
+        {
+          "id": "left",
+          "name": "benchmark-left",
+          "version": "1.0.0",
+          "declared_origins": []
+        },
+        {
+          "id": "right",
+          "name": "benchmark-right",
+          "version": "1.0.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "left",
+          "to": "shared",
+          "relationship": "depends_on"
+        },
+        {
+          "from": "right",
+          "to": "shared",
+          "relationship": "depends_on"
+        }
+      ],
+      "source_records": [
+        {
+          "package": "shared",
+          "input": "input/package-lock.json",
+          "pointer": "/packages/node_modules~1benchmark-shared",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://mirror.example.invalid/benchmark-shared-1.0.0.tgz"
+            }
+          ]
+        },
+        {
+          "package": "left",
+          "input": "input/package-lock.json",
+          "pointer": "/packages/node_modules~1benchmark-left",
+          "declared_origins": []
+        },
+        {
+          "package": "shared",
+          "input": "input/package-lock.json",
+          "pointer": "/packages/node_modules~1benchmark-left~1node_modules~1benchmark-shared",
+          "declared_origins": []
+        },
+        {
+          "package": "right",
+          "input": "input/package-lock.json",
+          "pointer": "/packages/node_modules~1benchmark-right",
+          "declared_origins": []
+        },
+        {
+          "package": "shared",
+          "input": "input/package-lock.json",
+          "pointer": "/packages/node_modules~1benchmark-right~1node_modules~1benchmark-shared",
+          "declared_origins": [
+            {
+              "kind": "vcs",
+              "url": "https://code.example.invalid/team/benchmark-shared.git",
+              "revision": "0123456789abcdef0123456789abcdef01234567"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

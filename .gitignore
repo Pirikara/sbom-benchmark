@@ -4,3 +4,5 @@ __pycache__/
 /.venv/
 
 /tools/cargo-reader/target/
+/tools/nuget-reader/bin/
+/tools/nuget-reader/obj/

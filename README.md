@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 710 independently authored, minimized metadata
-contracts. There are 726 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 712 independently authored, minimized metadata
+contracts. There are 728 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -137,22 +137,36 @@ producer. Rattler reads the selected Pixi and conda-lock environments and checks
 package coordinates, URLs and Conda edges.
 
 CI also uses Go, Ruby with Bundler, Node 22.19.0 (npm 10.9.3 with Arborist,
-including shrinkwrap support) and Rust for the standalone Cargo.lock reader.
+including shrinkwrap support), Rust and the .NET 10.0.1xx SDK.
 To repeat the full cross-check with the virtual environment active, run
 
 ```sh
 cargo build --locked --manifest-path tools/cargo-reader/Cargo.toml
-python3 tools/verify_native.py --details --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks
+(cd tools/nuget-reader && dotnet build)
+python3 tools/verify_native.py --details \
+  --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks \
+  --nuget-reader tools/nuget-reader/bin/Debug/net10.0/NuGetReader.dll
 ```
 
-Only the reader is built. Its dependencies are pinned in its own lockfile.
-Omitting `--cargo-reader` runs the other four readers. The readers
+Only the two standalone readers are built. Cargo uses its own lockfile and
+NuGet uses the SDK's bundled assemblies. Omit either flag to skip that reader.
+Build from `tools/nuget-reader` so its `global.json` selects the tested SDK
+feature band. In local checks the reader bundled with 10.0.300 rejected the
+[reordered assets case](cases/nuget-assets-reordered-contract/case.json)
+when `version` appeared last. The reader in 10.0.107 read both orders.
+
+The four readers enabled by default
 check Go requirements and replacements, Bundler lock entries and satisfiable
 links, npm virtual trees and the universal dependency trees in the uv
 interaction model and standalone script lock (using the pinned uv CLI in the virtual environment).
-Arborist also checks explicit download URLs at npm record locations. The Cargo
+For v3 npm locks, Arborist and npm-package-arg distinguish download URLs,
+Git URLs with revisions and omitted sources at each scored location. Only a
+`resolved` value present in the original lock counts as explicit. The Cargo
 reader checks external coordinates, edges and requested source and record facts.
-It leaves manifest roots and activation to separate checks. Use `--details` to
+It leaves manifest roots and activation to separate checks.
+NuGet.ProjectModel reads `project.assets.json` and checks package coordinates,
+dependencies within each target and root packages by framework and runtime
+identifier. This check excludes feeds and `packages.lock.json`. Use `--details` to
 see the exact fields compared for each population and the fields outside that
 reader's scope. These fields do not indicate support by a producer.
 These checks cover static records, without installing packages or resolving

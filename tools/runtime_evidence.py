@@ -54,6 +54,21 @@ def _capture(pattern, line):
     return match[1]
 
 
+def _go_directives(text):
+    directives = {}
+    for line in text.splitlines():
+        fields = line.partition('//')[0].split()
+        if not fields or fields[0] not in {'go', 'toolchain'}:
+            continue
+        key = fields[0]
+        if key in directives:
+            raise ValueError(f'duplicate {key} directive')
+        if len(fields) != 2:
+            raise ValueError(f'invalid {key} directive')
+        directives[key] = fields[1]
+    return directives
+
+
 def _field(path, selector, name, load_json):
     filename = path.name
     if path.suffix == '.json' or filename in {'.fvmrc', 'Pipfile.lock', 'composer.lock', 'devbox.lock', 'renv.lock'}:
@@ -63,7 +78,7 @@ def _field(path, selector, name, load_json):
         if filename == 'pom.xml':
             return _maven_value(text, selector)
         if filename in {'go.mod', 'go.work'}:
-            document = dict(re.findall(r'^(go|toolchain)\s+(\S+)', text, re.M))
+            document = _go_directives(text)
             if selector == '/toolchain':
                 return _capture(r'go(.+)', document['toolchain'])
         elif path.suffix == '.gemspec':

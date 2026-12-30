@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 710 cases are minimized first-party metadata fixtures, not real projects.
+These 712 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -17,6 +17,8 @@ unscored unless a population explicitly defines them.
 | --- | --- | --- | --- |
 | cargo | Left selects the registry and right selects Git for the same name and version. | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records, record_dependencies | [cargo-record-left-registry-contract](../cases/cargo-record-left-registry-contract/case.json) |
 | cargo | Left selects Git and right selects the registry for the same name and version. | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records, record_dependencies | [cargo-record-left-git-contract](../cases/cargo-record-left-git-contract/case.json) |
+| npm | The shared package declares an archive at the top level, Git under left and no source under right. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records | [npm-record-git-left-contract](../cases/npm-record-git-left-contract/case.json) |
+| npm | The shared package declares an archive at the top level, Git under right and no source under left. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records | [npm-record-git-right-contract](../cases/npm-record-git-right-contract/case.json) |
 | npm | One locked dependency with no accompanying prose. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, forbidden_packages | [npm-readme-baseline-contract](../cases/npm-readme-baseline-contract/case.json) |
 | npm | A README example leaves the single locked dependency unchanged. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, forbidden_packages | [npm-readme-noise-contract](../cases/npm-readme-noise-contract/case.json) |
 | maven | The child inherits a version from the local parent. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, declared_origins, forbidden_packages | [maven-local-parent-default-contract](../cases/maven-local-parent-default-contract/case.json) |
@@ -742,7 +744,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 101 | 95 | 77 | 97 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
-| npm | 229 | 217 | 157 | 208 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
+| npm | 231 | 219 | 157 | 210 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
 | nuget | 62 | 58 | 54 | 58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
