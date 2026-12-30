@@ -3685,6 +3685,16 @@
       "id": "dpkg-versioned-provides-contract",
       "path": "cases/dpkg-versioned-provides-contract/case.json",
       "sha256": "05c4581337924e00eceb94097898b6c599b1617c0a7d672fa6ac7e2e7e1baf12"
+    },
+    {
+      "id": "cargo-workspace-direct-contract",
+      "path": "cases/cargo-workspace-direct-contract/case.json",
+      "sha256": "cead115f8c75138143df90c4bacc3c16a72469353656b1df88071892217307e6"
+    },
+    {
+      "id": "cargo-workspace-inherited-contract",
+      "path": "cases/cargo-workspace-inherited-contract/case.json",
+      "sha256": "1dc1e2aa47014c823fc69d5c4e4a59a385fa96618d5ce62ce6a2e1521cbf925b"
     }
   ]
 }

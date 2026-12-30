@@ -44,6 +44,40 @@ class ContrastCases(unittest.TestCase):
             controls.append((manifest, pop))
         self.assertEqual(*controls)
 
+    def test_cargo_member_inherits_only_the_dependency_it_uses(self):
+        controls = []
+        for variant in ['direct', 'inherited']:
+            home = CASES/f'cargo-workspace-{variant}-contract'
+            workspace = (home/'input/Cargo.toml').read_bytes()
+            lock = (home/'input/Cargo.lock').read_bytes()
+            ws = tomllib.loads(workspace.decode())['workspace']
+            self.assertEqual(ws['members'], ['app'])
+            available = ws['dependencies']
+            self.assertEqual(set(available), {'benchmark-core', 'benchmark-unused'})
+            member = tomllib.loads((home/'input/app/Cargo.toml').read_text())
+            (name, spec), = member.pop('dependencies').items()
+            self.assertEqual(name, 'benchmark-core')
+            if variant == 'inherited':
+                self.assertEqual(spec, {'workspace': True})
+                spec = available[name]
+            self.assertEqual(spec, '=1.0.0')
+
+            project, external = tomllib.loads(lock.decode())['package']
+            self.assertEqual(project['name'], member['package']['name'])
+            self.assertEqual(project['dependencies'], [name])
+            self.assertEqual((external['name'], external['version']), (name, spec[1:]))
+            pop = population(home)
+            self.assertIn('root_dependencies', pop['metrics'])
+            self.assertIn('forbidden_packages', pop['metrics'])
+            self.assertEqual(len(pop['packages']), 1)
+            pkg, = pop['packages']
+            self.assertEqual((pkg['name'], pkg['version']), (name, external['version']))
+            self.assertEqual(pop['root_dependencies'], [dict(to=pkg['id'], scope='cargo', name='normal')])
+            unused = available['benchmark-unused'].removeprefix('=')
+            self.assertEqual(pop['forbidden_packages'], [dict(name='benchmark-unused', version=unused)])
+            controls.append((workspace, member, lock, pop))
+        self.assertEqual(*controls)
+
     def test_cargo_record_selection_survives_coordinate_collapse(self):
         results = []
         for variant, destinations in [('registry', [2, 3]), ('git', [3, 2])]:

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "cargo-workspace-direct-contract",
+  "title": "A workspace member pins core directly and leaves the other workspace dependency unused.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Cargo.toml",
+        "sha256": "a20468420c36bbf7c7cb27e4557a0c0627eb86c8f08a9267e837ba85f3fd1ced"
+      },
+      {
+        "path": "input/app/Cargo.toml",
+        "sha256": "e8cce921e96a4112169615b4aca6291cc7cfa6eeaff12b63a83bc3648b923c3e"
+      },
+      {
+        "path": "input/Cargo.lock",
+        "sha256": "bd9ec06b4a3b3a0eeb361412ff784770f031de68cd97368052cd148e7573408a"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "d3d21c3d544c6e0360bbfd4f6e0271c27e59853319e50c350e113151dea60358"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "The workspace manifest and lock are identical across the pair. The member switches between an exact version and workspace inheritance of the same pin.",
+    "specifications": [
+      "https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#inheriting-a-dependency-from-a-workspace",
+      "https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/Cargo.toml",
+      "sha256": "a20468420c36bbf7c7cb27e4557a0c0627eb86c8f08a9267e837ba85f3fd1ced",
+      "method": "authored literal metadata",
+      "claim": "A virtual workspace makes two dependency specifications available to one member."
+    },
+    {
+      "path": "input/app/Cargo.toml",
+      "sha256": "e8cce921e96a4112169615b4aca6291cc7cfa6eeaff12b63a83bc3648b923c3e",
+      "method": "authored literal metadata",
+      "claim": "A workspace member pins core directly and leaves the other workspace dependency unused."
+    },
+    {
+      "path": "input/Cargo.lock",
+      "sha256": "bd9ec06b4a3b3a0eeb361412ff784770f031de68cd97368052cd148e7573408a",
+      "method": "authored literal metadata",
+      "claim": "The source-less project depends on core. Only core has a registry source."
+    }
+  ],
+  "limitations": [
+    "This is static metadata with a placeholder checksum. No compilation, resolution, active features or artifact integrity is asserted."
+  ]
+}
