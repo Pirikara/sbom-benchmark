@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "go-exact-miss-fallback-contract",
+  "title": "The wildcard replacement applies when the version-specific rule names a different release.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/go.mod",
+        "sha256": "66a50fe57860a9db2d5d6fc754e36b3d218b521dee204400dbf90be5dbcb9072"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "790655a78abcf7238bce9e986b2317c3fa1fd5831b4db8cd5f33bb999ae6c9f7"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Derived from go-exact-over-fallback-contract. Only the version on the left of the second replace changes. The required module, both replacement targets and their order stay fixed.",
+    "specifications": [
+      "https://go.dev/ref/mod#go-mod-file-replace"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/go.mod",
+      "sha256": "66a50fe57860a9db2d5d6fc754e36b3d218b521dee204400dbf90be5dbcb9072",
+      "method": "authored literal metadata",
+      "claim": "The wildcard replacement applies when the version-specific rule names a different release."
+    }
+  ],
+  "limitations": [
+    "This case checks literal go.mod declarations. Workspace overrides, module downloads and the selected build list are outside its scope."
+  ]
+}

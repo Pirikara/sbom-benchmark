@@ -145,6 +145,28 @@ class ContrastCases(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'source records'):
             verify_native.check(home, 'npm', {coord}, direct=set(), records=records)
 
+    def test_go_version_specific_replacement_must_match_the_requirement(self):
+        results = []
+        core = 'modules.example.invalid/benchmark-core'
+        for variant, old, target, version in [
+                ('over', 'v1.2.3', 'benchmark-exact', 'v1.5.0'),
+                ('miss', 'v1.2.4', 'benchmark-fallback', 'v1.4.0')]:
+            home = CASES/f'go-exact-{variant}-fallback-contract'
+            mod = (home/'input/go.mod').read_text()
+            self.assertIn(f'require {core} v1.2.3\n', mod)
+            specific = f'replace {core} {old} =>'
+            self.assertEqual(mod.count(specific), 1)
+            pop = population(home)
+            self.assertIn('go_replacements', pop['metrics'])
+            pkg, = pop['packages']
+            self.assertEqual((pkg['name'], pkg['version']), (core, 'v1.2.3'))
+            self.assertEqual(pop.pop('replacements'), [
+                dict(package=pkg['id'], kind='module', target='modules.example.invalid/'+target, version=version)
+            ])
+            pop.pop('coverage')
+            results.append((mod.replace(specific, f'replace {core} VERSION =>'), pop))
+        self.assertEqual(*results)
+
     def test_parent_management_only_supplies_a_missing_version(self):
         results = []
         ns = {'': 'http://maven.apache.org/POM/4.0.0'}
