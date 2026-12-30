@@ -164,8 +164,12 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Eleven readers run by default.
+Twelve readers run by default.
 
+- The static Python sdist reader checks the physical containment case. It reads
+  the outer `PKG-INFO` and uses `RECORD` to match vendored Python metadata to
+  packaged files. Adjacent Cargo manifests and locks supply declaration and
+  locked references, with manifest aliases recorded under the Rust package name.
 - The static Python ZIP reader checks three wheel and egg cases. It reads the
   outer Python metadata and uses vendored `.dist-info` records whose `RECORD`
   names a Python payload present in the archive. Requirements from package
