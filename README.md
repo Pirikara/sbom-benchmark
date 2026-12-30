@@ -137,22 +137,29 @@ producer. Rattler reads the selected Pixi and conda-lock environments and checks
 package coordinates, URLs and Conda edges.
 
 CI also uses Go, Ruby with Bundler, Node 22.19.0 (npm 10.9.3 with Arborist,
-including shrinkwrap support) and Rust for the standalone Cargo.lock reader.
+including shrinkwrap support), Rust and the .NET 10 SDK.
 To repeat the full cross-check with the virtual environment active, run
 
 ```sh
 cargo build --locked --manifest-path tools/cargo-reader/Cargo.toml
-python3 tools/verify_native.py --details --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks
+(cd tools/nuget-reader && dotnet build)
+python3 tools/verify_native.py --details \
+  --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks \
+  --nuget-reader tools/nuget-reader/bin/Debug/net10.0/NuGetReader.dll
 ```
 
-Only the reader is built. Its dependencies are pinned in its own lockfile.
-Omitting `--cargo-reader` runs the other four readers. The readers
+Only the two standalone readers are built. Cargo uses its own lockfile and
+NuGet uses the SDK's bundled assemblies. Omit either flag to skip that reader.
+The four readers enabled by default
 check Go requirements and replacements, Bundler lock entries and satisfiable
 links, npm virtual trees and the universal dependency trees in the uv
 interaction model and standalone script lock (using the pinned uv CLI in the virtual environment).
 Arborist also checks explicit download URLs at npm record locations. The Cargo
 reader checks external coordinates, edges and requested source and record facts.
-It leaves manifest roots and activation to separate checks. Use `--details` to
+It leaves manifest roots and activation to separate checks.
+NuGet.ProjectModel reads `project.assets.json` and checks package coordinates,
+dependencies within each target and root packages by framework and runtime
+identifier. This check excludes feeds and `packages.lock.json`. Use `--details` to
 see the exact fields compared for each population and the fields outside that
 reader's scope. These fields do not indicate support by a producer.
 These checks cover static records, without installing packages or resolving

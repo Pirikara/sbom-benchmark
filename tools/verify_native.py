@@ -217,6 +217,50 @@ def verify_npm():
         yield check(home, 'npm', coords, direct=direct, edges=edges, scopes=scopes, records=records)
 
 
+def nuget_graph(assets):
+    coordinates, edges, scopes = set(), set(), set()
+    for target in assets['targets']:
+        framework = target['framework']
+        name = framework + ('/' + target['rid'] if target['rid'] else '')
+        # Resolve IDs inside this target before merging shared coordinates.
+        libraries = {}
+        for lib in target['libraries']:
+            key = lib['name'].lower()
+            if key in libraries or lib['type'] not in {'project', 'package'}:
+                raise ValueError(f'{name}: ambiguous or unsupported library {key}')
+            libraries[key] = lib
+        packages = {key: (key, lib['version']) for key, lib in libraries.items() if lib['type'] == 'package'}
+        coordinates.update(packages.values())
+
+        # RID-specific targets share the framework's project dependency group.
+        roots = {item.split()[0].lower() for item in assets['groups'][framework]}
+        for key, lib in libraries.items():
+            for child in lib['dependencies']:
+                dest = child.lower()
+                if dest not in libraries:
+                    raise ValueError(f'{name}: missing dependency {dest}')
+                if key not in packages:
+                    roots.add(dest)
+                elif dest in packages:
+                    edges.add((packages[key], packages[dest]))
+        for root in roots:
+            if root not in libraries:
+                raise ValueError(f'{name}: missing root {root}')
+            if root in packages:
+                scopes.add((packages[root], name))
+    return coordinates, edges, scopes
+
+
+def verify_nuget(reader):
+    paths = sorted(CASES.glob('*/input/**/project.assets.json'))
+    parsed = json.loads(command('dotnet', reader, *paths))
+    for path in paths:
+        home = CASES / path.relative_to(CASES).parts[0]
+        coordinates, edges, scopes = nuget_graph(parsed[str(path)])
+        yield check(home, 'nuget', coordinates, direct={coord for coord, _ in scopes},
+                    edges=edges, scopes=scopes)
+
+
 def verify_cargo(reader):
     paths = sorted(CASES.glob('*/input/Cargo.lock'))
     parsed = json.loads(command(reader, *paths))
@@ -249,10 +293,13 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--details', action='store_true', help='list the scope of each population check')
     parser.add_argument('--cargo-reader', type=Path, help='path to the compiled read-corpus-locks helper')
+    parser.add_argument('--nuget-reader', type=Path, help='path to the compiled NuGetReader.dll helper')
     args = parser.parse_args()
     readers = [('go', verify_go), ('bundler', verify_bundler), ('npm', verify_npm), ('uv', verify_uv)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
+    if args.nuget_reader:
+        readers.append(('nuget', lambda: verify_nuget(args.nuget_reader.resolve())))
     for name, reader in readers:
         rows = list(reader())
         if not rows:
