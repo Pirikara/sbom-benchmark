@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 739 cases are minimized first-party metadata fixtures, not real projects.
+These 740 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -48,6 +48,7 @@ unscored unless a population explicitly defines them.
 | npm | nested copies retain two versions of one dependency | coordinate_recall, coordinate_precision, dependency_edges | [npm-v1-nested-versions-contract](../cases/npm-v1-nested-versions-contract/case.json) |
 | npm | locked dev and platform-optional records remain visible | coordinate_recall, coordinate_precision | [npm-dev-optional-records-contract](../cases/npm-dev-optional-records-contract/case.json) |
 | npm | shrinkwrap records carry declared distribution URLs | coordinate_recall, coordinate_precision, declared_distribution_urls | [npm-shrinkwrap-contract](../cases/npm-shrinkwrap-contract/case.json) |
+| npm | The shrinkwrap takes precedence over a conflicting sibling package lock. | coordinate_recall, coordinate_precision, declared_distribution_urls | [npm-shrinkwrap-precedence-contract](../cases/npm-shrinkwrap-precedence-contract/case.json) |
 | npm | installed scoped metadata is independent of ordinary README text | coordinate_recall, coordinate_precision, forbidden_packages | [npm-installed-scoped-package-contract](../cases/npm-installed-scoped-package-contract/case.json) |
 | pnpm | linked importer aliases and unused membership | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [pnpm-linked-members-contract](../cases/pnpm-linked-members-contract/case.json) |
 | yarn | A prerelease on a different version tuple cannot displace the matching external pin. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [yarn-classic-prerelease-workspace-contract](../cases/yarn-classic-prerelease-workspace-contract/case.json) |
@@ -771,7 +772,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 106 | 100 | 82 | 102 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
-| npm | 235 | 223 | 161 | 212 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
+| npm | 236 | 223 | 161 | 212 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
 | nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -861,6 +862,10 @@ outcomes, arbitrary file-order permutations, occurrence-level graphs, package
 hashes or license normalization. Empty-inventory cases test dependency-free
 metadata and metadata-looking prose alongside a recognized empty project;
 README-only rejection is not reinterpreted as a successful empty scan.
+
+A separate control keeps the shrinkwrap fixed and adds a conflicting
+`package-lock.json` beside it. Only the shrinkwrap supplies the version
+and distribution URL. Each independent project directory chooses its own lock.
 
 
 ## Python interaction design

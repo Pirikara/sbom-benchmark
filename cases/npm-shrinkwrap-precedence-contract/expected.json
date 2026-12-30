@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_distribution_urls"
+      ],
+      "coverage": "Only the root shrinkwrap supplies the locked release and its explicit distribution URL. The sibling package lock contributes no additional records.",
+      "evidence": [
+        "input/npm-shrinkwrap.json",
+        "input/package-lock.json"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-core",
+          "version": "1.2.3",
+          "declared_distribution_url": "https://packages.example.invalid/benchmark-core-1.2.3.tgz"
+        }
+      ]
+    }
+  ]
+}

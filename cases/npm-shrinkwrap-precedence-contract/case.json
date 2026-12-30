@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "npm-shrinkwrap-precedence-contract",
+  "title": "The shrinkwrap takes precedence over a conflicting sibling package lock.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/npm-shrinkwrap.json",
+        "sha256": "a06a1269c0ac243e01ab2ca5f0b42d64951231b1115ce9030bd6ad91a2cacaf4"
+      },
+      {
+        "path": "input/package-lock.json",
+        "sha256": "8e6b6b8a60f389c08d1a3082635f14f1292b05bdf38a2819c26e7ff4da3a7361"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "f39cc2f7c9a1f51d7fa1fa11f7a483253796dc102c3ae8017bbe6f2238cfcdd9"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Adding a package-lock.json beside the unchanged input from npm-shrinkwrap-contract preserves the selected version and URL under npm lockfile precedence.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json/",
+      "https://docs.npmjs.com/cli/v10/configuring-npm/npm-shrinkwrap-json/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/npm-shrinkwrap.json",
+      "sha256": "a06a1269c0ac243e01ab2ca5f0b42d64951231b1115ce9030bd6ad91a2cacaf4",
+      "method": "authored literal metadata",
+      "claim": "The shrinkwrap pins benchmark-core at 1.2.3 with its explicit tarball URL."
+    },
+    {
+      "path": "input/package-lock.json",
+      "sha256": "8e6b6b8a60f389c08d1a3082635f14f1292b05bdf38a2819c26e7ff4da3a7361",
+      "method": "authored literal metadata",
+      "claim": "The sibling package lock records 2.0.0 and a different URL at the same location."
+    }
+  ],
+  "limitations": [
+    "One project directory containing two v3 locks. No published tarball, hidden lock, installation or root dependency resolution is asserted."
+  ]
+}

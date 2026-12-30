@@ -77,6 +77,11 @@ def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None
             compare('declared origins', {(coord, o) for _, _, coord, o in records if o is not None},
                     {(ids[p['id']], origin(o)) for p in pop['packages'] for o in p['declared_origins']})
             checked.add('declared_origins')
+        if 'declared_distribution_urls' in pop['metrics']:
+            compare('distribution URLs', {(coord, o) for _, _, coord, o in records},
+                    {(ids[p['id']], ('download_url', p['declared_distribution_url'], None))
+                     for p in pop['packages']})
+            checked.add('declared_distribution_urls')
     if record_edges is not None and 'record_dependencies' in pop['metrics']:
         compare('record dependencies', record_edges,
                 {tuple((e[k]['input'], e[k]['pointer']) for k in ('from', 'to')) for e in pop['record_dependencies']})
@@ -232,13 +237,19 @@ def npm_graph(nodes):
     return packages, edges, scopes
 
 
+def npm_locks(directory):
+    # Arborist selects one lock per project, including independent nested projects.
+    locks = {p for p in directory.rglob('*.json') if p.name in {'npm-shrinkwrap.json', 'package-lock.json'}}
+    return sorted(p for p in locks if p.name == 'npm-shrinkwrap.json'
+                  or p.with_name('npm-shrinkwrap.json') not in locks)
+
+
 def verify_npm():
     files = {}
     for home in sorted(CASES.iterdir()):
-        paths = [p for p in (home / 'input').rglob('*.json')
-                 if p.name in {'npm-shrinkwrap.json', 'package-lock.json'}]
+        paths = npm_locks(home/'input')
         if paths and any(p['ecosystem'] == 'npm' for p in read(home / 'expected.json')['populations']):
-            files[home] = sorted(paths)
+            files[home] = paths
     npm = Path(command('npm', 'root', '-g').strip()) / 'npm'
     parsed = json.loads(command('node', ROOT / 'tools/read_npm.cjs', npm,
                                 *(p for paths in files.values() for p in paths)))
@@ -247,7 +258,7 @@ def verify_npm():
         metrics = population(home, 'npm')['metrics']
         locks = {path: read(path) for path in paths}
         records = None
-        if ('declared_origins' in metrics or 'source_records' in metrics) and all(
+        if {'declared_origins', 'declared_distribution_urls', 'source_records'}.intersection(metrics) and all(
                 lock.get('lockfileVersion') == 3 for lock in locks.values()):
             records = set()
         elif 'source_records' in metrics:
@@ -361,7 +372,7 @@ LIMITS = {
     'root_dependencies': 'The lock reader does not evaluate Cargo.toml declarations.',
     'source_records': 'The reader does not verify each source location and its origins together.',
     'declared_origins': 'Origin checks cover Cargo sources and explicit npm v3 and Composer downloads and Git revisions.',
-    'declared_distribution_urls': 'Standalone distribution URL assertions are outside the record checks.',
+    'declared_distribution_urls': 'Standalone URL checks require supported lock records with explicit URLs.',
     'dependency_edges': 'Go and Maven declarations do not supply a transitive dependency graph.',
     'forbidden_packages': 'The reader checks the inventory, not the basis for each exclusion.',
 }

@@ -26,6 +26,27 @@ def status_records(status):
 
 
 class ContrastCases(unittest.TestCase):
+    def test_npm_sibling_lock_cannot_override_shrinkwrap(self):
+        control = CASES/'npm-shrinkwrap-contract'
+        home = CASES/'npm-shrinkwrap-precedence-contract'
+        chosen = home/'input/npm-shrinkwrap.json'
+        self.assertEqual(chosen.read_bytes(), (control/'input/npm-shrinkwrap.json').read_bytes())
+        self.assertEqual(verify_native.npm_locks(home/'input'), [chosen])
+        selected = read(chosen)
+        ignored = read(home/'input/package-lock.json')
+        location = 'node_modules/benchmark-core'
+        record = selected['packages'].pop(location)
+        other = ignored['packages'].pop(location)
+        self.assertEqual(selected, ignored)
+        for key in ('version', 'resolved'):
+            self.assertNotEqual(record[key], other[key])
+        pop = population(home)
+        pkg, = pop['packages']
+        self.assertEqual((pkg['name'], pkg['version'], pkg['declared_distribution_url']),
+                         ('benchmark-core', record['version'], record['resolved']))
+        original = population(control)
+        self.assertEqual(dict(pop, coverage=original['coverage'], evidence=original['evidence']), original)
+
     def test_apk_versioned_provide_preserves_the_physical_edge(self):
         controls = []
         for variant in ('direct', 'virtual'):

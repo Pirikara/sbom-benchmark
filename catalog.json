@@ -3775,6 +3775,11 @@
       "id": "pnpm-catalog-prod-v2-contract",
       "path": "cases/pnpm-catalog-prod-v2-contract/case.json",
       "sha256": "d8feef6e992461f9354c894d05cb5dfe117692fd07d117db820cb208764914be"
+    },
+    {
+      "id": "npm-shrinkwrap-precedence-contract",
+      "path": "cases/npm-shrinkwrap-precedence-contract/case.json",
+      "sha256": "ee880bbc0054504c228cdf9c6d05741b08f0321b5cb2901e6ea72c332b6f626e"
     }
   ]
 }
