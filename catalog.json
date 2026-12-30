@@ -3905,6 +3905,11 @@
       "id": "bundler-direct-core-v2-contract",
       "path": "cases/bundler-direct-core-v2-contract/case.json",
       "sha256": "681827008eb412e06029ac8db37f3bc9f15116e676fadd47b31d0e435e56f9ed"
+    },
+    {
+      "id": "gem-installed-development-only-contract",
+      "path": "cases/gem-installed-development-only-contract/case.json",
+      "sha256": "7f59ca2c8b108af95d1ae17f5c5fba786f4184aca905d7f21c4ee3005f3c1d95"
     }
   ]
 }

@@ -124,6 +124,24 @@ class ContrastCases(unittest.TestCase):
             controls.append((work, modules, pop))
         self.assertEqual(*controls)
 
+    def test_installed_gemspec_scope_changes_only_the_runtime_edge(self):
+        before = CASES/'gem-installed-compatibility-contract'
+        after = CASES/'gem-installed-development-only-contract'
+        paths = [p.relative_to(before/'input') for p in (before/'input').rglob('*.gemspec')]
+        self.assertEqual(set(paths), {p.relative_to(after/'input') for p in (after/'input').rglob('*.gemspec')})
+        for path in paths:
+            original = (before/'input'/path).read_text()
+            if path.name.startswith('bench-reader-'):
+                self.assertEqual(original.count('add_runtime_dependency('), 1)
+                original = original.replace('add_runtime_dependency(', 'add_development_dependency(')
+            self.assertEqual((after/'input'/path).read_text(), original)
+        runtime, development = population(before), population(after)
+        self.assertEqual(runtime.pop('dependencies'), [
+            {'from': 'bench-reader', 'to': 'bench-codec', 'relationship': 'depends_on'}])
+        self.assertEqual(development.pop('dependencies'), [])
+        self.assertEqual(runtime['packages'], development['packages'])
+        self.assertEqual(runtime['metrics'], development['metrics'])
+
     def test_bundler_each_gem_uses_its_own_remote(self):
         controls = []
         for first, second in [('east', 'west'), ('west', 'east')]:

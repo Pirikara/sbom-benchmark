@@ -1,10 +1,21 @@
 """Checks on the projection from reader output to corpus claims."""
+import json
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
 from tools import verify_native
+
+
+class RubyGemspec(unittest.TestCase):
+    def test_dynamic_version_is_read_without_running_the_expression(self):
+        template = (verify_native.CASES/'gemspec-unknown-root-version-contract/input/benchmark.gemspec').read_text()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'benchmark-9.9.9.gemspec'
+            path.write_text(template.replace('Benchmark::VERSION', 'raise("gemspec was evaluated")'))
+            output = verify_native.command('ruby', verify_native.ROOT/'tools/read_gemspec.rb', path)
+        self.assertEqual(json.loads(output), {'coordinates': [['benchmark-app', None]], 'edges': []})
 
 
 class BundlerRecords(unittest.TestCase):

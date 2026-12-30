@@ -278,6 +278,15 @@ def verify_rubygems():
     for path in paths:
         yield check_rubygems(path.parents[1], graphs[str(path)])
 
+    homes = sorted(home for pattern in ('gem-installed-*-contract', 'gemspec-*-contract')
+                   for home in CASES.glob(pattern))
+    for home in homes:
+        paths = sorted((home/'input').rglob('*.gemspec'))
+        graph = json.loads(command('ruby', ROOT/'tools/read_gemspec.rb', *paths))
+        coords = {tuple(c) for c in graph['coordinates']}
+        edges = {(tuple(a), tuple(b)) for a, b in graph['edges']}
+        yield check(home, 'gem', coords, direct=None, edges=edges)
+
 
 def composer_graph(lock):
     packages, records = {}, set()
