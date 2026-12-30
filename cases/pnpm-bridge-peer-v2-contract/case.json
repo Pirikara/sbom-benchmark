@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "pnpm-bridge-peer-v2-contract",
+  "title": "The bridge alias selects the core snapshot with peer 2.0.0.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pnpm-lock.yaml",
+        "sha256": "8e4657e54c99991a7d42e99631528e1fab92d3010fcc4cbcad9c53fb72fde4c4"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "ec6f953d7b342dd88f06d500bf9aaaf8cf7df67530a412f6e49ef5e021e4f513"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "The peer suffix distinguishes two snapshots of @benchmark/core 1.2.3 with shared tarball metadata. The bridge carries its transitive peer context and references exactly one of them by alias. Both core snapshots reference their own peer version.",
+    "specifications": [
+      "https://github.com/pnpm/spec/blob/master/lockfile/9.0.md",
+      "https://pnpm.io/how-peers-are-resolved"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pnpm-lock.yaml",
+      "sha256": "8e4657e54c99991a7d42e99631528e1fab92d3010fcc4cbcad9c53fb72fde4c4",
+      "method": "authored literal metadata",
+      "claim": "The root supplies peer 2.0.0 to bridge. Its chosen-core reference names the core snapshot with that peer. The app importer uses core with peer 1.0.0."
+    }
+  ],
+  "limitations": [
+    "Only the literal v9 lock is scored. Workspace manifests, peer resolution, virtual store placement and installation are outside the case."
+  ]
+}

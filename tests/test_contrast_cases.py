@@ -5,6 +5,8 @@ import tomllib
 import unittest
 import xml.etree.ElementTree as ET
 
+import yaml
+
 from tools import verify_native
 
 CASES = Path(__file__).resolve().parents[1] / 'cases'
@@ -26,6 +28,45 @@ def status_records(status):
 
 
 class ContrastCases(unittest.TestCase):
+    def test_pnpm_bridge_follows_the_importers_peer_through_an_alias(self):
+        controls = []
+        for via, other in [('1.0.0', '2.0.0'), ('2.0.0', '1.0.0')]:
+            home = CASES/f'pnpm-bridge-peer-v{via[0]}-contract'
+            lock = yaml.safe_load((home/'input/pnpm-lock.yaml').read_text())
+            importers = lock.pop('importers')
+            root = importers['.']['dependencies']
+            app = importers['packages/app']['dependencies']
+            self.assertEqual(set(root), {'benchmark-bridge', 'benchmark-peer'})
+            self.assertEqual(set(app), {'@benchmark/core', 'benchmark-peer'})
+            for deps, version in [(root, via), (app, other)]:
+                self.assertEqual(deps['benchmark-peer'], dict(specifier=version, version=version))
+            bridge = 'benchmark-bridge@' + root['benchmark-bridge']['version']
+            self.assertEqual(bridge, f'benchmark-bridge@1.0.0(benchmark-peer@{via})')
+            self.assertEqual(app['@benchmark/core']['version'], f'1.2.3(benchmark-peer@{other})')
+            snapshots = lock['snapshots']
+            chosen = snapshots[bridge]['dependencies']['chosen-core']
+            self.assertEqual(chosen, f'@benchmark/core@1.2.3(benchmark-peer@{via})')
+            self.assertEqual(snapshots[bridge]['transitivePeerDependencies'], ['benchmark-peer'])
+
+            def pointer(key):
+                return '/0/snapshots/' + key.replace('/', '~1')
+
+            links = {(pointer(bridge), pointer(chosen))}
+            for version in (via, other):
+                peer = 'benchmark-peer@' + version
+                core = f'@benchmark/core@1.2.3({peer})'
+                self.assertEqual(snapshots[core]['dependencies'], {'benchmark-peer': version})
+                links.add((pointer(core), pointer(peer)))
+            pop = population(home)
+            self.assertCountEqual(pop['root_dependencies'], [
+                dict(to=p['id'], scope='node', name='prod') for p in pop['packages']])
+            self.assertEqual({r['pointer'] for r in pop.pop('source_records')}, {pointer(k) for k in snapshots})
+            self.assertEqual({(e['from']['pointer'], e['to']['pointer']) for e in pop.pop('record_dependencies')},
+                             links)
+            snapshots.pop(bridge)
+            controls.append((lock, pop))
+        self.assertEqual(*controls)
+
     def test_go_workspace_indirect_marker_belongs_to_one_version(self):
         controls = []
         for direct in ('lower', 'higher'):

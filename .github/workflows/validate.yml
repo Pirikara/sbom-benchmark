@@ -32,6 +32,8 @@ jobs:
         with:
           node-version: '22.19.0'
           package-manager-cache: false
+      - name: Install the standalone pnpm lock reader
+        run: npm ci --prefix tools/pnpm-reader --ignore-scripts --no-audit --no-fund
       - name: Build the standalone Cargo.lock reader
         run: cargo build --locked --manifest-path tools/cargo-reader/Cargo.toml
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
@@ -56,7 +58,7 @@ jobs:
           node --version
           npm --version
           .venv/bin/uv --version
-          .venv/bin/python tools/verify_native.py --details --rattler \
+          .venv/bin/python tools/verify_native.py --details --rattler --pnpm \
             --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks \
             --nuget-reader tools/nuget-reader/bin/Debug/net10.0/NuGetReader.dll \
             --composer-phar "$(command -v composer)" \
