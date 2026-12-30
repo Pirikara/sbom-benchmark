@@ -137,8 +137,10 @@ producer. Rattler reads the selected Pixi and conda-lock environments and checks
 package coordinates, URLs and Conda edges.
 
 CI also uses Go, Ruby with Bundler, Node 22.19.0 (npm 10.9.3 with Arborist,
-including shrinkwrap support), Rust, the .NET 10.0.1xx SDK and PHP with Composer 2.
-To repeat the full cross-check with the virtual environment active, run
+including shrinkwrap support), Rust, the .NET 10.0.1xx SDK, PHP with Composer 2
+and a JDK with Maven 3. To repeat the full cross-check, activate the virtual
+environment, set `MAVEN_HOME` to the Maven installation shown by `mvn -v`
+and run
 
 ```sh
 cargo build --locked --manifest-path tools/cargo-reader/Cargo.toml
@@ -146,10 +148,11 @@ cargo build --locked --manifest-path tools/cargo-reader/Cargo.toml
 python3 tools/verify_native.py --details \
   --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks \
   --nuget-reader tools/nuget-reader/bin/Debug/net10.0/NuGetReader.dll \
-  --composer-phar "$(command -v composer)"
+  --composer-phar "$(command -v composer)" \
+  --maven-home "$MAVEN_HOME"
 ```
 
-Only the two standalone readers are built. Cargo uses its own lockfile and
+The Cargo and NuGet helpers require separate builds. Cargo uses its own lockfile and
 NuGet uses the SDK's bundled assemblies. Pass a trusted Composer PHAR directly
 if `composer` is a wrapper script. Omit any reader flag to skip that reader.
 Build from `tools/nuget-reader` so its `global.json` selects the tested SDK
@@ -176,7 +179,15 @@ Composer's package loader and dependency pool check both sections of
 `composer.lock`, including exact virtual matches and unsatisfied constraints.
 The reader compares ZIP URLs, Git URLs and revisions, and production/development
 roots from `composer.json` where scored. Ambiguous matches fail the check.
-No fixture plugins or scripts run. Use `--details` to
+No fixture plugins or scripts run.
+
+The Java source launcher runs the Maven model reader with the libraries in
+`$MAVEN_HOME/lib` (tested locally with JDK 17 and Maven 3.9.11). It compares
+direct coordinates and root scopes for six local parent and BOM applications.
+The resolver reads only fixture POMs, with plugin processing disabled. It
+does not run a Maven build or resolve transitive dependencies.
+
+Use `--details` to
 see the exact fields compared for each population and the fields outside that
 reader's scope. These fields do not indicate support by a producer.
 These checks cover static records, without installing packages or resolving
@@ -197,9 +208,8 @@ redistribute or relicense those images.
 Maven declaration contracts include a bounded complete interaction design,
 a management/order-invariance pair, default/override pairs for a local
 parent and an imported BOM, and two orders of conflicting local BOM imports.
-They assert local version/scope defaults and
-unknown external parent/BOM information without executing Maven or pretending
-that direct declarations are a selected transitive graph.
+They assert local version and scope defaults and preserve unknown versions
+when external parent or BOM metadata is unavailable.
 
 NuGet restore contracts cover target/version multiplicity, project entries,
 package graph shapes and source-mapping configurations. Feed configuration is

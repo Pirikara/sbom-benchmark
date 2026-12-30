@@ -926,7 +926,9 @@ The import coordinates match both the repository path and the supplied POM.
 Only a matching management entry in the application changes the direct version.
 The BOM and unused entries stay outside the package population. A further
 pair reverses two local imports that manage the same jar. With no local
-override, the first import supplies its version in each order. Nested imports,
+override, the first import supplies its version in each order. The Maven
+model reader checks the effective direct coordinates and root scopes of
+these three pairs. Nested imports,
 broader inheritance, profiles, reactor modules, transitive mediation and
 repository selection remain gaps.
 
