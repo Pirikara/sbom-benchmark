@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 723 independently authored, minimized metadata
-contracts. There are 739 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 729 independently authored, minimized metadata
+contracts. There are 745 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -164,9 +164,11 @@ Git URLs with revisions and omitted sources at each scored location. Only a
 `resolved` value present in the original lock counts as explicit. The Cargo
 reader checks external coordinates, edges and requested source and record facts.
 It leaves manifest roots and activation to separate checks.
-NuGet.ProjectModel reads `project.assets.json` and checks package coordinates,
-dependencies within each target and root packages by framework and runtime
-identifier. This check excludes feeds and `packages.lock.json`. Use `--details` to
+NuGet.ProjectModel reads `project.assets.json` v3 and `packages.lock.json` v1/v2.
+It checks package coordinates, dependencies within each target and root packages
+by framework and runtime identifier where scored. Roots come from framework
+groups in assets or `Direct` entries in locks, plus recorded project-to-package
+links. Feed origins remain outside this check. Use `--details` to
 see the exact fields compared for each population and the fields outside that
 reader's scope. These fields do not indicate support by a producer.
 These checks cover static records, without installing packages or resolving
@@ -185,7 +187,8 @@ and software retain their respective upstream licenses. Provenance records do no
 redistribute or relicense those images.
 
 Maven declaration contracts include a bounded complete interaction design,
-a management/order-invariance pair and a local parent default/override pair.
+a management/order-invariance pair and default/override pairs for a local
+parent and an imported BOM in a fixture file repository.
 They assert local version/scope defaults and
 unknown external parent/BOM information without executing Maven or pretending
 that direct declarations are a selected transitive graph.

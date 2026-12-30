@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 723 cases are minimized first-party metadata fixtures, not real projects.
+These 729 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -23,6 +23,8 @@ unscored unless a population explicitly defines them.
 | npm | A README example leaves the single locked dependency unchanged. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, forbidden_packages | [npm-readme-noise-contract](../cases/npm-readme-noise-contract/case.json) |
 | maven | The child inherits a version from the local parent. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, declared_origins, forbidden_packages | [maven-local-parent-default-contract](../cases/maven-local-parent-default-contract/case.json) |
 | maven | The child overrides a locally managed version. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, declared_origins, forbidden_packages | [maven-local-parent-override-contract](../cases/maven-local-parent-override-contract/case.json) |
+| maven | An imported local BOM supplies the direct version. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, declared_origins, forbidden_packages | [maven-local-bom-default-contract](../cases/maven-local-bom-default-contract/case.json) |
+| maven | Project management overrides the imported local BOM. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, declared_origins, forbidden_packages | [maven-local-bom-override-contract](../cases/maven-local-bom-override-contract/case.json) |
 | pnpm | A legacy importer locks a registry package named node alongside runtime declarations. | coordinate_recall, coordinate_precision | [runtime-pnpm-runtime-protocol-contract](../cases/runtime-pnpm-runtime-protocol-contract/case.json) |
 | bun | A deliberately stale lock retains an isolated record without a root or package reference. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-disconnected-record-contract](../cases/bun-disconnected-record-contract/case.json) |
 | bun | An optional target with OS and CPU lists and a libc constraint stays in the lock graph regardless of host. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-platform-lists-contract](../cases/bun-platform-lists-contract/case.json) |
@@ -123,6 +125,8 @@ unscored unless a population explicitly defines them.
 | cargo | sparse, Git and registry-index declarations retain their sources | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [cargo-alternate-origins-contract](../cases/cargo-alternate-origins-contract/case.json) |
 | cargo | a qualified dependency selects one of two locked versions | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [cargo-qualified-source-edges-contract](../cases/cargo-qualified-source-edges-contract/case.json) |
 | nuget | case-insensitive dependency edges do not attribute configured feeds | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [nuget-lock-origins-edges-contract](../cases/nuget-lock-origins-edges-contract/case.json) |
+| nuget | Core depends on a transitive leaf package. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies | [nuget-leaf-transitive-contract](../cases/nuget-leaf-transitive-contract/case.json) |
+| nuget | Core depends on a direct leaf package. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies | [nuget-leaf-direct-contract](../cases/nuget-leaf-direct-contract/case.json) |
 | nuget | restored package edges stay separate from feed configuration | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [nuget-assets-origins-edges-contract](../cases/nuget-assets-origins-edges-contract/case.json) |
 | nuget | flat records do not identify feeds or package edges | coordinate_recall, coordinate_precision, declared_origins | [nuget-packages-config-origins-contract](../cases/nuget-packages-config-origins-contract/case.json) |
 | swift | release and branch pins preserve separate version and revision | coordinate_recall, coordinate_precision, declared_origins | [swift-v1-declared-origins-contract](../cases/swift-v1-declared-origins-contract/case.json) |
@@ -671,6 +675,8 @@ unscored unless a population explicitly defines them.
 | bundler | source=path, platform=native, topology=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-interactions-11-contract](../cases/bundler-interactions-11-contract/case.json) |
 | bundler | source=path, platform=native, topology=missing | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-interactions-12-contract](../cases/bundler-interactions-12-contract/case.json) |
 | composer | conflicting-literal-pin | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-conflicting-literal-pin-contract](../cases/composer-conflicting-literal-pin-contract/case.json) |
+| composer | The exact virtual requirement selects the provide link. | coordinate_recall, coordinate_precision, dependency_edges, forbidden_packages | [composer-lock-provide-contract](../cases/composer-lock-provide-contract/case.json) |
+| composer | The exact virtual requirement selects the replace link. | coordinate_recall, coordinate_precision, dependency_edges, forbidden_packages | [composer-lock-replace-contract](../cases/composer-lock-replace-contract/case.json) |
 | composer | scope=prod, source=dist, graph=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-01-contract](../cases/composer-interactions-01-contract/case.json) |
 | composer | scope=prod, source=dist, graph=diamond | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-02-contract](../cases/composer-interactions-02-contract/case.json) |
 | composer | scope=prod, source=git, graph=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-03-contract](../cases/composer-interactions-03-contract/case.json) |
@@ -742,7 +748,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | apk | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | cargo | 58 | 58 | 51 | 56 | 0 | 51 | 0 | 0 | 2 | 0 | 0 |
 | cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| composer | 18 | 17 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| composer | 20 | 19 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conda | 4 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | deb | 7 | 3 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -754,9 +760,9 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| maven | 102 | 96 | 78 | 98 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
+| maven | 104 | 98 | 80 | 100 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
 | npm | 233 | 221 | 159 | 210 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
-| nuget | 64 | 60 | 56 | 60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| nuget | 66 | 62 | 58 | 60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pypi | 91 | 70 | 56 | 69 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
@@ -905,9 +911,12 @@ semantics or expected coordinates/roots, providing one bounded metamorphic pair.
 These are static declarations, not proof of a buildable or resolved project.
 Two further cases use a local parent with a matching relative path and
 coordinates. Only the declared child's version changes when it supplies an
-explicit override. Broader inheritance, local BOM imports, profiles, reactor modules,
-transitive mediation, repository selection and interactions with these additional
-factors remain gaps.
+explicit override. Another pair imports a BOM from a declared file repository.
+The import coordinates match both the repository path and the supplied POM.
+Only a matching management entry in the application changes the direct version.
+The BOM and unused entries stay outside the package population. Broader
+inheritance, multiple imports, profiles, reactor modules, transitive mediation
+and repository selection remain gaps.
 
 
 ## NuGet restore-graph interactions
@@ -928,6 +937,10 @@ Data tests check factors, graph edges, project entries, target-scoped roots and
 configuration against literal JSON/XML. Two focused cases add an assets object
 order-invariance pair and a portable/RID target with framework-group fallback.
 All target records remain inventory; the current host does not select a TFM/RID.
+
+In a separate pair of v2 locks the leaf changes from `Transitive` to `Direct`
+with a matching request. This adds one net8.0 root while preserving both
+coordinates and the incoming package edge.
 
 Project nodes are outside the NuGet distribution population. Potential project
 targets include their recorded outgoing package links, without inventing which
@@ -1148,8 +1161,10 @@ establish an explicit registry URL. A conflicting literal pin must not become a
 selected edge; the same boundary is represented in installed metadata. A
 separate installed capability case distinguishes a provider's own release from
 the version of its virtual capability, without inventing a physical virtual
-package. General solver semantics, aliases, lock-based provide/replace selection
-and platform activation remain gaps.
+package. Two locks vary only the required version of that capability. The
+edge moves between the unique matching `provide` and `replace` records while
+the physical inventory stays fixed. Ambiguous alternatives, general solver
+semantics, aliases and platform activation remain gaps.
 
 Bundler covers all 12 assignments of core source (registry/Git/path), leaf
 platform (ruby/native), and dependency target (present/missing). Native artifact

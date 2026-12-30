@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "nuget-leaf-direct-contract",
+  "title": "Core depends on a direct leaf package.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/packages.lock.json",
+        "sha256": "7e4110cfefeb4d9f68a81bae9a93186ea284272e97bd69e47f0f5904148207f2"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "db2f7b1903f080bb099848539f4914cd9fb0a7b5368397af9590e07f63a6bc61"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "The type of each locked package identifies direct requests independently of incoming package edges. Package IDs are compared in lowercase.",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files",
+      "https://github.com/NuGet/NuGet.Client"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/packages.lock.json",
+      "sha256": "7e4110cfefeb4d9f68a81bae9a93186ea284272e97bd69e47f0f5904148207f2",
+      "method": "authored literal metadata",
+      "claim": "Benchmark.Core is Direct and references benchmark.leaf. Benchmark.Leaf is Direct in net8.0."
+    }
+  ],
+  "limitations": [
+    "Only the supplied lock target is scored. No restore, project evaluation, feed selection or package contents are asserted."
+  ]
+}

@@ -242,9 +242,9 @@ def verify_npm():
                     edges=edges, scopes=scopes, records=records)
 
 
-def nuget_graph(assets):
+def nuget_graph(graph):
     coordinates, edges, scopes = set(), set(), set()
-    for target in assets['targets']:
+    for target in graph['targets']:
         framework = target['framework']
         name = framework + ('/' + target['rid'] if target['rid'] else '')
         # Resolve IDs inside this target before merging shared coordinates.
@@ -253,12 +253,17 @@ def nuget_graph(assets):
             key = lib['name'].lower()
             if key in libraries or lib['type'] not in {'project', 'package'}:
                 raise ValueError(f'{name}: ambiguous or unsupported library {key}')
+            if lib['type'] == 'package' and not lib['version']:
+                raise ValueError(f'{name}: missing package version for {key}')
             libraries[key] = lib
         packages = {key: (key, lib['version']) for key, lib in libraries.items() if lib['type'] == 'package'}
         coordinates.update(packages.values())
 
-        # RID-specific targets share the framework's project dependency group.
-        roots = {item.split()[0].lower() for item in assets['groups'][framework]}
+        if 'direct' in target:
+            roots = {key.lower() for key in target['direct']}
+        else:
+            # In assets files RID-specific targets share the framework's dependency group.
+            roots = {item.split()[0].lower() for item in graph['groups'][framework]}
         for key, lib in libraries.items():
             for child in lib['dependencies']:
                 dest = child.lower()
@@ -277,7 +282,8 @@ def nuget_graph(assets):
 
 
 def verify_nuget(reader):
-    paths = sorted(CASES.glob('*/input/**/project.assets.json'))
+    paths = sorted(path for name in ('project.assets.json', 'packages.lock.json')
+                   for path in CASES.glob(f'*/input/**/{name}'))
     parsed = json.loads(command('dotnet', reader, *paths))
     for path in paths:
         home = CASES / path.relative_to(CASES).parts[0]

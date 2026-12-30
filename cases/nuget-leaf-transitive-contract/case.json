@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "nuget-leaf-transitive-contract",
+  "title": "Core depends on a transitive leaf package.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/packages.lock.json",
+        "sha256": "958aec2cc174ee977f2975f115ff216c5f0ce5acfb15f34ec6ffa9aa5a0ee32c"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "f1a561f085fc4639342236d48430744b04152875de635e023a8d7c645db9f6db"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "The type of each locked package identifies direct requests independently of incoming package edges. Package IDs are compared in lowercase.",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files",
+      "https://github.com/NuGet/NuGet.Client"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/packages.lock.json",
+      "sha256": "958aec2cc174ee977f2975f115ff216c5f0ce5acfb15f34ec6ffa9aa5a0ee32c",
+      "method": "authored literal metadata",
+      "claim": "Benchmark.Core is Direct and references benchmark.leaf. Benchmark.Leaf is Transitive in net8.0."
+    }
+  ],
+  "limitations": [
+    "Only the supplied lock target is scored. No restore, project evaluation, feed selection or package contents are asserted."
+  ]
+}

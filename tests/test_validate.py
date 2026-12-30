@@ -473,6 +473,12 @@ class CorpusTests(unittest.TestCase):
         with self.assertRaisesRegex(corpus.InvalidCorpus, 'invalid XML'):
             corpus.validate(self.root)
 
+    def test_invalid_bom_pom_with_updated_hashes_fails(self):
+        self.reset_case('maven-local-bom-default-contract')
+        self.change_input('input/repo/org/benchmark/benchmark-bom/1.0.0/benchmark-bom-1.0.0.pom', '<project>')
+        with self.assertRaisesRegex(corpus.InvalidCorpus, 'invalid XML'):
+            corpus.validate(self.root)
+
     def test_repository_corpus(self):
         result = corpus.validate(ROOT)
         self.assertEqual(result['cases'], len(self.read(ROOT/'catalog.json')['cases']))
