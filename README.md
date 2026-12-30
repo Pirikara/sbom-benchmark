@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 771 independently authored, minimized metadata
-contracts. There are 787 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 772 independently authored, minimized metadata
+contracts. There are 788 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -231,6 +231,8 @@ dependency aliases and workspace inheritance. Each declaration must match one
 edge of its own local project by crate name and version requirement. The
 reader checks normal, optional and target-specific roots without selecting
 features or a host target. It never runs Cargo inside a fixture.
+The three workspace pin cases also check exclusions for exact default-registry
+versions from `[workspace.dependencies]` unused by members and absent from the lock.
 NuGet.ProjectModel reads `project.assets.json` v3 and `packages.lock.json` v1/v2.
 It checks package coordinates, dependencies within each target and root packages
 by framework and runtime identifier where scored. Roots come from framework

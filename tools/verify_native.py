@@ -817,10 +817,12 @@ def verify_cargo(reader):
         def endpoint(index):
             return 'input/Cargo.lock', f'/package/{index}'
 
+        exclusions = graph['exclusions']
         yield check(path.parents[1], 'cargo', set(identities.values()), direct=direct, scopes=scopes,
                     edges={(identities[a], identities[b]) for a, b in links},
                     records={(*endpoint(r['index']), identities[r['index']], tuple(r['origin'])) for r in rows},
-                    record_edges={(endpoint(a), endpoint(b)) for a, b in links})
+                    record_edges={(endpoint(a), endpoint(b)) for a, b in links},
+                    forbidden={tuple(coord) for coord in exclusions} if exclusions is not None else None)
 
 
 LIMITS = {

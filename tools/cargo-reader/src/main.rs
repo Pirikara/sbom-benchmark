@@ -40,12 +40,16 @@ fn read(path: &str) -> Result<Value, Box<dyn Error>> {
             "origin": origin, "targets": targets
         }));
     }
-    let roots = roots::read(
+    let declarations = roots::read(
         &std::path::Path::new(path).with_file_name("Cargo.toml"),
         &lock,
         &ids,
     )?;
-    Ok(json!({"records": records, "roots": roots}))
+    Ok(json!({
+        "records": records,
+        "roots": declarations.roots,
+        "exclusions": declarations.exclusions
+    }))
 }
 
 fn main() -> Result<(), Box<dyn Error>> {

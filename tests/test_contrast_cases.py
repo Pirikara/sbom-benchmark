@@ -579,6 +579,33 @@ class ContrastCases(unittest.TestCase):
             controls.append((workspace, member, lock, pop))
         self.assertEqual(*controls)
 
+    def test_cargo_switching_workspace_pin_changes_the_locked_root_and_exclusion(self):
+        control = CASES/'cargo-workspace-inherited-contract'
+        changed = CASES/'cargo-workspace-unused-inherited-contract'
+        root = (control/'input/Cargo.toml').read_bytes()
+        self.assertEqual(root, (changed/'input/Cargo.toml').read_bytes())
+        pins = tomllib.loads(root.decode())['workspace']['dependencies']
+        controls = []
+        for home, selected, absent in (
+            (control, 'benchmark-core', 'benchmark-unused'),
+            (changed, 'benchmark-unused', 'benchmark-core'),
+        ):
+            member = tomllib.loads((home/'input/app/Cargo.toml').read_text())
+            self.assertEqual(member.pop('dependencies'), {selected: {'workspace': True}})
+            lock = tomllib.loads((home/'input/Cargo.lock').read_text())
+            project, external = lock.pop('package')
+            version = pins[selected].removeprefix('=')
+            self.assertEqual(project.pop('dependencies'), [selected])
+            self.assertEqual((external.pop('name'), external.pop('version')), (selected, version))
+            pop = population(home)
+            package, = pop['packages']
+            self.assertEqual((package['name'], package['version']), (selected, version))
+            self.assertEqual(pop['root_dependencies'], [dict(to=package['id'], scope='cargo', name='normal')])
+            self.assertEqual(pop['forbidden_packages'], [dict(name=absent, version=pins[absent].removeprefix('='))])
+            controls.append((member, lock, project, external, pop['metrics'], pop['dependencies'],
+                             package['declared_origins']))
+        self.assertEqual(*controls)
+
     def test_cargo_record_selection_survives_coordinate_collapse(self):
         results = []
         for variant, destinations in [('registry', [2, 3]), ('git', [3, 2])]:

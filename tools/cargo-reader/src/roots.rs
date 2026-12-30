@@ -1,12 +1,18 @@
 //! Match potential declarations against each local project's own lock edges.
 use cargo_lock::{Dependency, Lockfile};
-use cargo_toml::{AbstractFilesystem, Manifest};
+use cargo_toml::{AbstractFilesystem, Manifest, SemVer};
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::error::Error;
 use std::fs;
 use std::path::Path;
 
 type Roots = BTreeSet<(usize, String)>;
+type Coordinates = BTreeSet<(String, SemVer)>;
+
+pub struct Declarations {
+    pub roots: Option<Roots>,
+    pub exclusions: Option<Coordinates>,
+}
 
 // Allow cargo_toml to inherit workspace dependencies without filesystem discovery.
 struct ManifestOnly;
@@ -16,8 +22,7 @@ impl AbstractFilesystem for ManifestOnly {
     }
 }
 
-fn projects(path: &Path) -> Result<Vec<Manifest>, Box<dyn Error>> {
-    let root = Manifest::from_slice(&fs::read(path)?)?;
+fn projects(path: &Path, root: Manifest) -> Result<Vec<Manifest>, Box<dyn Error>> {
     let Some(workspace) = &root.workspace else {
         return Ok(vec![root]);
     };
@@ -38,15 +43,51 @@ fn projects(path: &Path) -> Result<Vec<Manifest>, Box<dyn Error>> {
     Ok(projects)
 }
 
+fn workspace_exclusions(root: &Manifest, lock: &Lockfile) -> Option<Coordinates> {
+    let workspace = root.workspace.as_ref()?;
+    let mut exclusions = None;
+    for (key, dep) in &workspace.dependencies {
+        let Ok(req) = dep.try_req() else {
+            continue;
+        };
+        if !dep.is_crates_io() || dep.optional() {
+            continue;
+        }
+        // The full version parser rejects partial pins and multiple comparators.
+        let exact = req
+            .to_string()
+            .strip_prefix('=')
+            .and_then(|v| SemVer::parse(v).ok());
+        let Some(version) = exact else {
+            continue;
+        };
+        let candidates = exclusions.get_or_insert_with(BTreeSet::new);
+        let name = dep.package().unwrap_or(key);
+        if !lock
+            .packages
+            .iter()
+            .any(|p| p.name.as_str() == name && req.matches(&p.version))
+        {
+            candidates.insert((name.to_owned(), version));
+        }
+    }
+    exclusions
+}
+
 pub fn read(
     path: &Path,
     lock: &Lockfile,
     ids: &BTreeMap<Dependency, usize>,
-) -> Result<Option<Roots>, Box<dyn Error>> {
+) -> Result<Declarations, Box<dyn Error>> {
     if !path.try_exists()? {
-        return Ok(None);
+        return Ok(Declarations {
+            roots: None,
+            exclusions: None,
+        });
     }
-    let projects = projects(path)?;
+    let root = Manifest::from_slice(&fs::read(path)?)?;
+    let mut exclusions = workspace_exclusions(&root, lock);
+    let projects = projects(path, root)?;
     let mut locals: BTreeMap<_, _> = lock
         .packages
         .iter()
@@ -79,6 +120,9 @@ pub fn read(
             for (alias, dep) in group {
                 let name = dep.package().unwrap_or(alias);
                 let req = dep.try_req()?;
+                if let Some(candidates) = &mut exclusions {
+                    candidates.retain(|(n, v)| n != name || !req.matches(v));
+                }
                 let mut candidates = project.dependencies.iter().filter(|d| {
                     d.source.is_some() && d.name.as_str() == name && req.matches(&d.version)
                 });
@@ -106,5 +150,8 @@ pub fn read(
     if !locals.is_empty() {
         return Err("local lock project without a manifest".into());
     }
-    Ok(Some(roots))
+    Ok(Declarations {
+        roots: Some(roots),
+        exclusions,
+    })
 }

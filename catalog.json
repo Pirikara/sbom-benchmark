@@ -3935,6 +3935,11 @@
       "id": "composer-concrete-api-contract",
       "path": "cases/composer-concrete-api-contract/case.json",
       "sha256": "5395805fa487737418ef0c968d3352143885bebbafce4d53d9d9d959780a03c9"
+    },
+    {
+      "id": "cargo-workspace-unused-inherited-contract",
+      "path": "cases/cargo-workspace-unused-inherited-contract/case.json",
+      "sha256": "26b5cffe303530f7f38640e6807bba669618169717f73a6171a043874a108396"
     }
   ]
 }

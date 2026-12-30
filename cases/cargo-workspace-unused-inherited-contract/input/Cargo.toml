@@ -1,0 +1,7 @@
+[workspace]
+members = ["app"]
+resolver = "2"
+
+[workspace.dependencies]
+benchmark-core = "=1.0.0"
+benchmark-unused = "=9.9.9"
