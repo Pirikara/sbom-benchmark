@@ -93,6 +93,18 @@ class ArchiveRelationships(unittest.TestCase):
                 with self.assertRaises(InvalidCorpus):
                     validate_archive(dict(pop, embedded_jars=[dict(jars[0], **edit), *jars[1:]]), {'p1'})
 
+    def test_removing_one_identical_nuget_jar_preserves_the_other_path(self):
+        original, before = fixture('nuget-archive', '-embedded-jars-contract')
+        reduced, after = fixture('nuget-archive', '-single-shared-jar-contract')
+        files = unzip(original)
+        removed = 'lib/two/shared.jar'
+        self.assertEqual(files.pop(removed), files['lib/one/shared.jar'])
+        self.assertEqual(unzip(reduced), files)
+        self.assertEqual(after['embedded_jars'], [record for record in before['embedded_jars']
+                                                  if record['path'] != removed])
+        for field in ('packages', 'archive_references', 'metrics'):
+            self.assertEqual(after[field], before[field])
+
     def test_nested_archives(self):
         for fmt in ['nuget-archive', 'gem-archive']:
             raw, pop = fixture(fmt)

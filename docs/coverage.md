@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 774 cases are minimized first-party metadata fixtures, not real projects.
+These 775 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -78,6 +78,7 @@ unscored unless a population explicitly defines them.
 | gem-installed | Changing the typed codec declaration to development removes the runtime edge. | coordinate_recall, coordinate_precision, dependency_edges | [gem-installed-development-only-contract](../cases/gem-installed-development-only-contract/case.json) |
 | gem-archive | JRuby declarations with matching payloads and conflicting inner metadata | coordinate_recall, coordinate_precision, archive_references, embedded_jars | [gem-archive-embedded-jars-contract](../cases/gem-archive-embedded-jars-contract/case.json) |
 | nuget-archive | NuGet archives with repeated Java payloads and an unnamed library | coordinate_recall, coordinate_precision, archive_references, embedded_jars | [nuget-archive-embedded-jars-contract](../cases/nuget-archive-embedded-jars-contract/case.json) |
+| nuget-archive | NuGet archive retains one shared JAR and the opaque JAR | coordinate_recall, coordinate_precision, archive_references, embedded_jars | [nuget-archive-single-shared-jar-contract](../cases/nuget-archive-single-shared-jar-contract/case.json) |
 | sdist | sdist physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [sdist-physical-containment-contract](../cases/sdist-physical-containment-contract/case.json) |
 | wheel | wheel physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [wheel-physical-containment-contract](../cases/wheel-physical-containment-contract/case.json) |
 | egg | egg physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [egg-physical-containment-contract](../cases/egg-physical-containment-contract/case.json) |
@@ -823,7 +824,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 108 | 101 | 82 | 103 | 0 | 0 | 2 | 0 | 0 | 17 | 0 |
 | npm | 242 | 229 | 166 | 218 | 0 | 143 | 4 | 0 | 91 | 0 | 1 |
-| nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| nuget | 69 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pypi | 101 | 78 | 66 | 75 | 1 | 56 | 1 | 0 | 0 | 0 | 4 |
@@ -881,6 +882,16 @@ and [Maven descriptors](https://maven.apache.org/shared/maven-archiver/#pom-prop
 wherever they are stored, and reads direct POM declarations as literal metadata.
 Source-only requirements inside
 POM, METADATA, nuspec and control files are not additional bundled artifacts.
+
+The common CI report includes three static NuGet archive cases. The reader
+checks `.nuspec` identities and literal framework-scoped dependency declarations,
+plus nested `.nupkg` containment. Each embedded JAR has its own path and byte
+digest, with a Maven identity when its descriptors supply one. The manifest-only
+JAR retains a filename and unknown version. The
+[single shared JAR contrast](../cases/nuget-archive-single-shared-jar-contract/case.json)
+removes one of two entries with identical bytes. Its surviving copy and the
+opaque JAR retain their separate records, and the NuGet inventory stays the same.
+
 The RPM SQLite contract is an isolated two-package database built from first-party
 empty-payload specs and queried independently with RPM. It is not an OS snapshot.
 Archive variants, executable contents, signature verification, package hash metrics,

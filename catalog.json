@@ -3950,6 +3950,11 @@
       "id": "war-without-launcher-containment-contract",
       "path": "cases/war-without-launcher-containment-contract/case.json",
       "sha256": "278efcc4179fa499644a7ba37b6e12e82ad29dc2c0ad069f2bb56b244519d092"
+    },
+    {
+      "id": "nuget-archive-single-shared-jar-contract",
+      "path": "cases/nuget-archive-single-shared-jar-contract/case.json",
+      "sha256": "8bcfbf7261113417fb9bcb875104be59357fd7dc1b18804b85b599ae90ae97fb"
     }
   ]
 }
