@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 766 independently authored, minimized metadata
-contracts. There are 782 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 767 independently authored, minimized metadata
+contracts. There are 783 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -177,6 +177,8 @@ Six readers run by default.
   registry at each spec line.
 - RubyGems reads built `.gem` files with `Gem::Package`. It checks package
   identities, archive digests, dependency declarations and nested gems.
+  An exclusion in these archive cases requires an exact runtime version
+  declaration and the absence of that coordinate from the payload.
   Literal JRuby declarations identify JARs at matching Maven paths.
   Other JARs in these cases retain their basenames and no version.
   The gemspec reader uses Ripper to read literal names and versions and

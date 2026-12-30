@@ -123,6 +123,23 @@ class ArchiveRelationships(unittest.TestCase):
         self.assertEqual(other['dependencies'], pop['dependencies'])
         self.assertEqual(other['containment_edges'], [])
 
+    def test_gem_runtime_pin_stays_fixed_when_the_nested_gem_is_added(self):
+        original, absent = fixture('gem-archive', '-payload-contract')
+        extended, present = fixture('gem-archive', '-pinned-dependency-bundled-contract')
+        before, after = members(original), members(extended)
+        self.assertEqual(before['metadata.gz'], after['metadata.gz'])
+        payload = members(after['data.tar.gz'])
+        child = members(payload.pop('vendor/cache/benchmark-not-bundled-1.2.3.gem'))
+        self.assertEqual(members(before['data.tar.gz']), payload)
+        self.assertIn(b'name: benchmark-not-bundled', gzip.decompress(child['metadata.gz']))
+
+        reported, = absent['forbidden_packages']
+        bundled = present['packages'][1]
+        self.assertEqual(reported, {key: bundled[key] for key in ('name', 'version')})
+        self.assertEqual(present['containment_edges'], [{'from': 'parcel', 'to': 'nested'}])
+        declared, = present['archive_references']
+        self.assertEqual((declared['name'], declared['requirement']), (reported['name'], '= '+reported['version']))
+
     def test_jar_with_group_prefixed_pom_only_member(self):
         raw, pop = fixture('jar')
         jars = {k: unzip(v) for k, v in unzip(raw).items() if k.endswith('.jar')}

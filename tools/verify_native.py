@@ -200,12 +200,14 @@ def verify_bundler():
 
 def rubygems_archive(graph):
     coordinates, containment, references, jars = set(), set(), set(), set()
+    exact_runtime_dependencies = set()
 
     def visit(package):
         owner = tuple(package['coordinate'])
         if owner in coordinates:
             raise ValueError(f'Ambiguous RubyGems archive coordinate {owner}')
         coordinates.add(owner)
+        exact_runtime_dependencies.update(map(tuple, package['exact_runtime_dependencies']))
         for name, scope, requirement in package['dependencies']:
             references.add((owner, 'metadata.gz', 'gem', name, 'declared', requirement, '', scope))
 
@@ -240,6 +242,7 @@ def rubygems_archive(graph):
         'containment_edges': containment,
         'embedded_jars': jars,
         'artifact_sha256': {(root, graph['sha256'])},
+        'forbidden_packages': exact_runtime_dependencies - coordinates,
     }
 
 
@@ -261,11 +264,16 @@ def check_rubygems(home, graph):
                           for j in pop.get('embedded_jars', [])},
         'artifact_sha256': {(ids[p['id']], p['artifact_sha256']) for p in pop['packages']
                             if 'artifact_sha256' in p},
+        'forbidden_packages': {(p['name'], p['version']) for p in pop.get('forbidden_packages', [])},
     }
     for field in sorted(set(observed) & set(pop['metrics'])):
         actual, wanted = observed[field], expected[field]
-        if actual != wanted:
-            raise ValueError(f'{home.name} {field}: reader-only {actual - wanted}, answer-only {wanted - actual}')
+        # A case can choose which exclusions to score. Each needs evidence of
+        # a literal runtime pin and absence from the packaged coordinates.
+        extra = set() if field == 'forbidden_packages' else actual - wanted
+        missing = wanted - actual
+        if extra or missing:
+            raise ValueError(f'{home.name} {field}: reader-only {extra}, answer-only {missing}')
         row['checked'].append(field)
         row['outside_reader_scope'].remove(field)
     row['checked'].sort()
