@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 750 independently authored, minimized metadata
-contracts. There are 766 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 752 independently authored, minimized metadata
+contracts. There are 768 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -177,8 +177,12 @@ Four readers run by default.
   Project checks compare each direct target with its base, extra or group
   scope and label. The script check covers targets without scope labels.
 
-The Cargo reader checks external coordinates, edges and requested source and record facts.
-It leaves manifest roots and activation to separate checks.
+The Cargo reader checks external coordinates, edges and requested source and
+record facts. Where a manifest accompanies the lock, `cargo_toml` reads
+dependency aliases and workspace inheritance. Each declaration must match one
+edge of its own local project by crate name and version requirement. The
+reader checks normal, optional and target-specific roots without selecting
+features or a host target. It never runs Cargo inside a fixture.
 NuGet.ProjectModel reads `project.assets.json` v3 and `packages.lock.json` v1/v2.
 It checks package coordinates, dependencies within each target and root packages
 by framework and runtime identifier where scored. Roots come from framework

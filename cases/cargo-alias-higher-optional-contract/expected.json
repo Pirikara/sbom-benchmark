@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "cargo-records",
+      "ecosystem": "cargo",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "root_dependencies"
+      ],
+      "coverage": "Both external versions in the lock and the condition of each potential direct dependency. The application and the two alias names are outside the package inventory.",
+      "evidence": [
+        "input/Cargo.toml",
+        "input/Cargo.lock"
+      ],
+      "packages": [
+        {
+          "id": "lower",
+          "name": "benchmark-core",
+          "version": "1.2.3"
+        },
+        {
+          "id": "higher",
+          "name": "benchmark-core",
+          "version": "2.4.0"
+        }
+      ],
+      "root_dependencies": [
+        {
+          "to": "lower",
+          "scope": "cargo",
+          "name": "normal"
+        },
+        {
+          "to": "higher",
+          "scope": "cargo",
+          "name": "optional"
+        }
+      ]
+    }
+  ]
+}

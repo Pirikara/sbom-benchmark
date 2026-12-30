@@ -406,14 +406,19 @@ def verify_cargo(reader):
     paths = sorted(CASES.glob('*/input/Cargo.lock'))
     parsed = json.loads(command(reader, *paths))
     for path in paths:
-        rows = parsed[str(path)]
+        graph = parsed[str(path)]
+        rows = graph['records']
         identities = {r['index']: (r['name'], r['version']) for r in rows}
         links = {(r['index'], target) for r in rows for target in r['targets']}
+        direct = scopes = None
+        if graph['roots'] is not None:
+            scopes = {(identities[index], 'cargo', name) for index, name in graph['roots']}
+            direct = {coord for coord, _, _ in scopes}
 
         def endpoint(index):
             return 'input/Cargo.lock', f'/package/{index}'
 
-        yield check(path.parents[1], 'cargo', set(identities.values()), direct=None,
+        yield check(path.parents[1], 'cargo', set(identities.values()), direct=direct, scopes=scopes,
                     edges={(identities[a], identities[b]) for a, b in links},
                     records={(*endpoint(r['index']), identities[r['index']], tuple(r['origin'])) for r in rows},
                     record_edges={(endpoint(a), endpoint(b)) for a, b in links})
@@ -421,7 +426,7 @@ def verify_cargo(reader):
 
 LIMITS = {
     'root_scopes': 'Direct targets are compared without reconstructing their scopes.',
-    'root_dependencies': 'The lock reader does not evaluate Cargo.toml declarations.',
+    'root_dependencies': 'The reader lacks a matching project manifest.',
     'source_records': 'The reader does not verify each source location and its origins together.',
     'declared_origins': 'Origin checks cover Bundler, Cargo, npm v3, Composer and Rattler locks with supported sources.',
     'declared_distribution_urls': 'Standalone URL checks require supported lock records with explicit URLs.',

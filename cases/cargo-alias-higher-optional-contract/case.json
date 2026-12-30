@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "cargo-alias-higher-optional-contract",
+  "title": "Only core 2.4.0 is optional across two aliases of the same crate.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Cargo.toml",
+        "sha256": "2095f5ac9cfb7b364354130532810f6f06cabee1506cca870e55628a69c3f837"
+      },
+      {
+        "path": "input/Cargo.lock",
+        "sha256": "fa2ce29c68e2c0491be155349cac7ef300c050f5ba26b56cdfb08d94edcd2906"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "fe37cafd7fc1236078b64c373261147a6a70eec601e2507f14a49b338f8b89d2"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "The package field identifies the crate behind each alias. Exact requirements select distinct major versions. The optional flag applies only to the corresponding dependency declaration.",
+    "specifications": [
+      "https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#renaming-dependencies-in-cargotoml",
+      "https://doc.rust-lang.org/cargo/reference/features.html#optional-dependencies"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/Cargo.toml",
+      "sha256": "2095f5ac9cfb7b364354130532810f6f06cabee1506cca870e55628a69c3f837",
+      "method": "authored literal metadata",
+      "claim": "Both aliases pin benchmark-core. Only the alias pinned to 2.4.0 sets optional to true."
+    },
+    {
+      "path": "input/Cargo.lock",
+      "sha256": "fa2ce29c68e2c0491be155349cac7ef300c050f5ba26b56cdfb08d94edcd2906",
+      "method": "authored literal metadata",
+      "claim": "The local application references both locked versions of benchmark-core by name and version."
+    }
+  ],
+  "limitations": [
+    "The minimized lock records potential targets. Feature activation, compilation and registry access are outside this case."
+  ]
+}

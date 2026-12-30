@@ -248,6 +248,31 @@ class ContrastCases(unittest.TestCase):
             controls.append((manifest, pop))
         self.assertEqual(*controls)
 
+    def test_cargo_optional_alias_selects_a_specific_version(self):
+        controls = []
+        for variant, optional in [('lower', 'core_one'), ('higher', 'core_two')]:
+            home = CASES/f'cargo-alias-{variant}-optional-contract'
+            manifest = tomllib.loads((home/'input/Cargo.toml').read_text())
+            lock = (home/'input/Cargo.lock').read_bytes()
+            app, *crates = tomllib.loads(lock.decode())['package']
+            deps = manifest['dependencies']
+            self.assertEqual(set(deps), {'core_one', 'core_two'})
+            self.assertIs(deps[optional].pop('optional'), True)
+            locked = {(c['name'], c['version']) for c in crates}
+            self.assertEqual(locked, {('benchmark-core', '1.2.3'), ('benchmark-core', '2.4.0')})
+            self.assertCountEqual(app['dependencies'], [f'{n} {v}' for n, v in locked])
+            pop = population(home)
+            ids = {(p['name'], p['version']): p['id'] for p in pop['packages']}
+            self.assertEqual(set(ids), locked)
+            roots = []
+            for alias, version in [('core_one', '1.2.3'), ('core_two', '2.4.0')]:
+                self.assertEqual(deps[alias], dict(package='benchmark-core', version='=' + version))
+                roots.append(dict(to=ids['benchmark-core', version], scope='cargo',
+                                  name='optional' if alias == optional else 'normal'))
+            self.assertCountEqual(pop.pop('root_dependencies'), roots)
+            controls.append((manifest, lock, pop))
+        self.assertEqual(*controls)
+
     def test_cargo_member_inherits_only_the_dependency_it_uses(self):
         controls = []
         for variant in ['direct', 'inherited']:
