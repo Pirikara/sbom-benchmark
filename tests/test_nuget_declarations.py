@@ -1,13 +1,55 @@
-"""Check the evidence in the four authored declarations independently of consumers."""
+"""Check literal NuGet declarations independently of consumers."""
 import json
 from pathlib import Path
 from unittest import TestCase
 from xml.etree import ElementTree as ET
 
+CASES = Path(__file__).resolve().parents[1] / 'cases'
+
 
 class NuGetDeclarations(TestCase):
-    def test_reference_population(self):
-        cases = sorted((Path(__file__).resolve().parents[1] / 'cases').glob('nuget-central-*-contract'))
+    def test_conditional_versions_follow_the_framework(self):
+        controls = []
+        for variant, v8 in [('v1', '1.0.0'), ('v2', '2.0.0')]:
+            case = CASES/f'nuget-conditional-net8-{variant}-contract'
+            project = (case/'input/src/App.csproj').read_bytes()
+            app = ET.fromstring(project)
+            targets = app.findtext('PropertyGroup/TargetFrameworks').split(';')
+            self.assertEqual(targets, ['net8.0', 'net9.0'])
+            ref, = app.findall('ItemGroup/PackageReference')
+            self.assertEqual(ref.attrib, {'Include': 'Benchmark.Core'})
+            self.assertEqual(list(ref), [])
+            central = ET.parse(case/'input/Directory.Packages.props')
+            self.assertEqual(central.findtext('PropertyGroup/ManagePackageVersionsCentrally'), 'true')
+            versions = central.findall('ItemGroup/PackageVersion')
+            self.assertEqual(len(versions), 2)
+            conditions = {f"'$(TargetFramework)' == '{target}'": target for target in targets}
+            pins = {}
+            for item in versions:
+                self.assertEqual(item.get('Include'), ref.get('Include'))
+                target = conditions[item.get('Condition')]
+                spec = item.attrib.pop('Version')
+                self.assertIn(spec, {'[1.0.0]', '[2.0.0]'})
+                pins[target] = spec[1:-1]
+            self.assertEqual(set(pins), set(targets))
+            self.assertEqual(set(pins.values()), {'1.0.0', '2.0.0'})
+            self.assertEqual(pins['net8.0'], v8)
+
+            pop, = json.loads((case/'expected.json').read_text())['populations']
+            self.assertEqual(pop['lifecycle'], 'declared')
+            self.assertIn('root_dependencies', pop['metrics'])
+            self.assertEqual(pop['dependencies'], [])
+            self.assertTrue(all(p['declared_origins'] == [] for p in pop['packages']))
+            packages = {p['id']: (p['name'], p['version']) for p in pop['packages']}
+            name = ref.get('Include').lower()
+            self.assertCountEqual(packages.values(), [(name, version) for version in pins.values()])
+            roots = [(packages[r['to']], r['scope'], r['name']) for r in pop.pop('root_dependencies')]
+            self.assertCountEqual(roots, [((name, v), 'nuget', t) for t, v in pins.items()])
+            controls.append((project, ET.tostring(central.getroot()), pop))
+        self.assertEqual(*controls)
+
+    def test_single_framework_references(self):
+        cases = sorted(CASES.glob('nuget-central-*-contract'))
         self.assertEqual(len(cases), 4)
         for case in cases:
             with self.subTest(case=case.name):

@@ -3670,6 +3670,16 @@
       "id": "pyproject-include-qa-contract",
       "path": "cases/pyproject-include-qa-contract/case.json",
       "sha256": "bb703cfafdec1387781078b01b96854d1a535898f3d713a33aa5264fe4acd65a"
+    },
+    {
+      "id": "nuget-conditional-net8-v1-contract",
+      "path": "cases/nuget-conditional-net8-v1-contract/case.json",
+      "sha256": "f76281930ffdd30a730e83c4d9d9edba9acb21169caa43683c8ae463eb7d8c02"
+    },
+    {
+      "id": "nuget-conditional-net8-v2-contract",
+      "path": "cases/nuget-conditional-net8-v2-contract/case.json",
+      "sha256": "733ead11ef997df252f9dc4d41a2e5c16d6f859fcd22a32594e70db9e3efdc14"
     }
   ]
 }
