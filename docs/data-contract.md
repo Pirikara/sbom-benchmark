@@ -155,7 +155,11 @@ Only evaluate metrics listed in a population's `metrics`.
   occurrence of the coordinate. Compare both the record set and its explicitly
   declared locator set; missing, extra, collapsed or misattributed records fail.
   A record's origins must be included in the package-level origin union, and
-  every expected package must have a record. The current contracts use npm v3
+  every expected package must have a record. In npm v3, an entry without
+  `resolved` retains an empty origin array even when another entry for the same
+  coordinate declares a tarball or Git source. See the
+  [paired example](../cases/npm-record-git-left-contract/expected.json).
+  The current contracts use npm v3
   `packages`, Cargo/uv/Poetry `package` entries, pnpm v6 package/v9 snapshot
   entries, Yarn Berry entries and Bundler GEM spec lines. For Gemfile.lock,
   `/lines/N` addresses the zero-based physical line in the hashed input,

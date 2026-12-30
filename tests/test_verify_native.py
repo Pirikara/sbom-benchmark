@@ -4,6 +4,17 @@ import unittest
 from tools import verify_native
 
 
+class NpmOrigin(unittest.TestCase):
+    def test_only_literal_resolved_values_count_as_explicit_origins(self):
+        url = 'https://mirror.example.invalid/leaf.tgz'
+        node = dict(location='node_modules/leaf', resolved=url, origin=['download_url', url, None])
+        self.assertIsNone(verify_native.npm_origin({}, node))
+        self.assertEqual(verify_native.npm_origin({'resolved': url}, node), ('download_url', url, None))
+        for value in [None, '', 'https://other.example.invalid/leaf.tgz']:
+            with self.assertRaisesRegex(ValueError, 'inconsistent npm resolved'):
+                verify_native.npm_origin({'resolved': value}, node)
+
+
 def target(framework, version, rid=None):
     return {
         'framework': framework, 'rid': rid,

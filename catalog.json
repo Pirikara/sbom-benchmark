@@ -3630,6 +3630,16 @@
       "id": "maven-local-parent-override-contract",
       "path": "cases/maven-local-parent-override-contract/case.json",
       "sha256": "1d0a16232f9658aa5d6e0cf09e4617208741c78c8e0153206acb543f9a649dee"
+    },
+    {
+      "id": "npm-record-git-left-contract",
+      "path": "cases/npm-record-git-left-contract/case.json",
+      "sha256": "c8fbf80610e633ca2824f80678b53a738dc022796770f6fc8620497a2e33cae7"
+    },
+    {
+      "id": "npm-record-git-right-contract",
+      "path": "cases/npm-record-git-right-contract/case.json",
+      "sha256": "cdd841d2522527461550dacee0108ede76c3d284ecbe0878d09065ea5536905b"
     }
   ]
 }

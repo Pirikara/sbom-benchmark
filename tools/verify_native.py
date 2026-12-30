@@ -66,14 +66,15 @@ def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None
         if 'source_records' in pop['metrics']:
             expected_records = set()
             for r in pop['source_records']:
-                if len(r['declared_origins']) != 1:
-                    raise ValueError(f'{home.name}: expected one explicit source per record')
-                expected_records.add((r['input'], r['pointer'], ids[r['package']], origin(r['declared_origins'][0])))
+                origins = r['declared_origins']
+                if len(origins) > 1 or (not origins and ecosystem != 'npm'):
+                    raise ValueError(f'{home.name}: unsupported number of sources per record')
+                source = origin(origins[0]) if origins else None
+                expected_records.add((r['input'], r['pointer'], ids[r['package']], source))
             compare('source records', records, expected_records)
             checked.add('source_records')
-        # The npm record reader covers locks with explicit per-record downloads.
-        if 'declared_origins' in pop['metrics'] and (ecosystem == 'cargo' or 'source_records' in checked):
-            compare('declared origins', {(coord, o) for _, _, coord, o in records},
+        if 'declared_origins' in pop['metrics']:
+            compare('declared origins', {(coord, o) for _, _, coord, o in records if o is not None},
                     {(ids[p['id']], origin(o)) for p in pop['packages'] for o in p['declared_origins']})
             checked.add('declared_origins')
     if record_edges is not None and 'record_dependencies' in pop['metrics']:
@@ -181,6 +182,15 @@ def verify_uv():
         yield check(home, 'pypi', coordinates, direct=direct, edges=edges)
 
 
+def npm_origin(entry, node):
+    # Arborist can infer a source. Only the original lock can establish presence.
+    if 'resolved' not in entry:
+        return None
+    if not node['origin'] or entry['resolved'] != node['resolved']:
+        raise ValueError(f"{node['location']}: unsupported or inconsistent npm resolved source")
+    return tuple(node['origin'])
+
+
 def verify_npm():
     files = {}
     for home in sorted(CASES.iterdir()):
@@ -193,7 +203,14 @@ def verify_npm():
                                 *(p for paths in files.values() for p in paths)))
     for home, paths in files.items():
         coords, edges, direct, scopes = set(), set(), set(), set()
-        records = set()
+        metrics = population(home, 'npm')['metrics']
+        locks = {path: read(path) for path in paths}
+        records = None
+        if ('declared_origins' in metrics or 'source_records' in metrics) and all(
+                lock.get('lockfileVersion') == 3 for lock in locks.values()):
+            records = set()
+        elif 'source_records' in metrics:
+            raise ValueError(f'{home.name}: npm source records require v3 locks')
         for path in paths:
             nodes = parsed[str(path)]
             targets = {dest['location'] for node in nodes for dest in node['dependencies']}
@@ -202,10 +219,10 @@ def verify_npm():
             coords.update(packages.values())
             for node in nodes:
                 location = node['location']
-                if location in packages:
+                if records is not None and location in packages:
                     pointer = '/packages/' + location.replace('~', '~0').replace('/', '~1')
                     records.add((path.relative_to(home).as_posix(), pointer, packages[location],
-                                 ('download_url', node.get('resolved'), None)))
+                                 npm_origin(locks[path]['packages'][location], node)))
                 for edge in node['dependencies']:
                     target = edge['location']
                     if target in packages:
@@ -282,7 +299,7 @@ LIMITS = {
     'root_scopes': 'Direct targets are compared without reconstructing their scopes.',
     'root_dependencies': 'The lock reader does not evaluate Cargo.toml declarations.',
     'source_records': 'The reader does not verify each source location and its origins together.',
-    'declared_origins': 'Origin checks are limited to Cargo sources and explicit npm record URLs.',
+    'declared_origins': 'Origin checks cover Cargo sources and explicit npm v3 downloads and Git revisions.',
     'declared_distribution_urls': 'Standalone distribution URL assertions are outside the record checks.',
     'dependency_edges': 'Go requirements do not supply a transitive dependency graph.',
     'forbidden_packages': 'The reader checks the inventory, not the basis for each exclusion.',

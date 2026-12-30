@@ -1,6 +1,15 @@
 // Use the reader bundled with the selected npm, without reifying a dependency tree.
 const path = require('node:path')
 const Arborist = require(require.resolve('@npmcli/arborist', { paths: [process.argv[2]] }))
+const npa = require(require.resolve('npm-package-arg', { paths: [process.argv[2]] }))
+
+function origin(resolved) {
+  if (!resolved) return null
+  const spec = npa(resolved)
+  if (spec.type === 'remote') return ['download_url', spec.fetchSpec, null]
+  if (spec.type === 'git' && spec.gitCommittish) return ['vcs', spec.fetchSpec, spec.gitCommittish]
+  return null
+}
 
 async function readLocks(files) {
   const results = {}
@@ -13,6 +22,7 @@ async function readLocks(files) {
       name: node.packageName,
       version: node.version,
       resolved: node.resolved,
+      origin: origin(node.resolved),
       dependencies: [...node.edgesOut.values()]
         .filter(edge => edge.type !== 'workspace' && edge.to)
         .map(edge => ({ location: edge.to.target.location, type: edge.type })),
