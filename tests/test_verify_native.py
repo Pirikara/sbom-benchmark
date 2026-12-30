@@ -4,6 +4,27 @@ import unittest
 from tools import verify_native
 
 
+class NpmGraph(unittest.TestCase):
+    def test_peer_constraints_do_not_create_dependencies(self):
+        plugin, host = ('plugin', '1.0.0'), ('host', '1.0.0')
+        for kind in ['prod', 'optional', 'peer', 'peerOptional']:
+            with self.subTest(kind=kind):
+                child = dict(location='node_modules/host', type=kind)
+                nodes = [
+                    dict(location='', dependencies=[dict(location='node_modules/plugin', type='prod'), child]),
+                    dict(location='node_modules/plugin', name='plugin', version='1.0.0', dependencies=[child]),
+                    dict(location='node_modules/host', name='host', version='1.0.0', dependencies=[]),
+                ]
+                packages, edges, scopes = verify_native.npm_graph(nodes)
+                self.assertEqual(set(packages.values()), {plugin, host})
+                if kind in {'prod', 'optional'}:
+                    self.assertEqual(edges, {(plugin, host)})
+                    self.assertEqual(scopes, {(plugin, 'prod'), (host, kind)})
+                else:
+                    self.assertEqual(edges, set())
+                    self.assertEqual(scopes, {(plugin, 'prod')})
+
+
 class NpmOrigin(unittest.TestCase):
     def test_only_literal_resolved_values_count_as_explicit_origins(self):
         url = 'https://mirror.example.invalid/leaf.tgz'
