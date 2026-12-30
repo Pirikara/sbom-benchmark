@@ -3890,6 +3890,11 @@
       "id": "poetry-stable-revision-b-contract",
       "path": "cases/poetry-stable-revision-b-contract/case.json",
       "sha256": "2a4aaaea1087ab402e7b8e4497f41be2e08c3509b3cd5772355c4236bb5d20bd"
+    },
+    {
+      "id": "gem-archive-without-nested-gem-contract",
+      "path": "cases/gem-archive-without-nested-gem-contract/case.json",
+      "sha256": "ab0525b3f7b22feedf59142b5fc905526713d1a8dacd02af4d2029f4b178e43b"
     }
   ]
 }

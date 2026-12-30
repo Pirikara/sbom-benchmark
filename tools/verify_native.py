@@ -1,14 +1,18 @@
 """Check authored answers with package-manager readers. Never install or run a fixture."""
 import argparse
+import base64
+from hashlib import sha256
+from io import BytesIO
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
 import tempfile
 import tomllib
 import xml.etree.ElementTree as ET
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / 'cases'
@@ -191,6 +195,87 @@ def verify_bundler():
         edges = {(tuple(a), tuple(b)) for a, b in metadata['edges']}
         yield check(file.parents[1], 'gem', coords, direct=direct, edges=edges,
                     records=records, record_edges=record_edges, origins=origins)
+
+
+def rubygems_archive(graph):
+    coordinates, containment, references, jars = set(), set(), set(), set()
+
+    def visit(package):
+        owner = tuple(package['coordinate'])
+        if owner in coordinates:
+            raise ValueError(f'Ambiguous RubyGems archive coordinate {owner}')
+        coordinates.add(owner)
+        for name, scope, requirement in package['dependencies']:
+            references.add((owner, 'metadata.gz', 'gem', name, 'declared', requirement, '', scope))
+
+        jar_coordinates = {}
+        for requirement in package['requirements']:
+            if not requirement.startswith('jar '):
+                continue
+            parts = re.split(r'[:,]\s*', requirement.removeprefix('jar '))
+            if len(parts) != 3 or not all(re.fullmatch(r'[\w.-]+', part) for part in parts):
+                raise ValueError(f'Unsupported JRuby requirement {requirement!r}')
+            group, artifact, version = parts
+            name = f'{group}:{artifact}'
+            path = f"lib/{group.replace('.', '/')}/{artifact}/{version}/{artifact}-{version}.jar"
+            jar_coordinates[path] = name, version
+            references.add((owner, 'metadata.gz', 'maven', name, 'declared', version, '', 'jar'))
+
+        for path, encoded in package['jars']:
+            payload = base64.b64decode(encoded, validate=True)
+            with ZipFile(BytesIO(payload)) as archive:
+                if archive.testzip() is not None:
+                    raise ValueError(f'Invalid embedded JAR {path}')
+            name, version = jar_coordinates.get(path, (PurePosixPath(path).name, None))
+            jars.add((owner, f'data.tar.gz!/{path}', sha256(payload).hexdigest(), name, version))
+        for member in package['nested']:
+            target = visit(member)
+            containment.add((owner, target))
+        return owner
+
+    root = visit(graph)
+    return coordinates, {
+        'archive_references': references,
+        'containment_edges': containment,
+        'embedded_jars': jars,
+        'artifact_sha256': {(root, graph['sha256'])},
+    }
+
+
+def check_rubygems(home, graph):
+    coordinates, observed = rubygems_archive(graph)
+    # The artifact records supply dependencies as declarations. There is no
+    # locked resolution or explicit acquisition source in these archives.
+    row = check(home, 'gem', coordinates, direct=None, edges=set(), origins=set())
+    pop = population(home, 'gem')
+    ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
+    expected = {
+        'archive_references': {
+            (ids[r['owner']], r['path'], r['ecosystem'], r['name'], r['kind'],
+             r.get('requirement', ''), r.get('version', ''), r.get('scope', ''))
+            for r in pop.get('archive_references', [])
+        },
+        'containment_edges': {(ids[e['from']], ids[e['to']]) for e in pop.get('containment_edges', [])},
+        'embedded_jars': {(ids[j['owner']], j['path'], j['sha256'], j['name'], j['version'])
+                          for j in pop.get('embedded_jars', [])},
+        'artifact_sha256': {(ids[p['id']], p['artifact_sha256']) for p in pop['packages']
+                            if 'artifact_sha256' in p},
+    }
+    for field in sorted(set(observed) & set(pop['metrics'])):
+        actual, wanted = observed[field], expected[field]
+        if actual != wanted:
+            raise ValueError(f'{home.name} {field}: reader-only {actual - wanted}, answer-only {wanted - actual}')
+        row['checked'].append(field)
+        row['outside_reader_scope'].remove(field)
+    row['checked'].sort()
+    return row
+
+
+def verify_rubygems():
+    paths = sorted(CASES.glob('gem-archive-*-contract/input/*.gem'))
+    graphs = json.loads(command('ruby', ROOT/'tools/read_rubygems.rb', *paths))
+    for path in paths:
+        yield check_rubygems(path.parents[1], graphs[str(path)])
 
 
 def composer_graph(lock):
@@ -640,7 +725,8 @@ if __name__ == '__main__':
     parser.add_argument('--pnpm', action='store_true', help='check v6 and v9 locks with the pnpm reader')
     parser.add_argument('--yarn-berry', action='store_true', help='check Berry locks with Yarn core')
     args = parser.parse_args()
-    readers = [('go', verify_go), ('bundler', verify_bundler), ('npm', verify_npm), ('uv', verify_uv),
+    readers = [('go', verify_go), ('bundler', verify_bundler), ('rubygems', verify_rubygems),
+               ('npm', verify_npm), ('uv', verify_uv),
                ('poetry', verify_poetry)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))

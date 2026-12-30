@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "archive",
+      "ecosystem": "gem",
+      "lifecycle": "artifact",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "containment_edges",
+        "archive_references"
+      ],
+      "coverage": "The archive retains its external dependency declaration. Its data payload contains no nested gem.",
+      "evidence": [
+        "input/host.gem"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "host",
+          "version": "1.0.0"
+        }
+      ],
+      "dependencies": [],
+      "containment_edges": [],
+      "archive_references": [
+        {
+          "owner": "p1",
+          "path": "metadata.gz",
+          "ecosystem": "gem",
+          "name": "outside",
+          "kind": "declared",
+          "scope": "runtime"
+        }
+      ]
+    }
+  ]
+}
