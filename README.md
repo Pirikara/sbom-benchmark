@@ -137,7 +137,7 @@ producer. Rattler reads the selected Pixi and conda-lock environments and checks
 package coordinates, URLs and Conda edges.
 
 CI also uses Go, Ruby with Bundler, Node 22.19.0 (npm 10.9.3 with Arborist,
-including shrinkwrap support), Rust and the .NET 10 SDK.
+including shrinkwrap support), Rust and the .NET 10.0.1xx SDK.
 To repeat the full cross-check with the virtual environment active, run
 
 ```sh
@@ -150,6 +150,11 @@ python3 tools/verify_native.py --details \
 
 Only the two standalone readers are built. Cargo uses its own lockfile and
 NuGet uses the SDK's bundled assemblies. Omit either flag to skip that reader.
+Build from `tools/nuget-reader` so its `global.json` selects the tested SDK
+feature band. In local checks the reader bundled with 10.0.300 rejected the
+[reordered assets case](cases/nuget-assets-reordered-contract/case.json)
+when `version` appeared last. The reader in 10.0.107 read both orders.
+
 The four readers enabled by default
 check Go requirements and replacements, Bundler lock entries and satisfiable
 links, npm virtual trees and the universal dependency trees in the uv
