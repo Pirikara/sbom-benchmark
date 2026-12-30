@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "composer-self-version-miss-contract",
+  "title": "An exact 1.0.0 request selects the provider with a self.version replacement present.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/composer.lock",
+        "sha256": "090b54d8db892fd483c5ea27781332f9f33e7702e577a32254ff2caa6b04d1b6"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "a065198654160f0ee8fd5919b276cb04fd9f0ef9525d252004943724727a59a5"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Resolve self.version against the replacing package before matching the exact request. The provider advertises a different version, so only one locked package satisfies each request.",
+    "specifications": [
+      "https://getcomposer.org/doc/04-schema.md#replace",
+      "https://getcomposer.org/doc/04-schema.md#provide"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/composer.lock",
+      "sha256": "090b54d8db892fd483c5ea27781332f9f33e7702e577a32254ff2caa6b04d1b6",
+      "method": "authored literal metadata",
+      "claim": "Core requires benchmark/api 1.0.0. The unique matching link belongs to benchmark/provider."
+    }
+  ],
+  "limitations": [
+    "One self.version replacement and a disjoint literal provide. No branch aliases, overlapping offers, root requests or solver behavior are asserted."
+  ]
+}

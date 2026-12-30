@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "composer-self-version-match-contract",
+  "title": "An exact 8.0.0 request selects the fork with a self.version replacement present.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/composer.lock",
+        "sha256": "5b54cced92fe4517167ee9f37ecd6e5ae554ac5377750278e01d29b474f13bfb"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "54b77141976a99c731df15f2fd1eed5f4709a341120e3ffc21c4c1380827036c"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Resolve self.version against the replacing package before matching the exact request. The provider advertises a different version, so only one locked package satisfies each request.",
+    "specifications": [
+      "https://getcomposer.org/doc/04-schema.md#replace",
+      "https://getcomposer.org/doc/04-schema.md#provide"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/composer.lock",
+      "sha256": "5b54cced92fe4517167ee9f37ecd6e5ae554ac5377750278e01d29b474f13bfb",
+      "method": "authored literal metadata",
+      "claim": "Core requires benchmark/api 8.0.0. The unique matching link belongs to benchmark/fork."
+    }
+  ],
+  "limitations": [
+    "One self.version replacement and a disjoint literal provide. No branch aliases, overlapping offers, root requests or solver behavior are asserted."
+  ]
+}

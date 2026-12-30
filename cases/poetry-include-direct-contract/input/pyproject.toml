@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "benchmark-app"
+version = "0.1.0"
+authors = []
+
+[tool.poetry.dependencies]
+python = ">=3.11"
+
+[tool.poetry.group.lint.dependencies]
+benchmark-core = "==1.2.3"
+
+[tool.poetry.group.test.dependencies]
+benchmark-leaf = "==2.4.0"
+
+[tool.poetry.group.check]
+include-groups = ["lint", "test"]

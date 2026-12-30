@@ -1,9 +1,11 @@
 # Authored contract coverage
 
-These 739 cases are minimized first-party metadata fixtures, not real projects.
+These 744 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
+The [independent reader summary](../README.md#independent-reader-coverage)
+reports which package assertions the validation job cross-checks.
 
 Two more archive populations check six embedded JAR occurrences by owner, path, digest and identity.
 
@@ -48,6 +50,7 @@ unscored unless a population explicitly defines them.
 | npm | nested copies retain two versions of one dependency | coordinate_recall, coordinate_precision, dependency_edges | [npm-v1-nested-versions-contract](../cases/npm-v1-nested-versions-contract/case.json) |
 | npm | locked dev and platform-optional records remain visible | coordinate_recall, coordinate_precision | [npm-dev-optional-records-contract](../cases/npm-dev-optional-records-contract/case.json) |
 | npm | shrinkwrap records carry declared distribution URLs | coordinate_recall, coordinate_precision, declared_distribution_urls | [npm-shrinkwrap-contract](../cases/npm-shrinkwrap-contract/case.json) |
+| npm | The shrinkwrap takes precedence over a conflicting sibling package lock. | coordinate_recall, coordinate_precision, declared_distribution_urls | [npm-shrinkwrap-precedence-contract](../cases/npm-shrinkwrap-precedence-contract/case.json) |
 | npm | installed scoped metadata is independent of ordinary README text | coordinate_recall, coordinate_precision, forbidden_packages | [npm-installed-scoped-package-contract](../cases/npm-installed-scoped-package-contract/case.json) |
 | pnpm | linked importer aliases and unused membership | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [pnpm-linked-members-contract](../cases/pnpm-linked-members-contract/case.json) |
 | yarn | A prerelease on a different version tuple cannot displace the matching external pin. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [yarn-classic-prerelease-workspace-contract](../cases/yarn-classic-prerelease-workspace-contract/case.json) |
@@ -83,6 +86,8 @@ unscored unless a population explicitly defines them.
 | uv | registry packages and dependency references | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [uv-registry-dependency-contract](../cases/uv-registry-dependency-contract/case.json) |
 | uv | alternative versions with mutually exclusive Python markers | coordinate_recall, coordinate_precision, declared_origins | [uv-environment-forks-contract](../cases/uv-environment-forks-contract/case.json) |
 | poetry | main and dev groups both have concrete locked records | coordinate_recall, coordinate_precision, dependency_edges | [poetry-v2-groups-contract](../cases/poetry-v2-groups-contract/case.json) |
+| poetry | The check group has a transitive leaf dependency through included groups. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [poetry-include-transitive-contract](../cases/poetry-include-transitive-contract/case.json) |
+| poetry | The check group has a direct leaf dependency through included groups. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [poetry-include-direct-contract](../cases/poetry-include-direct-contract/case.json) |
 | poetry | multiple versions and their marker declarations | coordinate_recall, coordinate_precision | [poetry-marker-forks-contract](../cases/poetry-marker-forks-contract/case.json) |
 | pipenv | default and development lock records | coordinate_recall, coordinate_precision | [pipenv-default-develop-contract](../cases/pipenv-default-develop-contract/case.json) |
 | pip | constraints alone do not introduce dependencies | coordinate_recall, coordinate_precision, forbidden_packages | [requirements-includes-constraints-contract](../cases/requirements-includes-constraints-contract/case.json) |
@@ -687,6 +692,8 @@ unscored unless a population explicitly defines them.
 | composer | conflicting-literal-pin | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-conflicting-literal-pin-contract](../cases/composer-conflicting-literal-pin-contract/case.json) |
 | composer | The exact virtual requirement selects the provide link. | coordinate_recall, coordinate_precision, dependency_edges, forbidden_packages | [composer-lock-provide-contract](../cases/composer-lock-provide-contract/case.json) |
 | composer | The exact virtual requirement selects the replace link. | coordinate_recall, coordinate_precision, dependency_edges, forbidden_packages | [composer-lock-replace-contract](../cases/composer-lock-replace-contract/case.json) |
+| composer | An exact 8.0.0 request selects the fork with a self.version replacement present. | coordinate_recall, coordinate_precision, dependency_edges, forbidden_packages | [composer-self-version-match-contract](../cases/composer-self-version-match-contract/case.json) |
+| composer | An exact 1.0.0 request selects the provider with a self.version replacement present. | coordinate_recall, coordinate_precision, dependency_edges, forbidden_packages | [composer-self-version-miss-contract](../cases/composer-self-version-miss-contract/case.json) |
 | composer | scope=prod, source=dist, graph=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-01-contract](../cases/composer-interactions-01-contract/case.json) |
 | composer | scope=prod, source=dist, graph=diamond | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-02-contract](../cases/composer-interactions-02-contract/case.json) |
 | composer | scope=prod, source=git, graph=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-03-contract](../cases/composer-interactions-03-contract/case.json) |
@@ -758,7 +765,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | apk | 8 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | cargo | 59 | 59 | 52 | 57 | 0 | 51 | 0 | 0 | 2 | 0 | 0 |
 | cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| composer | 20 | 19 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| composer | 22 | 21 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conda | 4 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | deb | 8 | 4 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -771,11 +778,11 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 106 | 100 | 82 | 102 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
-| npm | 235 | 223 | 161 | 212 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
+| npm | 236 | 223 | 161 | 212 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
 | nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| pypi | 91 | 70 | 56 | 69 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
+| pypi | 93 | 72 | 58 | 71 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shards | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -861,6 +868,10 @@ outcomes, arbitrary file-order permutations, occurrence-level graphs, package
 hashes or license normalization. Empty-inventory cases test dependency-free
 metadata and metadata-looking prose alongside a recognized empty project;
 README-only rejection is not reinterpreted as a successful empty scan.
+
+A separate control keeps the shrinkwrap fixed and adds a conflicting
+`package-lock.json` beside it. Only the shrinkwrap supplies the version
+and distribution URL. Each independent project directory chooses its own lock.
 
 
 ## Python interaction design
@@ -1149,8 +1160,12 @@ silently lost when `poetry.lock` is the selected inventory.
 
 The lock content-hash is deliberately a placeholder: this does not validate
 manifest freshness, solve dependencies, activate extras/markers, or verify an
-installation. Group includes, legacy lock categories and fork selection are
-outside the bounded model. Existing dedicated fork contracts remain unchanged.
+installation. Legacy lock categories and fork selection are outside the bounded
+model. Existing dedicated fork contracts remain unchanged.
+
+A separate pair keeps `poetry.lock` identical. The leaf always belongs to
+`check` through a dependency of the lint tool. Adding `test` to the Poetry
+`include-groups` list also makes the leaf a direct root of `check`.
 
 
 ## Bun and Deno declaration interactions
@@ -1186,7 +1201,9 @@ separate installed capability case distinguishes a provider's own release from
 the version of its virtual capability, without inventing a physical virtual
 package. Two locks vary only the required version of that capability. The
 edge moves between the unique matching `provide` and `replace` records while
-the physical inventory stays fixed. Ambiguous alternatives, general solver
+the physical inventory stays fixed. A second pair uses `replace: self.version`.
+Only the request matching the fork's own release selects the fork. A different
+version selects the separate provider. Ambiguous alternatives, general solver
 semantics, aliases and platform activation remain gaps.
 
 Bundler covers all 12 assignments of core source (registry/Git/path), leaf

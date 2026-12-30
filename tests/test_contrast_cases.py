@@ -26,6 +26,27 @@ def status_records(status):
 
 
 class ContrastCases(unittest.TestCase):
+    def test_npm_sibling_lock_cannot_override_shrinkwrap(self):
+        control = CASES/'npm-shrinkwrap-contract'
+        home = CASES/'npm-shrinkwrap-precedence-contract'
+        chosen = home/'input/npm-shrinkwrap.json'
+        self.assertEqual(chosen.read_bytes(), (control/'input/npm-shrinkwrap.json').read_bytes())
+        self.assertEqual(verify_native.npm_locks(home/'input'), [chosen])
+        selected = read(chosen)
+        ignored = read(home/'input/package-lock.json')
+        location = 'node_modules/benchmark-core'
+        record = selected['packages'].pop(location)
+        other = ignored['packages'].pop(location)
+        self.assertEqual(selected, ignored)
+        for key in ('version', 'resolved'):
+            self.assertNotEqual(record[key], other[key])
+        pop = population(home)
+        pkg, = pop['packages']
+        self.assertEqual((pkg['name'], pkg['version'], pkg['declared_distribution_url']),
+                         ('benchmark-core', record['version'], record['resolved']))
+        original = population(control)
+        self.assertEqual(dict(pop, coverage=original['coverage'], evidence=original['evidence']), original)
+
     def test_apk_versioned_provide_preserves_the_physical_edge(self):
         controls = []
         for variant in ('direct', 'virtual'):
@@ -77,16 +98,27 @@ class ContrastCases(unittest.TestCase):
         self.assertEqual(*controls)
 
     def test_composer_exact_requirement_selects_one_advertised_version(self):
+        self.check_composer_links('lock', [('provide', 'provide'), ('replace', 'replace')])
+
+    def test_composer_self_version_matches_only_the_replacing_release(self):
+        self.check_composer_links('self-version', [('match', 'replace'), ('miss', 'provide')])
+
+    def check_composer_links(self, pair, variants):
         controls = []
-        for kind in ('provide', 'replace'):
-            home = CASES/f'composer-lock-{kind}-contract'
+        for variant, kind in variants:
+            home = CASES/f'composer-{pair}-{variant}-contract'
             lock = read(home/'input/composer.lock')
             releases = {p['name']: p for p in lock['packages']}
             required = releases['benchmark/core'].pop('require')['benchmark/api']
             offers = {key: (p['name'], p[key]['benchmark/api'])
                       for p in releases.values() for key in ('provide', 'replace') if key in p}
+            if pair == 'self-version':
+                fork, constraint = offers['replace']
+                self.assertEqual(constraint, 'self.version')
+                offers['replace'] = fork, releases[fork]['version']
+            else:
+                self.assertNotIn(required, {p['version'] for p in releases.values()})
             self.assertEqual([key for key, (_, v) in offers.items() if v == required], [kind])
-            self.assertNotIn(required, {p['version'] for p in releases.values()})
 
             pop = population(home)
             self.assertTrue({'dependency_edges', 'forbidden_packages'} <= set(pop['metrics']))
@@ -98,6 +130,39 @@ class ContrastCases(unittest.TestCase):
             edge, = pop.pop('dependencies')
             self.assertEqual((names[edge['from']], names[edge['to']]), ('benchmark/core', offers[kind][0]))
             controls.append((lock, pop))
+        self.assertEqual(*controls)
+
+    def test_poetry_includes_change_direct_roots_with_identical_lock_groups(self):
+        controls = []
+        for variant, included in [('transitive', ['lint']), ('direct', ['lint', 'test'])]:
+            home = CASES/f'poetry-include-{variant}-contract'
+            manifest = tomllib.loads((home/'input/pyproject.toml').read_text())
+            groups = manifest['tool']['poetry']['group']
+            self.assertEqual(groups.pop('check'), {'include-groups': included})
+            direct = {}
+            for group, fields in groups.items():
+                (name, pin), = fields['dependencies'].items()
+                self.assertTrue(pin.startswith('=='))
+                direct[group] = name, pin[2:]
+            core, leaf = direct['lint'], direct['test']
+            lock = (home/'input/poetry.lock').read_bytes()
+            records = {(p['name'], p['version']): p for p in tomllib.loads(lock.decode())['package']}
+            self.assertEqual(set(records), {core, leaf})
+            self.assertEqual(records[core]['dependencies'], {leaf[0]: '==' + leaf[1]})
+            self.assertEqual(set(records[core]['groups']), {'check', 'lint'})
+            self.assertEqual(set(records[leaf]['groups']), {'check', 'lint', 'test'})
+            self.assertTrue(all('source' not in p for p in records.values()))
+
+            pop = population(home)
+            self.assertTrue({'dependency_edges', 'root_dependencies', 'declared_origins'} <= set(pop['metrics']))
+            self.assertTrue(all(p['declared_origins'] == [] for p in pop['packages']))
+            ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
+            self.assertEqual(set(ids.values()), set(records))
+            self.assertEqual([(ids[e['from']], ids[e['to']]) for e in pop['dependencies']], [(core, leaf)])
+            roots = [(ids[r['to']], r['scope'], r['name']) for r in pop.pop('root_dependencies')]
+            expected = [(coord, 'group', group) for group, coord in direct.items()]
+            self.assertCountEqual(roots, expected + [(direct[g], 'group', 'check') for g in included])
+            controls.append((manifest, lock, pop))
         self.assertEqual(*controls)
 
     def test_pyproject_include_changes_only_the_check_group_target(self):

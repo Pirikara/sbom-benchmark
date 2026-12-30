@@ -1,0 +1,29 @@
+{
+  "packages": [
+    {
+      "name": "benchmark/core",
+      "version": "1.2.3",
+      "type": "library",
+      "require": {
+        "benchmark/api": "8.0.0"
+      }
+    },
+    {
+      "name": "benchmark/provider",
+      "version": "9.0.0",
+      "type": "library",
+      "provide": {
+        "benchmark/api": "1.0.0"
+      }
+    },
+    {
+      "name": "benchmark/fork",
+      "version": "8.0.0",
+      "type": "library",
+      "replace": {
+        "benchmark/api": "self.version"
+      }
+    }
+  ],
+  "packages-dev": []
+}
