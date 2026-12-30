@@ -7,23 +7,31 @@ const scopes = { dependencies: 'prod', devDependencies: 'dev', optionalDependenc
 
 async function read(file) {
   const data = await readWantedLockfileFile(dirname(file), { ignoreIncompatible: false })
-  if (data?.lockfileVersion === '6.0') return null // v6 has no snapshots table
-  if (data?.lockfileVersion !== '9.0') throw new Error('Expected a v9 lock')
-  const { packages, importers } = convertToLockfileObject(data)
+  const v6 = data?.lockfileVersion === '6.0'
+  if (!v6 && data?.lockfileVersion !== '9.0') throw new Error('Expected a v6 or v9 lock')
+  if (v6 && data.snapshots != null) throw new Error('Unexpected snapshots in a v6 lock')
+  // In v6 a single importer can be inlined at the top level. Use pnpm's
+  // importer conversion but keep the original combined package records.
+  const { packages: snapshots, importers } = convertToLockfileObject(
+    v6 ? { importers: data.importers ?? { '.': data } } : data
+  )
+  const packages = v6 ? data.packages : snapshots
   const records = []
   const edges = []
   const roots = []
 
   function target(alias, ref) {
-    const key = refToRelative(ref, alias)
-    if (!key || !Object.hasOwn(packages, key)) throw new Error(`Missing snapshot for ${alias}: ${ref}`)
+    let key = refToRelative(ref, alias)
+    if (v6 && key && !key.startsWith('/')) key = `/${key}`
+    if (!key || !Object.hasOwn(packages, key)) throw new Error(`Missing lock entry for ${alias}: ${ref}`)
     return key
   }
 
   for (const [key, snapshot] of Object.entries(packages)) {
-    // Strip the peer suffix only for the shared metadata. Links use the full key.
-    const { name, version } = parse(key)
-    if (!name || !version || !Object.hasOwn(data.packages ?? {}, removeSuffix(key))) {
+    // Only v9 shares metadata across peer variants. Links keep the full key in both formats.
+    if (v6 && !key.startsWith('/')) throw new Error(`Unsupported v6 dependency path: ${key}`)
+    const { name, version } = parse(v6 ? key.slice(1) : key)
+    if (!name || !version || (!v6 && !Object.hasOwn(data.packages ?? {}, removeSuffix(key)))) {
       throw new Error(`Missing package identity or metadata for ${key}`)
     }
     const resolution = snapshot.resolution ?? {}
@@ -58,7 +66,7 @@ async function read(file) {
       }
     }
   }
-  return { records, edges, roots, links: [...links] }
+  return { lockfileVersion: data.lockfileVersion, records, edges, roots, links: [...links] }
 }
 
 const result = {}

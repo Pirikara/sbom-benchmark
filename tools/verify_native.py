@@ -375,9 +375,11 @@ def verify_npm():
 
 
 def node_lock_graph(path, graph):
-    """Project pnpm snapshots or Yarn Berry entries while retaining their exact keys."""
+    """Project pnpm or Yarn Berry entries while retaining their exact keys."""
     coords, records = {}, set()
-    prefix = {'pnpm-lock.yaml': '/0/snapshots/', 'yarn.lock': '/0/'}[path.name]
+    prefix = '/0/'
+    if path.name == 'pnpm-lock.yaml':
+        prefix += {'6.0': 'packages/', '9.0': 'snapshots/'}[graph['lockfileVersion']]
 
     def endpoint(key):
         return f'input/{path.name}', prefix + key.replace('~', '~0').replace('/', '~1')
@@ -408,8 +410,6 @@ def verify_node_locks(pattern, reader):
     parsed = json.loads(command('node', ROOT/'tools'/reader/'read.mjs', *paths))
     for path in paths:
         graph = parsed[str(path)]
-        if graph is None and path.name == 'pnpm-lock.yaml':  # v6
-            continue
         coords, edges, scopes, records, record_edges = node_lock_graph(path, graph)
         yield check(path.parents[1], 'npm', coords, direct={c for c, _, _ in scopes},
                     edges=edges, scopes=scopes, records=records, record_edges=record_edges,
@@ -522,7 +522,7 @@ LIMITS = {
     'root_scopes': 'Direct targets are compared without reconstructing their scopes.',
     'root_dependencies': 'The reader lacks a matching project manifest.',
     'source_records': 'The reader does not verify each source location and its origins together.',
-    'declared_origins': 'Origin checks cover Bundler, Cargo, npm v3, pnpm v9, Yarn Berry, Composer and Rattler locks with supported sources.',
+    'declared_origins': 'Origin checks cover Bundler, Cargo, npm v3, pnpm v6/v9, Yarn Berry, Composer and Rattler locks with supported sources.',
     'declared_distribution_urls': 'Standalone URL checks require supported lock records with explicit URLs.',
     'dependency_edges': 'Go, Maven and Poetry declarations and Rattler PyPI records are checked without package edges.',
     'forbidden_packages': 'The reader checks the inventory, not the basis for each exclusion.',
@@ -537,7 +537,7 @@ if __name__ == '__main__':
     parser.add_argument('--composer-phar', type=Path, help='path to a trusted Composer 2 PHAR')
     parser.add_argument('--maven-home', type=Path, help='Maven 3 installation containing lib/ for the model reader')
     parser.add_argument('--rattler', action='store_true', help='check Pixi and conda-lock with py-rattler')
-    parser.add_argument('--pnpm', action='store_true', help='check v9 locks with the pnpm reader')
+    parser.add_argument('--pnpm', action='store_true', help='check v6 and v9 locks with the pnpm reader')
     parser.add_argument('--yarn-berry', action='store_true', help='check Berry locks with Yarn core')
     args = parser.parse_args()
     readers = [('go', verify_go), ('bundler', verify_bundler), ('npm', verify_npm), ('uv', verify_uv),
