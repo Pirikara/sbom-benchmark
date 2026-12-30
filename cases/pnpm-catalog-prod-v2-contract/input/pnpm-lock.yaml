@@ -1,0 +1,29 @@
+lockfileVersion: '9.0'
+catalogs:
+  default:
+    benchmark-core:
+      specifier: 2.0.0
+      version: 2.0.0
+  tools:
+    benchmark-core:
+      specifier: 1.0.0
+      version: 1.0.0
+importers:
+  .:
+    dependencies:
+      benchmark-core:
+        specifier: 'catalog:'
+        version: 2.0.0
+  packages/tools:
+    devDependencies:
+      benchmark-core:
+        specifier: 'catalog:tools'
+        version: 1.0.0
+packages:
+  benchmark-core@1.0.0:
+    resolution: {}
+  benchmark-core@2.0.0:
+    resolution: {}
+snapshots:
+  benchmark-core@1.0.0: {}
+  benchmark-core@2.0.0: {}

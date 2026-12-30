@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "apk-virtual-dependency-contract",
+  "title": "An exact virtual dependency targets the installed leaf.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "rootfs",
+    "files": [
+      {
+        "path": "input/etc/os-release",
+        "sha256": "a2bf2c8e3264a1c8747628af3090938e79f9413f18cd3eef482df02ae698f0f4"
+      },
+      {
+        "path": "input/lib/apk/db/installed",
+        "sha256": "aad9a7c10bdce982df2f1e542f0be8a5abde3b98580144f6809bc073af49551f"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "a1e4fc233187b2ebf8f0027cec4ee8529cde1f5cc3fb19961640617c95dc5d7a"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "The uppercase P field identifies a package and lowercase p records its provided names. Match the exact D requirement using the corresponding version and preserve the provider release as the endpoint.",
+    "specifications": [
+      "https://man.archlinux.org/man/apk-package.5.en",
+      "https://github.com/alpinelinux/apk-tools/blob/v2.14.6/src/package.c"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/etc/os-release",
+      "sha256": "a2bf2c8e3264a1c8747628af3090938e79f9413f18cd3eef482df02ae698f0f4",
+      "method": "authored literal metadata",
+      "claim": "The metadata identifies Alpine Linux 3.21."
+    },
+    {
+      "path": "input/lib/apk/db/installed",
+      "sha256": "aad9a7c10bdce982df2f1e542f0be8a5abde3b98580144f6809bc073af49551f",
+      "method": "authored literal metadata",
+      "claim": "Core requires benchmark-virtual=1.0-r0. Leaf 2.4.0-r1 is the only provider of benchmark-virtual at 1.0-r0."
+    }
+  ],
+  "limitations": [
+    "Two minimized installed records and one exact requirement. No competing providers, selection priorities, replacement rules or installation are tested."
+  ]
+}

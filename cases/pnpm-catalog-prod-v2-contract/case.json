@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "pnpm-catalog-prod-v2-contract",
+  "title": "The default catalog selects core 2.0.0 for production.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package.json",
+        "sha256": "debaa8fb4f8e573fff6c0caa3109f239bbe9493ed5437d6b78dc271f84e61967"
+      },
+      {
+        "path": "input/packages/tools/package.json",
+        "sha256": "c5804686b5281d0c5baf8bf2c8130f169ab9338d91144bc728a326eabdcb8a8c"
+      },
+      {
+        "path": "input/pnpm-workspace.yaml",
+        "sha256": "8c454f1346767902f4f1da888c41ff7cc8d3f3e30660f574be7c7dfe6aac4017"
+      },
+      {
+        "path": "input/pnpm-lock.yaml",
+        "sha256": "7ab304c20c784d77d99b74932bdfd24984b2089cf54b2981890e2f7805bfae21"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "5623f4e7c2687e2e4d8d4a68beff5fb171194e58fcd590f2770bbc26c238892a"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "The manifests stay fixed. Exchanging the exact catalog pins exchanges the two importer versions and their root scopes. The packages and snapshots remain identical.",
+    "specifications": [
+      "https://pnpm.io/10.x/catalogs",
+      "https://pnpm.io/10.x/workspaces",
+      "https://pnpm.io/10.x/cli/list"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package.json",
+      "sha256": "debaa8fb4f8e573fff6c0caa3109f239bbe9493ed5437d6b78dc271f84e61967",
+      "method": "authored literal metadata",
+      "claim": "The root uses the default catalog in production."
+    },
+    {
+      "path": "input/packages/tools/package.json",
+      "sha256": "c5804686b5281d0c5baf8bf2c8130f169ab9338d91144bc728a326eabdcb8a8c",
+      "method": "authored literal metadata",
+      "claim": "The tools member uses the named catalog in development."
+    },
+    {
+      "path": "input/pnpm-workspace.yaml",
+      "sha256": "8c454f1346767902f4f1da888c41ff7cc8d3f3e30660f574be7c7dfe6aac4017",
+      "method": "authored literal metadata",
+      "claim": "The default catalog pins core at 2.0.0 and tools pins it at 1.0.0."
+    },
+    {
+      "path": "input/pnpm-lock.yaml",
+      "sha256": "7ab304c20c784d77d99b74932bdfd24984b2089cf54b2981890e2f7805bfae21",
+      "method": "authored literal metadata",
+      "claim": "The root importer locks core at 2.0.0 and the tools importer locks core at 1.0.0. Both releases have empty snapshots."
+    }
+  ],
+  "limitations": [
+    "Two explicit importer groups only. No installation, registry provenance, peer resolution or per-member graph identity is asserted."
+  ]
+}

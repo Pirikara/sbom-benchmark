@@ -49,10 +49,14 @@ jobs:
           ruby -rbundler -e 'puts Bundler::VERSION'
           php --version
           composer --no-plugins --no-scripts --version
+          java -version
+          mvn -B --version
+          maven_bin="$(readlink -f "$(command -v mvn)")"
           node --version
           npm --version
           .venv/bin/uv --version
           .venv/bin/python tools/verify_native.py --details \
             --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks \
             --nuget-reader tools/nuget-reader/bin/Debug/net10.0/NuGetReader.dll \
-            --composer-phar "$(command -v composer)"
+            --composer-phar "$(command -v composer)" \
+            --maven-home "${maven_bin%/bin/mvn}"

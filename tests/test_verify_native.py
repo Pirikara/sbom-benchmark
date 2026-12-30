@@ -1,7 +1,22 @@
 """Checks on the projection from reader output to corpus claims."""
+from pathlib import Path
 import unittest
 
 from tools import verify_native
+
+
+class MavenModels(unittest.TestCase):
+    def test_scopes_and_versions_belong_to_each_application(self):
+        child = Path('parent/input/app/pom.xml')
+        app = Path('bom/input/pom.xml')
+        empty = Path('empty/input/pom.xml')
+        output = (f'{app}\torg.example:core\t2.0.0\tcompile\n'
+                  f'{child}\torg.example:core\t1.0.0\truntime\n')
+        self.assertEqual(verify_native.maven_scopes([child, app, empty], output), {
+            child: {(('org.example:core', '1.0.0'), 'runtime')},
+            app: {(('org.example:core', '2.0.0'), 'compile')},
+            empty: set(),
+        })
 
 
 class ComposerGraph(unittest.TestCase):

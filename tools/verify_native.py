@@ -318,6 +318,27 @@ def verify_nuget(reader):
                     edges=edges, scopes=scopes)
 
 
+def maven_scopes(projects, output):
+    scopes = {path: set() for path in projects}
+    for line in output.splitlines():
+        path, name, version, scope = line.split('\t')
+        scopes[Path(path)].add(((name, version), scope))
+    return scopes
+
+
+def verify_maven(maven_home):
+    # Read only the applications in these three pairs, never the parent as a project.
+    patterns = ('maven-local-parent-*-contract/input/app/pom.xml',
+                'maven-local-bom-*-contract/input/pom.xml',
+                'maven-bom-*-first-contract/input/pom.xml')
+    projects = sorted(path for pattern in patterns for path in CASES.glob(pattern))
+    output = command('java', '--class-path', maven_home/'lib/*', ROOT/'tools/ReadMaven.java', *projects)
+    for path, scopes in maven_scopes(projects, output).items():
+        home = CASES / path.relative_to(CASES).parts[0]
+        coords = {coord for coord, _ in scopes}
+        yield check(home, 'maven', coords, direct=coords, scopes=scopes)
+
+
 def verify_cargo(reader):
     paths = sorted(CASES.glob('*/input/Cargo.lock'))
     parsed = json.loads(command(reader, *paths))
@@ -341,7 +362,7 @@ LIMITS = {
     'source_records': 'The reader does not verify each source location and its origins together.',
     'declared_origins': 'Origin checks cover Cargo sources and explicit npm v3 and Composer downloads and Git revisions.',
     'declared_distribution_urls': 'Standalone distribution URL assertions are outside the record checks.',
-    'dependency_edges': 'Go requirements do not supply a transitive dependency graph.',
+    'dependency_edges': 'Go and Maven declarations do not supply a transitive dependency graph.',
     'forbidden_packages': 'The reader checks the inventory, not the basis for each exclusion.',
 }
 
@@ -352,6 +373,7 @@ if __name__ == '__main__':
     parser.add_argument('--cargo-reader', type=Path, help='path to the compiled read-corpus-locks helper')
     parser.add_argument('--nuget-reader', type=Path, help='path to the compiled NuGetReader.dll helper')
     parser.add_argument('--composer-phar', type=Path, help='path to a trusted Composer 2 PHAR')
+    parser.add_argument('--maven-home', type=Path, help='Maven 3 installation containing lib/ for the model reader')
     args = parser.parse_args()
     readers = [('go', verify_go), ('bundler', verify_bundler), ('npm', verify_npm), ('uv', verify_uv)]
     if args.cargo_reader:
@@ -360,6 +382,8 @@ if __name__ == '__main__':
         readers.append(('nuget', lambda: verify_nuget(args.nuget_reader.resolve())))
     if args.composer_phar:
         readers.append(('composer', lambda: verify_composer(args.composer_phar.resolve())))
+    if args.maven_home:
+        readers.append(('maven', lambda: verify_maven(args.maven_home.resolve())))
     for name, reader in readers:
         rows = list(reader())
         if not rows:

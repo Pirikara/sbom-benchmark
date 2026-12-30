@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 734 cases are minimized first-party metadata fixtures, not real projects.
+These 739 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -34,10 +34,13 @@ unscored unless a population explicitly defines them.
 | npm | A plugin depends on the host that the root also declares. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies | [npm-host-regular-contract](../cases/npm-host-regular-contract/case.json) |
 | npm | A plugin declares only peer compatibility with the host that the root also declares. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies | [npm-host-peer-contract](../cases/npm-host-peer-contract/case.json) |
 | pnpm | Default and named catalog specifiers retain the locked versions and distinct root scopes. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [pnpm-named-catalog-contract](../cases/pnpm-named-catalog-contract/case.json) |
+| pnpm | The default catalog selects core 1.0.0 for production. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [pnpm-catalog-prod-v1-contract](../cases/pnpm-catalog-prod-v1-contract/case.json) |
+| pnpm | The default catalog selects core 2.0.0 for production. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [pnpm-catalog-prod-v2-contract](../cases/pnpm-catalog-prod-v2-contract/case.json) |
 | go | The version-specific replacement wins over a wildcard for the same required module. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, go_replacements, root_dependencies | [go-exact-over-fallback-contract](../cases/go-exact-over-fallback-contract/case.json) |
 | go | The wildcard replacement applies when the version-specific rule names a different release. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements | [go-exact-miss-fallback-contract](../cases/go-exact-miss-fallback-contract/case.json) |
 | bun | A referenced workspace uses its nested package while the root uses the hoisted version. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-workspace-nested-contract](../cases/bun-workspace-nested-contract/case.json) |
 | cargo | An unused patch candidate does not replace the locked registry dependency. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [cargo-unused-patch-contract](../cases/cargo-unused-patch-contract/case.json) |
+| cargo | The lock selects the Git patch matching the exact requirement. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [cargo-selected-patch-contract](../cases/cargo-selected-patch-contract/case.json) |
 | cargo | A workspace member pins core directly and leaves the other workspace dependency unused. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, forbidden_packages | [cargo-workspace-direct-contract](../cases/cargo-workspace-direct-contract/case.json) |
 | cargo | A workspace member inherits core and leaves the other workspace dependency unused. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, forbidden_packages | [cargo-workspace-inherited-contract](../cases/cargo-workspace-inherited-contract/case.json) |
 | npm | npm alias lock contract | coordinate_recall, coordinate_precision, dependency_edges, declared_distribution_urls | [npm-alias-lock-contract](../cases/npm-alias-lock-contract/case.json) |
@@ -106,6 +109,8 @@ unscored unless a population explicitly defines them.
 | swift | resolved identities and exact tagged versions | coordinate_recall, coordinate_precision | [swift-v3-pins-contract](../cases/swift-v3-pins-contract/case.json) |
 | maven | literal version properties in dependency declarations | coordinate_recall, coordinate_precision | [maven-property-version-contract](../cases/maven-property-version-contract/case.json) |
 | apk | two installed records and one dependency declaration | coordinate_recall, coordinate_precision, dependency_edges | [apk-v2-installed-records-contract](../cases/apk-v2-installed-records-contract/case.json) |
+| apk | An exact direct dependency targets the installed leaf. | coordinate_recall, coordinate_precision, dependency_edges, forbidden_packages | [apk-direct-dependency-contract](../cases/apk-direct-dependency-contract/case.json) |
+| apk | An exact virtual dependency targets the installed leaf. | coordinate_recall, coordinate_precision, dependency_edges, forbidden_packages | [apk-virtual-dependency-contract](../cases/apk-virtual-dependency-contract/case.json) |
 | dpkg | epoch preservation and configuration-only records | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [dpkg-epoch-status-contract](../cases/dpkg-epoch-status-contract/case.json) |
 | dpkg | A versioned Provides entry leaves the installed package inventory unchanged. | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [dpkg-versioned-provides-contract](../cases/dpkg-versioned-provides-contract/case.json) |
 | dpkg | An exact virtual dependency points to its installed provider. | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [dpkg-virtual-dependency-contract](../cases/dpkg-virtual-dependency-contract/case.json) |
@@ -750,8 +755,8 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 
 | Ecosystem | Coordinates | Package edges | Root declarations | Declared origins | Recorded origins | Source records | Empty inventories | Go replacements | Record edges | Configuration memberships | Archive SHA-256 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| apk | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cargo | 58 | 58 | 51 | 56 | 0 | 51 | 0 | 0 | 2 | 0 | 0 |
+| apk | 8 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cargo | 59 | 59 | 52 | 57 | 0 | 51 | 0 | 0 | 2 | 0 | 0 |
 | cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | composer | 20 | 19 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -766,7 +771,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 106 | 100 | 82 | 102 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
-| npm | 233 | 221 | 159 | 210 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
+| npm | 235 | 223 | 161 | 212 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
 | nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -921,7 +926,9 @@ The import coordinates match both the repository path and the supplied POM.
 Only a matching management entry in the application changes the direct version.
 The BOM and unused entries stay outside the package population. A further
 pair reverses two local imports that manage the same jar. With no local
-override, the first import supplies its version in each order. Nested imports,
+override, the first import supplies its version in each order. The Maven
+model reader checks the effective direct coordinates and root scopes of
+these three pairs. Nested imports,
 broader inheritance, profiles, reactor modules, transitive mediation and
 repository selection remain gaps.
 
@@ -1065,9 +1072,11 @@ A separate pair keeps the virtual workspace and lock fixed while one member
 switches from a direct version pin to `workspace = true`. Both declarations
 give the same normal root. The unused workspace dependency stays outside the
 inventory. The TOML test checks the member's declaration and the Cargo reader
-checks the external lock inventory. Inherited package metadata, glob membership,
-patch/replace resolution, selected features and occurrence-level member graphs
-remain outside these contracts.
+checks the external lock inventory. In a patch pair, changing the exact
+requirement moves one Git revision from `patch.unused` to the lock's
+`package` array in place of the registry release. The lock determines the
+selected source. General patch resolution, inherited package metadata, glob
+membership, selected features and occurrence-level member graphs remain gaps.
 
 The Go/Cargo expansion brought the six models to 324 full assignments and 640
 three-factor tuples. Those Go/Cargo models added 120 assignments; vendor contributes three
@@ -1100,9 +1109,14 @@ Root scopes describe potential manifest/importer groups, not an active install.
 Yarn registry defaults do not supply explicit source URLs. Patch hashes/bytes
 are fictional metadata; content authenticity is not evaluated.
 
-Data tests independently decode all 110 inputs, compare group/selector/source
+Data tests independently decode these 110 inputs, compare group/selector/source
 and graph expectations, and reject swapped peer endpoints that coordinate
 unions would conceal. These additions leave all prior 429 cases unchanged.
+
+A separate pnpm v9 pair swaps the default and named catalog pins for a single
+package name. The root and tools member retain their production and development
+declarations. Both versions remain locked, but their root scopes switch.
+The lock records no explicit download URLs.
 
 
 ## Gradle configuration memberships

@@ -1,0 +1,7 @@
+{
+  "name": "benchmark-tools",
+  "private": true,
+  "devDependencies": {
+    "benchmark-core": "catalog:tools"
+  }
+}

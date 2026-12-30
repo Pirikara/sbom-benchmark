@@ -83,6 +83,42 @@ class ConditionBoundaries(unittest.TestCase):
             self.assertEqual(lock[section], {'@'.join(c): {} for c in records})
         self.assertEqual(edges, set())
 
+    def test_pnpm_catalog_swap_moves_versions_between_root_scopes(self):
+        controls = []
+        for variant, prod, dev in [('v1', '1.0.0', '2.0.0'), ('v2', '2.0.0', '1.0.0')]:
+            path, records, roots, edges = answer('pnpm-catalog-prod-' + variant)
+            lock = yaml.safe_load((path/'pnpm-lock.yaml').read_text())
+            workspace = yaml.safe_load((path/'pnpm-workspace.yaml').read_text())
+            self.assertEqual(workspace['packages'], ['packages/*'])
+            name = 'benchmark-core'
+            self.assertEqual(workspace['catalog'], {name: prod})
+            self.assertEqual(workspace['catalogs'], {'tools': {name: dev}})
+            self.assertEqual(set(lock['importers']), {'.', 'packages/tools'})
+            manifests, expected = [], set()
+            for member, field, scope, catalog in [('.', 'dependencies', 'prod', ''),
+                                                   ('packages/tools', 'devDependencies', 'dev', 'tools')]:
+                manifest = json.loads((path/member/'package.json').read_text())
+                manifests.append(manifest)
+                self.assertEqual(manifest[field], {name: 'catalog:' + catalog})
+                entry = lock['importers'][member][field][name]
+                self.assertEqual(entry['specifier'], manifest[field][name])
+                pin = workspace['catalogs'][catalog][name] if catalog else workspace['catalog'][name]
+                self.assertEqual(lock['catalogs'][catalog or 'default'][name],
+                                 {'specifier': pin, 'version': entry['version']})
+                self.assertEqual(entry['version'], pin)
+                expected.add(((name, pin), scope))
+            self.assertEqual(roots, expected)
+            self.assertEqual(records, {coord for coord, _ in expected})
+            self.assertEqual(edges, set())
+            self.assertEqual(lock['packages'], {'@'.join(c): {'resolution': {}} for c in records})
+            self.assertEqual(lock['snapshots'], {'@'.join(c): {} for c in records})
+            pop, = json.loads((path.parent/'expected.json').read_text())['populations']
+            self.assertTrue(all(p['declared_origins'] == [] for p in pop['packages']))
+            self.assertIn('root_dependencies', pop['metrics'])
+            pop.pop('root_dependencies')
+            controls.append((manifests, lock['packages'], lock['snapshots'], pop))
+        self.assertEqual(*controls)
+
     def test_unselected_cargo_patch(self):
         path, records, roots, edges = answer('cargo-unused-patch')
         manifest = tomllib.loads((path / 'Cargo.toml').read_text())
@@ -99,3 +135,25 @@ class ConditionBoundaries(unittest.TestCase):
         self.assertEqual(records, {(name, selected['version'])})
         self.assertEqual(roots, {((name, selected['version']), 'normal')})
         self.assertEqual(edges, set())
+
+    def test_exact_pin_selects_the_previously_unused_git_patch(self):
+        path, records, roots, edges = answer('cargo-selected-patch')
+        control = CASES/'cargo-unused-patch-contract/input'
+        manifest = tomllib.loads((path/'Cargo.toml').read_text())
+        original = tomllib.loads((control/'Cargo.toml').read_text())
+        lock = tomllib.loads((path/'Cargo.lock').read_text())
+        previous = tomllib.loads((control/'Cargo.lock').read_text())
+        patch, = previous['patch']['unused']
+        name, version = patch['name'], patch['version']
+        self.assertNotEqual(original['dependencies'][name], '=' + version)
+        self.assertEqual(manifest, dict(original, dependencies={name: '=' + version}))
+        self.assertEqual(lock, {'version': previous['version'], 'package': [previous['package'][0], patch]})
+        self.assertEqual(records, {(name, version)})
+        self.assertEqual(roots, {((name, version), 'normal')})
+        self.assertEqual(edges, set())
+        source, revision = patch['source'].split('#')
+        url = manifest['patch']['crates-io'][name]['git']
+        self.assertEqual(source, 'git+' + url)
+        pop, = json.loads((path.parent/'expected.json').read_text())['populations']
+        package, = pop['packages']
+        self.assertEqual(package['declared_origins'], [dict(kind='vcs', url=url, revision=revision)])
