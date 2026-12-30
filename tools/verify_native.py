@@ -47,7 +47,8 @@ def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None
         checked.add('root_targets')
         remaining.remove('root_dependencies')
         if scopes is not None:
-            compare('root scopes', scopes, {(ids[e['to']], e['name']) for e in pop['root_dependencies']})
+            compare('root scopes', scopes,
+                    {(ids[e['to']], e['scope'], e['name']) for e in pop['root_dependencies']})
             checked.add('root_scopes')
         else:
             remaining.add('root_scopes')
@@ -203,7 +204,7 @@ def verify_composer(phar):
     for path in paths:
         coords, edges, scopes, records = composer_graph(parsed[str(path)])
         yield check(path.parents[1], 'composer', coords, direct={coord for coord, _ in scopes},
-                    edges=edges, scopes=scopes, records=records)
+                    edges=edges, scopes={(c, 'composer', s) for c, s in scopes}, records=records)
 
 
 def verify_uv():
@@ -232,20 +233,21 @@ def verify_uv():
             parent = coord
     yield check(home, 'pypi', coordinates, direct=direct, edges=edges)
 
-    for home in sorted(CASES.glob('uv-interactions-*-contract')):
+    for manifest in sorted(CASES.glob('uv-*-contract/input/pyproject.toml')):
+        home = manifest.parents[1]
         tree = command(uv, 'tree', '--no-config', '--offline', '--frozen', '--universal',
                        '--all-groups', '--no-python-downloads', '--color', 'never',
                        '--project', home / 'input', UV_PYTHON_DOWNLOADS='never')
         lines = tree.splitlines()
         if not lines or lines[0] != 'benchmark-app v0.1.0':
             raise ValueError(f'{home.name}: unexpected uv root {lines[:1]}')
-        direct, edges, coordinates = set(), set(), set()
+        scopes, edges, coordinates = set(), set(), set()
         parent = None
         for line in lines[1:]:
-            match = re.fullmatch(r'([│ ]{4})?[├└]── ([\w-]+) v(\S+)(?: \((?:extra|group): [^()]+\))?', line)
+            match = re.fullmatch(r'([│ ]{4})?[├└]── ([\w-]+) v(\S+)(?: \((extra|group): ([\w.-]+)\))?', line)
             if not match:
                 raise ValueError(f'{home.name}: unexpected uv tree entry {line!r}')
-            indent, name, version = match.groups()
+            indent, name, version, kind, label = match.groups()
             coord = name, version
             coordinates.add(coord)
             if indent:
@@ -253,9 +255,9 @@ def verify_uv():
                     raise ValueError(f'{home.name}: missing uv parent for {line!r}')
                 edges.add((parent, coord))
             else:
-                direct.add(coord)
+                scopes.add((coord, kind or 'base', label or ''))
                 parent = coord
-        yield check(home, 'pypi', coordinates, direct=direct, edges=edges)
+        yield check(home, 'pypi', coordinates, direct={c for c, _, _ in scopes}, edges=edges, scopes=scopes)
 
 
 def npm_origin(entry, node):
@@ -321,7 +323,7 @@ def verify_npm():
                     records.add((path.relative_to(home).as_posix(), pointer, packages[location],
                                  npm_origin(locks[path]['packages'][location], node)))
         yield check(home, 'npm', coords, direct={coord for coord, _ in scopes},
-                    edges=edges, scopes=scopes, records=records)
+                    edges=edges, scopes={(c, 'node', s) for c, s in scopes}, records=records)
 
 
 def nuget_graph(graph):
@@ -371,7 +373,7 @@ def verify_nuget(reader):
         home = CASES / path.relative_to(CASES).parts[0]
         coordinates, edges, scopes = nuget_graph(parsed[str(path)])
         yield check(home, 'nuget', coordinates, direct={coord for coord, _ in scopes},
-                    edges=edges, scopes=scopes)
+                    edges=edges, scopes={(c, 'nuget', s) for c, s in scopes})
 
 
 def maven_scopes(projects, output):
@@ -392,7 +394,7 @@ def verify_maven(maven_home):
     for path, scopes in maven_scopes(projects, output).items():
         home = CASES / path.relative_to(CASES).parts[0]
         coords = {coord for coord, _ in scopes}
-        yield check(home, 'maven', coords, direct=coords, scopes=scopes)
+        yield check(home, 'maven', coords, direct=coords, scopes={(c, 'maven', s) for c, s in scopes})
 
 
 def verify_cargo(reader):

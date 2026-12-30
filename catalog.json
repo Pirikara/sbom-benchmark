@@ -3800,6 +3800,16 @@
       "id": "poetry-include-direct-contract",
       "path": "cases/poetry-include-direct-contract/case.json",
       "sha256": "7882149146004e3bfbe0a3f0e86a979e6039f77c130d36e620aaa07a218401fa"
+    },
+    {
+      "id": "uv-tools-extra-contract",
+      "path": "cases/uv-tools-extra-contract/case.json",
+      "sha256": "acf166c73f686c156be8953cd31dd25591cda248829145f0a95dd9e39823b941"
+    },
+    {
+      "id": "uv-tools-group-contract",
+      "path": "cases/uv-tools-group-contract/case.json",
+      "sha256": "72ed549947f7fd00399fc94c1ac14fc7a43ce3aa1275340598fe32754ddd41f8"
     }
   ]
 }

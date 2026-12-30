@@ -1,0 +1,16 @@
+version = 1
+revision = 1
+requires-python = ">=3.10"
+
+[[package]]
+name = "benchmark-app"
+version = "0.1.0"
+source = { virtual = "." }
+
+[package.dev-dependencies]
+tools = [{ name = "benchmark-core" }]
+
+[[package]]
+name = "benchmark-core"
+version = "1.2.3"
+source = { registry = "https://pypi.org/simple" }

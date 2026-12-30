@@ -1,0 +1,7 @@
+[project]
+name = "benchmark-app"
+version = "0.1.0"
+requires-python = ">=3.10"
+
+[dependency-groups]
+tools = ["benchmark-core==1.2.3"]

@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 744 cases are minimized first-party metadata fixtures, not real projects.
+These 746 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -83,6 +83,8 @@ unscored unless a population explicitly defines them.
 | deno | Deno JSR package identities have their own ecosystem | coordinate_recall, coordinate_precision | [deno-v4-jsr-contract](../cases/deno-v4-jsr-contract/case.json) |
 | deno | multiple resolved versions remain distinct | coordinate_recall, coordinate_precision | [deno-v4-two-npm-versions-contract](../cases/deno-v4-two-npm-versions-contract/case.json) |
 | uv | Script lock with conditional direct requirements and a transitive package, without a project root | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-script-manifest-contract](../cases/uv-script-manifest-contract/case.json) |
+| uv | The tools extra declares the locked core package. | coordinate_recall, coordinate_precision, root_dependencies | [uv-tools-extra-contract](../cases/uv-tools-extra-contract/case.json) |
+| uv | The tools group declares the locked core package. | coordinate_recall, coordinate_precision, root_dependencies | [uv-tools-group-contract](../cases/uv-tools-group-contract/case.json) |
 | uv | registry packages and dependency references | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [uv-registry-dependency-contract](../cases/uv-registry-dependency-contract/case.json) |
 | uv | alternative versions with mutually exclusive Python markers | coordinate_recall, coordinate_precision, declared_origins | [uv-environment-forks-contract](../cases/uv-environment-forks-contract/case.json) |
 | poetry | main and dev groups both have concrete locked records | coordinate_recall, coordinate_precision, dependency_edges | [poetry-v2-groups-contract](../cases/poetry-v2-groups-contract/case.json) |
@@ -782,7 +784,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| pypi | 93 | 72 | 58 | 71 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
+| pypi | 95 | 72 | 60 | 71 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shards | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

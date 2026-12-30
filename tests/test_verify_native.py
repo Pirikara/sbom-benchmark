@@ -5,6 +5,14 @@ import unittest
 from tools import verify_native
 
 
+class RootScopes(unittest.TestCase):
+    def test_same_target_and_label_do_not_imply_the_same_scope(self):
+        home = verify_native.CASES/'uv-tools-extra-contract'
+        core = ('benchmark-core', '1.2.3')
+        with self.assertRaisesRegex(ValueError, 'root scopes'):
+            verify_native.check(home, 'pypi', {core}, direct={core}, scopes={(core, 'group', 'tools')})
+
+
 class MavenModels(unittest.TestCase):
     def test_scopes_and_versions_belong_to_each_application(self):
         child = Path('parent/input/app/pom.xml')

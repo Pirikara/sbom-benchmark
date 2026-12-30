@@ -26,6 +26,24 @@ def status_records(status):
 
 
 class ContrastCases(unittest.TestCase):
+    def test_uv_tools_keeps_extra_and_group_distinct(self):
+        controls = []
+        for kind, section in [('extra', 'optional-dependencies'), ('group', 'dev-dependencies')]:
+            home = CASES/f'uv-tools-{kind}-contract'
+            manifest = tomllib.loads((home/'input/pyproject.toml').read_text())
+            lock = tomllib.loads((home/'input/uv.lock').read_text())
+            root, core = lock['package']
+            requirements = (manifest['project'].pop('optional-dependencies') if kind == 'extra'
+                            else manifest.pop('dependency-groups'))
+            self.assertEqual(requirements, {'tools': [f"{core['name']}=={core['version']}"]})
+            self.assertEqual(root.pop(section), {'tools': [{'name': core['name']}]})
+            pop = population(home)
+            pkg, = pop['packages']
+            self.assertEqual((pkg['name'], pkg['version']), (core['name'], core['version']))
+            self.assertEqual(pop.pop('root_dependencies'), [dict(to=pkg['id'], scope=kind, name='tools')])
+            controls.append((manifest, lock, pop))
+        self.assertEqual(*controls)
+
     def test_npm_sibling_lock_cannot_override_shrinkwrap(self):
         control = CASES/'npm-shrinkwrap-contract'
         home = CASES/'npm-shrinkwrap-precedence-contract'
