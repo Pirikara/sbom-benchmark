@@ -28,7 +28,7 @@ def population(home, ecosystem):
 
 
 def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None, scopes=None,
-          records=None, record_edges=None, bundler_records=False, origins=None):
+          records=None, record_edges=None, origins=None):
     pop = population(home, ecosystem)
     ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
 
@@ -56,9 +56,6 @@ def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None
         compare('replacements', replacements,
                 {(ids[r['package']], r['target'], r['version']) for r in pop['replacements']})
         checked.add('go_replacements')
-
-    if bundler_records:
-        checked.update({'record_dependencies', 'source_pointers'})
 
     def origin(o):
         if 'subdirectory' in o:
@@ -159,26 +156,27 @@ def verify_go():
 
 def verify_bundler():
     paths = sorted(CASES.glob('bundler-*/input/Gemfile.lock'))
+    record_files = {file for file in paths if 'source_records' in population(file.parents[1], 'gem')['metrics']}
     # LockfileParser uses the Gemfile location to interpret PATH entries.
-    rows = json.loads(command('ruby', ROOT / 'tools/read_bundler.rb', *paths,
-                              BUNDLE_GEMFILE=str(ROOT / 'Gemfile')))
-    record_files = [file for file in paths if 'record_dependencies' in population(file.parents[1], 'gem')['metrics']]
-    details = json.loads(command('ruby', ROOT / 'tools/read_bundler.rb', '--records', *record_files,
-                                 BUNDLE_GEMFILE=str(ROOT / 'Gemfile')))
+    rows = {}
+    for group, flags in [(set(paths) - record_files, []), (record_files, ['--records'])]:
+        if group:
+            rows.update(json.loads(command('ruby', ROOT / 'tools/read_bundler.rb', *flags, *sorted(group),
+                                           BUNDLE_GEMFILE=str(ROOT / 'Gemfile'))))
     for file in paths:
         metadata = rows[str(file)]
+        packages = metadata['packages']
+        coords = {tuple(c) for c, _, _ in packages}
+        origins = {(tuple(c), tuple(o)) for c, o, _ in packages if o}
+        records = record_edges = None
         if file in record_files:
-            pop = population(file.parents[1], 'gem')
-            records = details[str(file)]
-            expected = {(e['from']['pointer'], e['to']['pointer']) for e in pop['record_dependencies']}
-            if (set(records['records']) != {r['pointer'] for r in pop['source_records']} or
-                    {tuple(e) for e in records['record_edges']} != expected):
-                raise ValueError(f'{file.parents[1].name}: Bundler platform selections differ')
-        coords = {tuple(p) for p in metadata['packages']}
+            path = file.relative_to(file.parents[1]).as_posix()
+            records = {(path, pointer, tuple(c), tuple(o) if o else None) for c, o, pointer in packages}
+            record_edges = {((path, a), (path, b)) for a, b in metadata['record_edges']}
         direct = {p for p in coords if p[0] in metadata['direct']}
         edges = {(tuple(a), tuple(b)) for a, b in metadata['edges']}
         yield check(file.parents[1], 'gem', coords, direct=direct, edges=edges,
-                    bundler_records=file in record_files)
+                    records=records, record_edges=record_edges, origins=origins)
 
 
 def composer_graph(lock):
@@ -418,7 +416,7 @@ LIMITS = {
     'root_scopes': 'Direct targets are compared without reconstructing their scopes.',
     'root_dependencies': 'The lock reader does not evaluate Cargo.toml declarations.',
     'source_records': 'The reader does not verify each source location and its origins together.',
-    'declared_origins': 'Origin checks cover Cargo, npm v3, Composer and Rattler lock records with supported sources.',
+    'declared_origins': 'Origin checks cover Bundler, Cargo, npm v3, Composer and Rattler locks with supported sources.',
     'declared_distribution_urls': 'Standalone URL checks require supported lock records with explicit URLs.',
     'dependency_edges': 'Go and Maven declarations and Rattler PyPI records are checked without package edges.',
     'forbidden_packages': 'The reader checks the inventory, not the basis for each exclusion.',

@@ -3810,6 +3810,16 @@
       "id": "uv-tools-group-contract",
       "path": "cases/uv-tools-group-contract/case.json",
       "sha256": "72ed549947f7fd00399fc94c1ac14fc7a43ce3aa1275340598fe32754ddd41f8"
+    },
+    {
+      "id": "bundler-core-east-contract",
+      "path": "cases/bundler-core-east-contract/case.json",
+      "sha256": "0d1cc36efc7a41af6addb020e1bc7a3ce5cbac4686e5b3ae99cbaead2aefe15d"
+    },
+    {
+      "id": "bundler-core-west-contract",
+      "path": "cases/bundler-core-west-contract/case.json",
+      "sha256": "9e38d3f93d5abf954e47a64ffb2fb910f336c6a45e39cbe2b448b7657fb5891b"
     }
   ]
 }

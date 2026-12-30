@@ -26,6 +26,26 @@ def status_records(status):
 
 
 class ContrastCases(unittest.TestCase):
+    def test_bundler_each_gem_uses_its_own_remote(self):
+        controls = []
+        for first, second in [('east', 'west'), ('west', 'east')]:
+            home = CASES/f'bundler-core-{first}-contract'
+            lock = (home/'input/Gemfile.lock').read_text()
+            pop = population(home)
+            packages = {pkg['id']: pkg for pkg in pop['packages']}
+            core, leaf = packages['core'], packages['leaf']
+            blocks = lock.split('\n\n')[:2]
+            for pkg, registry, block in zip((core, leaf), (first, second), blocks, strict=True):
+                url = f'https://{registry}.example.invalid/'
+                self.assertEqual(block.splitlines()[:4], [
+                    'GEM', f'  remote: {url}', '  specs:', f"    {pkg['name']} ({pkg['version']})"])
+                self.assertEqual(pkg.pop('declared_origins'), [dict(kind='declared_registry', url=url)])
+                lock = lock.replace(url, '<registry>')
+            self.assertEqual(blocks[0].splitlines()[4:], [f"      {leaf['name']} (= {leaf['version']})"])
+            self.assertEqual(pop['dependencies'], [{'from': 'core', 'to': 'leaf', 'relationship': 'depends_on'}])
+            controls.append((lock, pop))
+        self.assertEqual(*controls)
+
     def test_uv_tools_keeps_extra_and_group_distinct(self):
         controls = []
         for kind, section in [('extra', 'optional-dependencies'), ('group', 'dev-dependencies')]:

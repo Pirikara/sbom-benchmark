@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "bundler-core-east-contract",
+  "title": "Core is locked to the east registry and leaf to the west registry.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Gemfile.lock",
+        "sha256": "d585ff37e447168841a7a2658ced105f28550997773191b44433e4664b5c8234"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "6300ca2a0f9999d3769098114a0e50e3d9273ca855a61011c53fed33a4e8c431"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Each GEM block has a single remote. Each spec belongs to the source of its own block. A nested requirement references a separate spec and does not assign its source.",
+    "specifications": [
+      "https://github.com/rubygems/rubygems/blob/c1d111e22cb9c666d251cea4ed0d15ad570e1d36/bundler/lib/bundler/lockfile_parser.rb"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/Gemfile.lock",
+      "sha256": "d585ff37e447168841a7a2658ced105f28550997773191b44433e4664b5c8234",
+      "method": "authored literal metadata",
+      "claim": "The east section contains the core spec and its requirement on leaf 2.4.0. The west section contains the matching leaf spec."
+    }
+  ],
+  "limitations": [
+    "The lock establishes declared sources only. Registry priority, package downloads and installation are outside this case."
+  ]
+}

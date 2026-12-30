@@ -2,6 +2,21 @@
 require 'bundler'
 require 'json'
 
+def locked_origin(source)
+  case source
+  when Bundler::Source::Rubygems
+    raise "expected one remote per GEM block" unless source.remotes.size == 1
+    ["declared_registry", source.remotes.first.to_s, nil]
+  when Bundler::Source::Git
+    # Read the locked option directly. Resolving a revision can access Git.
+    ["vcs", source.uri.to_s, source.options.fetch("revision")]
+  when Bundler::Source::Path
+    nil
+  else
+    raise "unsupported locked source #{source.class}"
+  end
+end
+
 # Only platform contracts request line-level evidence. Use Bundler's own
 # selection independently for each target, without installing any gem.
 def platform_records(lock, text)
@@ -28,15 +43,18 @@ def platform_records(lock, text)
       end
     end
   end
-  { records: selectors.values, record_edges: pairs.uniq }
+  { pointers: selectors, record_edges: pairs.uniq }
 end
 
 with_records = ARGV.delete("--records")
 puts JSON.generate(ARGV.to_h do |path|
   text = File.read(path)
   lock = Bundler::LockfileParser.new(text)
-  next [path, platform_records(lock, text)] if with_records
   coords = lock.specs.to_h { |spec| [spec, [spec.name, spec.version.to_s]] }
+  platform = platform_records(lock, text) if with_records
+  packages = coords.map do |spec, coord|
+    [coord, locked_origin(spec.source), platform && platform[:pointers].fetch(spec)]
+  end
   edges = []
   lock.specs.each do |spec|
     spec.dependencies.each do |dep|
@@ -47,5 +65,6 @@ puts JSON.generate(ARGV.to_h do |path|
       end
     end
   end
-  [path, { packages: coords.values, edges: edges, direct: lock.dependencies.keys }]
+  [path, { packages: packages, edges: edges, direct: lock.dependencies.keys,
+           record_edges: platform && platform[:record_edges] }]
 end)

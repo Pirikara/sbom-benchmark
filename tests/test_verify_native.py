@@ -5,6 +5,22 @@ import unittest
 from tools import verify_native
 
 
+class BundlerRecords(unittest.TestCase):
+    def test_swapped_pointers_preserve_packages_and_registries_but_change_records(self):
+        home = verify_native.CASES/'bundler-paired-platforms-contract'
+        core, leaf = ('benchmark-core', '1.2.3'), ('benchmark-leaf', '2.4.0')
+        records = {('input/Gemfile.lock', f'/lines/{line}', coord,
+                    ('declared_registry', f'https://{registry}.example.invalid/', None))
+                   for coord, registry, lines in [(core, 'gems', (3, 5)), (leaf, 'native', (11, 12))]
+                   for line in lines}
+        result = verify_native.check(home, 'gem', {core, leaf}, direct=None, records=records)
+        self.assertIn('source_records', result['checked'])
+        swapped = {'/lines/5': '/lines/11', '/lines/11': '/lines/5'}
+        wrong = {(f, swapped.get(p, p), c, o) for f, p, c, o in records}
+        with self.assertRaisesRegex(ValueError, 'source records'):
+            verify_native.check(home, 'gem', {core, leaf}, direct=None, records=wrong)
+
+
 class RootScopes(unittest.TestCase):
     def test_same_target_and_label_do_not_imply_the_same_scope(self):
         home = verify_native.CASES/'uv-tools-extra-contract'

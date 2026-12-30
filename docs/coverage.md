@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 746 cases are minimized first-party metadata fixtures, not real projects.
+These 748 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -102,6 +102,8 @@ unscored unless a population explicitly defines them.
 | bundler | Native dependencies within each locked platform | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [bundler-paired-platforms-contract](../cases/bundler-paired-platforms-contract/case.json) |
 | bundler | Generic Ruby fallback and an exact native match | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [bundler-ruby-fallback-contract](../cases/bundler-ruby-fallback-contract/case.json) |
 | bundler | locked transitive gem dependency | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [bundler-registry-contract](../cases/bundler-registry-contract/case.json) |
+| bundler | Core is locked to the east registry and leaf to the west registry. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [bundler-core-east-contract](../cases/bundler-core-east-contract/case.json) |
+| bundler | Core is locked to the west registry and leaf to the east registry. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [bundler-core-west-contract](../cases/bundler-core-west-contract/case.json) |
 | bundler | platform-specific variants share one name/version coordinate | coordinate_recall, coordinate_precision | [bundler-platform-variants-contract](../cases/bundler-platform-variants-contract/case.json) |
 | nuget | central used only | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-central-used-only-contract](../cases/nuget-central-used-only-contract/case.json) |
 | nuget | central nearest override | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-central-nearest-override-contract](../cases/nuget-central-nearest-override-contract/case.json) |
@@ -771,7 +773,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conda | 4 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | deb | 8 | 4 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| gem | 23 | 19 | 15 | 17 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
+| gem | 25 | 21 | 15 | 19 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | golang | 79 | 77 | 77 | 77 | 0 | 0 | 0 | 77 | 0 | 0 | 0 |
 | hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
