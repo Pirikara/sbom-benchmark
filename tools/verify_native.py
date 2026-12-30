@@ -28,7 +28,7 @@ def population(home, ecosystem):
 
 
 def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None, scopes=None,
-          records=None, record_edges=None, bundler_records=False, origins=None):
+          records=None, record_edges=None, origins=None):
     pop = population(home, ecosystem)
     ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
 
@@ -47,7 +47,8 @@ def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None
         checked.add('root_targets')
         remaining.remove('root_dependencies')
         if scopes is not None:
-            compare('root scopes', scopes, {(ids[e['to']], e['name']) for e in pop['root_dependencies']})
+            compare('root scopes', scopes,
+                    {(ids[e['to']], e['scope'], e['name']) for e in pop['root_dependencies']})
             checked.add('root_scopes')
         else:
             remaining.add('root_scopes')
@@ -55,9 +56,6 @@ def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None
         compare('replacements', replacements,
                 {(ids[r['package']], r['target'], r['version']) for r in pop['replacements']})
         checked.add('go_replacements')
-
-    if bundler_records:
-        checked.update({'record_dependencies', 'source_pointers'})
 
     def origin(o):
         if 'subdirectory' in o:
@@ -137,11 +135,18 @@ def verify_rattler():
 
 def verify_go():
     # Check literal requirements. Vendor contracts also assert agreement with go.mod.
+    env = dict(GOPROXY='off', GOWORK='off', GOTOOLCHAIN='local')
     for home in sorted(CASES.glob('go-*-contract')):
         coordinates, direct, replacements = set(), set(), set()
-        for file in (home / 'input').rglob('go.mod'):
-            doc = json.loads(command('go', 'mod', 'edit', '-json', file,
-                                     GOPROXY='off', GOWORK='off', GOTOOLCHAIN='local'))
+        modules = sorted((home / 'input').rglob('go.mod'))
+        work = home / 'input/go.work'
+        if work.is_file():
+            workspace = json.loads(command('go', 'work', 'edit', '-json', work, **env))
+            members = [work.parent / use['DiskPath'] / 'go.mod' for use in workspace.get('Use') or []]
+            if sorted(members) != modules:
+                raise ValueError(f'{home.name}: workspace members differ from the input modules')
+        for file in modules:
+            doc = json.loads(command('go', 'mod', 'edit', '-json', file, **env))
             by_version = {(r['Old']['Path'], r['Old'].get('Version')): r['New']
                           for r in doc.get('Replace') or []}
             for req in doc.get('Require') or []:
@@ -158,26 +163,27 @@ def verify_go():
 
 def verify_bundler():
     paths = sorted(CASES.glob('bundler-*/input/Gemfile.lock'))
+    record_files = {file for file in paths if 'source_records' in population(file.parents[1], 'gem')['metrics']}
     # LockfileParser uses the Gemfile location to interpret PATH entries.
-    rows = json.loads(command('ruby', ROOT / 'tools/read_bundler.rb', *paths,
-                              BUNDLE_GEMFILE=str(ROOT / 'Gemfile')))
-    record_files = [file for file in paths if 'record_dependencies' in population(file.parents[1], 'gem')['metrics']]
-    details = json.loads(command('ruby', ROOT / 'tools/read_bundler.rb', '--records', *record_files,
-                                 BUNDLE_GEMFILE=str(ROOT / 'Gemfile')))
+    rows = {}
+    for group, flags in [(set(paths) - record_files, []), (record_files, ['--records'])]:
+        if group:
+            rows.update(json.loads(command('ruby', ROOT / 'tools/read_bundler.rb', *flags, *sorted(group),
+                                           BUNDLE_GEMFILE=str(ROOT / 'Gemfile'))))
     for file in paths:
         metadata = rows[str(file)]
+        packages = metadata['packages']
+        coords = {tuple(c) for c, _, _ in packages}
+        origins = {(tuple(c), tuple(o)) for c, o, _ in packages if o}
+        records = record_edges = None
         if file in record_files:
-            pop = population(file.parents[1], 'gem')
-            records = details[str(file)]
-            expected = {(e['from']['pointer'], e['to']['pointer']) for e in pop['record_dependencies']}
-            if (set(records['records']) != {r['pointer'] for r in pop['source_records']} or
-                    {tuple(e) for e in records['record_edges']} != expected):
-                raise ValueError(f'{file.parents[1].name}: Bundler platform selections differ')
-        coords = {tuple(p) for p in metadata['packages']}
+            path = file.relative_to(file.parents[1]).as_posix()
+            records = {(path, pointer, tuple(c), tuple(o) if o else None) for c, o, pointer in packages}
+            record_edges = {((path, a), (path, b)) for a, b in metadata['record_edges']}
         direct = {p for p in coords if p[0] in metadata['direct']}
         edges = {(tuple(a), tuple(b)) for a, b in metadata['edges']}
         yield check(file.parents[1], 'gem', coords, direct=direct, edges=edges,
-                    bundler_records=file in record_files)
+                    records=records, record_edges=record_edges, origins=origins)
 
 
 def composer_graph(lock):
@@ -203,7 +209,7 @@ def verify_composer(phar):
     for path in paths:
         coords, edges, scopes, records = composer_graph(parsed[str(path)])
         yield check(path.parents[1], 'composer', coords, direct={coord for coord, _ in scopes},
-                    edges=edges, scopes=scopes, records=records)
+                    edges=edges, scopes={(c, 'composer', s) for c, s in scopes}, records=records)
 
 
 def verify_uv():
@@ -232,20 +238,21 @@ def verify_uv():
             parent = coord
     yield check(home, 'pypi', coordinates, direct=direct, edges=edges)
 
-    for home in sorted(CASES.glob('uv-interactions-*-contract')):
+    for manifest in sorted(CASES.glob('uv-*-contract/input/pyproject.toml')):
+        home = manifest.parents[1]
         tree = command(uv, 'tree', '--no-config', '--offline', '--frozen', '--universal',
                        '--all-groups', '--no-python-downloads', '--color', 'never',
                        '--project', home / 'input', UV_PYTHON_DOWNLOADS='never')
         lines = tree.splitlines()
         if not lines or lines[0] != 'benchmark-app v0.1.0':
             raise ValueError(f'{home.name}: unexpected uv root {lines[:1]}')
-        direct, edges, coordinates = set(), set(), set()
+        scopes, edges, coordinates = set(), set(), set()
         parent = None
         for line in lines[1:]:
-            match = re.fullmatch(r'([│ ]{4})?[├└]── ([\w-]+) v(\S+)(?: \((?:extra|group): [^()]+\))?', line)
+            match = re.fullmatch(r'([│ ]{4})?[├└]── ([\w-]+) v(\S+)(?: \((extra|group): ([\w.-]+)\))?', line)
             if not match:
                 raise ValueError(f'{home.name}: unexpected uv tree entry {line!r}')
-            indent, name, version = match.groups()
+            indent, name, version, kind, label = match.groups()
             coord = name, version
             coordinates.add(coord)
             if indent:
@@ -253,9 +260,9 @@ def verify_uv():
                     raise ValueError(f'{home.name}: missing uv parent for {line!r}')
                 edges.add((parent, coord))
             else:
-                direct.add(coord)
+                scopes.add((coord, kind or 'base', label or ''))
                 parent = coord
-        yield check(home, 'pypi', coordinates, direct=direct, edges=edges)
+        yield check(home, 'pypi', coordinates, direct={c for c, _, _ in scopes}, edges=edges, scopes=scopes)
 
 
 def npm_origin(entry, node):
@@ -321,7 +328,7 @@ def verify_npm():
                     records.add((path.relative_to(home).as_posix(), pointer, packages[location],
                                  npm_origin(locks[path]['packages'][location], node)))
         yield check(home, 'npm', coords, direct={coord for coord, _ in scopes},
-                    edges=edges, scopes=scopes, records=records)
+                    edges=edges, scopes={(c, 'node', s) for c, s in scopes}, records=records)
 
 
 def nuget_graph(graph):
@@ -371,7 +378,7 @@ def verify_nuget(reader):
         home = CASES / path.relative_to(CASES).parts[0]
         coordinates, edges, scopes = nuget_graph(parsed[str(path)])
         yield check(home, 'nuget', coordinates, direct={coord for coord, _ in scopes},
-                    edges=edges, scopes=scopes)
+                    edges=edges, scopes={(c, 'nuget', s) for c, s in scopes})
 
 
 def maven_scopes(projects, output):
@@ -392,7 +399,7 @@ def verify_maven(maven_home):
     for path, scopes in maven_scopes(projects, output).items():
         home = CASES / path.relative_to(CASES).parts[0]
         coords = {coord for coord, _ in scopes}
-        yield check(home, 'maven', coords, direct=coords, scopes=scopes)
+        yield check(home, 'maven', coords, direct=coords, scopes={(c, 'maven', s) for c, s in scopes})
 
 
 def verify_cargo(reader):
@@ -416,7 +423,7 @@ LIMITS = {
     'root_scopes': 'Direct targets are compared without reconstructing their scopes.',
     'root_dependencies': 'The lock reader does not evaluate Cargo.toml declarations.',
     'source_records': 'The reader does not verify each source location and its origins together.',
-    'declared_origins': 'Origin checks cover Cargo, npm v3, Composer and Rattler lock records with supported sources.',
+    'declared_origins': 'Origin checks cover Bundler, Cargo, npm v3, Composer and Rattler locks with supported sources.',
     'declared_distribution_urls': 'Standalone URL checks require supported lock records with explicit URLs.',
     'dependency_edges': 'Go and Maven declarations and Rattler PyPI records are checked without package edges.',
     'forbidden_packages': 'The reader checks the inventory, not the basis for each exclusion.',

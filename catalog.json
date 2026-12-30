@@ -3800,6 +3800,36 @@
       "id": "poetry-include-direct-contract",
       "path": "cases/poetry-include-direct-contract/case.json",
       "sha256": "7882149146004e3bfbe0a3f0e86a979e6039f77c130d36e620aaa07a218401fa"
+    },
+    {
+      "id": "uv-tools-extra-contract",
+      "path": "cases/uv-tools-extra-contract/case.json",
+      "sha256": "acf166c73f686c156be8953cd31dd25591cda248829145f0a95dd9e39823b941"
+    },
+    {
+      "id": "uv-tools-group-contract",
+      "path": "cases/uv-tools-group-contract/case.json",
+      "sha256": "72ed549947f7fd00399fc94c1ac14fc7a43ce3aa1275340598fe32754ddd41f8"
+    },
+    {
+      "id": "bundler-core-east-contract",
+      "path": "cases/bundler-core-east-contract/case.json",
+      "sha256": "0d1cc36efc7a41af6addb020e1bc7a3ce5cbac4686e5b3ae99cbaead2aefe15d"
+    },
+    {
+      "id": "bundler-core-west-contract",
+      "path": "cases/bundler-core-west-contract/case.json",
+      "sha256": "9e38d3f93d5abf954e47a64ffb2fb910f336c6a45e39cbe2b448b7657fb5891b"
+    },
+    {
+      "id": "go-workspace-lower-direct-contract",
+      "path": "cases/go-workspace-lower-direct-contract/case.json",
+      "sha256": "6b29ac1cfc23db968f630c4ef8571334ed6fcd793b7a9af6bb1f60a24a4f1f9a"
+    },
+    {
+      "id": "go-workspace-higher-direct-contract",
+      "path": "cases/go-workspace-higher-direct-contract/case.json",
+      "sha256": "def978d04bc0872481bde2192a9afd85f13415f4e668f3660e0022d365507223"
     }
   ]
 }

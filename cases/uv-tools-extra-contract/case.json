@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "uv-tools-extra-contract",
+  "title": "The tools extra declares the locked core package.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pyproject.toml",
+        "sha256": "6f75e9332067bf490f97a3519832134335d3e20108c4b775f3dc6fd35fb5d9e2"
+      },
+      {
+        "path": "input/uv.lock",
+        "sha256": "40892a466ebac7fcaf6e29237963f1a5f2516de57950bd1b638b05d56012cdf6"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "4b9576fa41b972182fe27ea5bb2d27602fd8fdaf30185369264a9693076cb975"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "A project optional dependency defines an extra. A dependency group with the same spelling has a separate scope. The manifest and the virtual root in the frozen lock agree.",
+    "specifications": [
+      "https://docs.astral.sh/uv/concepts/projects/dependencies/",
+      "https://packaging.python.org/en/latest/specifications/dependency-groups/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pyproject.toml",
+      "sha256": "6f75e9332067bf490f97a3519832134335d3e20108c4b775f3dc6fd35fb5d9e2",
+      "method": "authored literal metadata",
+      "claim": "The project.optional-dependencies table assigns benchmark-core==1.2.3 to tools."
+    },
+    {
+      "path": "input/uv.lock",
+      "sha256": "40892a466ebac7fcaf6e29237963f1a5f2516de57950bd1b638b05d56012cdf6",
+      "method": "authored literal metadata",
+      "claim": "The virtual root references core through package.optional-dependencies.tools. The only core version is 1.2.3."
+    }
+  ],
+  "limitations": [
+    "Only potential roots are scored alongside coordinates. Activation, lock freshness and installation are outside this case."
+  ]
+}

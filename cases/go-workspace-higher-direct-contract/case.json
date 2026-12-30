@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "go-workspace-higher-direct-contract",
+  "title": "Only the higher core version is required directly across the workspace.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/a/go.mod",
+        "sha256": "ddf27bfc3829897d5ae20765970fdad040121743916666c043d5752c331e3a19"
+      },
+      {
+        "path": "input/b/go.mod",
+        "sha256": "d2f0d4e59b45719fb74ddb599d3e261687c1cbf3cae891710db921300e4a2b69"
+      },
+      {
+        "path": "input/go.work",
+        "sha256": "aed40386cebd49d11ff19bcba8b55a6c41927bc80be1edff798bd2d5c03dfadb"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "6efbfb56f755a086034477af5dd9bd0346eec523ce8faa12ab94d31bc7ea3fe3"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "The two go.mod files declare distinct versions of one module path. Each indirect annotation applies only to its own requirement. Both versions enter the declared inventory.",
+    "specifications": [
+      "https://go.dev/ref/mod#go-mod-file-require",
+      "https://go.dev/ref/mod#workspaces",
+      "https://go.dev/ref/mod#go-work-file-use"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/a/go.mod",
+      "sha256": "ddf27bfc3829897d5ae20765970fdad040121743916666c043d5752c331e3a19",
+      "method": "authored literal metadata",
+      "claim": "Member a requires core v1.2.3 with an indirect annotation."
+    },
+    {
+      "path": "input/b/go.mod",
+      "sha256": "d2f0d4e59b45719fb74ddb599d3e261687c1cbf3cae891710db921300e4a2b69",
+      "method": "authored literal metadata",
+      "claim": "Member b requires core v1.4.0 directly."
+    },
+    {
+      "path": "input/go.work",
+      "sha256": "aed40386cebd49d11ff19bcba8b55a6c41927bc80be1edff798bd2d5c03dfadb",
+      "method": "authored literal metadata",
+      "claim": "The workspace lists exactly the two local modules a and b."
+    }
+  ],
+  "limitations": [
+    "The declarations are scored before minimal version selection. No workspace build list, source imports or installed state are asserted."
+  ]
+}

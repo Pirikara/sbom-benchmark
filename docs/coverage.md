@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 744 cases are minimized first-party metadata fixtures, not real projects.
+These 750 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -83,6 +83,8 @@ unscored unless a population explicitly defines them.
 | deno | Deno JSR package identities have their own ecosystem | coordinate_recall, coordinate_precision | [deno-v4-jsr-contract](../cases/deno-v4-jsr-contract/case.json) |
 | deno | multiple resolved versions remain distinct | coordinate_recall, coordinate_precision | [deno-v4-two-npm-versions-contract](../cases/deno-v4-two-npm-versions-contract/case.json) |
 | uv | Script lock with conditional direct requirements and a transitive package, without a project root | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-script-manifest-contract](../cases/uv-script-manifest-contract/case.json) |
+| uv | The tools extra declares the locked core package. | coordinate_recall, coordinate_precision, root_dependencies | [uv-tools-extra-contract](../cases/uv-tools-extra-contract/case.json) |
+| uv | The tools group declares the locked core package. | coordinate_recall, coordinate_precision, root_dependencies | [uv-tools-group-contract](../cases/uv-tools-group-contract/case.json) |
 | uv | registry packages and dependency references | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [uv-registry-dependency-contract](../cases/uv-registry-dependency-contract/case.json) |
 | uv | alternative versions with mutually exclusive Python markers | coordinate_recall, coordinate_precision, declared_origins | [uv-environment-forks-contract](../cases/uv-environment-forks-contract/case.json) |
 | poetry | main and dev groups both have concrete locked records | coordinate_recall, coordinate_precision, dependency_edges | [poetry-v2-groups-contract](../cases/poetry-v2-groups-contract/case.json) |
@@ -92,6 +94,8 @@ unscored unless a population explicitly defines them.
 | pipenv | default and development lock records | coordinate_recall, coordinate_precision | [pipenv-default-develop-contract](../cases/pipenv-default-develop-contract/case.json) |
 | pip | constraints alone do not introduce dependencies | coordinate_recall, coordinate_precision, forbidden_packages | [requirements-includes-constraints-contract](../cases/requirements-includes-constraints-contract/case.json) |
 | go | direct and indirect require declarations | coordinate_recall, coordinate_precision | [go-direct-indirect-contract](../cases/go-direct-indirect-contract/case.json) |
+| go | Only the lower core version is required directly across the workspace. | coordinate_recall, coordinate_precision, root_dependencies | [go-workspace-lower-direct-contract](../cases/go-workspace-lower-direct-contract/case.json) |
+| go | Only the higher core version is required directly across the workspace. | coordinate_recall, coordinate_precision, root_dependencies | [go-workspace-higher-direct-contract](../cases/go-workspace-higher-direct-contract/case.json) |
 | go | pseudo-versions and toolchain directives have different roles | coordinate_recall, coordinate_precision | [go-pseudo-version-contract](../cases/go-pseudo-version-contract/case.json) |
 | cargo | registry and Git-sourced package records | coordinate_recall, coordinate_precision, dependency_edges | [cargo-v4-git-contract](../cases/cargo-v4-git-contract/case.json) |
 | cargo | dependency disambiguation by package version | coordinate_recall, coordinate_precision, dependency_edges | [cargo-v3-two-versions-contract](../cases/cargo-v3-two-versions-contract/case.json) |
@@ -100,6 +104,8 @@ unscored unless a population explicitly defines them.
 | bundler | Native dependencies within each locked platform | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [bundler-paired-platforms-contract](../cases/bundler-paired-platforms-contract/case.json) |
 | bundler | Generic Ruby fallback and an exact native match | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [bundler-ruby-fallback-contract](../cases/bundler-ruby-fallback-contract/case.json) |
 | bundler | locked transitive gem dependency | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [bundler-registry-contract](../cases/bundler-registry-contract/case.json) |
+| bundler | Core is locked to the east registry and leaf to the west registry. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [bundler-core-east-contract](../cases/bundler-core-east-contract/case.json) |
+| bundler | Core is locked to the west registry and leaf to the east registry. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [bundler-core-west-contract](../cases/bundler-core-west-contract/case.json) |
 | bundler | platform-specific variants share one name/version coordinate | coordinate_recall, coordinate_precision | [bundler-platform-variants-contract](../cases/bundler-platform-variants-contract/case.json) |
 | nuget | central used only | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-central-used-only-contract](../cases/nuget-central-used-only-contract/case.json) |
 | nuget | central nearest override | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-central-nearest-override-contract](../cases/nuget-central-nearest-override-contract/case.json) |
@@ -769,9 +775,9 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conda | 4 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | deb | 8 | 4 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| gem | 23 | 19 | 15 | 17 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
+| gem | 25 | 21 | 15 | 19 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| golang | 79 | 77 | 77 | 77 | 0 | 0 | 0 | 77 | 0 | 0 | 0 |
+| golang | 81 | 77 | 79 | 77 | 0 | 0 | 0 | 77 | 0 | 0 | 0 |
 | hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | helm | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -782,7 +788,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| pypi | 93 | 72 | 58 | 71 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
+| pypi | 95 | 72 | 60 | 71 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shards | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

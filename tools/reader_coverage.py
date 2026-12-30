@@ -40,7 +40,7 @@ def coverage(populations, rows):
         if key not in populations:
             raise ValueError(f'unknown authored population: {key}')
         required = populations[key][1]
-        # Bundler can check record positions without checking the full source records.
+        # Older Bundler results checked positions without verifying full source records.
         seen = set(row['checked']) - {'source_pointers'}
         missing = fields(row['outside_reader_scope'])
         if seen & missing or (seen | missing) != required:

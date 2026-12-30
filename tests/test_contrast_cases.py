@@ -26,6 +26,65 @@ def status_records(status):
 
 
 class ContrastCases(unittest.TestCase):
+    def test_go_workspace_indirect_marker_belongs_to_one_version(self):
+        controls = []
+        for direct in ('lower', 'higher'):
+            home = CASES/f'go-workspace-{direct}-direct-contract'
+            work = (home/'input/go.work').read_text()
+            members = work.split('use (')[1].split(')')[0].split()
+            self.assertEqual(members, ['./a', './b'])
+            pop = population(home)
+            packages = {pkg['id']: pkg for pkg in pop['packages']}
+            self.assertEqual({pkg['name'] for pkg in packages.values()}, {'modules.example.invalid/benchmark-core'})
+            modules = []
+            for member, key, version in zip(members, ('lower', 'higher'), ('v1.2.3', 'v1.4.0'), strict=True):
+                mod = (home/'input'/member/'go.mod').read_text()
+                self.assertEqual(packages[key]['version'], version)
+                requirement = f"require {packages[key]['name']} {version}"
+                self.assertEqual(mod.splitlines()[-1], requirement if key == direct else requirement + ' // indirect')
+                modules.append(mod.replace(' // indirect', ''))
+            self.assertEqual(pop.pop('root_dependencies'), [dict(to=direct, scope='go', name='direct')])
+            controls.append((work, modules, pop))
+        self.assertEqual(*controls)
+
+    def test_bundler_each_gem_uses_its_own_remote(self):
+        controls = []
+        for first, second in [('east', 'west'), ('west', 'east')]:
+            home = CASES/f'bundler-core-{first}-contract'
+            lock = (home/'input/Gemfile.lock').read_text()
+            pop = population(home)
+            packages = {pkg['id']: pkg for pkg in pop['packages']}
+            core, leaf = packages['core'], packages['leaf']
+            blocks = lock.split('\n\n')[:2]
+            for pkg, registry, block in zip((core, leaf), (first, second), blocks, strict=True):
+                url = f'https://{registry}.example.invalid/'
+                self.assertEqual(block.splitlines()[:4], [
+                    'GEM', f'  remote: {url}', '  specs:', f"    {pkg['name']} ({pkg['version']})"])
+                self.assertEqual(pkg.pop('declared_origins'), [dict(kind='declared_registry', url=url)])
+                lock = lock.replace(url, '<registry>')
+            self.assertEqual(blocks[0].splitlines()[4:], [f"      {leaf['name']} (= {leaf['version']})"])
+            self.assertEqual(pop['dependencies'], [{'from': 'core', 'to': 'leaf', 'relationship': 'depends_on'}])
+            controls.append((lock, pop))
+        self.assertEqual(*controls)
+
+    def test_uv_tools_keeps_extra_and_group_distinct(self):
+        controls = []
+        for kind, section in [('extra', 'optional-dependencies'), ('group', 'dev-dependencies')]:
+            home = CASES/f'uv-tools-{kind}-contract'
+            manifest = tomllib.loads((home/'input/pyproject.toml').read_text())
+            lock = tomllib.loads((home/'input/uv.lock').read_text())
+            root, core = lock['package']
+            requirements = (manifest['project'].pop('optional-dependencies') if kind == 'extra'
+                            else manifest.pop('dependency-groups'))
+            self.assertEqual(requirements, {'tools': [f"{core['name']}=={core['version']}"]})
+            self.assertEqual(root.pop(section), {'tools': [{'name': core['name']}]})
+            pop = population(home)
+            pkg, = pop['packages']
+            self.assertEqual((pkg['name'], pkg['version']), (core['name'], core['version']))
+            self.assertEqual(pop.pop('root_dependencies'), [dict(to=pkg['id'], scope=kind, name='tools')])
+            controls.append((manifest, lock, pop))
+        self.assertEqual(*controls)
+
     def test_npm_sibling_lock_cannot_override_shrinkwrap(self):
         control = CASES/'npm-shrinkwrap-contract'
         home = CASES/'npm-shrinkwrap-precedence-contract'
