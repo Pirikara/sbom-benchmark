@@ -3640,6 +3640,16 @@
       "id": "npm-record-git-right-contract",
       "path": "cases/npm-record-git-right-contract/case.json",
       "sha256": "cdd841d2522527461550dacee0108ede76c3d284ecbe0878d09065ea5536905b"
+    },
+    {
+      "id": "npm-host-regular-contract",
+      "path": "cases/npm-host-regular-contract/case.json",
+      "sha256": "124f658d72341eb17bc869f35c2cd6b2feae9b45e5e5225df443924bf118bb57"
+    },
+    {
+      "id": "npm-host-peer-contract",
+      "path": "cases/npm-host-peer-contract/case.json",
+      "sha256": "8ef97976e62505409fca96330f7eb4c06fc4ef7c3fd77ccd8d1cb0b9ed9afff5"
     }
   ]
 }

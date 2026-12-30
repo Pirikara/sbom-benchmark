@@ -58,6 +58,23 @@ class ContrastCases(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'record dependencies'):
             verify_native.check(home, 'cargo', set(ids.values()), direct=None, edges=edges, record_edges=links)
 
+    def test_npm_peer_changes_only_the_plugin_edge(self):
+        results = []
+        for variant, field in [('regular', 'dependencies'), ('peer', 'peerDependencies')]:
+            home = CASES/f'npm-host-{variant}-contract'
+            lock = read(home/'input/package-lock.json')
+            plugin = lock['packages']['node_modules/benchmark-plugin']
+            self.assertEqual(plugin.pop(field), {'benchmark-host': '1.0.0'})
+            pop = population(home)
+            self.assertIn('dependency_edges', pop['metrics'])
+            self.assertIn('root_dependencies', pop['metrics'])
+            self.assertCountEqual(pop['root_dependencies'],
+                                  [dict(to=p, scope='node', name='prod') for p in ('plugin', 'host')])
+            edge = {'from': 'plugin', 'to': 'host', 'relationship': 'depends_on'}
+            self.assertEqual(pop.pop('dependencies'), [edge] if variant == 'regular' else [])
+            results.append((lock, pop))
+        self.assertEqual(*results)
+
     def test_npm_prose_has_no_effect_on_locked_inventory(self):
         plain = CASES/'npm-readme-baseline-contract'
         example = CASES/'npm-readme-noise-contract'

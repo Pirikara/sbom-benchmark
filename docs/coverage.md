@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 712 cases are minimized first-party metadata fixtures, not real projects.
+These 714 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -27,6 +27,8 @@ unscored unless a population explicitly defines them.
 | bun | A deliberately stale lock retains an isolated record without a root or package reference. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-disconnected-record-contract](../cases/bun-disconnected-record-contract/case.json) |
 | bun | An optional target with OS and CPU lists and a libc constraint stays in the lock graph regardless of host. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-platform-lists-contract](../cases/bun-platform-lists-contract/case.json) |
 | npm | A matching optional declaration takes precedence over the same ordinary requirement. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [npm-optional-precedence-contract](../cases/npm-optional-precedence-contract/case.json) |
+| npm | A plugin depends on the host that the root also declares. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies | [npm-host-regular-contract](../cases/npm-host-regular-contract/case.json) |
+| npm | A plugin declares only peer compatibility with the host that the root also declares. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies | [npm-host-peer-contract](../cases/npm-host-peer-contract/case.json) |
 | pnpm | Default and named catalog specifiers retain the locked versions and distinct root scopes. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [pnpm-named-catalog-contract](../cases/pnpm-named-catalog-contract/case.json) |
 | go | The version-specific replacement wins over a wildcard for the same required module. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, go_replacements, root_dependencies | [go-exact-over-fallback-contract](../cases/go-exact-over-fallback-contract/case.json) |
 | bun | A referenced workspace uses its nested package while the root uses the hoisted version. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-workspace-nested-contract](../cases/bun-workspace-nested-contract/case.json) |
@@ -744,7 +746,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 101 | 95 | 77 | 97 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
-| npm | 231 | 219 | 157 | 210 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
+| npm | 233 | 221 | 159 | 210 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
 | nuget | 62 | 58 | 54 | 58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

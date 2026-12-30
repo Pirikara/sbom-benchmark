@@ -191,6 +191,21 @@ def npm_origin(entry, node):
     return tuple(node['origin'])
 
 
+def npm_graph(nodes):
+    # Arborist can link an installed peer to its host. Compatibility alone
+    # establishes neither a package dependency nor a direct root declaration.
+    links = [(node['location'], edge['location'], edge['type'])
+             for node in nodes for edge in node['dependencies']
+             if edge['type'] not in {'peer', 'peerOptional'}]
+    targets = {dest for _, dest, _ in links}
+    packages = {n['location']: (n['name'], n['version'] or None) for n in nodes
+                if n['location'] and ('node_modules' in Path(n['location']).parts or n['location'] in targets)}
+    edges = {(packages[src], packages[dest]) for src, dest, _ in links
+             if src in packages and dest in packages}
+    scopes = {(packages[dest], kind) for src, dest, kind in links if not src and dest in packages}
+    return packages, edges, scopes
+
+
 def verify_npm():
     files = {}
     for home in sorted(CASES.iterdir()):
@@ -202,7 +217,7 @@ def verify_npm():
     parsed = json.loads(command('node', ROOT / 'tools/read_npm.cjs', npm,
                                 *(p for paths in files.values() for p in paths)))
     for home, paths in files.items():
-        coords, edges, direct, scopes = set(), set(), set(), set()
+        coords, edges, scopes = set(), set(), set()
         metrics = population(home, 'npm')['metrics']
         locks = {path: read(path) for path in paths}
         records = None
@@ -213,25 +228,18 @@ def verify_npm():
             raise ValueError(f'{home.name}: npm source records require v3 locks')
         for path in paths:
             nodes = parsed[str(path)]
-            targets = {dest['location'] for node in nodes for dest in node['dependencies']}
-            packages = {n['location']: (n['name'], n['version'] or None) for n in nodes
-                        if n['location'] and ('node_modules' in Path(n['location']).parts or n['location'] in targets)}
+            packages, lock_edges, lock_scopes = npm_graph(nodes)
             coords.update(packages.values())
+            edges.update(lock_edges)
+            scopes.update(lock_scopes)
             for node in nodes:
                 location = node['location']
                 if records is not None and location in packages:
                     pointer = '/packages/' + location.replace('~', '~0').replace('/', '~1')
                     records.add((path.relative_to(home).as_posix(), pointer, packages[location],
                                  npm_origin(locks[path]['packages'][location], node)))
-                for edge in node['dependencies']:
-                    target = edge['location']
-                    if target in packages:
-                        if node['location'] in packages:
-                            edges.add((packages[node['location']], packages[target]))
-                        elif not node['location']:
-                            direct.add(packages[target])
-                            scopes.add((packages[target], edge['type']))
-        yield check(home, 'npm', coords, direct=direct, edges=edges, scopes=scopes, records=records)
+        yield check(home, 'npm', coords, direct={coord for coord, _ in scopes},
+                    edges=edges, scopes=scopes, records=records)
 
 
 def nuget_graph(assets):
