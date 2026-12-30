@@ -3765,6 +3765,16 @@
       "id": "apk-virtual-dependency-contract",
       "path": "cases/apk-virtual-dependency-contract/case.json",
       "sha256": "a76d319b5d9f378876d2daba337f02c4455686976c025a8638a3d09971c409a5"
+    },
+    {
+      "id": "pnpm-catalog-prod-v1-contract",
+      "path": "cases/pnpm-catalog-prod-v1-contract/case.json",
+      "sha256": "2a814392b1544a949f1f4fa57a7263a4847951604e306f6c1d108f59f8d3673a"
+    },
+    {
+      "id": "pnpm-catalog-prod-v2-contract",
+      "path": "cases/pnpm-catalog-prod-v2-contract/case.json",
+      "sha256": "d8feef6e992461f9354c894d05cb5dfe117692fd07d117db820cb208764914be"
     }
   ]
 }

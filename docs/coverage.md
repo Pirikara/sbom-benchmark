@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 737 cases are minimized first-party metadata fixtures, not real projects.
+These 739 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -34,6 +34,8 @@ unscored unless a population explicitly defines them.
 | npm | A plugin depends on the host that the root also declares. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies | [npm-host-regular-contract](../cases/npm-host-regular-contract/case.json) |
 | npm | A plugin declares only peer compatibility with the host that the root also declares. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies | [npm-host-peer-contract](../cases/npm-host-peer-contract/case.json) |
 | pnpm | Default and named catalog specifiers retain the locked versions and distinct root scopes. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [pnpm-named-catalog-contract](../cases/pnpm-named-catalog-contract/case.json) |
+| pnpm | The default catalog selects core 1.0.0 for production. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [pnpm-catalog-prod-v1-contract](../cases/pnpm-catalog-prod-v1-contract/case.json) |
+| pnpm | The default catalog selects core 2.0.0 for production. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [pnpm-catalog-prod-v2-contract](../cases/pnpm-catalog-prod-v2-contract/case.json) |
 | go | The version-specific replacement wins over a wildcard for the same required module. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, go_replacements, root_dependencies | [go-exact-over-fallback-contract](../cases/go-exact-over-fallback-contract/case.json) |
 | go | The wildcard replacement applies when the version-specific rule names a different release. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements | [go-exact-miss-fallback-contract](../cases/go-exact-miss-fallback-contract/case.json) |
 | bun | A referenced workspace uses its nested package while the root uses the hoisted version. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-workspace-nested-contract](../cases/bun-workspace-nested-contract/case.json) |
@@ -769,7 +771,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 106 | 100 | 82 | 102 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
-| npm | 233 | 221 | 159 | 210 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
+| npm | 235 | 223 | 161 | 212 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
 | nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1105,9 +1107,14 @@ Root scopes describe potential manifest/importer groups, not an active install.
 Yarn registry defaults do not supply explicit source URLs. Patch hashes/bytes
 are fictional metadata; content authenticity is not evaluated.
 
-Data tests independently decode all 110 inputs, compare group/selector/source
+Data tests independently decode these 110 inputs, compare group/selector/source
 and graph expectations, and reject swapped peer endpoints that coordinate
 unions would conceal. These additions leave all prior 429 cases unchanged.
+
+A separate pnpm v9 pair swaps the default and named catalog pins for a single
+package name. The root and tools member retain their production and development
+declarations. Both versions remain locked, but their root scopes switch.
+The lock records no explicit download URLs.
 
 
 ## Gradle configuration memberships

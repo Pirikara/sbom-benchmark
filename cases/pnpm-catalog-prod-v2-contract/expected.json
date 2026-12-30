@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "npm-records",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies"
+      ],
+      "coverage": "The default and tools catalogs supply distinct pins for the same name. Both releases remain in the inventory. Importer groups distinguish production and development roots. Empty resolution objects supply no explicit URLs.",
+      "evidence": [
+        "input/package.json",
+        "input/packages/tools/package.json",
+        "input/pnpm-workspace.yaml",
+        "input/pnpm-lock.yaml"
+      ],
+      "packages": [
+        {
+          "id": "v1",
+          "name": "benchmark-core",
+          "version": "1.0.0",
+          "declared_origins": []
+        },
+        {
+          "id": "v2",
+          "name": "benchmark-core",
+          "version": "2.0.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [],
+      "root_dependencies": [
+        {
+          "to": "v2",
+          "scope": "node",
+          "name": "prod"
+        },
+        {
+          "to": "v1",
+          "scope": "node",
+          "name": "dev"
+        }
+      ]
+    }
+  ]
+}
