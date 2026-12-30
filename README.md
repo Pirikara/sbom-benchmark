@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 774 independently authored, minimized metadata
-contracts. There are 790 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 775 independently authored, minimized metadata
+contracts. There are 791 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -164,8 +164,13 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Eight readers run by default.
+Nine readers run by default.
 
+- The static NuGet archive reader checks three cases. It reads identities and
+  literal dependency declarations, including framework groups, from `.nuspec`
+  files and checks nested `.nupkg` containment. Embedded JAR records retain
+  paths, SHA-256 digests and identities when Maven descriptors supply them.
+  The package inventory is scoped to NuGet.
 - The JAR/WAR reader checks physical containment in three archive cases. It
   identifies the host and nested JARs from Maven descriptors and reads direct
   POM declarations as literal archive references. It uses archive contents

@@ -330,6 +330,13 @@ def maven_pom_fields(node, namespace):
     return tuple(node.findtext(namespace + field, '').strip() for field in ('groupId', 'artifactId', 'version'))
 
 
+def zip_member_names(archive, source):
+    names = archive.namelist()
+    if len(set(names)) != len(names):
+        raise ValueError(f'{source}: duplicate ZIP member name')
+    return names
+
+
 def maven_archive_metadata(archive, names, source):
     identities, poms = set(), {}
     for name in names:
@@ -355,20 +362,19 @@ def maven_archive_metadata(archive, names, source):
         if fields[:2] != (match[1], match[2]) or not version or any('${' in field for field in fields):
             raise ValueError(f'{source}: nonliteral or inconsistent Maven coordinates in {name}')
         identities.add((f'{group}:{artifact}', version))
-    if len(identities) != 1:
-        raise ValueError(f'{source}: expected one Maven archive identity')
-    owner, = identities
-    return owner, poms
+    if len(identities) > 1:
+        raise ValueError(f'{source}: conflicting Maven archive descriptors')
+    return next(iter(identities), None), poms
 
 
 def jvm_archive(path):
     coordinates, containment, references = set(), set(), set()
 
     def visit(archive, source):
-        names = archive.namelist()
-        if len(set(names)) != len(names):
-            raise ValueError(f'{source}: duplicate ZIP member name')
+        names = zip_member_names(archive, source)
         owner, poms = maven_archive_metadata(archive, names, source)
+        if owner is None:
+            raise ValueError(f'{source}: missing Maven archive descriptor')
         if owner in coordinates:
             raise ValueError(f'{source}: ambiguous Maven archive coordinate {owner}')
         coordinates.add(owner)
@@ -400,6 +406,84 @@ def verify_jvm_archives():
             coordinates, observed = jvm_archive(path)
             row = check(home, 'maven', coordinates, direct=None)
             yield check_archive_fields(home, 'maven', row, observed)
+
+
+def nuget_archive_metadata(archive, names, source):
+    descriptors = [name for name in names if '/' not in name and name.lower().endswith('.nuspec')]
+    if len(descriptors) != 1:
+        raise ValueError(f'{source}: expected one root nuspec')
+    descriptor, = descriptors
+    manifest = ET.fromstring(archive.read(descriptor))
+    namespace, separator, local_name = manifest.tag.rpartition('}')
+    if local_name != 'package':
+        raise ValueError(f'{source}: expected a NuGet package descriptor')
+    namespace += separator
+    metadata, = manifest.findall(namespace + 'metadata')
+    name = metadata.findtext(namespace + 'id', '').strip()
+    version = metadata.findtext(namespace + 'version', '').strip()
+    if not name or not version:
+        raise ValueError(f'{source}: missing NuGet package identity')
+    owner = name.lower(), version
+
+    references = set()
+    for dependencies in metadata.findall(namespace + 'dependencies'):
+        flat = dependencies.findall(namespace + 'dependency')
+        groups = dependencies.findall(namespace + 'group')
+        if flat and groups:
+            raise ValueError(f'{source}: mixed flat and grouped NuGet dependencies')
+        declarations = [('', flat)]
+        declarations.extend((group.get('targetFramework', ''), group.findall(namespace + 'dependency'))
+                            for group in groups)
+        for scope, members in declarations:
+            for dep in members:
+                name = dep.get('id', '').strip()
+                if not name:
+                    raise ValueError(f'{source}: missing NuGet dependency name')
+                references.add((owner, descriptor, 'nuget', name, 'declared', dep.get('version', ''), '', scope))
+
+    return owner, references
+
+
+def nuget_archive(path):
+    coordinates, containment, references, jars = set(), set(), set(), set()
+
+    def visit(archive, prefix):
+        source = f'{path}!/{prefix}' if prefix else str(path)
+        names = zip_member_names(archive, source)
+        owner, declared = nuget_archive_metadata(archive, names, source)
+        if owner in coordinates:
+            raise ValueError(f'{source}: ambiguous NuGet package coordinate {owner}')
+        coordinates.add(owner)
+        references.update(declared)
+
+        for name in names:
+            member = prefix + name
+            if name.lower().endswith('.nupkg'):
+                with ZipFile(BytesIO(archive.read(name))) as child:
+                    containment.add((owner, visit(child, member + '!/')))
+            elif name.lower().endswith('.jar'):
+                payload = archive.read(name)
+                with ZipFile(BytesIO(payload)) as child:
+                    jar_source = f'{path}!/{member}'
+                    identity, _ = maven_archive_metadata(child, zip_member_names(child, jar_source), jar_source)
+                    if child.testzip() is not None:
+                        raise ValueError(f'{jar_source}: invalid ZIP member')
+                identity = identity or (PurePosixPath(name).name, None)
+                jars.add((owner, member, sha256(payload).hexdigest(), *identity))
+        return owner
+
+    with ZipFile(path) as archive:
+        visit(archive, '')
+    return coordinates, {'archive_references': references, 'containment_edges': containment, 'embedded_jars': jars}
+
+
+def verify_nuget_archives():
+    for home in sorted(CASES.glob('nuget-archive-*-contract')):
+        path, = (home / 'input').glob('*.nupkg')
+        coordinates, observed = nuget_archive(path)
+        # The nuspec describes requirements. Physical children come from the ZIP payload.
+        row = check(home, 'nuget', coordinates, direct=None, edges=set())
+        yield check_archive_fields(home, 'nuget', row, observed)
 
 
 def composer_graph(lock):
@@ -940,7 +1024,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
     readers = [('go', verify_go), ('bundler', verify_bundler), ('rubygems', verify_rubygems),
                ('npm', verify_npm), ('uv', verify_uv),
-               ('poetry', verify_poetry), ('gradle', verify_gradle), ('jvm-archives', verify_jvm_archives)]
+               ('poetry', verify_poetry), ('gradle', verify_gradle), ('jvm-archives', verify_jvm_archives),
+               ('nuget-archives', verify_nuget_archives)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:
