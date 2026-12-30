@@ -169,6 +169,29 @@ class ContrastCases(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'source records'):
             verify_native.check(home, 'npm', {coord}, direct=set(), records=records)
 
+    def test_dpkg_provides_does_not_add_an_installed_package(self):
+        control = CASES/'dpkg-epoch-status-contract'
+        home = CASES/'dpkg-versioned-provides-contract'
+        self.assertEqual((control/'input/etc/os-release').read_bytes(), (home/'input/etc/os-release').read_bytes())
+        path = 'input/var/lib/dpkg/status'
+        status = (home/path).read_text()
+        provides = 'Provides: benchmark-virtual (= 1.0)\n'
+        self.assertEqual(status.count(provides), 1)
+        self.assertEqual(status.replace(provides, ''), (control/path).read_text())
+
+        # These minimized status paragraphs have only single-line fields.
+        records = [dict(line.split(': ', 1) for line in block.splitlines())
+                   for block in status.strip().split('\n\n')]
+        provider, = [r for r in records if 'Provides' in r]
+        self.assertEqual(provider['Package'], 'benchmark-leaf')
+        installed = {(r['Package'], r['Version']) for r in records if r['Status'] == 'install ok installed'}
+        pop = population(home)
+        self.assertEqual({(p['name'], p['version']) for p in pop['packages']}, installed)
+        original = population(control)
+        self.assertCountEqual(pop.pop('forbidden_packages'), original.pop('forbidden_packages') +
+                              [dict(name='benchmark-virtual', version='1.0')])
+        self.assertEqual(dict(pop, coverage=original['coverage']), original)
+
     def test_go_version_specific_replacement_must_match_the_requirement(self):
         results = []
         core = 'modules.example.invalid/benchmark-core'

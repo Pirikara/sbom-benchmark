@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "deb",
+      "lifecycle": "installed-metadata",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "forbidden_packages",
+        "dependency_edges"
+      ],
+      "coverage": "Only installed Package records count. Preserve the epoch and the explicit core-to-leaf dependency. Exclude both the configuration-only record and the virtual capability provided by leaf.",
+      "evidence": [
+        "input/etc/os-release",
+        "input/var/lib/dpkg/status"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-core",
+          "version": "2:1.2.3-4"
+        },
+        {
+          "id": "p2",
+          "name": "benchmark-leaf",
+          "version": "2.4.0-1"
+        }
+      ],
+      "forbidden_packages": [
+        {
+          "name": "benchmark-removed",
+          "version": "9.9.9"
+        },
+        {
+          "name": "benchmark-virtual",
+          "version": "1.0"
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "p1",
+          "to": "p2",
+          "relationship": "depends_on"
+        }
+      ]
+    }
+  ]
+}

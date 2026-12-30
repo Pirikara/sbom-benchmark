@@ -3680,6 +3680,11 @@
       "id": "nuget-conditional-net8-v2-contract",
       "path": "cases/nuget-conditional-net8-v2-contract/case.json",
       "sha256": "733ead11ef997df252f9dc4d41a2e5c16d6f859fcd22a32594e70db9e3efdc14"
+    },
+    {
+      "id": "dpkg-versioned-provides-contract",
+      "path": "cases/dpkg-versioned-provides-contract/case.json",
+      "sha256": "05c4581337924e00eceb94097898b6c599b1617c0a7d672fa6ac7e2e7e1baf12"
     }
   ]
 }
