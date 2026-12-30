@@ -212,6 +212,19 @@ class ArchiveRelationships(unittest.TestCase):
         self.assertNotIn('package/node_modules/outside/package.json', files)
         self.assertIn('node_modules/outside', json.loads(files['package/npm-shrinkwrap.json'])['packages'])
 
+    def test_npm_bundling_a_lock_only_package_adds_its_physical_parentage(self):
+        original, before = fixture('npm-archive')
+        extended, after = fixture('npm-archive', '-outside-bundled-contract')
+        original_members, extended_members = members(original), members(extended)
+        manifest = json.loads(extended_members.pop('package/node_modules/outside/package.json'))
+        self.assertEqual(extended_members, original_members)
+        lock = json.loads(original_members['package/npm-shrinkwrap.json'])
+        self.assertEqual(manifest, {'name': 'outside', 'version': lock['packages']['node_modules/outside']['version']})
+        self.assertEqual(after['packages'], before['packages'] + [dict(id='p4', **manifest)])
+        self.assertEqual(after['containment_edges'], before['containment_edges'] + [{'from': 'p1', 'to': 'p4'}])
+        self.assertEqual(after['archive_references'], before['archive_references'])
+        self.assertEqual(after['metrics'], before['metrics'])
+
     def test_reject_inconsistent_expectations(self):
         for mutate in [lambda p: p['containment_edges'].append({'from':'p2','to':'p1'}),
                        lambda p: p['containment_edges'].append({'from':'p1','to':'p2'}),

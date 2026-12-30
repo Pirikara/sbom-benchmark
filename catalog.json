@@ -3955,6 +3955,11 @@
       "id": "nuget-archive-single-shared-jar-contract",
       "path": "cases/nuget-archive-single-shared-jar-contract/case.json",
       "sha256": "8bcfbf7261113417fb9bcb875104be59357fd7dc1b18804b85b599ae90ae97fb"
+    },
+    {
+      "id": "npm-archive-outside-bundled-contract",
+      "path": "cases/npm-archive-outside-bundled-contract/case.json",
+      "sha256": "01e05bd8ff51f9b166770f35a8525adbda71d34a189cf8a6fbc111c51bd4e996"
     }
   ]
 }
