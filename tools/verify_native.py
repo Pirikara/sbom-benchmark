@@ -255,57 +255,103 @@ def verify_poetry():
         yield check(manifest.parents[1], 'pypi', None, direct={c for c, _, _ in scopes}, scopes=scopes)
 
 
+def uv_source(source):
+    """Return the lock source key and the origin reported by uv."""
+    match source:
+        case {'registry': {'url': str(url)} as registry} if len(source) == len(registry) == 1:
+            return ('registry', url), ('declared_registry', url, None)
+        case {'url': str(url), 'subdirectory': None} if len(source) == 2:
+            return ('url', url), ('download_url', url, None)
+        case {'git': str(git)} if len(source) == 1:
+            url, _, revision = git.partition('#')
+            if url and '?' not in url and re.fullmatch(r'[0-9a-f]{40}', revision):
+                return ('git', git), ('vcs', url, revision)
+    raise ValueError(f'Unsupported uv source: {source}')
+
+
+def uv_root_scope(node, project):
+    kind = node['kind']
+    if kind == 'script' and project is None:
+        return 'base', ''
+    if 'virtual' not in node.get('source', {}) or (node['name'], node['version']) != project:
+        raise ValueError(f"Unexpected uv root: {node}")
+    if kind == 'package':
+        return 'base', ''
+    if isinstance(kind, dict) and len(kind) == 1 and kind.keys() <= {'extra', 'group'}:
+        return next(iter(kind.items()))
+    raise ValueError(f'Unexpected uv scope: {kind}')
+
+
+def uv_graph(path, tree):
+    # uv orders the graph independently of the TOML array. Match by full
+    # source as well as coordinate, including for two indexes of one release.
+    positions = {}
+    project = None
+    for index, row in enumerate(tomllib.loads(path.read_text())['package']):
+        coord = row['name'], row['version']
+        if row['source'] == {'virtual': '.'} and project is None:
+            project = coord
+            continue
+        if len(row['source']) != 1:
+            raise ValueError(f'{path}: expected one source for {coord}')
+        source, = row['source'].items()
+        if (coord, source) in positions:
+            raise ValueError(f'{path}: ambiguous uv record for {coord}')
+        positions[coord, source] = f'/package/{index}'
+
+    nodes = tree['resolution']
+    roots = {root['id'] for root in tree['roots']}
+    coords, records = {}, set()
+    for key, node in nodes.items():
+        if key in roots or (node['kind'] == 'workspace' and not node['dependencies']):
+            continue
+        if node['kind'] != 'package':
+            raise ValueError(f'{path}: unexpected uv node {key}')
+        coord = node['name'], node['version']
+        source, origin = uv_source(node['source'])
+        pointer = positions.pop((coord, source), None)
+        if pointer is None:
+            raise ValueError(f'{path}: missing uv record for {key}')
+        coords[key] = coord
+        records.add((f'input/{path.name}', pointer, coord, origin))
+    if positions:
+        raise ValueError(f'{path}: unmatched uv records {positions}')
+
+    edges = {(coord, coords[dep['id']]) for key, coord in coords.items() for dep in nodes[key]['dependencies']}
+    scopes = set()
+    for key in roots:
+        node = nodes[key]
+        scope, label = uv_root_scope(node, project)
+        for dep in node['dependencies']:
+            target = dep['id']
+            # An extra also links back to its owning virtual project.
+            if scope == 'extra' and target in roots and nodes[target]['kind'] == 'package':
+                continue
+            scopes.add((coords[target], scope, label))
+    return set(coords.values()), edges, scopes, records
+
+
 def verify_uv():
     uv = Path(sys.executable).parent / 'uv'
-    # The script lock stands alone. Provide an empty metadata block so the
-    # frozen reader gets every dependency exclusively from the copied lock.
-    home = CASES / 'uv-script-manifest-contract'
+
+    def verify(path, *args):
+        tree = json.loads(command(uv, 'tree', '--no-config', '--offline', '--frozen', '--universal',
+                                  '--no-python-downloads', '--format', 'json',
+                                  '--preview-features', 'json-output', *args))
+        coords, edges, scopes, records = uv_graph(path, tree)
+        return check(path.parents[1], 'pypi', coords, direct={c for c, _, _ in scopes},
+                     edges=edges, scopes=scopes, records=records)
+
+    # Supply empty script metadata so the frozen reader uses only the copied lock.
+    path = CASES / 'uv-script-manifest-contract/input/daily.py.lock'
     with tempfile.TemporaryDirectory() as tmp:
         script = Path(tmp) / 'daily.py'
         script.write_text('# /// script\n# dependencies = []\n# ///\n')
-        script.with_suffix('.py.lock').write_bytes((home / 'input/daily.py.lock').read_bytes())
-        tree = command(uv, 'tree', '--no-config', '--offline', '--frozen', '--universal',
-                       '--no-python-downloads', '--color', 'never', '--script', script)
-    direct, edges, coordinates = set(), set(), set()
-    parent = None
-    for line in tree.splitlines():
-        match = re.fullmatch(r'([├└]── )?([\w-]+) v(\S+)', line)
-        if not match or (match[1] and not parent):
-            raise ValueError(f'{home.name}: unexpected script tree entry {line!r}')
-        coord = match[2], match[3]
-        coordinates.add(coord)
-        if match[1]:
-            edges.add((parent, coord))
-        else:
-            direct.add(coord)
-            parent = coord
-    yield check(home, 'pypi', coordinates, direct=direct, edges=edges)
+        script.with_suffix('.py.lock').write_bytes(path.read_bytes())
+        yield verify(path, '--script', script)
 
     for manifest in sorted(CASES.glob('uv-*-contract/input/pyproject.toml')):
-        home = manifest.parents[1]
-        tree = command(uv, 'tree', '--no-config', '--offline', '--frozen', '--universal',
-                       '--all-groups', '--no-python-downloads', '--color', 'never',
-                       '--project', home / 'input', UV_PYTHON_DOWNLOADS='never')
-        lines = tree.splitlines()
-        if not lines or lines[0] != 'benchmark-app v0.1.0':
-            raise ValueError(f'{home.name}: unexpected uv root {lines[:1]}')
-        scopes, edges, coordinates = set(), set(), set()
-        parent = None
-        for line in lines[1:]:
-            match = re.fullmatch(r'([│ ]{4})?[├└]── ([\w-]+) v(\S+)(?: \((extra|group): ([\w.-]+)\))?', line)
-            if not match:
-                raise ValueError(f'{home.name}: unexpected uv tree entry {line!r}')
-            indent, name, version, kind, label = match.groups()
-            coord = name, version
-            coordinates.add(coord)
-            if indent:
-                if not parent:
-                    raise ValueError(f'{home.name}: missing uv parent for {line!r}')
-                edges.add((parent, coord))
-            else:
-                scopes.add((coord, kind or 'base', label or ''))
-                parent = coord
-        yield check(home, 'pypi', coordinates, direct={c for c, _, _ in scopes}, edges=edges, scopes=scopes)
+        yield verify(manifest.parent/'uv.lock', '--all-groups', '--project', manifest.parent)
 
 
 def npm_origin(entry, node):
@@ -522,7 +568,7 @@ LIMITS = {
     'root_scopes': 'Direct targets are compared without reconstructing their scopes.',
     'root_dependencies': 'The reader lacks a matching project manifest.',
     'source_records': 'The reader does not verify each source location and its origins together.',
-    'declared_origins': 'Origin checks cover Bundler, Cargo, npm v3, pnpm v6/v9, Yarn Berry, Composer and Rattler locks with supported sources.',
+    'declared_origins': 'Origin checks cover Bundler, Cargo, npm v3, pnpm v6/v9, Yarn Berry, uv, Composer and Rattler locks with supported sources.',
     'declared_distribution_urls': 'Standalone URL checks require supported lock records with explicit URLs.',
     'dependency_edges': 'Go, Maven and Poetry declarations and Rattler PyPI records are checked without package edges.',
     'forbidden_packages': 'The reader checks the inventory, not the basis for each exclusion.',

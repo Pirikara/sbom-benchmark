@@ -3870,6 +3870,16 @@
       "id": "yarn-berry-left-tarball-contract",
       "path": "cases/yarn-berry-left-tarball-contract/case.json",
       "sha256": "91e0ca5befdd65f0e1ccb4c320af4d6f757a9ea6a960df92e7a9e09252d18446"
+    },
+    {
+      "id": "uv-windows-index-alpha-contract",
+      "path": "cases/uv-windows-index-alpha-contract/case.json",
+      "sha256": "f87c79956b9a52c811a24892b6a1caf6a529443d4f210b70fdee9f9dc3ba515c"
+    },
+    {
+      "id": "uv-windows-index-beta-contract",
+      "path": "cases/uv-windows-index-beta-contract/case.json",
+      "sha256": "c3ae76cc203308c0dcafc1bc925e337dbd323868452f937048b0bb9cfe7b4ba1"
     }
   ]
 }

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "uv-windows-index-beta-contract",
+  "title": "The Windows record uses beta and the other record uses alpha for the same release.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pyproject.toml",
+        "sha256": "e420c7ca1c8460cf6b9ea60fcbcfb3fe7cd9f3ef930bfab0279e031aaf989715"
+      },
+      {
+        "path": "input/uv.lock",
+        "sha256": "6302546b77e016099d7c341ca2f53720be58ac3afdba6a728373348c81e96c95"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "9530d97623af4f94010c04e78d94f0049fbdce7df3c056944ae38539a28d32df"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Disjoint platform markers select named indexes for a single requirement. The locked sources belong to separate package entries even though their name and version agree.",
+    "specifications": [
+      "https://docs.astral.sh/uv/concepts/projects/dependencies/#multiple-sources",
+      "https://docs.astral.sh/uv/concepts/indexes/#pinning-a-package-to-an-index",
+      "https://docs.astral.sh/uv/concepts/projects/layout/#the-lockfile"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pyproject.toml",
+      "sha256": "e420c7ca1c8460cf6b9ea60fcbcfb3fe7cd9f3ef930bfab0279e031aaf989715",
+      "method": "authored literal metadata",
+      "claim": "The Windows marker pins benchmark-core to beta and its complement pins it to alpha. Both indexes are explicit."
+    },
+    {
+      "path": "input/uv.lock",
+      "sha256": "6302546b77e016099d7c341ca2f53720be58ac3afdba6a728373348c81e96c95",
+      "method": "authored literal metadata",
+      "claim": "The virtual root references both records of benchmark-core 1.2.3. The Windows record at /package/1 uses beta and the other record at /package/2 uses alpha."
+    }
+  ],
+  "limitations": [
+    "Only the universal lock and potential direct dependency are scored. Marker activation, freshness, installation and registry contents are outside this case."
+  ]
+}

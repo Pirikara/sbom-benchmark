@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 758 cases are minimized first-party metadata fixtures, not real projects.
+These 760 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -91,6 +91,8 @@ unscored unless a population explicitly defines them.
 | uv | Script lock with conditional direct requirements and a transitive package, without a project root | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-script-manifest-contract](../cases/uv-script-manifest-contract/case.json) |
 | uv | The tools extra declares the locked core package. | coordinate_recall, coordinate_precision, root_dependencies | [uv-tools-extra-contract](../cases/uv-tools-extra-contract/case.json) |
 | uv | The tools group declares the locked core package. | coordinate_recall, coordinate_precision, root_dependencies | [uv-tools-group-contract](../cases/uv-tools-group-contract/case.json) |
+| uv | The Windows record uses alpha and the other record uses beta for the same release. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-windows-index-alpha-contract](../cases/uv-windows-index-alpha-contract/case.json) |
+| uv | The Windows record uses beta and the other record uses alpha for the same release. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, source_records, root_dependencies | [uv-windows-index-beta-contract](../cases/uv-windows-index-beta-contract/case.json) |
 | uv | registry packages and dependency references | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [uv-registry-dependency-contract](../cases/uv-registry-dependency-contract/case.json) |
 | uv | alternative versions with mutually exclusive Python markers | coordinate_recall, coordinate_precision, declared_origins | [uv-environment-forks-contract](../cases/uv-environment-forks-contract/case.json) |
 | poetry | main and dev groups both have concrete locked records | coordinate_recall, coordinate_precision, dependency_edges | [poetry-v2-groups-contract](../cases/poetry-v2-groups-contract/case.json) |
@@ -796,7 +798,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| pypi | 97 | 74 | 62 | 71 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
+| pypi | 99 | 76 | 64 | 73 | 1 | 54 | 1 | 0 | 0 | 0 | 4 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shards | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -893,7 +895,8 @@ and distribution URL. Each independent project directory chooses its own lock.
 The 18 split-version contracts use new IDs ending in `-qualified-contract`.
 Each reference to an ambiguous name includes the exact target source and
 version. CI reads all 36 frozen locks offline with `uv tree --universal`
-and checks coordinates, root targets and edges across all branches.
+and checks coordinates, root scopes and targets, edges, and the explicit
+origin at each lock entry across all branches.
 
 The 36 `uv-interactions-*` contracts cover all complete assignments of these
 four factors, including all 37 pairs and 60 triples:
@@ -910,6 +913,11 @@ including scope tables, marker clauses, candidate versions, source declarations
 and expected root targets. They also check existing npm factor labels against
 actual locks/manifests; the npm source axis compares hosts, not URL equality.
 Source-record selectors must reference their actual decoded package identities.
+
+A separate pair pins the same release to two explicit indexes under
+complementary Windows and non-Windows markers. Swapping the indexes preserves
+the single base target and the package's set of registry URLs. Only the
+origins assigned to `/package/1` and `/package/2` change in the answers.
 
 Three Poetry contracts independently check base/extra/group root declarations
 and version-pinned package dependencies across two locked versions. The corpus
