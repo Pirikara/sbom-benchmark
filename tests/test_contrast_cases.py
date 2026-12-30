@@ -20,6 +20,30 @@ def population(home):
 
 
 class ContrastCases(unittest.TestCase):
+    def test_pyproject_include_changes_only_the_check_group_target(self):
+        controls = []
+        for included in ['base', 'qa']:
+            home = CASES/f'pyproject-include-{included}-contract'
+            manifest = tomllib.loads((home/'input/pyproject.toml').read_text())
+            groups = manifest['dependency-groups']
+            self.assertEqual(groups.pop('check'), [{'include-group': included}])
+            self.assertEqual(set(groups), {'base', 'qa'})
+            requirements = {}
+            for group, entries in groups.items():
+                requirement, = entries
+                name, version = requirement.split('==')
+                requirements[group] = (name, version)
+
+            pop = population(home)
+            self.assertIn('root_dependencies', pop['metrics'])
+            ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
+            self.assertEqual(set(ids.values()), set(requirements.values()))
+            requirements['check'] = requirements[included]
+            self.assertCountEqual([(ids[r['to']], r['scope'], r['name']) for r in pop.pop('root_dependencies')],
+                                  [(coord, 'group', group) for group, coord in requirements.items()])
+            controls.append((manifest, pop))
+        self.assertEqual(*controls)
+
     def test_cargo_record_selection_survives_coordinate_collapse(self):
         results = []
         for variant, destinations in [('registry', [2, 3]), ('git', [3, 2])]:

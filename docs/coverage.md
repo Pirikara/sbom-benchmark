@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 716 cases are minimized first-party metadata fixtures, not real projects.
+These 718 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -103,6 +103,8 @@ unscored unless a population explicitly defines them.
 | python | single-file egg-info carries installed metadata | coordinate_recall, coordinate_precision | [python-legacy-egg-info-contract](../cases/python-legacy-egg-info-contract/case.json) |
 | pyproject | Static PEP 621 dependencies, optional declarations, and unresolved direct sources without a lockfile | coordinate_recall, coordinate_precision, forbidden_packages | [pyproject-static-declarations-contract](../cases/pyproject-static-declarations-contract/case.json) |
 | pyproject | PEP 735 groups, normalized include names, and repeated includes | coordinate_recall, coordinate_precision | [pyproject-dependency-groups-contract](../cases/pyproject-dependency-groups-contract/case.json) |
+| pyproject | The check group includes base while both original groups keep their own requirements. | coordinate_recall, coordinate_precision, root_dependencies | [pyproject-include-base-contract](../cases/pyproject-include-base-contract/case.json) |
+| pyproject | The check group includes qa while both original groups keep their own requirements. | coordinate_recall, coordinate_precision, root_dependencies | [pyproject-include-qa-contract](../cases/pyproject-include-qa-contract/case.json) |
 | pip | Conventional development and optional requirements filenames | coordinate_recall, coordinate_precision, forbidden_packages | [requirements-named-entrypoints-contract](../cases/requirements-named-entrypoints-contract/case.json) |
 | maven | Version ranges and unresolved properties retain versionless declarations | coordinate_recall, coordinate_precision | [maven-version-requirements-contract](../cases/maven-version-requirements-contract/case.json) |
 | pip | Git refs, source subdirectories and URL semicolons | coordinate_recall, coordinate_precision, declared_origins | [requirements-direct-origins-contract](../cases/requirements-direct-origins-contract/case.json) |
@@ -752,7 +754,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | nuget | 62 | 58 | 54 | 58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| pypi | 89 | 70 | 54 | 69 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
+| pypi | 91 | 70 | 56 | 69 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shards | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

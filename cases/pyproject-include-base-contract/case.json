@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "pyproject-include-base-contract",
+  "title": "The check group includes base while both original groups keep their own requirements.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pyproject.toml",
+        "sha256": "78c7453f328be94f3230c4d2cadee29005b3e5d9c5440a7056ac7d4f2a93fdf4"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "bbec0d48d3cadbfa142d6ac268590215ca415b7693c6edafdd58ad97a5cf321e"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "The two authored PEP 735 declarations differ only in the included group name. Expanding the include assigns the selected requirement to check without changing the package inventory.",
+    "specifications": [
+      "https://packaging.python.org/en/latest/specifications/dependency-groups/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pyproject.toml",
+      "sha256": "78c7453f328be94f3230c4d2cadee29005b3e5d9c5440a7056ac7d4f2a93fdf4",
+      "method": "authored literal metadata",
+      "claim": "The check group includes base while both original groups keep their own requirements."
+    }
+  ],
+  "limitations": [
+    "Only one level of literal includes is covered. Group activation, installation and dependency resolution are unscored."
+  ]
+}

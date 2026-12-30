@@ -3660,6 +3660,16 @@
       "id": "maven-tree-direct-leaf-contract",
       "path": "cases/maven-tree-direct-leaf-contract/case.json",
       "sha256": "5c3e40c89b90d3b3999c5d60b69dc2d6781aa2b543d9cb4fbaf3e549ed56cf09"
+    },
+    {
+      "id": "pyproject-include-base-contract",
+      "path": "cases/pyproject-include-base-contract/case.json",
+      "sha256": "f19630d387b176bd79e55c41f665fd8ab60c634d2abba9b6da1d6d36e203b1ad"
+    },
+    {
+      "id": "pyproject-include-qa-contract",
+      "path": "cases/pyproject-include-qa-contract/case.json",
+      "sha256": "bb703cfafdec1387781078b01b96854d1a535898f3d713a33aa5264fe4acd65a"
     }
   ]
 }
