@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "poetry-test-direct-leaf-contract",
+  "title": "Both groups lock leaf but only test requires it directly.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/poetry.lock",
+        "sha256": "3f06f0b4aa488158606275e79d903c4a79a9e3bd03f826bef03d17c3aa1b9faa"
+      },
+      {
+        "path": "input/pyproject.toml",
+        "sha256": "88e33eb4b47ac3c9b98d2a1214acf80adf375d68eddcc844465bfd3d7ea2da25"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "c29f2362e61361704acfe667a1edbb9e8c2a6309d08716111ce2fe22ee8fff00"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "The manifest establishes direct targets. A transitive package can belong to both locked groups even when only one declares it directly. Making lint optional preserves its potential roots.",
+    "specifications": [
+      "https://python-poetry.org/docs/managing-dependencies/#optional-groups",
+      "https://packaging.python.org/en/latest/specifications/dependency-groups/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/poetry.lock",
+      "sha256": "3f06f0b4aa488158606275e79d903c4a79a9e3bd03f826bef03d17c3aa1b9faa",
+      "method": "authored literal metadata",
+      "claim": "Core requires leaf 2.4.0. Both packages list lint and test in the lock."
+    },
+    {
+      "path": "input/pyproject.toml",
+      "sha256": "88e33eb4b47ac3c9b98d2a1214acf80adf375d68eddcc844465bfd3d7ea2da25",
+      "method": "authored literal metadata",
+      "claim": "Optional lint and default test both require core. Only test also names leaf."
+    }
+  ],
+  "limitations": [
+    "Group activation, installation and lock freshness are unscored. The content hash is a placeholder."
+  ]
+}

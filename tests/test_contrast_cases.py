@@ -191,6 +191,30 @@ class ContrastCases(unittest.TestCase):
             controls.append((lock, pop))
         self.assertEqual(*controls)
 
+    def test_poetry_optional_group_keeps_its_own_direct_roots(self):
+        controls = []
+        for direct in ('lint', 'test'):
+            home = CASES/f'poetry-{direct}-direct-leaf-contract'
+            manifest = tomllib.loads((home/'input/pyproject.toml').read_text())
+            self.assertEqual(manifest['tool']['poetry']['group'], {'lint': {'optional': True}})
+            lock = (home/'input/poetry.lock').read_bytes()
+            core, leaf = tomllib.loads(lock.decode())['package']
+            for pkg in (core, leaf):
+                self.assertEqual(pkg['groups'], ['lint', 'test'])
+            self.assertEqual(core['dependencies'], {leaf['name']: '==' + leaf['version']})
+            groups = manifest['dependency-groups']
+            self.assertEqual(groups[direct].pop(), f"{leaf['name']}=={leaf['version']}")
+            self.assertEqual(groups, {g: [f"{core['name']}=={core['version']}"] for g in ('lint', 'test')})
+            pop = population(home)
+            self.assertEqual({p['id']: (p['name'], p['version']) for p in pop['packages']},
+                             {'core': (core['name'], core['version']), 'leaf': (leaf['name'], leaf['version'])})
+            self.assertEqual(pop['dependencies'], [{'from': 'core', 'to': 'leaf', 'relationship': 'depends_on'}])
+            self.assertCountEqual(pop.pop('root_dependencies'), [
+                dict(to='core', scope='group', name='lint'), dict(to='core', scope='group', name='test'),
+                dict(to='leaf', scope='group', name=direct)])
+            controls.append((manifest, lock, pop))
+        self.assertEqual(*controls)
+
     def test_poetry_includes_change_direct_roots_with_identical_lock_groups(self):
         controls = []
         for variant, included in [('transitive', ['lint']), ('direct', ['lint', 'test'])]:

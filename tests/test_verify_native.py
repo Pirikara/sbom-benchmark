@@ -1,5 +1,6 @@
 """Checks on the projection from reader output to corpus claims."""
 from pathlib import Path
+import tempfile
 import unittest
 
 from tools import verify_native
@@ -27,6 +28,29 @@ class RootScopes(unittest.TestCase):
         core = ('benchmark-core', '1.2.3')
         with self.assertRaisesRegex(ValueError, 'root scopes'):
             verify_native.check(home, 'pypi', {core}, direct={core}, scopes={(core, 'group', 'tools')})
+
+
+class PoetryRoots(unittest.TestCase):
+    def test_group_inclusion_and_extra_forks_preserve_each_direct_target(self):
+        def roots(case):
+            return verify_native.poetry_scopes(verify_native.CASES/case/'input')
+
+        self.assertEqual(roots('poetry-pinned-extra-forks-contract'), {
+            (('benchmark-core', v), 'extra', 'feature') for v in ('1.0.0', '2.0.0')})
+        core, leaf = ('benchmark-core', '1.2.3'), ('benchmark-leaf', '2.4.0')
+        self.assertEqual(roots('poetry-include-transitive-contract'), {
+            (core, 'group', 'check'), (core, 'group', 'lint'), (leaf, 'group', 'test')})
+
+    def test_missing_or_ambiguous_direct_target_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            manifest = verify_native.CASES/'poetry-range-forks-contract/input/pyproject.toml'
+            (path/'pyproject.toml').write_bytes(manifest.read_bytes())
+            for versions, count in [(('2.0.0',), 0), (('1.0.0', '1.5.0'), 2)]:
+                (path/'poetry.lock').write_text(''.join(
+                    f'[[package]]\nname = "benchmark-core"\nversion = "{v}"\n' for v in versions))
+                with self.assertRaisesRegex(ValueError, f'expected one locked target .*got {count}'):
+                    verify_native.poetry_scopes(path)
 
 
 class MavenModels(unittest.TestCase):

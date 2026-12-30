@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 752 cases are minimized first-party metadata fixtures, not real projects.
+These 754 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -92,6 +92,8 @@ unscored unless a population explicitly defines them.
 | poetry | main and dev groups both have concrete locked records | coordinate_recall, coordinate_precision, dependency_edges | [poetry-v2-groups-contract](../cases/poetry-v2-groups-contract/case.json) |
 | poetry | The check group has a transitive leaf dependency through included groups. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [poetry-include-transitive-contract](../cases/poetry-include-transitive-contract/case.json) |
 | poetry | The check group has a direct leaf dependency through included groups. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [poetry-include-direct-contract](../cases/poetry-include-direct-contract/case.json) |
+| poetry | Both groups lock leaf but only lint requires it directly. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies | [poetry-lint-direct-leaf-contract](../cases/poetry-lint-direct-leaf-contract/case.json) |
+| poetry | Both groups lock leaf but only test requires it directly. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies | [poetry-test-direct-leaf-contract](../cases/poetry-test-direct-leaf-contract/case.json) |
 | poetry | multiple versions and their marker declarations | coordinate_recall, coordinate_precision | [poetry-marker-forks-contract](../cases/poetry-marker-forks-contract/case.json) |
 | pipenv | default and development lock records | coordinate_recall, coordinate_precision | [pipenv-default-develop-contract](../cases/pipenv-default-develop-contract/case.json) |
 | pip | constraints alone do not introduce dependencies | coordinate_recall, coordinate_precision, forbidden_packages | [requirements-includes-constraints-contract](../cases/requirements-includes-constraints-contract/case.json) |
@@ -790,7 +792,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| pypi | 95 | 72 | 60 | 71 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
+| pypi | 97 | 74 | 62 | 71 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shards | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

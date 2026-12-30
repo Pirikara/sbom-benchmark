@@ -1,0 +1,11 @@
+[project]
+name = "benchmark-app"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[dependency-groups]
+lint = ["benchmark-core==1.2.3"]
+test = ["benchmark-core==1.2.3", "benchmark-leaf==2.4.0"]
+
+[tool.poetry.group.lint]
+optional = true

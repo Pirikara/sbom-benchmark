@@ -4,3 +4,4 @@ PyYAML==6.0.5
 py-rattler==0.30.2
 uv==0.14.0
 packaging==26.4
+poetry-core==2.5.0
