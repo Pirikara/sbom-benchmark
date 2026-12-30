@@ -224,9 +224,12 @@ No fixture plugins or scripts run.
 
 The Java source launcher runs the Maven model reader with the libraries in
 `$MAVEN_HOME/lib` (tested locally with JDK 17 and Maven 3.9.11). It compares
-direct coordinates and root scopes for six local parent and BOM applications.
-The resolver reads only fixture POMs, with plugin processing disabled. It
-does not run a Maven build or resolve transitive dependencies.
+direct coordinates and root scopes for 32 cases. These cover local parents
+and BOMs, local dependency management, and standalone or nested interaction
+projects whose effective model can be built from their own POMs. Nested
+projects contribute to the same case inventory. The resolver reads fixture
+POMs with plugin processing disabled. Transitive edges and artifact origins
+remain outside the check.
 
 ### Independent reader coverage
 
