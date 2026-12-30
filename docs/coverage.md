@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 729 cases are minimized first-party metadata fixtures, not real projects.
+These 730 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -104,6 +104,7 @@ unscored unless a population explicitly defines them.
 | apk | two installed records and one dependency declaration | coordinate_recall, coordinate_precision, dependency_edges | [apk-v2-installed-records-contract](../cases/apk-v2-installed-records-contract/case.json) |
 | dpkg | epoch preservation and configuration-only records | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [dpkg-epoch-status-contract](../cases/dpkg-epoch-status-contract/case.json) |
 | dpkg | A versioned Provides entry leaves the installed package inventory unchanged. | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [dpkg-versioned-provides-contract](../cases/dpkg-versioned-provides-contract/case.json) |
+| dpkg | An exact virtual dependency points to its installed provider. | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [dpkg-virtual-dependency-contract](../cases/dpkg-virtual-dependency-contract/case.json) |
 | renv | repository and Git package records | coordinate_recall, coordinate_precision, declared_origins | [renv-source-records-contract](../cases/renv-source-records-contract/case.json) |
 | conda | Conda prefix records and build strings | coordinate_recall, coordinate_precision, recorded_origins, dependency_edges | [conda-installed-prefix-contract](../cases/conda-installed-prefix-contract/case.json) |
 | gemspec | a dynamic root version remains unknown | coordinate_recall, coordinate_precision | [gemspec-unknown-root-version-contract](../cases/gemspec-unknown-root-version-contract/case.json) |
@@ -751,7 +752,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | composer | 20 | 19 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conda | 4 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| deb | 7 | 3 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| deb | 8 | 4 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | gem | 23 | 19 | 15 | 17 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | golang | 79 | 77 | 77 | 77 | 0 | 0 | 0 | 77 | 0 | 0 | 0 |

@@ -19,6 +19,12 @@ def population(home):
     return pop
 
 
+def status_records(status):
+    # These minimized dpkg paragraphs have only single-line fields.
+    return [dict(line.split(': ', 1) for line in block.splitlines())
+            for block in status.strip().split('\n\n')]
+
+
 class ContrastCases(unittest.TestCase):
     def test_nuget_direct_leaf_adds_only_a_framework_root(self):
         controls = []
@@ -261,9 +267,7 @@ class ContrastCases(unittest.TestCase):
         self.assertEqual(status.count(provides), 1)
         self.assertEqual(status.replace(provides, ''), (control/path).read_text())
 
-        # These minimized status paragraphs have only single-line fields.
-        records = [dict(line.split(': ', 1) for line in block.splitlines())
-                   for block in status.strip().split('\n\n')]
+        records = status_records(status)
         provider, = [r for r in records if 'Provides' in r]
         self.assertEqual(provider['Package'], 'benchmark-leaf')
         installed = {(r['Package'], r['Version']) for r in records if r['Status'] == 'install ok installed'}
@@ -272,6 +276,27 @@ class ContrastCases(unittest.TestCase):
         original = population(control)
         self.assertCountEqual(pop.pop('forbidden_packages'), original.pop('forbidden_packages') +
                               [dict(name='benchmark-virtual', version='1.0')])
+        self.assertEqual(dict(pop, coverage=original['coverage']), original)
+
+    def test_dpkg_exact_virtual_dependency_keeps_the_physical_edge(self):
+        control = CASES/'dpkg-versioned-provides-contract'
+        home = CASES/'dpkg-virtual-dependency-contract'
+        self.assertEqual((control/'input/etc/os-release').read_bytes(), (home/'input/etc/os-release').read_bytes())
+        path = 'input/var/lib/dpkg/status'
+        status = (home/path).read_text()
+        self.assertEqual(status.replace('Depends: benchmark-virtual (= 1.0)', 'Depends: benchmark-leaf (>= 2.0)'),
+                         (control/path).read_text())
+        installed = [r for r in status_records(status) if r['Status'] == 'install ok installed']
+        core, = [r for r in installed if 'Depends' in r]
+        self.assertEqual(core['Depends'], 'benchmark-virtual (= 1.0)')
+        provider, = [r for r in installed if r.get('Provides') == core['Depends']]
+        self.assertNotEqual(provider['Version'], '1.0')
+
+        pop = population(home)
+        coords = {p['id']: (p['name'], p['version']) for p in pop['packages']}
+        self.assertEqual([(coords[e['from']], coords[e['to']]) for e in pop['dependencies']],
+                         [((core['Package'], core['Version']), (provider['Package'], provider['Version']))])
+        original = population(control)
         self.assertEqual(dict(pop, coverage=original['coverage']), original)
 
     def test_go_version_specific_replacement_must_match_the_requirement(self):

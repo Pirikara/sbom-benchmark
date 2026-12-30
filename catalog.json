@@ -3725,6 +3725,11 @@
       "id": "maven-local-bom-override-contract",
       "path": "cases/maven-local-bom-override-contract/case.json",
       "sha256": "af2b62faf46c003459f0b1dc9ae75b2ae7f06529851d853c77d983730f5bac00"
+    },
+    {
+      "id": "dpkg-virtual-dependency-contract",
+      "path": "cases/dpkg-virtual-dependency-contract/case.json",
+      "sha256": "659b6778c1a5c42b0bf83f45d66ea536d2971a413646a81055908ff489e63808"
     }
   ]
 }
