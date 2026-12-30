@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "composer-records",
+      "ecosystem": "composer",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "forbidden_packages"
+      ],
+      "coverage": "Core requires the locked benchmark/api 1.0.0 release. The fork replaces benchmark/api at 8.0.0, which is absent from the lock records.",
+      "evidence": [
+        "input/composer.lock"
+      ],
+      "packages": [
+        {
+          "id": "core",
+          "name": "benchmark/core",
+          "version": "1.2.3"
+        },
+        {
+          "id": "api",
+          "name": "benchmark/api",
+          "version": "1.0.0"
+        },
+        {
+          "id": "fork",
+          "name": "benchmark/fork",
+          "version": "8.0.0"
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "core",
+          "to": "api",
+          "relationship": "depends_on"
+        }
+      ],
+      "forbidden_packages": [
+        {
+          "name": "benchmark/api",
+          "version": "8.0.0"
+        }
+      ]
+    }
+  ]
+}

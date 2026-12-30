@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 770 independently authored, minimized metadata
-contracts. There are 786 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 771 independently authored, minimized metadata
+contracts. There are 787 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -241,6 +241,9 @@ Composer's package loader and dependency pool check both sections of
 `composer.lock`, including exact virtual matches and unsatisfied constraints.
 The reader compares ZIP URLs, Git URLs and revisions, and production/development
 roots from `composer.json` where scored. Ambiguous matches fail the check.
+For exclusion checks, the reader compares three-component release pins from
+`provide` and `replace`, including `self.version` links, with the concrete
+versions in the lock inventory.
 No fixture plugins or scripts run.
 
 The Java source launcher runs the Maven model reader with the libraries in

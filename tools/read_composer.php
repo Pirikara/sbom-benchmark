@@ -4,6 +4,7 @@ use Composer\DependencyResolver\Pool;
 use Composer\Json\JsonFile;
 use Composer\Package\Loader\ArrayLoader;
 use Composer\Package\PackageInterface;
+use Composer\Semver\Constraint\Constraint;
 
 Phar::loadPhar($argv[1], 'composer.phar');
 require 'phar://composer.phar/vendor/autoload.php';
@@ -40,6 +41,37 @@ function origin(PackageInterface $package): ?array
     throw new UnexpectedValueException("Unsupported locked origin for " . $package->getName());
 }
 
+function offeredExclusions(array $packages): ?array
+{
+    $locked = [];
+    foreach ($packages as $package) {
+        $locked[$package->getName()][$package->getVersion()] = true;
+    }
+
+    $exclusions = null;
+    foreach ($packages as $package) {
+        $offers = array_merge(array_values($package->getProvides()), array_values($package->getReplaces()));
+        foreach ($offers as $link) {
+            $constraint = $link->getConstraint();
+            $pretty = $link->getPrettyConstraint();
+            if ($pretty === 'self.version') {
+                $pretty = $package->getPrettyVersion();
+            }
+            // Composer can normalize aliases and stability suffixes to equality too.
+            if (!($constraint instanceof Constraint) || $constraint->getOperator() !== '==' ||
+                !preg_match('/\A(?:==?[ \t]*)?v?([0-9]+\.[0-9]+\.[0-9]+)\z/', trim($pretty), $match)) {
+                continue;
+            }
+            $exclusions ??= [];
+            $name = $link->getTarget();
+            if (!isset($locked[$name][$constraint->getVersion()])) {
+                $exclusions[] = [$name, $match[1]];
+            }
+        }
+    }
+    return $exclusions;
+}
+
 function readLock(string $path): array
 {
     $loader = new ArrayLoader();
@@ -71,7 +103,7 @@ function readLock(string $path): array
             $roots[$scope] = targets($pool, $links);
         }
     }
-    return ['records' => (object) $records, 'roots' => (object) $roots];
+    return ['records' => (object) $records, 'roots' => (object) $roots, 'exclusions' => offeredExclusions($packages)];
 }
 
 $results = [];

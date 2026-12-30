@@ -3930,6 +3930,11 @@
       "id": "gradle-annotation-processor-legacy-contract",
       "path": "cases/gradle-annotation-processor-legacy-contract/case.json",
       "sha256": "74d37338c7c93cbde486fd220fe38f183a5c9a43c79b3ebed8e70ce0386c74c2"
+    },
+    {
+      "id": "composer-concrete-api-contract",
+      "path": "cases/composer-concrete-api-contract/case.json",
+      "sha256": "5395805fa487737418ef0c968d3352143885bebbafce4d53d9d9d959780a03c9"
     }
   ]
 }
