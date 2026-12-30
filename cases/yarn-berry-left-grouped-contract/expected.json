@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "npm-records",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies",
+        "source_records",
+        "record_dependencies"
+      ],
+      "coverage": "Three external coordinates across four reachable lock entries. The two core entries share a version. Only the URL entry supplies an explicit origin. Each parent selects exactly one core entry.",
+      "evidence": [
+        "input/package.json",
+        "input/yarn.lock"
+      ],
+      "packages": [
+        {
+          "id": "core",
+          "name": "@benchmark/core",
+          "version": "1.2.3",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://archives.example.invalid/core-1.2.3.tgz"
+            }
+          ]
+        },
+        {
+          "id": "left",
+          "name": "benchmark-left",
+          "version": "1.0.0",
+          "declared_origins": []
+        },
+        {
+          "id": "right",
+          "name": "benchmark-right",
+          "version": "1.0.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "left",
+          "to": "core",
+          "relationship": "depends_on"
+        },
+        {
+          "from": "right",
+          "to": "core",
+          "relationship": "depends_on"
+        }
+      ],
+      "root_dependencies": [
+        {
+          "to": "left",
+          "scope": "node",
+          "name": "prod"
+        },
+        {
+          "to": "right",
+          "scope": "node",
+          "name": "prod"
+        },
+        {
+          "to": "core",
+          "scope": "node",
+          "name": "dev"
+        }
+      ],
+      "source_records": [
+        {
+          "input": "input/yarn.lock",
+          "pointer": "/0/@benchmark~1core@npm:^1.0.0, @benchmark~1core@npm:~01.2.0",
+          "package": "core",
+          "declared_origins": []
+        },
+        {
+          "input": "input/yarn.lock",
+          "pointer": "/0/@benchmark~1core@https:~1~1archives.example.invalid~1core-1.2.3.tgz",
+          "package": "core",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://archives.example.invalid/core-1.2.3.tgz"
+            }
+          ]
+        },
+        {
+          "input": "input/yarn.lock",
+          "pointer": "/0/benchmark-left@npm:1.0.0",
+          "package": "left",
+          "declared_origins": []
+        },
+        {
+          "input": "input/yarn.lock",
+          "pointer": "/0/benchmark-right@npm:1.0.0",
+          "package": "right",
+          "declared_origins": []
+        }
+      ],
+      "record_dependencies": [
+        {
+          "from": {
+            "input": "input/yarn.lock",
+            "pointer": "/0/benchmark-left@npm:1.0.0"
+          },
+          "to": {
+            "input": "input/yarn.lock",
+            "pointer": "/0/@benchmark~1core@npm:^1.0.0, @benchmark~1core@npm:~01.2.0"
+          },
+          "relationship": "depends_on"
+        },
+        {
+          "from": {
+            "input": "input/yarn.lock",
+            "pointer": "/0/benchmark-right@npm:1.0.0"
+          },
+          "to": {
+            "input": "input/yarn.lock",
+            "pointer": "/0/@benchmark~1core@https:~1~1archives.example.invalid~1core-1.2.3.tgz"
+          },
+          "relationship": "depends_on"
+        }
+      ]
+    }
+  ]
+}

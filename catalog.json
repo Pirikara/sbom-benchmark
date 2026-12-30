@@ -3860,6 +3860,16 @@
       "id": "pnpm-bridge-peer-v2-contract",
       "path": "cases/pnpm-bridge-peer-v2-contract/case.json",
       "sha256": "9d2426024fe9cd1e74877fd94240d388390f8f5c37bd3dfd696cda88dce1dc66"
+    },
+    {
+      "id": "yarn-berry-left-grouped-contract",
+      "path": "cases/yarn-berry-left-grouped-contract/case.json",
+      "sha256": "2882631eb50f2c069c10d60d315aa0ca01578a4c7911c1a4fcbb22348e4215af"
+    },
+    {
+      "id": "yarn-berry-left-tarball-contract",
+      "path": "cases/yarn-berry-left-tarball-contract/case.json",
+      "sha256": "91e0ca5befdd65f0e1ccb4c320af4d6f757a9ea6a960df92e7a9e09252d18446"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 756 cases are minimized first-party metadata fixtures, not real projects.
+These 758 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -80,6 +80,8 @@ unscored unless a population explicitly defines them.
 | pnpm | v6 slash-prefixed scoped package keys | coordinate_recall, coordinate_precision, dependency_edges | [pnpm-v6-scoped-key-contract](../cases/pnpm-v6-scoped-key-contract/case.json) |
 | yarn | multiple descriptors name one locked coordinate | coordinate_recall, coordinate_precision, dependency_edges | [yarn-classic-selector-union-contract](../cases/yarn-classic-selector-union-contract/case.json) |
 | yarn | Berry npm resolutions retain scoped identities | coordinate_recall, coordinate_precision, dependency_edges | [yarn-berry-npm-contract](../cases/yarn-berry-npm-contract/case.json) |
+| yarn | Berry links the left parent to the grouped npm record of the same core release. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-left-grouped-contract](../cases/yarn-berry-left-grouped-contract/case.json) |
+| yarn | Berry links the left parent to the tarball record of the same core release. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [yarn-berry-left-tarball-contract](../cases/yarn-berry-left-tarball-contract/case.json) |
 | yarn | different ranges select different versions | coordinate_recall, coordinate_precision | [yarn-classic-two-versions-contract](../cases/yarn-classic-two-versions-contract/case.json) |
 | bun | text lock package arrays and dependency metadata | coordinate_recall, coordinate_precision, dependency_edges | [bun-text-registry-contract](../cases/bun-text-registry-contract/case.json) |
 | bun | text lock scoped package names | coordinate_recall, coordinate_precision | [bun-text-scoped-contract](../cases/bun-text-scoped-contract/case.json) |
@@ -790,7 +792,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 106 | 100 | 82 | 102 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
-| npm | 238 | 225 | 163 | 214 | 0 | 139 | 4 | 0 | 88 | 0 | 1 |
+| npm | 240 | 227 | 165 | 216 | 0 | 141 | 4 | 0 | 90 | 0 | 1 |
 | nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

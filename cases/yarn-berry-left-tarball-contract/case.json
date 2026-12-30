@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "yarn-berry-left-tarball-contract",
+  "title": "Berry links the left parent to the tarball record of the same core release.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package.json",
+        "sha256": "1d7840390d35f9f700f56f854091af2c644a216cecdd26ee738013c87088b05b"
+      },
+      {
+        "path": "input/yarn.lock",
+        "sha256": "3cffab633310a175cec1334db370fffbe7d1737a45124416bffce96fface02f7"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "5977b48c7b2e05d30ea9bd92036f4cba7f70d59e4522b01b07a24ff046bccb74"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "The two npm descriptors share a single lock entry. The tarball locator has the same package name and version but a separate entry. Each dependency follows its own descriptor to a locator before coordinates are collapsed.",
+    "specifications": [
+      "https://yarnpkg.com/advanced/lexicon",
+      "https://yarnpkg.com/concepts/protocols#tarball-urls",
+      "https://github.com/yarnpkg/berry/blob/62edcb0e2f62c93b7b2ec2ef6a79edeaf2e06b3c/packages/yarnpkg-core/sources/Project.ts"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package.json",
+      "sha256": "1d7840390d35f9f700f56f854091af2c644a216cecdd26ee738013c87088b05b",
+      "method": "authored literal metadata",
+      "claim": "Left and right are production dependencies. The development requirement on core uses the first descriptor of the grouped key."
+    },
+    {
+      "path": "input/yarn.lock",
+      "sha256": "3cffab633310a175cec1334db370fffbe7d1737a45124416bffce96fface02f7",
+      "method": "authored literal metadata",
+      "claim": "Left selects the tarball record and right selects the grouped npm record. The tilde range is the second descriptor in the grouped key."
+    }
+  ],
+  "limitations": [
+    "Only the literal manifest and Berry v10 lock are scored. Source approval, downloads, archive contents and installation are outside this case."
+  ]
+}
