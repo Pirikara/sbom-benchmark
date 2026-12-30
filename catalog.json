@@ -3940,6 +3940,11 @@
       "id": "cargo-workspace-unused-inherited-contract",
       "path": "cases/cargo-workspace-unused-inherited-contract/case.json",
       "sha256": "26b5cffe303530f7f38640e6807bba669618169717f73a6171a043874a108396"
+    },
+    {
+      "id": "npm-missing-exact-target-locked-contract",
+      "path": "cases/npm-missing-exact-target-locked-contract/case.json",
+      "sha256": "b16f3b0544fe8d7fb5d658f07934e9fe0136ac9483f46d77d83576ce9319b2ac"
     }
   ]
 }

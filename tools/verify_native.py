@@ -560,6 +560,7 @@ def verify_npm():
                                 *(p for paths in files.values() for p in paths)))
     for home, paths in files.items():
         coords, edges, scopes = set(), set(), set()
+        locked_versions, missing = set(), set()
         metrics = population(home, 'npm')['metrics']
         locks = {path: read(path) for path in paths}
         records = None
@@ -574,14 +575,23 @@ def verify_npm():
             coords.update(packages.values())
             edges.update(lock_edges)
             scopes.update(lock_scopes)
+            lock = locks[path]
+            entries = lock.get('packages', {}) if lock.get('lockfileVersion') == 3 else {}
             for node in nodes:
                 location = node['location']
-                if records is not None and location in packages:
+                if location not in packages:
+                    continue
+                locked_versions.add((node['name'], node['normalizedVersion']))
+                declared = entries.get(location, {}).get('dependencies', {})
+                missing.update((edge['name'], edge['version']) for edge in node['missingExact']
+                               if declared.get(edge['name']) == edge['spec'])
+                if records is not None:
                     pointer = '/packages/' + location.replace('~', '~0').replace('/', '~1')
                     records.add((path.relative_to(home).as_posix(), pointer, packages[location],
-                                 npm_origin(locks[path]['packages'][location], node)))
+                                 npm_origin(entries[location], node)))
         yield check(home, 'npm', coords, direct={coord for coord, _ in scopes},
-                    edges=edges, scopes={(c, 'node', s) for c, s in scopes}, records=records)
+                    edges=edges, scopes={(c, 'node', s) for c, s in scopes}, records=records,
+                    forbidden=missing - locked_versions if missing else None)
 
 
 def node_lock_graph(path, graph):

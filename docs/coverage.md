@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 772 cases are minimized first-party metadata fixtures, not real projects.
+These 773 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -220,6 +220,7 @@ unscored unless a population explicitly defines them.
 | npm | npm interaction row 4: cycle, split, nested, same, fresh | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, source_records | [npm-interactions-04-contract](../cases/npm-interactions-04-contract/case.json) |
 | npm | npm interaction row 5: missing, shared, nested, same, stale | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, forbidden_packages, source_records | [npm-interactions-05-contract](../cases/npm-interactions-05-contract/case.json) |
 | npm | npm interaction row 6: missing, split, single, two, fresh | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, forbidden_packages, source_records | [npm-interactions-06-contract](../cases/npm-interactions-06-contract/case.json) |
+| npm | An exact target record completes a previously missing ordinary dependency. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, source_records | [npm-missing-exact-target-locked-contract](../cases/npm-missing-exact-target-locked-contract/case.json) |
 | npm | Workspace links retain equal-version package records with different explicit archive sources | coordinate_precision, coordinate_recall, declared_origins, source_records | [npm-workspace-split-sources-contract](../cases/npm-workspace-split-sources-contract/case.json) |
 | pypi | Declared registry and installation-recorded archive remain distinct for the same Python coordinate | coordinate_precision, coordinate_recall, declared_origins, recorded_origins | [python-declared-installed-origin-boundary-contract](../cases/python-declared-installed-origin-boundary-contract/case.json) |
 | pypi | Installed Python cycle keeps both directed edges without inventing an absent distribution | coordinate_precision, coordinate_recall, dependency_edges, forbidden_packages | [python-installed-cycle-missing-contract](../cases/python-installed-cycle-missing-contract/case.json) |
@@ -820,7 +821,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 107 | 101 | 82 | 103 | 0 | 0 | 2 | 0 | 0 | 17 | 0 |
-| npm | 241 | 228 | 166 | 217 | 0 | 142 | 4 | 0 | 91 | 0 | 1 |
+| npm | 242 | 229 | 166 | 218 | 0 | 143 | 4 | 0 | 91 | 0 | 1 |
 | nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -902,6 +903,14 @@ shape: choosing two leaf versions splits its coordinate-level convergence.
 This is not a second assertion that the coordinate graph is always a diamond. The `source_records` assertions check each record's input
 file, decoded record pointer, coordinate and own declared sources. They do not
 collapse equal-coordinate source facts into a single undifferentiated URL union.
+
+For v3 locks, the reader checks exclusions using missing ordinary dependencies
+with canonical exact versions in the requesting lock records. Equivalent
+locked releases anywhere in the case are excluded from these candidates.
+The [locked-target contrast](../cases/npm-missing-exact-target-locked-contract/case.json)
+adds a single nested record for the unchanged exact request. That record adds
+one coordinate, one dependency edge, and one source record with an explicit
+download URL.
 
 This is complete assignment coverage only for these explicitly selected npm
 factors, not complete format coverage or statistical accuracy. It does not cover
