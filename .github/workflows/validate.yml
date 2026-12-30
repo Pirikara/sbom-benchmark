@@ -19,18 +19,27 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
       - run: python3 -m venv .venv
       - run: .venv/bin/python -m pip install -r requirements-dev.txt
       - run: .venv/bin/python tools/validate.py
+      - name: Review changes to existing case IDs
+        if: github.event_name == 'pull_request'
+        run: .venv/bin/python tools/case_changes.py HEAD^1
       - run: .venv/bin/python tools/validate_interactions.py
       - run: .venv/bin/python -m unittest discover -s tests -v
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22.19.0'
           package-manager-cache: false
+      - name: Build the standalone Cargo.lock reader
+        run: cargo build --locked --manifest-path tools/cargo-reader/Cargo.toml
       - name: Cross-check package answers with independent readers
         run: |
           go version
+          rustc --version
           ruby -rbundler -e 'puts Bundler::VERSION'
+          node --version
           npm --version
-          .venv/bin/python tools/verify_native.py
+          .venv/bin/uv --version
+          .venv/bin/python tools/verify_native.py --details --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks

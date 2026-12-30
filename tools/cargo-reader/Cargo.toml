@@ -1,0 +1,9 @@
+[package]
+name = "read-corpus-locks"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+cargo-lock = "11.1.0"
+serde_json = "1"
