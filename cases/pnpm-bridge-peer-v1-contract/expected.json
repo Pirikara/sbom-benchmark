@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "npm-records",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies",
+        "source_records",
+        "record_dependencies"
+      ],
+      "coverage": "All external snapshots and their explicit tarball URLs, production roots across both importers, and the dependency graph at coordinate and snapshot level. The alias denotes the scoped core package.",
+      "evidence": [
+        "input/pnpm-lock.yaml"
+      ],
+      "packages": [
+        {
+          "id": "bridge",
+          "name": "benchmark-bridge",
+          "version": "1.0.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://archives.example.invalid/bridge-1.0.0.tgz"
+            }
+          ]
+        },
+        {
+          "id": "core",
+          "name": "@benchmark/core",
+          "version": "1.2.3",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://archives.example.invalid/core-1.2.3.tgz"
+            }
+          ]
+        },
+        {
+          "id": "peer1",
+          "name": "benchmark-peer",
+          "version": "1.0.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://archives.example.invalid/peer-1.0.0.tgz"
+            }
+          ]
+        },
+        {
+          "id": "peer2",
+          "name": "benchmark-peer",
+          "version": "2.0.0",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://archives.example.invalid/peer-2.0.0.tgz"
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "bridge",
+          "to": "core",
+          "relationship": "depends_on"
+        },
+        {
+          "from": "core",
+          "to": "peer1",
+          "relationship": "depends_on"
+        },
+        {
+          "from": "core",
+          "to": "peer2",
+          "relationship": "depends_on"
+        }
+      ],
+      "root_dependencies": [
+        {
+          "to": "bridge",
+          "scope": "node",
+          "name": "prod"
+        },
+        {
+          "to": "core",
+          "scope": "node",
+          "name": "prod"
+        },
+        {
+          "to": "peer1",
+          "scope": "node",
+          "name": "prod"
+        },
+        {
+          "to": "peer2",
+          "scope": "node",
+          "name": "prod"
+        }
+      ],
+      "source_records": [
+        {
+          "input": "input/pnpm-lock.yaml",
+          "pointer": "/0/snapshots/benchmark-bridge@1.0.0(benchmark-peer@1.0.0)",
+          "package": "bridge",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://archives.example.invalid/bridge-1.0.0.tgz"
+            }
+          ]
+        },
+        {
+          "input": "input/pnpm-lock.yaml",
+          "pointer": "/0/snapshots/@benchmark~1core@1.2.3(benchmark-peer@1.0.0)",
+          "package": "core",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://archives.example.invalid/core-1.2.3.tgz"
+            }
+          ]
+        },
+        {
+          "input": "input/pnpm-lock.yaml",
+          "pointer": "/0/snapshots/@benchmark~1core@1.2.3(benchmark-peer@2.0.0)",
+          "package": "core",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://archives.example.invalid/core-1.2.3.tgz"
+            }
+          ]
+        },
+        {
+          "input": "input/pnpm-lock.yaml",
+          "pointer": "/0/snapshots/benchmark-peer@1.0.0",
+          "package": "peer1",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://archives.example.invalid/peer-1.0.0.tgz"
+            }
+          ]
+        },
+        {
+          "input": "input/pnpm-lock.yaml",
+          "pointer": "/0/snapshots/benchmark-peer@2.0.0",
+          "package": "peer2",
+          "declared_origins": [
+            {
+              "kind": "download_url",
+              "url": "https://archives.example.invalid/peer-2.0.0.tgz"
+            }
+          ]
+        }
+      ],
+      "record_dependencies": [
+        {
+          "from": {
+            "input": "input/pnpm-lock.yaml",
+            "pointer": "/0/snapshots/benchmark-bridge@1.0.0(benchmark-peer@1.0.0)"
+          },
+          "to": {
+            "input": "input/pnpm-lock.yaml",
+            "pointer": "/0/snapshots/@benchmark~1core@1.2.3(benchmark-peer@1.0.0)"
+          },
+          "relationship": "depends_on"
+        },
+        {
+          "from": {
+            "input": "input/pnpm-lock.yaml",
+            "pointer": "/0/snapshots/@benchmark~1core@1.2.3(benchmark-peer@1.0.0)"
+          },
+          "to": {
+            "input": "input/pnpm-lock.yaml",
+            "pointer": "/0/snapshots/benchmark-peer@1.0.0"
+          },
+          "relationship": "depends_on"
+        },
+        {
+          "from": {
+            "input": "input/pnpm-lock.yaml",
+            "pointer": "/0/snapshots/@benchmark~1core@1.2.3(benchmark-peer@2.0.0)"
+          },
+          "to": {
+            "input": "input/pnpm-lock.yaml",
+            "pointer": "/0/snapshots/benchmark-peer@2.0.0"
+          },
+          "relationship": "depends_on"
+        }
+      ]
+    }
+  ]
+}

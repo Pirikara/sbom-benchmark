@@ -374,6 +374,46 @@ def verify_npm():
                     edges=edges, scopes={(c, 'node', s) for c, s in scopes}, records=records)
 
 
+def pnpm_graph(path, graph):
+    coords, records = {}, set()
+
+    def endpoint(key):
+        return 'input/pnpm-lock.yaml', '/0/snapshots/' + key.replace('~', '~0').replace('/', '~1')
+
+    for key, name, version, tarball in graph['records']:
+        coords[key] = name, version
+        origin = ('download_url', tarball, None) if tarball is not None else None
+        records.add((*endpoint(key), coords[key], origin))
+    if graph['links']:
+        # Match against the fixture's own manifests without opening a path supplied by a link.
+        manifests = {p.parent.relative_to(path.parent).as_posix(): p for p in path.parent.rglob('package.json')}
+        for member in graph['links']:
+            if member not in manifests:
+                raise ValueError(f'{path}: missing linked package manifest for {member}')
+            package = read(manifests[member])
+            coords[member] = package['name'], package['version']
+    edges = {(coords[a], coords[b]) for a, b in graph['edges']}
+    scopes = {(coords[key], 'node', scope) for key, scope in graph['roots']}
+    if graph['links']:
+        # Local member links have no snapshot selectors or remote origins.
+        return set(coords.values()), edges, scopes, None, None
+    record_edges = {(endpoint(a), endpoint(b)) for a, b in graph['edges']}
+    return set(coords.values()), edges, scopes, records, record_edges
+
+
+def verify_pnpm():
+    paths = sorted(CASES.glob('pnpm-*-contract/input/pnpm-lock.yaml'))
+    parsed = json.loads(command('node', ROOT/'tools/pnpm-reader/read.mjs', *paths))
+    for path in paths:
+        graph = parsed[str(path)]
+        if graph is None:  # v6
+            continue
+        coords, edges, scopes, records, record_edges = pnpm_graph(path, graph)
+        yield check(path.parents[1], 'npm', coords, direct={c for c, _, _ in scopes},
+                    edges=edges, scopes=scopes, records=records, record_edges=record_edges,
+                    origins=set() if graph['links'] else None)
+
+
 def nuget_graph(graph):
     coordinates, edges, scopes = set(), set(), set()
     for target in graph['targets']:
@@ -472,7 +512,7 @@ LIMITS = {
     'root_scopes': 'Direct targets are compared without reconstructing their scopes.',
     'root_dependencies': 'The reader lacks a matching project manifest.',
     'source_records': 'The reader does not verify each source location and its origins together.',
-    'declared_origins': 'Origin checks cover Bundler, Cargo, npm v3, Composer and Rattler locks with supported sources.',
+    'declared_origins': 'Origin checks cover Bundler, Cargo, npm v3, pnpm v9, Composer and Rattler locks with supported sources.',
     'declared_distribution_urls': 'Standalone URL checks require supported lock records with explicit URLs.',
     'dependency_edges': 'Go, Maven and Poetry declarations and Rattler PyPI records are checked without package edges.',
     'forbidden_packages': 'The reader checks the inventory, not the basis for each exclusion.',
@@ -487,6 +527,7 @@ if __name__ == '__main__':
     parser.add_argument('--composer-phar', type=Path, help='path to a trusted Composer 2 PHAR')
     parser.add_argument('--maven-home', type=Path, help='Maven 3 installation containing lib/ for the model reader')
     parser.add_argument('--rattler', action='store_true', help='check Pixi and conda-lock with py-rattler')
+    parser.add_argument('--pnpm', action='store_true', help='check v9 locks with the pnpm reader')
     args = parser.parse_args()
     readers = [('go', verify_go), ('bundler', verify_bundler), ('npm', verify_npm), ('uv', verify_uv),
                ('poetry', verify_poetry)]
@@ -500,6 +541,8 @@ if __name__ == '__main__':
         readers.append(('maven', lambda: verify_maven(args.maven_home.resolve())))
     if args.rattler:
         readers.append(('rattler', verify_rattler))
+    if args.pnpm:
+        readers.append(('pnpm', verify_pnpm))
     for name, reader in readers:
         rows = list(reader())
         if not rows:

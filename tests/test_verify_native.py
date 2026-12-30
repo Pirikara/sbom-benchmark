@@ -93,6 +93,31 @@ class ComposerGraph(unittest.TestCase):
             verify_native.composer_graph({'records': records, 'roots': {}})
 
 
+class PnpmGraph(unittest.TestCase):
+    def test_same_coordinate_with_another_peer_fails_only_the_record_edge(self):
+        home = verify_native.CASES/'pnpm-bridge-peer-v1-contract'
+        bridge = 'benchmark-bridge@1.0.0(benchmark-peer@1.0.0)'
+        first = '@benchmark/core@1.2.3(benchmark-peer@1.0.0)'
+        second = '@benchmark/core@1.2.3(benchmark-peer@2.0.0)'
+        graph = {
+            'records': [(bridge, 'benchmark-bridge', '1.0.0', None),
+                        (first, '@benchmark/core', '1.2.3', None),
+                        (second, '@benchmark/core', '1.2.3', None),
+                        ('benchmark-peer@1.0.0', 'benchmark-peer', '1.0.0', None),
+                        ('benchmark-peer@2.0.0', 'benchmark-peer', '2.0.0', None)],
+            'edges': [(bridge, first), (first, 'benchmark-peer@1.0.0'), (second, 'benchmark-peer@2.0.0')],
+            'roots': [], 'links': [],
+        }
+        path = home/'input/pnpm-lock.yaml'
+        coords, edges, _, _, links = verify_native.pnpm_graph(path, graph)
+        result = verify_native.check(home, 'npm', coords, edges=edges, direct=None, record_edges=links)
+        self.assertIn('record_dependencies', result['checked'])
+        graph['edges'][0] = bridge, second
+        coords, edges, _, _, wrong = verify_native.pnpm_graph(path, graph)
+        with self.assertRaisesRegex(ValueError, 'record dependencies'):
+            verify_native.check(home, 'npm', coords, edges=edges, direct=None, record_edges=wrong)
+
+
 class NpmGraph(unittest.TestCase):
     def test_peer_constraints_do_not_create_dependencies(self):
         plugin, host = ('plugin', '1.0.0'), ('host', '1.0.0')

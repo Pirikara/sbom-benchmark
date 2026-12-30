@@ -3850,6 +3850,16 @@
       "id": "poetry-test-direct-leaf-contract",
       "path": "cases/poetry-test-direct-leaf-contract/case.json",
       "sha256": "e3ff977a438dfd7601e4fe333dff19f9d92d767b882db3eb54357d36b9eee5be"
+    },
+    {
+      "id": "pnpm-bridge-peer-v1-contract",
+      "path": "cases/pnpm-bridge-peer-v1-contract/case.json",
+      "sha256": "2819d7e00e7690fc2b6e176f7525a25c41cbc28d08f9202ba8ad7d1b2d377406"
+    },
+    {
+      "id": "pnpm-bridge-peer-v2-contract",
+      "path": "cases/pnpm-bridge-peer-v2-contract/case.json",
+      "sha256": "9d2426024fe9cd1e74877fd94240d388390f8f5c37bd3dfd696cda88dce1dc66"
     }
   ]
 }

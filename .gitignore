@@ -6,3 +6,4 @@ __pycache__/
 /tools/cargo-reader/target/
 /tools/nuget-reader/bin/
 /tools/nuget-reader/obj/
+/tools/pnpm-reader/node_modules/

@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 754 cases are minimized first-party metadata fixtures, not real projects.
+These 756 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -75,6 +75,8 @@ unscored unless a population explicitly defines them.
 | egg | Zipped Python egg with external dependency | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, artifact_sha256 | [python-egg-metadata-contract](../cases/python-egg-metadata-contract/case.json) |
 | pnpm | v9 packages and snapshots describe a dependency edge | coordinate_recall, coordinate_precision, dependency_edges | [pnpm-v9-snapshots-contract](../cases/pnpm-v9-snapshots-contract/case.json) |
 | pnpm | two peer contexts retain all distinct package coordinates | coordinate_recall, coordinate_precision | [pnpm-peer-contexts-contract](../cases/pnpm-peer-contexts-contract/case.json) |
+| pnpm | The bridge alias selects the core snapshot with peer 1.0.0. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [pnpm-bridge-peer-v1-contract](../cases/pnpm-bridge-peer-v1-contract/case.json) |
+| pnpm | The bridge alias selects the core snapshot with peer 2.0.0. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [pnpm-bridge-peer-v2-contract](../cases/pnpm-bridge-peer-v2-contract/case.json) |
 | pnpm | v6 slash-prefixed scoped package keys | coordinate_recall, coordinate_precision, dependency_edges | [pnpm-v6-scoped-key-contract](../cases/pnpm-v6-scoped-key-contract/case.json) |
 | yarn | multiple descriptors name one locked coordinate | coordinate_recall, coordinate_precision, dependency_edges | [yarn-classic-selector-union-contract](../cases/yarn-classic-selector-union-contract/case.json) |
 | yarn | Berry npm resolutions retain scoped identities | coordinate_recall, coordinate_precision, dependency_edges | [yarn-berry-npm-contract](../cases/yarn-berry-npm-contract/case.json) |
@@ -788,7 +790,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 106 | 100 | 82 | 102 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
-| npm | 236 | 223 | 161 | 212 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
+| npm | 238 | 225 | 163 | 214 | 0 | 139 | 4 | 0 | 88 | 0 | 1 |
 | nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

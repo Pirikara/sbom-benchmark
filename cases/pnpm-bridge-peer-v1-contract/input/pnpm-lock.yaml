@@ -1,0 +1,31 @@
+lockfileVersion: '9.0'
+importers:
+  .:
+    dependencies:
+      benchmark-bridge: {specifier: 1.0.0, version: 1.0.0(benchmark-peer@1.0.0)}
+      benchmark-peer: {specifier: 1.0.0, version: 1.0.0}
+  packages/app:
+    dependencies:
+      '@benchmark/core': {specifier: 1.2.3, version: 1.2.3(benchmark-peer@2.0.0)}
+      benchmark-peer: {specifier: 2.0.0, version: 2.0.0}
+packages:
+  benchmark-bridge@1.0.0:
+    resolution: {tarball: https://archives.example.invalid/bridge-1.0.0.tgz}
+  '@benchmark/core@1.2.3':
+    resolution: {tarball: https://archives.example.invalid/core-1.2.3.tgz}
+    peerDependencies: {benchmark-peer: '*'}
+  benchmark-peer@1.0.0:
+    resolution: {tarball: https://archives.example.invalid/peer-1.0.0.tgz}
+  benchmark-peer@2.0.0:
+    resolution: {tarball: https://archives.example.invalid/peer-2.0.0.tgz}
+snapshots:
+  benchmark-bridge@1.0.0(benchmark-peer@1.0.0):
+    dependencies:
+      chosen-core: '@benchmark/core@1.2.3(benchmark-peer@1.0.0)'
+    transitivePeerDependencies: [benchmark-peer]
+  '@benchmark/core@1.2.3(benchmark-peer@1.0.0)':
+    dependencies: {benchmark-peer: 1.0.0}
+  '@benchmark/core@1.2.3(benchmark-peer@2.0.0)':
+    dependencies: {benchmark-peer: 2.0.0}
+  benchmark-peer@1.0.0: {}
+  benchmark-peer@2.0.0: {}
