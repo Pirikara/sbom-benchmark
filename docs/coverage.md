@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 715 cases are minimized first-party metadata fixtures, not real projects.
+These 716 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -709,6 +709,7 @@ unscored unless a population explicitly defines them.
 | pear | PEAR and PECL releases, custom channel and ignored backup | coordinate_recall, coordinate_precision, forbidden_packages | [pear-installed-channels-contract](../cases/pear-installed-channels-contract/case.json) |
 | wordpress | WordPress plugin dependencies by slug | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [wordpress-plugin-headers-contract](../cases/wordpress-plugin-headers-contract/case.json) |
 | maven-tree | Resolved Maven JSON dependency tree | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [maven-tree-resolved-contract](../cases/maven-tree-resolved-contract/case.json) |
+| maven-tree | The runtime leaf is a direct project dependency alongside the compile and test dependencies. | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-tree-direct-leaf-contract](../cases/maven-tree-direct-leaf-contract/case.json) |
 | sbt | sbt Scala binary suffix and multiple artifacts | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [sbt-lock-cross-build-contract](../cases/sbt-lock-cross-build-contract/case.json) |
 | conda-lock | Conda unified lock with pip records | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [conda-lock-managers-contract](../cases/conda-lock-managers-contract/case.json) |
 | pixi | Pixi v6 selected package records | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [pixi-v6-environment-contract](../cases/pixi-v6-environment-contract/case.json) |
@@ -746,7 +747,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| maven | 101 | 95 | 77 | 97 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
+| maven | 102 | 96 | 78 | 98 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
 | npm | 233 | 221 | 159 | 210 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
 | nuget | 62 | 58 | 54 | 58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

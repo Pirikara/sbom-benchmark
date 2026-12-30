@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "maven-tree-direct-leaf-contract",
+  "title": "The runtime leaf is a direct project dependency alongside the compile and test dependencies.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/dependency-tree.json",
+        "sha256": "df7e337a1492a9eda3c07fdf08cd200344e4e0b32f56dcc89c73cc5f270ba736"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "1136d1c6411ca87801cb1f02ec7809c5c75ada65cb838a30e7b25afa631eec52"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Derived from maven-tree-resolved-contract. Moving the runtime leaf from the compile dependency to the project changes its parent while preserving every artifact and scope.",
+    "specifications": [
+      "https://maven.apache.org/plugins/maven-dependency-plugin/examples/tree-mojo.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/dependency-tree.json",
+      "sha256": "df7e337a1492a9eda3c07fdf08cd200344e4e0b32f56dcc89c73cc5f270ba736",
+      "method": "authored literal metadata",
+      "claim": "The runtime leaf is a direct project dependency alongside the compile and test dependencies."
+    }
+  ],
+  "limitations": [
+    "Only the supplied JSON tree is scored. No build, resolution, mediation or runtime activation is evaluated."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "maven-records",
+      "ecosystem": "maven",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_origins",
+        "dependency_edges",
+        "root_dependencies"
+      ],
+      "evidence": [
+        "input/dependency-tree.json"
+      ],
+      "coverage": "Only the three children of the project are packages. Each is a direct dependency with its recorded scope. There are no package-to-package edges.",
+      "packages": [
+        {
+          "name": "invalid.example:benchmark-mid",
+          "version": "2.0.0",
+          "declared_origins": [],
+          "id": "p1"
+        },
+        {
+          "name": "invalid.example:benchmark-leaf",
+          "version": "3.1.0",
+          "declared_origins": [],
+          "id": "p2"
+        },
+        {
+          "name": "invalid.example:benchmark-tests",
+          "version": "4.2.0",
+          "declared_origins": [],
+          "id": "p3"
+        }
+      ],
+      "dependencies": [],
+      "root_dependencies": [
+        {
+          "to": "p1",
+          "scope": "maven",
+          "name": "compile"
+        },
+        {
+          "to": "p3",
+          "scope": "maven",
+          "name": "test"
+        },
+        {
+          "to": "p2",
+          "scope": "maven",
+          "name": "runtime"
+        }
+      ]
+    }
+  ]
+}
