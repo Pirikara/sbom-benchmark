@@ -360,6 +360,28 @@ class ContrastCases(unittest.TestCase):
     def test_composer_self_version_matches_only_the_replacing_release(self):
         self.check_composer_links('self-version', [('match', 'replace'), ('miss', 'provide')])
 
+    def test_composer_concrete_record_satisfies_the_same_api_requirement(self):
+        control = CASES/'composer-self-version-miss-contract'
+        changed = CASES/'composer-concrete-api-contract'
+        before, after = [read(home/'input/composer.lock') for home in (control, changed)]
+        provider = before['packages'][1]
+        version = provider['provide']['benchmark/api']
+        self.assertEqual(before['packages'][0]['require'], {'benchmark/api': version})
+        self.assertEqual(after['packages'][1], dict(name='benchmark/api', version=version, type=provider['type']))
+        after['packages'][1] = provider
+        self.assertEqual(before, after)
+
+        left, right = population(control), population(changed)
+        self.assertEqual(right['metrics'], left['metrics'])
+        self.assertEqual(right['packages'], [
+            dict(id='api', name='benchmark/api', version=version) if p['name'] == provider['name'] else p
+            for p in left['packages']])
+        self.assertEqual(right['dependencies'], [dict(left['dependencies'][0], to='api')])
+        released = dict(name='benchmark/api', version=version)
+        self.assertEqual(left['forbidden_packages'], [released] + right['forbidden_packages'])
+        self.assertEqual(right['forbidden_packages'], [
+            dict(name='benchmark/api', version=before['packages'][2]['version'])])
+
     def check_composer_links(self, pair, variants):
         controls = []
         for variant, kind in variants:

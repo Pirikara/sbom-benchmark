@@ -343,9 +343,12 @@ def verify_composer(phar):
     paths = sorted(CASES.glob('composer-*/input/composer.lock'))
     parsed = json.loads(command('php', ROOT/'tools/read_composer.php', phar, *paths))
     for path in paths:
-        coords, edges, scopes, records = composer_graph(parsed[str(path)])
+        lock = parsed[str(path)]
+        coords, edges, scopes, records = composer_graph(lock)
+        exclusions = lock['exclusions']
         yield check(path.parents[1], 'composer', coords, direct={coord for coord, _ in scopes},
-                    edges=edges, scopes={(c, 'composer', s) for c, s in scopes}, records=records)
+                    edges=edges, scopes={(c, 'composer', s) for c, s in scopes}, records=records,
+                    forbidden={tuple(coord) for coord in exclusions} if exclusions is not None else None)
 
 
 def poetry_origin(package):
