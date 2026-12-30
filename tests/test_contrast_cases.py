@@ -132,6 +132,39 @@ class ContrastCases(unittest.TestCase):
             controls.append((lock, pop))
         self.assertEqual(*controls)
 
+    def test_poetry_includes_change_direct_roots_with_identical_lock_groups(self):
+        controls = []
+        for variant, included in [('transitive', ['lint']), ('direct', ['lint', 'test'])]:
+            home = CASES/f'poetry-include-{variant}-contract'
+            manifest = tomllib.loads((home/'input/pyproject.toml').read_text())
+            groups = manifest['tool']['poetry']['group']
+            self.assertEqual(groups.pop('check'), {'include-groups': included})
+            direct = {}
+            for group, fields in groups.items():
+                (name, pin), = fields['dependencies'].items()
+                self.assertTrue(pin.startswith('=='))
+                direct[group] = name, pin[2:]
+            core, leaf = direct['lint'], direct['test']
+            lock = (home/'input/poetry.lock').read_bytes()
+            records = {(p['name'], p['version']): p for p in tomllib.loads(lock.decode())['package']}
+            self.assertEqual(set(records), {core, leaf})
+            self.assertEqual(records[core]['dependencies'], {leaf[0]: '==' + leaf[1]})
+            self.assertEqual(set(records[core]['groups']), {'check', 'lint'})
+            self.assertEqual(set(records[leaf]['groups']), {'check', 'lint', 'test'})
+            self.assertTrue(all('source' not in p for p in records.values()))
+
+            pop = population(home)
+            self.assertTrue({'dependency_edges', 'root_dependencies', 'declared_origins'} <= set(pop['metrics']))
+            self.assertTrue(all(p['declared_origins'] == [] for p in pop['packages']))
+            ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
+            self.assertEqual(set(ids.values()), set(records))
+            self.assertEqual([(ids[e['from']], ids[e['to']]) for e in pop['dependencies']], [(core, leaf)])
+            roots = [(ids[r['to']], r['scope'], r['name']) for r in pop.pop('root_dependencies')]
+            expected = [(coord, 'group', group) for group, coord in direct.items()]
+            self.assertCountEqual(roots, expected + [(direct[g], 'group', 'check') for g in included])
+            controls.append((manifest, lock, pop))
+        self.assertEqual(*controls)
+
     def test_pyproject_include_changes_only_the_check_group_target(self):
         controls = []
         for included in ['base', 'qa']:

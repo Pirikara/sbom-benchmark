@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "poetry-include-transitive-contract",
+  "title": "The check group has a transitive leaf dependency through included groups.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/poetry.lock",
+        "sha256": "f2e215fcb30050a41fd3342e07ad774f8cf1e80f1565bef4a19d0603e2404934"
+      },
+      {
+        "path": "input/pyproject.toml",
+        "sha256": "32adeaea3bf88ac8cf13f88dec82334688d3fb9827af43d1cbadca55fc381491"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "822fea3a4276a861e833385c857758df198e40c652b5d72b277a42a30909ace0"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Group inclusion adds the included direct dependencies to the including group. Lock group membership also includes transitive dependencies, so membership alone does not establish a direct reference.",
+    "specifications": [
+      "https://python-poetry.org/docs/managing-dependencies/#including-dependency-groups",
+      "https://python-poetry.org/docs/pyproject/#dependencies-and-dependency-groups"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/poetry.lock",
+      "sha256": "f2e215fcb30050a41fd3342e07ad774f8cf1e80f1565bef4a19d0603e2404934",
+      "method": "authored literal metadata",
+      "claim": "Both packages list check. Core requires leaf at exactly 2.4.0."
+    },
+    {
+      "path": "input/pyproject.toml",
+      "sha256": "32adeaea3bf88ac8cf13f88dec82334688d3fb9827af43d1cbadca55fc381491",
+      "method": "authored literal metadata",
+      "claim": "Lint declares core and test declares leaf. The check group includes lint."
+    }
+  ],
+  "limitations": [
+    "One level of literal Poetry group inclusion and two exact pins. The content hash is a placeholder. No lock freshness, active environment, installation or dependency solving is asserted."
+  ]
+}

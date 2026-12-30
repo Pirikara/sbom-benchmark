@@ -3790,6 +3790,16 @@
       "id": "composer-self-version-miss-contract",
       "path": "cases/composer-self-version-miss-contract/case.json",
       "sha256": "9cccef99c18bbd27c2ea99821b9e0dfb619dcb93a3fee1f9bee154d73ca8c04e"
+    },
+    {
+      "id": "poetry-include-transitive-contract",
+      "path": "cases/poetry-include-transitive-contract/case.json",
+      "sha256": "ba22447da91795f259424e459a1a995b2172d06ccda0c4e8d54e8d10f02a5597"
+    },
+    {
+      "id": "poetry-include-direct-contract",
+      "path": "cases/poetry-include-direct-contract/case.json",
+      "sha256": "7882149146004e3bfbe0a3f0e86a979e6039f77c130d36e620aaa07a218401fa"
     }
   ]
 }

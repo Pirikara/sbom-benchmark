@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "pypi-records",
+      "ecosystem": "pypi",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies"
+      ],
+      "coverage": "Both releases belong to check in the lock because core depends on leaf. Only groups included by the manifest contribute their direct requirements to the check roots. No explicit package origin is present.",
+      "evidence": [
+        "input/poetry.lock",
+        "input/pyproject.toml"
+      ],
+      "packages": [
+        {
+          "id": "core",
+          "name": "benchmark-core",
+          "version": "1.2.3",
+          "declared_origins": []
+        },
+        {
+          "id": "leaf",
+          "name": "benchmark-leaf",
+          "version": "2.4.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "core",
+          "to": "leaf",
+          "relationship": "depends_on"
+        }
+      ],
+      "root_dependencies": [
+        {
+          "to": "core",
+          "scope": "group",
+          "name": "lint"
+        },
+        {
+          "to": "leaf",
+          "scope": "group",
+          "name": "test"
+        },
+        {
+          "to": "core",
+          "scope": "group",
+          "name": "check"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 742 cases are minimized first-party metadata fixtures, not real projects.
+These 744 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -84,6 +84,8 @@ unscored unless a population explicitly defines them.
 | uv | registry packages and dependency references | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [uv-registry-dependency-contract](../cases/uv-registry-dependency-contract/case.json) |
 | uv | alternative versions with mutually exclusive Python markers | coordinate_recall, coordinate_precision, declared_origins | [uv-environment-forks-contract](../cases/uv-environment-forks-contract/case.json) |
 | poetry | main and dev groups both have concrete locked records | coordinate_recall, coordinate_precision, dependency_edges | [poetry-v2-groups-contract](../cases/poetry-v2-groups-contract/case.json) |
+| poetry | The check group has a transitive leaf dependency through included groups. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [poetry-include-transitive-contract](../cases/poetry-include-transitive-contract/case.json) |
+| poetry | The check group has a direct leaf dependency through included groups. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [poetry-include-direct-contract](../cases/poetry-include-direct-contract/case.json) |
 | poetry | multiple versions and their marker declarations | coordinate_recall, coordinate_precision | [poetry-marker-forks-contract](../cases/poetry-marker-forks-contract/case.json) |
 | pipenv | default and development lock records | coordinate_recall, coordinate_precision | [pipenv-default-develop-contract](../cases/pipenv-default-develop-contract/case.json) |
 | pip | constraints alone do not introduce dependencies | coordinate_recall, coordinate_precision, forbidden_packages | [requirements-includes-constraints-contract](../cases/requirements-includes-constraints-contract/case.json) |
@@ -778,7 +780,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| pypi | 91 | 70 | 56 | 69 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
+| pypi | 93 | 72 | 58 | 71 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shards | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1156,8 +1158,12 @@ silently lost when `poetry.lock` is the selected inventory.
 
 The lock content-hash is deliberately a placeholder: this does not validate
 manifest freshness, solve dependencies, activate extras/markers, or verify an
-installation. Group includes, legacy lock categories and fork selection are
-outside the bounded model. Existing dedicated fork contracts remain unchanged.
+installation. Legacy lock categories and fork selection are outside the bounded
+model. Existing dedicated fork contracts remain unchanged.
+
+A separate pair keeps `poetry.lock` identical. The leaf always belongs to
+`check` through a dependency of the lint tool. Adding `test` to the Poetry
+`include-groups` list also makes the leaf a direct root of `check`.
 
 
 ## Bun and Deno declaration interactions
