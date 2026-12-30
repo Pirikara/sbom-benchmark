@@ -202,11 +202,12 @@ link-only workspace, referenced members supply names and versions from their
 own manifests. The basis for package exclusions remains outside this check.
 
 The Yarn Berry reader uses `@yarnpkg/core` and `@yarnpkg/parsers` for the
-v8 and v10 locks. It preserves grouped keys as single records and follows
-locked references from workspace manifests, including relative patch
-references and name-only root overrides. Standalone locks supply all external
-entries. Only explicit tarball URLs count as origins in these cases.
-The reader skips Yarn Classic and never installs packages or applies patches.
+v8 and v10 locks and requires Node.js 22 or newer. It preserves grouped keys
+as single records and follows locked references from workspace manifests,
+including relative patch references and name-only root overrides. Standalone
+locks supply all external entries. Only explicit tarball URLs count as origins.
+The reader is limited to lock and manifest metadata. Archive operations are
+outside its scope.
 
 The Cargo reader checks external coordinates, edges and requested source and
 record facts. Where a manifest accompanies the lock, `cargo_toml` reads
