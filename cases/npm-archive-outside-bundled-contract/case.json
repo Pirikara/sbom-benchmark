@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "npm-archive-outside-bundled-contract",
+  "title": "npm archive adds the locked outside package to its payload",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/host.tgz",
+        "sha256": "bc7eb82abdbbc4e61c12aea7c64eef04fcbb4113b7d3208330fdbb730463c8ff"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "First-party contrast derived from npm-archive-physical-containment-contract. Python 3.12.13 tarfile copied the original members in order and added a regular package.json for the existing outside 4.1.0 shrinkwrap record. gzip compressed the archive with a fixed timestamp of zero. Original member headers and contents were preserved.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/",
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/"
+    ]
+  },
+  "limitations": [
+    "Static archive metadata and payload evidence only. No build, resolution, installation or runtime use is implied."
+  ],
+  "evidence": [
+    {
+      "path": "input/host.tgz",
+      "sha256": "bc7eb82abdbbc4e61c12aea7c64eef04fcbb4113b7d3208330fdbb730463c8ff",
+      "method": "authored fixture metadata",
+      "claim": "The added node_modules manifest places outside 4.1.0 directly under the host. The original dependency declarations and shrinkwrap records stay byte-identical."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "b6cb967b0ab31c3373ea493a34e441093af9f8f167b7af79928fa4cdbb192972"
+  }
+}

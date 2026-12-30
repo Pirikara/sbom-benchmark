@@ -9,6 +9,7 @@ from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
+import tarfile
 import tempfile
 import tomllib
 import xml.etree.ElementTree as ET
@@ -484,6 +485,90 @@ def verify_nuget_archives():
         # The nuspec describes requirements. Physical children come from the ZIP payload.
         row = check(home, 'nuget', coordinates, direct=None, edges=set())
         yield check_archive_fields(home, 'nuget', row, observed)
+
+
+def npm_archive(path):
+    raw = path.read_bytes()
+    modules = re.compile(r'(?:/node_modules/(?:@[^/@]+/)?[^/@]+)+')
+    root = 'package'
+    with tarfile.open(fileobj=BytesIO(raw), mode='r:gz') as archive:
+        members = [member for member in archive if member.isfile()]
+        if len({member.name for member in members}) != len(members):
+            raise ValueError(f'{path}: duplicate tar member name')
+        documents = {}
+        for member in members:
+            directory, _, filename = member.name.rpartition('/')
+            if filename not in {'package.json', 'npm-shrinkwrap.json'} or not (
+                directory == root or directory.startswith(root + '/') and modules.fullmatch(directory[len(root):])
+            ):
+                continue
+            member_path = PurePosixPath(member.name)
+            if str(member_path) != member.name or '..' in member_path.parts or '\\' in member.name:
+                raise ValueError(f'{path}: invalid tar member name {member.name}')
+            with archive.extractfile(member) as file:
+                documents[directory, filename] = json.load(file)
+
+    coordinates = {}
+    for (directory, filename), doc in documents.items():
+        if filename == 'package.json':
+            coordinate = doc['name'], doc['version']
+            if not all(isinstance(v, str) and v for v in coordinate):
+                raise ValueError(f'{path}: incomplete npm manifest identity in {directory}')
+            coordinates[directory] = coordinate
+    if root not in coordinates or len(set(coordinates.values())) != len(coordinates):
+        raise ValueError(f'{path}: missing root or ambiguous npm archive identity')
+
+    containment, references, exact_runtime_pins = set(), set(), set()
+    for directory, owner in coordinates.items():
+        if directory != root:
+            parent = directory.rsplit('/node_modules/', 1)[0]
+            if parent not in coordinates:
+                raise ValueError(f'{path}: missing packaged parent for {directory}')
+            containment.add((coordinates[parent], owner))
+
+        manifest = documents[directory, 'package.json']
+        for scope in ('dependencies', 'optionalDependencies', 'peerDependencies', 'devDependencies'):
+            for name, requirement in manifest.get(scope, {}).items():
+                references.add((owner, f'{directory}/package.json', 'npm', name, 'declared', requirement, '', scope))
+                if scope == 'dependencies' and name not in manifest.get('optionalDependencies', {}) and re.fullmatch(
+                    r'(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}', requirement
+                ):
+                    exact_runtime_pins.add((name, requirement))
+
+        shrinkwrap = documents.get((directory, 'npm-shrinkwrap.json'))
+        if shrinkwrap is None:
+            continue
+        if shrinkwrap.get('lockfileVersion') != 3:
+            raise ValueError(f'{path}: expected a v3 npm shrinkwrap')
+        for location, entry in shrinkwrap['packages'].items():
+            if location == '':
+                continue
+            location_path = PurePosixPath(location)
+            if (not modules.fullmatch('/' + location) or str(location_path) != location
+                    or '..' in location_path.parts or '\\' in location or entry.get('link')):
+                raise ValueError(f'{path}: unsupported npm shrinkwrap entry {location}')
+            name = entry.get('name', ('/' + location).rsplit('/node_modules/', 1)[-1])
+            version = entry.get('version')
+            if not all(isinstance(v, str) and v for v in (name, version)):
+                raise ValueError(f'{path}: missing locked name or version for {location}')
+            references.add((owner, f'{directory}/npm-shrinkwrap.json', 'npm', name, 'locked', '', version, location))
+
+    inventory = set(coordinates.values())
+    return inventory, {
+        'archive_references': references,
+        'containment_edges': containment,
+        'artifact_sha256': {(coordinates[root], sha256(raw).hexdigest())},
+        'forbidden_packages': exact_runtime_pins - inventory,
+    }
+
+
+def verify_npm_archives():
+    for home in sorted(CASES.glob('npm-archive-*-contract')):
+        path, = (home / 'input').glob('*.tgz')
+        coordinates, observed = npm_archive(path)
+        row = check(home, 'npm', coordinates, direct=None, edges=set(), origins=set(),
+                    forbidden=observed.pop('forbidden_packages'))
+        yield check_archive_fields(home, 'npm', row, observed)
 
 
 def composer_graph(lock):
@@ -1025,7 +1110,7 @@ if __name__ == '__main__':
     readers = [('go', verify_go), ('bundler', verify_bundler), ('rubygems', verify_rubygems),
                ('npm', verify_npm), ('uv', verify_uv),
                ('poetry', verify_poetry), ('gradle', verify_gradle), ('jvm-archives', verify_jvm_archives),
-               ('nuget-archives', verify_nuget_archives)]
+               ('nuget-archives', verify_nuget_archives), ('npm-archives', verify_npm_archives)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:

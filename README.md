@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 775 independently authored, minimized metadata
-contracts. There are 791 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 776 independently authored, minimized metadata
+contracts. There are 792 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -164,8 +164,12 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Nine readers run by default.
+Ten readers run by default.
 
+- The static npm tarball reader checks three cases. It reads physical package
+  manifests, scoped and nested containment, literal dependency declarations
+  and v3 shrinkwrap records. The payload case also checks an exact runtime pin
+  absent from the payload and the SHA-256 digest of the compressed archive.
 - The static NuGet archive reader checks three cases. It reads identities and
   literal dependency declarations, including framework groups, from `.nuspec`
   files and checks nested `.nupkg` containment. Embedded JAR records retain

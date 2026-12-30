@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 775 cases are minimized first-party metadata fixtures, not real projects.
+These 776 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -83,6 +83,7 @@ unscored unless a population explicitly defines them.
 | wheel | wheel physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [wheel-physical-containment-contract](../cases/wheel-physical-containment-contract/case.json) |
 | egg | egg physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [egg-physical-containment-contract](../cases/egg-physical-containment-contract/case.json) |
 | npm-archive | npm-archive physical payload and separate dependency records | coordinate_recall, coordinate_precision, containment_edges, archive_references | [npm-archive-physical-containment-contract](../cases/npm-archive-physical-containment-contract/case.json) |
+| npm-archive | npm archive adds the locked outside package to its payload | coordinate_recall, coordinate_precision, containment_edges, archive_references | [npm-archive-outside-bundled-contract](../cases/npm-archive-outside-bundled-contract/case.json) |
 | gem-archive | gem-archive physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [gem-archive-physical-containment-contract](../cases/gem-archive-physical-containment-contract/case.json) |
 | gem-archive | The same outer gem declares an external dependency and carries no nested gem. | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [gem-archive-without-nested-gem-contract](../cases/gem-archive-without-nested-gem-contract/case.json) |
 | nuget-archive | nuget-archive physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [nuget-archive-physical-containment-contract](../cases/nuget-archive-physical-containment-contract/case.json) |
@@ -823,7 +824,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 108 | 101 | 82 | 103 | 0 | 0 | 2 | 0 | 0 | 17 | 0 |
-| npm | 242 | 229 | 166 | 218 | 0 | 143 | 4 | 0 | 91 | 0 | 1 |
+| npm | 243 | 229 | 166 | 218 | 0 | 143 | 4 | 0 | 91 | 0 | 1 |
 | nuget | 69 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -891,6 +892,15 @@ JAR retains a filename and unknown version. The
 [single shared JAR contrast](../cases/nuget-archive-single-shared-jar-contract/case.json)
 removes one of two entries with identical bytes. Its surviving copy and the
 opaque JAR retain their separate records, and the NuGet inventory stays the same.
+
+The static npm tarball reader checks three cases in the common CI report.
+Physical package manifests supply coordinates and containment, including
+scoped package paths. Manifest declarations and v3 shrinkwrap records supply
+archive references. The [outside package contrast](../cases/npm-archive-outside-bundled-contract/case.json)
+adds one manifest for the package already named in the shrinkwrap. It adds a
+coordinate and containment edge while preserving every archive reference.
+The standalone payload case checks the exact runtime pin absent from its
+physical inventory and the SHA-256 digest of its compressed bytes.
 
 The RPM SQLite contract is an isolated two-package database built from first-party
 empty-payload specs and queried independently with RPM. It is not an OS snapshot.
