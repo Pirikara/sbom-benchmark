@@ -3755,6 +3755,16 @@
       "id": "cargo-selected-patch-contract",
       "path": "cases/cargo-selected-patch-contract/case.json",
       "sha256": "53794c969ef401f36d37d882fcb95638ec1e9ff594a4484e8a80fd21c27cbb45"
+    },
+    {
+      "id": "apk-direct-dependency-contract",
+      "path": "cases/apk-direct-dependency-contract/case.json",
+      "sha256": "61bc582365a77f5e40bc019a176c40c7b976353abe51dfc000001adc0c4e991e"
+    },
+    {
+      "id": "apk-virtual-dependency-contract",
+      "path": "cases/apk-virtual-dependency-contract/case.json",
+      "sha256": "a76d319b5d9f378876d2daba337f02c4455686976c025a8638a3d09971c409a5"
     }
   ]
 }

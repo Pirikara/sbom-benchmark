@@ -26,6 +26,32 @@ def status_records(status):
 
 
 class ContrastCases(unittest.TestCase):
+    def test_apk_versioned_provide_preserves_the_physical_edge(self):
+        controls = []
+        for variant in ('direct', 'virtual'):
+            home = CASES/f'apk-{variant}-dependency-contract'
+            data = (home/'input/lib/apk/db/installed').read_text()
+            # Each field occurs at most once in these two v2 database records.
+            core, leaf = [dict(line.split(':', 1) for line in block.splitlines())
+                          for block in data.strip().split('\n\n')]
+            real = (leaf['P'], leaf['V'])
+            provided = tuple(leaf['p'].split('='))
+            self.assertNotEqual(real[0], provided[0])
+            self.assertNotEqual(real[1], provided[1])
+            required = tuple(core.pop('D').split('='))
+            self.assertEqual(required, real if variant == 'direct' else provided)
+
+            pop = population(home)
+            self.assertTrue({'dependency_edges', 'forbidden_packages'} <= set(pop['metrics']))
+            packages = {p['id']: (p['name'], p['version']) for p in pop['packages']}
+            source = core['P'], core['V']
+            self.assertCountEqual(packages.values(), [source, real])
+            self.assertEqual(pop['forbidden_packages'], [dict(name=provided[0], version=provided[1])])
+            self.assertEqual([(packages[e['from']], packages[e['to']]) for e in pop['dependencies']],
+                             [(source, real)])
+            controls.append(((home/'input/etc/os-release').read_bytes(), core, leaf, pop))
+        self.assertEqual(*controls)
+
     def test_nuget_direct_leaf_adds_only_a_framework_root(self):
         controls = []
         for kind in ('Transitive', 'Direct'):

@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 735 cases are minimized first-party metadata fixtures, not real projects.
+These 737 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -107,6 +107,8 @@ unscored unless a population explicitly defines them.
 | swift | resolved identities and exact tagged versions | coordinate_recall, coordinate_precision | [swift-v3-pins-contract](../cases/swift-v3-pins-contract/case.json) |
 | maven | literal version properties in dependency declarations | coordinate_recall, coordinate_precision | [maven-property-version-contract](../cases/maven-property-version-contract/case.json) |
 | apk | two installed records and one dependency declaration | coordinate_recall, coordinate_precision, dependency_edges | [apk-v2-installed-records-contract](../cases/apk-v2-installed-records-contract/case.json) |
+| apk | An exact direct dependency targets the installed leaf. | coordinate_recall, coordinate_precision, dependency_edges, forbidden_packages | [apk-direct-dependency-contract](../cases/apk-direct-dependency-contract/case.json) |
+| apk | An exact virtual dependency targets the installed leaf. | coordinate_recall, coordinate_precision, dependency_edges, forbidden_packages | [apk-virtual-dependency-contract](../cases/apk-virtual-dependency-contract/case.json) |
 | dpkg | epoch preservation and configuration-only records | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [dpkg-epoch-status-contract](../cases/dpkg-epoch-status-contract/case.json) |
 | dpkg | A versioned Provides entry leaves the installed package inventory unchanged. | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [dpkg-versioned-provides-contract](../cases/dpkg-versioned-provides-contract/case.json) |
 | dpkg | An exact virtual dependency points to its installed provider. | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [dpkg-virtual-dependency-contract](../cases/dpkg-virtual-dependency-contract/case.json) |
@@ -751,7 +753,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 
 | Ecosystem | Coordinates | Package edges | Root declarations | Declared origins | Recorded origins | Source records | Empty inventories | Go replacements | Record edges | Configuration memberships | Archive SHA-256 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| apk | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| apk | 8 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | cargo | 59 | 59 | 52 | 57 | 0 | 51 | 0 | 0 | 2 | 0 | 0 |
 | cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | composer | 20 | 19 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
