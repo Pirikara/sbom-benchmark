@@ -644,6 +644,33 @@ class ContrastCases(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'record dependencies'):
             verify_native.check(home, 'cargo', set(ids.values()), direct=None, edges=edges, record_edges=links)
 
+    def test_npm_adding_the_exact_locked_target_completes_the_existing_edge(self):
+        control = CASES/'npm-interactions-06-contract'
+        changed = CASES/'npm-missing-exact-target-locked-contract'
+        self.assertEqual((control/'input/package.json').read_bytes(), (changed/'input/package.json').read_bytes())
+        before, after = [read(home/'input/package-lock.json') for home in (control, changed)]
+        parent = 'node_modules/benchmark-left'
+        name = 'benchmark-absent'
+        version = before['packages'][parent]['dependencies'][name]
+        location = f'{parent}/node_modules/{name}'
+        added = after['packages'].pop(location)
+        self.assertEqual(added['version'], version)
+        self.assertEqual(before, after)
+
+        left, right = population(control), population(changed)
+        self.assertEqual(left['forbidden_packages'], [dict(name=name, version=version)])
+        self.assertEqual(right['metrics'], [field for field in left['metrics'] if field != 'forbidden_packages'])
+        self.assertNotIn('forbidden_packages', right)
+        package, = [p for p in right['packages'] if p not in left['packages']]
+        origin = dict(kind='download_url', url=added['resolved'])
+        self.assertEqual(package, dict(id='p5', name=name, version=version, declared_origins=[origin]))
+        self.assertEqual(right['packages'], left['packages'] + [package])
+        self.assertEqual(right['dependencies'], left['dependencies'] +
+                         [{'from': 'p1', 'to': package['id'], 'relationship': 'depends_on'}])
+        pointer = '/packages/' + location.replace('/', '~1')
+        self.assertEqual(right['source_records'], left['source_records'] + [
+            dict(package=package['id'], input='input/package-lock.json', pointer=pointer, declared_origins=[origin])])
+
     def test_npm_peer_changes_only_the_plugin_edge(self):
         results = []
         for variant, field in [('regular', 'dependencies'), ('peer', 'peerDependencies')]:

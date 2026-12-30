@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "npm-missing-exact-target-locked-contract",
+  "title": "npm locks an exact target under the declaring package",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package-lock.json",
+        "sha256": "b4d80e3cc67b7fc689e98a49599e2889dd28dadbaa8f73ee45f507691600b11b"
+      },
+      {
+        "path": "input/package.json",
+        "sha256": "a5ef94513a0a7a4c551fcc6629f805a25071373c8572c1832d05938c3d18055d"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "ce4f57312ede461c73c66b5283042ddf4efde8e3f2baddca84f055b5f2ed0893"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "First-party contrast derived from npm-interactions-06-contract. Python 3.12.13 copied the manifest and inserted one exact target record in the lock while preserving the existing bytes. Node.js 22.19.0 with npm 10.9.3 and Arborist 8.0.1 read the virtual tree to verify the added inventory and edge.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/",
+      "https://www.rfc-editor.org/rfc/rfc6901"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package-lock.json",
+      "sha256": "b4d80e3cc67b7fc689e98a49599e2889dd28dadbaa8f73ee45f507691600b11b",
+      "method": "authored fixture metadata",
+      "claim": "One nested lock record supplies the exact benchmark-absent 9.0.0 target and its explicit URL. The requesting package record stays unchanged."
+    },
+    {
+      "path": "input/package.json",
+      "sha256": "a5ef94513a0a7a4c551fcc6629f805a25071373c8572c1832d05938c3d18055d",
+      "method": "authored fixture metadata",
+      "claim": "The root manifest is byte-identical to npm-interactions-06-contract."
+    }
+  ],
+  "limitations": [
+    "Metadata interpretation contract, not an observed installation or a claim that stale/incomplete input is installable.",
+    "Only listed metrics are scored. Source records are logical declarations, not physical installed files or runtime activation.",
+    "Distinct coordinates collapse placement; source_records separately preserve input record locators and their explicit origins."
+  ]
+}

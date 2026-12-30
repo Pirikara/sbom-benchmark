@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 772 independently authored, minimized metadata
-contracts. There are 788 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 773 independently authored, minimized metadata
+contracts. There are 789 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -193,6 +193,8 @@ Seven readers run by default.
 - npm checks virtual trees. For v3 locks, Arborist and npm-package-arg
   distinguish download URLs, Git URLs with revisions and omitted sources at
   each scored location. Only a `resolved` value in the lock counts as explicit.
+  For missing ordinary dependencies, the reader checks literal exact version
+  requests against the locked versions across the case.
 - The pinned uv CLI reads frozen universal project and script trees using
   its preview JSON output. Direct dependencies of the script and the base
   project have base scope. Project extras and groups retain their labels.
