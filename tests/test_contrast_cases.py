@@ -167,6 +167,41 @@ class ContrastCases(unittest.TestCase):
             results.append((mod.replace(specific, f'replace {core} VERSION =>'), pop))
         self.assertEqual(*results)
 
+    def test_maven_tree_leaf_moves_from_package_edge_to_runtime_root(self):
+        trees = []
+        for variant in ['resolved', 'direct-leaf']:
+            home = CASES/f'maven-tree-{variant}-contract'
+            tree = read(home/'input/dependency-tree.json')
+            pop = population(home)
+            self.assertIn('dependency_edges', pop['metrics'])
+            self.assertIn('root_dependencies', pop['metrics'])
+            ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
+            packages, roots, edges = set(), set(), set()
+
+            def visit(node, parent=None):
+                coord = node['groupId'] + ':' + node['artifactId'], node['version']
+                packages.add(coord)
+                if parent is None:
+                    roots.add((coord, 'maven', node['scope']))
+                else:
+                    edges.add((parent, coord))
+                for child in node.get('children', []):
+                    visit(child, coord)
+
+            for child in tree['children']:
+                visit(child)
+            self.assertEqual(set(ids.values()), packages)
+            self.assertEqual({(ids[e['from']], ids[e['to']]) for e in pop['dependencies']}, edges)
+            self.assertEqual({(ids[e['to']], e['scope'], e['name']) for e in pop['root_dependencies']}, roots)
+            trees.append(tree)
+
+        nested, direct = trees
+        mid, = [n for n in nested['children'] if n['artifactId'] == 'benchmark-mid']
+        leaf, = mid.pop('children')
+        self.assertEqual((leaf['artifactId'], leaf['scope']), ('benchmark-leaf', 'runtime'))
+        nested['children'].append(leaf)
+        self.assertEqual(nested, direct)
+
     def test_parent_management_only_supplies_a_missing_version(self):
         results = []
         ns = {'': 'http://maven.apache.org/POM/4.0.0'}

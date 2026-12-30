@@ -3655,6 +3655,11 @@
       "id": "go-exact-miss-fallback-contract",
       "path": "cases/go-exact-miss-fallback-contract/case.json",
       "sha256": "b6ef91780519ea91122a15f725b2786c4069c3d6dff7df45812d6fc9e01d3282"
+    },
+    {
+      "id": "maven-tree-direct-leaf-contract",
+      "path": "cases/maven-tree-direct-leaf-contract/case.json",
+      "sha256": "5c3e40c89b90d3b3999c5d60b69dc2d6781aa2b543d9cb4fbaf3e549ed56cf09"
     }
   ]
 }
