@@ -8,6 +8,53 @@ CASES = Path(__file__).resolve().parents[1] / 'cases'
 
 
 class NuGetDeclarations(TestCase):
+    def check_central_pins(self, case, ref, pins):
+        pop, = json.loads((case/'expected.json').read_text())['populations']
+        self.assertEqual(pop['lifecycle'], 'declared')
+        self.assertIn('root_dependencies', pop['metrics'])
+        self.assertEqual(pop['dependencies'], [])
+        self.assertTrue(all(p['declared_origins'] == [] for p in pop['packages']))
+        packages = {p['id']: (p['name'], p['version']) for p in pop['packages']}
+        name = ref.get('Include').lower()
+        self.assertCountEqual(packages.values(), [(name, v) for v in set(pins.values())])
+        roots = [(packages[r['to']], r['scope'], r['name']) for r in pop.pop('root_dependencies')]
+        self.assertCountEqual(roots, [((name, pins[t]), 'nuget', t) for t in pins])
+        return pop
+
+    def test_compound_conditions_change_only_the_net9_root(self):
+        controls = []
+        for variant, flag in [('v1', 'false'), ('v2', 'true')]:
+            case = CASES/f'nuget-compound-net9-{variant}-contract'
+            project = (case/'input/src/App.csproj').read_bytes()
+            app = ET.fromstring(project)
+            targets = app.findtext('PropertyGroup/TargetFrameworks').split(';')
+            self.assertEqual(targets, ['net8.0', 'net9.0', 'net10.0'])
+            ref, = app.findall('ItemGroup/PackageReference')
+            self.assertEqual(ref.attrib, {'Include': 'Benchmark.Core'})
+            self.assertEqual(list(ref), [])
+            central = ET.parse(case/'input/Directory.Packages.props').getroot()
+            self.assertEqual(central.findtext('PropertyGroup/ManagePackageVersionsCentrally'), 'true')
+            switch = central.find('PropertyGroup/UseCoreV2')
+            self.assertEqual(switch.text, flag)
+
+            # Recognize just these literal branches, without evaluating arbitrary MSBuild.
+            pins = {}
+            versions = central.findall('ItemGroup/PackageVersion')
+            branches = [('net8.0', 'false', '1.0.0'), ('net10.0', 'true', '2.0.0')]
+            for item, (fixed, enabled, version) in zip(versions, branches, strict=True):
+                condition = (f"'$(TargetFramework)' == '{fixed}' Or "
+                             f"('$(TargetFramework)' == 'net9.0' And '$(UseCoreV2)' == '{enabled}')")
+                self.assertEqual(item.attrib, {'Include': ref.get('Include'), 'Version': f'[{version}]',
+                                               'Condition': condition})
+                pins[fixed] = version
+                if switch.text == enabled:
+                    pins['net9.0'] = version
+
+            pop = self.check_central_pins(case, ref, pins)
+            switch.text = None
+            controls.append((project, ET.tostring(central), pop))
+        self.assertEqual(*controls)
+
     def test_conditional_versions_follow_the_framework(self):
         controls = []
         for variant, v8 in [('v1', '1.0.0'), ('v2', '2.0.0')]:
@@ -35,16 +82,7 @@ class NuGetDeclarations(TestCase):
             self.assertEqual(set(pins.values()), {'1.0.0', '2.0.0'})
             self.assertEqual(pins['net8.0'], v8)
 
-            pop, = json.loads((case/'expected.json').read_text())['populations']
-            self.assertEqual(pop['lifecycle'], 'declared')
-            self.assertIn('root_dependencies', pop['metrics'])
-            self.assertEqual(pop['dependencies'], [])
-            self.assertTrue(all(p['declared_origins'] == [] for p in pop['packages']))
-            packages = {p['id']: (p['name'], p['version']) for p in pop['packages']}
-            name = ref.get('Include').lower()
-            self.assertCountEqual(packages.values(), [(name, version) for version in pins.values()])
-            roots = [(packages[r['to']], r['scope'], r['name']) for r in pop.pop('root_dependencies')]
-            self.assertCountEqual(roots, [((name, v), 'nuget', t) for t, v in pins.items()])
+            pop = self.check_central_pins(case, ref, pins)
             controls.append((project, ET.tostring(central.getroot()), pop))
         self.assertEqual(*controls)
 

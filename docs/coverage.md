@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 732 cases are minimized first-party metadata fixtures, not real projects.
+These 734 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -99,6 +99,8 @@ unscored unless a population explicitly defines them.
 | nuget | central opt out | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-central-opt-out-contract](../cases/nuget-central-opt-out-contract/case.json) |
 | nuget | Central package versions assign Benchmark.Core 1.0.0 to net8.0 and 2.0.0 to net9.0. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-conditional-net8-v1-contract](../cases/nuget-conditional-net8-v1-contract/case.json) |
 | nuget | Central package versions assign Benchmark.Core 2.0.0 to net8.0 and 1.0.0 to net9.0. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-conditional-net8-v2-contract](../cases/nuget-conditional-net8-v2-contract/case.json) |
+| nuget | Compound conditions select core v1 for net9.0. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-compound-net9-v1-contract](../cases/nuget-compound-net9-v1-contract/case.json) |
+| nuget | Compound conditions select core v2 for net9.0. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-compound-net9-v2-contract](../cases/nuget-compound-net9-v2-contract/case.json) |
 | nuget | framework-specific selected versions | coordinate_recall, coordinate_precision | [nuget-lock-frameworks-contract](../cases/nuget-lock-frameworks-contract/case.json) |
 | nuget | package and project entries in the same assets target | coordinate_recall, coordinate_precision | [nuget-assets-project-boundary-contract](../cases/nuget-assets-project-boundary-contract/case.json) |
 | swift | resolved identities and exact tagged versions | coordinate_recall, coordinate_precision | [swift-v3-pins-contract](../cases/swift-v3-pins-contract/case.json) |
@@ -765,7 +767,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 106 | 100 | 82 | 102 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
 | npm | 233 | 221 | 159 | 210 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
-| nuget | 66 | 62 | 58 | 60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pypi | 91 | 70 | 56 | 69 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
@@ -955,9 +957,11 @@ only restrict eligible endpoints: no per-package acquisition records are supplie
 Therefore the origin assertions are negative, not positive feed provenance.
 Four single-framework cases check nearest-file selection, overrides, local
 properties and opting out of central package management. Two more exchange
-the exact central versions assigned to net8.0 and net9.0. Only the root
-targets by framework distinguish the answers. The test reads literal
-TargetFramework equality conditions. General MSBuild evaluation, restore,
+the exact central versions assigned to net8.0 and net9.0. A further pair
+combines `Or` and `And` with a literal property. Changing that property
+switches the net9.0 pin while net8.0 and net10.0 keep their versions.
+Only the root targets by framework distinguish the answers in each pair.
+Tests check these exact conditions. General MSBuild evaluation, restore,
 private-assets flow, framework activation and installed package-cache sources
 remain outside its scope.
 

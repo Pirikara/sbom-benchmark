@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "nuget-compound-net9-v2-contract",
+  "title": "Compound conditions select core v2 for net9.0.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Directory.Packages.props",
+        "sha256": "93b2d04a28e4ce8edceb61266b36ae92c9a1377a111c777686bdf39638640a45"
+      },
+      {
+        "path": "input/src/App.csproj",
+        "sha256": "f870a68553b8f6895e74b61a8810714b7e7220593e8a39d3e339030ee25280c9"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "6ce4e07c4a2a4669e6b95b51187ad9216a7287f352a172c479b36ec88b20e5ea"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Each declared target satisfies exactly one PackageVersion condition. The parenthesized conjunction checks both the framework and a literal property defined in the same file.",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management",
+      "https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-conditions",
+      "https://learn.microsoft.com/en-us/nuget/concepts/package-versioning#version-ranges"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/Directory.Packages.props",
+      "sha256": "93b2d04a28e4ce8edceb61266b36ae92c9a1377a111c777686bdf39638640a45",
+      "method": "authored literal metadata",
+      "claim": "With UseCoreV2 set to true, net9.0 selects the v2 pin. The outer alternatives pin net8.0 to 1.0.0 and net10.0 to 2.0.0."
+    },
+    {
+      "path": "input/src/App.csproj",
+      "sha256": "f870a68553b8f6895e74b61a8810714b7e7220593e8a39d3e339030ee25280c9",
+      "method": "authored literal metadata",
+      "claim": "The same unversioned Benchmark.Core reference applies to net8.0, net9.0 and net10.0."
+    }
+  ],
+  "limitations": [
+    "Only these literal property values and conditions are asserted. No external overrides, arbitrary MSBuild expressions, restore or package acquisition are evaluated."
+  ]
+}

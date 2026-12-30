@@ -3740,6 +3740,16 @@
       "id": "maven-bom-beta-first-contract",
       "path": "cases/maven-bom-beta-first-contract/case.json",
       "sha256": "2a6dc73347389632f3638fcf8b7663f61d8613703316dfc754f0c0b1959bd7c9"
+    },
+    {
+      "id": "nuget-compound-net9-v1-contract",
+      "path": "cases/nuget-compound-net9-v1-contract/case.json",
+      "sha256": "b75e25b6682885f9b7077cce47ba101647597215a42fdf59a789aa0ce43311d0"
+    },
+    {
+      "id": "nuget-compound-net9-v2-contract",
+      "path": "cases/nuget-compound-net9-v2-contract/case.json",
+      "sha256": "d1c392132a3abc22606457786376b99e9e4e9ba3b66a703fc8709af7fd8c5e89"
     }
   ]
 }
