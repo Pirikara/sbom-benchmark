@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "gem-archive-without-nested-gem-contract",
+  "title": "The same outer gem declares an external dependency and carries no nested gem.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/host.gem",
+        "sha256": "c2f52b70eaf391d1ef4c841ed7523b44ef02df413d14e4eec1875750687b759e"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "6005a829f7f0b61f466e91f55335702a59a4ee2303e50f526bd29bdeeac00d24"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Derived from the first-party physical containment contract by removing one member. Python 3.12.13 tarfile repacks both layers as USTAR with the retained headers. gzip.compress uses mtime=0 for data.tar.gz.",
+    "specifications": [
+      "https://guides.rubygems.org/what-is-a-gem/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/host.gem",
+      "sha256": "c2f52b70eaf391d1ef4c841ed7523b44ef02df413d14e4eec1875750687b759e",
+      "method": "authored literal metadata",
+      "claim": "The metadata and lib/host.rb bytes match the containment control. The data archive omits vendor/cache/leaf-2.0.0.gem."
+    }
+  ],
+  "limitations": [
+    "Only the supplied archive metadata and physical payload are scored. No resolver or installation is part of the fixture."
+  ]
+}

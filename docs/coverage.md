@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 762 cases are minimized first-party metadata fixtures, not real projects.
+These 763 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -9,7 +9,12 @@ reports which package assertions the validation job cross-checks.
 
 Two more archive populations check six embedded JAR occurrences by owner, path, digest and identity.
 
-Eight artifact populations check physical containment and archive references separately. The WAR includes both a provided library and a launcher JAR outside the library directories. The package edge column counts dependency assertions only.
+Nine artifact populations check physical containment and archive references separately. The WAR includes both a provided library and a launcher JAR outside the library directories. The package edge column counts dependency assertions only.
+
+The two RubyGems containment cases have identical outer gem metadata and
+external dependency declarations. Removing the nested gem removes one
+coordinate and its containment edge. RubyGems reads the package metadata and
+the compressed payload, including embedded JARs where scored.
 
 The table describes assertions, not complete support for every feature of a format.
 Peer occurrences, marker activation, installation, and archive authenticity are
@@ -66,6 +71,7 @@ unscored unless a population explicitly defines them.
 | egg | egg physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [egg-physical-containment-contract](../cases/egg-physical-containment-contract/case.json) |
 | npm-archive | npm-archive physical payload and separate dependency records | coordinate_recall, coordinate_precision, containment_edges, archive_references | [npm-archive-physical-containment-contract](../cases/npm-archive-physical-containment-contract/case.json) |
 | gem-archive | gem-archive physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [gem-archive-physical-containment-contract](../cases/gem-archive-physical-containment-contract/case.json) |
+| gem-archive | The same outer gem declares an external dependency and carries no nested gem. | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [gem-archive-without-nested-gem-contract](../cases/gem-archive-without-nested-gem-contract/case.json) |
 | nuget-archive | nuget-archive physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [nuget-archive-physical-containment-contract](../cases/nuget-archive-physical-containment-contract/case.json) |
 | jar | jar physical payload and separate dependency records | coordinate_recall, coordinate_precision, containment_edges, archive_references | [jar-physical-containment-contract](../cases/jar-physical-containment-contract/case.json) |
 | war | war physical payload and separate dependency records | coordinate_recall, coordinate_precision, containment_edges, archive_references | [war-physical-containment-contract](../cases/war-physical-containment-contract/case.json) |
@@ -787,7 +793,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conda | 4 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | deb | 8 | 4 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| gem | 25 | 21 | 15 | 19 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
+| gem | 26 | 22 | 15 | 19 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | golang | 81 | 77 | 79 | 77 | 0 | 0 | 0 | 77 | 0 | 0 | 0 |
 | hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

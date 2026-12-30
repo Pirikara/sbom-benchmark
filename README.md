@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 762 independently authored, minimized metadata
-contracts. There are 778 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 763 independently authored, minimized metadata
+contracts. There are 779 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -164,7 +164,7 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Five readers run by default.
+Six readers run by default.
 
 - Go checks requirements and replacements before build list selection.
   For workspace cases it compares the member list with the input modules.
@@ -172,6 +172,10 @@ Five readers run by default.
   registry remote or Git URL and revision. Local paths contribute no remote.
   The two platform contracts with record edges also check the gem and
   registry at each spec line.
+- RubyGems reads built `.gem` files with `Gem::Package`. It checks package
+  identities, archive digests, dependency declarations and nested gems.
+  Literal JRuby declarations identify JARs at matching Maven paths.
+  Other JARs in these cases retain their basenames and no version.
 - npm checks virtual trees. For v3 locks, Arborist and npm-package-arg
   distinguish download URLs, Git URLs with revisions and omitted sources at
   each scored location. Only a `resolved` value in the lock counts as explicit.

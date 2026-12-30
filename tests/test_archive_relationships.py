@@ -108,6 +108,21 @@ class ArchiveRelationships(unittest.TestCase):
             self.assertEqual(pop['packages'][1]['version'], '2.0.0')
             self.assertEqual([r['kind'] for r in pop['archive_references']], ['declared'])
 
+    def test_gem_payload_removal_preserves_the_outer_declaration(self):
+        with_child, pop = fixture('gem-archive')
+        without_child, other = fixture('gem-archive', '-without-nested-gem-contract')
+        outer, reduced = members(with_child), members(without_child)
+        self.assertEqual(outer['metadata.gz'], reduced['metadata.gz'])
+        original_data = members(outer.pop('data.tar.gz'))
+        nested = original_data.pop('vendor/cache/leaf-2.0.0.gem')
+        self.assertIn(b'name: leaf', gzip.decompress(members(nested)['metadata.gz']))
+        self.assertEqual(original_data, members(reduced.pop('data.tar.gz')))
+        self.assertEqual(outer, reduced)
+        self.assertEqual(other['packages'], [pop['packages'][0]])
+        self.assertEqual(other['archive_references'], pop['archive_references'])
+        self.assertEqual(other['dependencies'], pop['dependencies'])
+        self.assertEqual(other['containment_edges'], [])
+
     def test_jar_with_group_prefixed_pom_only_member(self):
         raw, pop = fixture('jar')
         jars = {k: unzip(v) for k, v in unzip(raw).items() if k.endswith('.jar')}
