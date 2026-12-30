@@ -3705,6 +3705,16 @@
       "id": "composer-lock-replace-contract",
       "path": "cases/composer-lock-replace-contract/case.json",
       "sha256": "b6ac5d443cd66e960b4b1db2c291893d758817de1d9717e8790bb4020cd147d8"
+    },
+    {
+      "id": "nuget-leaf-transitive-contract",
+      "path": "cases/nuget-leaf-transitive-contract/case.json",
+      "sha256": "cb21df15d52fe72475ae0eb760067891a30c2daa15030f02a53aa3b04cfa6ca6"
+    },
+    {
+      "id": "nuget-leaf-direct-contract",
+      "path": "cases/nuget-leaf-direct-contract/case.json",
+      "sha256": "c301844ab39c15ca231946304d656c819307be60821afa6a9ea2be5ea9fe0d2b"
     }
   ]
 }

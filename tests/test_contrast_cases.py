@@ -20,6 +20,30 @@ def population(home):
 
 
 class ContrastCases(unittest.TestCase):
+    def test_nuget_direct_leaf_adds_only_a_framework_root(self):
+        controls = []
+        for kind in ('Transitive', 'Direct'):
+            home = CASES/f'nuget-leaf-{kind.lower()}-contract'
+            lock = read(home/'input/packages.lock.json')
+            target = lock['dependencies']['net8.0']
+            pop = population(home)
+            self.assertTrue({'root_dependencies', 'dependency_edges'} <= set(pop['metrics']))
+            ids = {p['name']: p['id'] for p in pop['packages']}
+            self.assertEqual({p['name']: p['version'] for p in pop['packages']},
+                             {k.lower(): p['resolved'] for k, p in target.items()})
+            self.assertCountEqual(pop.pop('root_dependencies'),
+                                  [dict(to=ids[k.lower()], scope='nuget', name='net8.0')
+                                   for k, p in target.items() if p['type'] == 'Direct'])
+            leaf = target['Benchmark.Leaf']
+            self.assertEqual(target['Benchmark.Core']['type'], 'Direct')
+            self.assertEqual(target['Benchmark.Core']['dependencies'], {'benchmark.leaf': leaf['resolved']})
+            edge, = pop['dependencies']
+            self.assertEqual((edge['from'], edge['to']), (ids['benchmark.core'], ids['benchmark.leaf']))
+            self.assertEqual(leaf.pop('type'), kind)
+            self.assertEqual(leaf.pop('requested', None), '[2.0.0, )' if kind == 'Direct' else None)
+            controls.append((lock, pop))
+        self.assertEqual(*controls)
+
     def test_composer_exact_requirement_selects_one_advertised_version(self):
         controls = []
         for kind in ('provide', 'replace'):

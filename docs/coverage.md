@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 725 cases are minimized first-party metadata fixtures, not real projects.
+These 727 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -123,6 +123,8 @@ unscored unless a population explicitly defines them.
 | cargo | sparse, Git and registry-index declarations retain their sources | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [cargo-alternate-origins-contract](../cases/cargo-alternate-origins-contract/case.json) |
 | cargo | a qualified dependency selects one of two locked versions | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [cargo-qualified-source-edges-contract](../cases/cargo-qualified-source-edges-contract/case.json) |
 | nuget | case-insensitive dependency edges do not attribute configured feeds | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [nuget-lock-origins-edges-contract](../cases/nuget-lock-origins-edges-contract/case.json) |
+| nuget | Core depends on a transitive leaf package. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies | [nuget-leaf-transitive-contract](../cases/nuget-leaf-transitive-contract/case.json) |
+| nuget | Core depends on a direct leaf package. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies | [nuget-leaf-direct-contract](../cases/nuget-leaf-direct-contract/case.json) |
 | nuget | restored package edges stay separate from feed configuration | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [nuget-assets-origins-edges-contract](../cases/nuget-assets-origins-edges-contract/case.json) |
 | nuget | flat records do not identify feeds or package edges | coordinate_recall, coordinate_precision, declared_origins | [nuget-packages-config-origins-contract](../cases/nuget-packages-config-origins-contract/case.json) |
 | swift | release and branch pins preserve separate version and revision | coordinate_recall, coordinate_precision, declared_origins | [swift-v1-declared-origins-contract](../cases/swift-v1-declared-origins-contract/case.json) |
@@ -758,7 +760,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 102 | 96 | 78 | 98 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
 | npm | 233 | 221 | 159 | 210 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
-| nuget | 64 | 60 | 56 | 60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| nuget | 66 | 62 | 58 | 60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pypi | 91 | 70 | 56 | 69 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
@@ -930,6 +932,10 @@ Data tests check factors, graph edges, project entries, target-scoped roots and
 configuration against literal JSON/XML. Two focused cases add an assets object
 order-invariance pair and a portable/RID target with framework-group fallback.
 All target records remain inventory; the current host does not select a TFM/RID.
+
+In a separate pair of v2 locks the leaf changes from `Transitive` to `Direct`
+with a matching request. This adds one net8.0 root while preserving both
+coordinates and the incoming package edge.
 
 Project nodes are outside the NuGet distribution population. Potential project
 targets include their recorded outgoing package links, without inventing which
