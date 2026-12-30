@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 734 cases are minimized first-party metadata fixtures, not real projects.
+These 735 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -38,6 +38,7 @@ unscored unless a population explicitly defines them.
 | go | The wildcard replacement applies when the version-specific rule names a different release. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements | [go-exact-miss-fallback-contract](../cases/go-exact-miss-fallback-contract/case.json) |
 | bun | A referenced workspace uses its nested package while the root uses the hoisted version. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-workspace-nested-contract](../cases/bun-workspace-nested-contract/case.json) |
 | cargo | An unused patch candidate does not replace the locked registry dependency. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [cargo-unused-patch-contract](../cases/cargo-unused-patch-contract/case.json) |
+| cargo | The lock selects the Git patch matching the exact requirement. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [cargo-selected-patch-contract](../cases/cargo-selected-patch-contract/case.json) |
 | cargo | A workspace member pins core directly and leaves the other workspace dependency unused. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, forbidden_packages | [cargo-workspace-direct-contract](../cases/cargo-workspace-direct-contract/case.json) |
 | cargo | A workspace member inherits core and leaves the other workspace dependency unused. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, forbidden_packages | [cargo-workspace-inherited-contract](../cases/cargo-workspace-inherited-contract/case.json) |
 | npm | npm alias lock contract | coordinate_recall, coordinate_precision, dependency_edges, declared_distribution_urls | [npm-alias-lock-contract](../cases/npm-alias-lock-contract/case.json) |
@@ -751,7 +752,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | Ecosystem | Coordinates | Package edges | Root declarations | Declared origins | Recorded origins | Source records | Empty inventories | Go replacements | Record edges | Configuration memberships | Archive SHA-256 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | apk | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cargo | 58 | 58 | 51 | 56 | 0 | 51 | 0 | 0 | 2 | 0 | 0 |
+| cargo | 59 | 59 | 52 | 57 | 0 | 51 | 0 | 0 | 2 | 0 | 0 |
 | cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | composer | 20 | 19 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1065,9 +1066,11 @@ A separate pair keeps the virtual workspace and lock fixed while one member
 switches from a direct version pin to `workspace = true`. Both declarations
 give the same normal root. The unused workspace dependency stays outside the
 inventory. The TOML test checks the member's declaration and the Cargo reader
-checks the external lock inventory. Inherited package metadata, glob membership,
-patch/replace resolution, selected features and occurrence-level member graphs
-remain outside these contracts.
+checks the external lock inventory. In a patch pair, changing the exact
+requirement moves one Git revision from `patch.unused` to the lock's
+`package` array in place of the registry release. The lock determines the
+selected source. General patch resolution, inherited package metadata, glob
+membership, selected features and occurrence-level member graphs remain gaps.
 
 The Go/Cargo expansion brought the six models to 324 full assignments and 640
 three-factor tuples. Those Go/Cargo models added 120 assignments; vendor contributes three

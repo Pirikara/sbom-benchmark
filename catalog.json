@@ -3750,6 +3750,11 @@
       "id": "nuget-compound-net9-v2-contract",
       "path": "cases/nuget-compound-net9-v2-contract/case.json",
       "sha256": "d1c392132a3abc22606457786376b99e9e4e9ba3b66a703fc8709af7fd8c5e89"
+    },
+    {
+      "id": "cargo-selected-patch-contract",
+      "path": "cases/cargo-selected-patch-contract/case.json",
+      "sha256": "53794c969ef401f36d37d882fcb95638ec1e9ff594a4484e8a80fd21c27cbb45"
     }
   ]
 }

@@ -99,3 +99,25 @@ class ConditionBoundaries(unittest.TestCase):
         self.assertEqual(records, {(name, selected['version'])})
         self.assertEqual(roots, {((name, selected['version']), 'normal')})
         self.assertEqual(edges, set())
+
+    def test_exact_pin_selects_the_previously_unused_git_patch(self):
+        path, records, roots, edges = answer('cargo-selected-patch')
+        control = CASES/'cargo-unused-patch-contract/input'
+        manifest = tomllib.loads((path/'Cargo.toml').read_text())
+        original = tomllib.loads((control/'Cargo.toml').read_text())
+        lock = tomllib.loads((path/'Cargo.lock').read_text())
+        previous = tomllib.loads((control/'Cargo.lock').read_text())
+        patch, = previous['patch']['unused']
+        name, version = patch['name'], patch['version']
+        self.assertNotEqual(original['dependencies'][name], '=' + version)
+        self.assertEqual(manifest, dict(original, dependencies={name: '=' + version}))
+        self.assertEqual(lock, {'version': previous['version'], 'package': [previous['package'][0], patch]})
+        self.assertEqual(records, {(name, version)})
+        self.assertEqual(roots, {((name, version), 'normal')})
+        self.assertEqual(edges, set())
+        source, revision = patch['source'].split('#')
+        url = manifest['patch']['crates-io'][name]['git']
+        self.assertEqual(source, 'git+' + url)
+        pop, = json.loads((path.parent/'expected.json').read_text())['populations']
+        package, = pop['packages']
+        self.assertEqual(package['declared_origins'], [dict(kind='vcs', url=url, revision=revision)])

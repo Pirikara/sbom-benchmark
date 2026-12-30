@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "cargo-selected-patch-contract",
+  "title": "The lock selects the Git patch matching the exact requirement.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Cargo.lock",
+        "sha256": "ea9fdc2105aca03eed32d5705bf6c7581c7a616dc53e56cacea983d94365d321"
+      },
+      {
+        "path": "input/Cargo.toml",
+        "sha256": "53c865b1e3b7a7aaacf52c01edaeaafe011bcb5d542ac0e9f77c8b36a1d9f000"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "79fe1596f5c85f75b35c39a2a84f768f13c913ac452a46fd2cc44b9e4dede93b"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Compared with cargo-unused-patch-contract only the exact dependency requirement changes in the manifest. The supplied lock moves that matching candidate into the selected package array.",
+    "specifications": [
+      "https://doc.rust-lang.org/cargo/reference/overriding-dependencies.html#the-patch-section",
+      "https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/Cargo.lock",
+      "sha256": "ea9fdc2105aca03eed32d5705bf6c7581c7a616dc53e56cacea983d94365d321",
+      "method": "authored literal metadata",
+      "claim": "The core package record uses the same Git source and revision as the unused candidate in cargo-unused-patch-contract. No registry package is locked."
+    },
+    {
+      "path": "input/Cargo.toml",
+      "sha256": "53c865b1e3b7a7aaacf52c01edaeaafe011bcb5d542ac0e9f77c8b36a1d9f000",
+      "method": "authored literal metadata",
+      "claim": "The application now pins core at 2.0.0, retaining the same crates.io patch declaration."
+    }
+  ],
+  "limitations": [
+    "The source and revision are literal lock metadata. No solver run, network lookup, artifact verification or build is asserted."
+  ]
+}
