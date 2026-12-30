@@ -3920,6 +3920,11 @@
       "id": "pnpm-override-used-directly-contract",
       "path": "cases/pnpm-override-used-directly-contract/case.json",
       "sha256": "ff871d71ff3cc6104d3997d8a01ba28dbfcbfdcead08abb0b1a48030dbeae2a8"
+    },
+    {
+      "id": "go-sum-required-module-contract",
+      "path": "cases/go-sum-required-module-contract/case.json",
+      "sha256": "790c983e40a4be5e62fe34a58aa005571e602c948a65f190299aa1d78fe9c0fd"
     }
   ]
 }

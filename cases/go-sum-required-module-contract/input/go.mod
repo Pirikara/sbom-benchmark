@@ -1,0 +1,11 @@
+module modules.example.invalid/benchmark-app-0
+
+go 1.23.0
+
+require (
+ modules.example.invalid/benchmark-core v1.2.3
+ modules.example.invalid/benchmark-leaf v1.4.0 // indirect
+ modules.example.invalid/benchmark-unused v1.8.0
+)
+
+exclude modules.example.invalid/benchmark-core v1.0.0

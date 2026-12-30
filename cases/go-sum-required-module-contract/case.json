@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "go-sum-required-module-contract",
+  "title": "Go checksum history with a direct requirement",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/go.mod",
+        "sha256": "930223753d9bbc5fe7a8fa7627719431e5446c866afb646e9e7f232be20b2a26"
+      },
+      {
+        "path": "input/go.sum",
+        "sha256": "d12e4737c08566883abdff631ac2ef2ce10820a33e005b6b627adf3df436d9c3"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "70e027888fcd9c976a3ee21f8713d7c630b2afad88bdcb595484d08e739108f8"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "First-party contrast with go-interactions-04-contract. The only input change is one direct require entry.",
+    "specifications": [
+      "https://go.dev/ref/mod#go-mod-file-require",
+      "https://go.dev/ref/mod#go-sum-files",
+      "https://go.dev/ref/mod#go-mod-file-exclude"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/go.mod",
+      "sha256": "930223753d9bbc5fe7a8fa7627719431e5446c866afb646e9e7f232be20b2a26",
+      "method": "authored literal metadata",
+      "claim": "The extra require entry declares the module already present in go.sum. The older core version remains excluded."
+    },
+    {
+      "path": "input/go.sum",
+      "sha256": "d12e4737c08566883abdff631ac2ef2ce10820a33e005b6b627adf3df436d9c3",
+      "method": "authored literal metadata",
+      "claim": "The checksum history is byte-identical to go-interactions-04-contract."
+    }
+  ],
+  "limitations": [
+    "The inventory describes literal declarations. Build list selection, package-level edges, download origins and verification of the synthetic checksum are outside this fixture."
+  ]
+}
