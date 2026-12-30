@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 723 cases are minimized first-party metadata fixtures, not real projects.
+These 725 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -671,6 +671,8 @@ unscored unless a population explicitly defines them.
 | bundler | source=path, platform=native, topology=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-interactions-11-contract](../cases/bundler-interactions-11-contract/case.json) |
 | bundler | source=path, platform=native, topology=missing | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bundler-interactions-12-contract](../cases/bundler-interactions-12-contract/case.json) |
 | composer | conflicting-literal-pin | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-conflicting-literal-pin-contract](../cases/composer-conflicting-literal-pin-contract/case.json) |
+| composer | The exact virtual requirement selects the provide link. | coordinate_recall, coordinate_precision, dependency_edges, forbidden_packages | [composer-lock-provide-contract](../cases/composer-lock-provide-contract/case.json) |
+| composer | The exact virtual requirement selects the replace link. | coordinate_recall, coordinate_precision, dependency_edges, forbidden_packages | [composer-lock-replace-contract](../cases/composer-lock-replace-contract/case.json) |
 | composer | scope=prod, source=dist, graph=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-01-contract](../cases/composer-interactions-01-contract/case.json) |
 | composer | scope=prod, source=dist, graph=diamond | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-02-contract](../cases/composer-interactions-02-contract/case.json) |
 | composer | scope=prod, source=git, graph=chain | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [composer-interactions-03-contract](../cases/composer-interactions-03-contract/case.json) |
@@ -742,7 +744,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | apk | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | cargo | 58 | 58 | 51 | 56 | 0 | 51 | 0 | 0 | 2 | 0 | 0 |
 | cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| composer | 18 | 17 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| composer | 20 | 19 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conda | 4 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | deb | 7 | 3 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1148,8 +1150,10 @@ establish an explicit registry URL. A conflicting literal pin must not become a
 selected edge; the same boundary is represented in installed metadata. A
 separate installed capability case distinguishes a provider's own release from
 the version of its virtual capability, without inventing a physical virtual
-package. General solver semantics, aliases, lock-based provide/replace selection
-and platform activation remain gaps.
+package. Two locks vary only the required version of that capability. The
+edge moves between the unique matching `provide` and `replace` records while
+the physical inventory stays fixed. Ambiguous alternatives, general solver
+semantics, aliases and platform activation remain gaps.
 
 Bundler covers all 12 assignments of core source (registry/Git/path), leaf
 platform (ruby/native), and dependency target (present/missing). Native artifact

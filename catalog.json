@@ -3695,6 +3695,16 @@
       "id": "cargo-workspace-inherited-contract",
       "path": "cases/cargo-workspace-inherited-contract/case.json",
       "sha256": "1dc1e2aa47014c823fc69d5c4e4a59a385fa96618d5ce62ce6a2e1521cbf925b"
+    },
+    {
+      "id": "composer-lock-provide-contract",
+      "path": "cases/composer-lock-provide-contract/case.json",
+      "sha256": "826706765cf98ec36966dbc1f121d299ce3191395323488e509788e3d0a261f1"
+    },
+    {
+      "id": "composer-lock-replace-contract",
+      "path": "cases/composer-lock-replace-contract/case.json",
+      "sha256": "b6ac5d443cd66e960b4b1db2c291893d758817de1d9717e8790bb4020cd147d8"
     }
   ]
 }

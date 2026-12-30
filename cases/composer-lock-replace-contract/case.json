@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "composer-lock-replace-contract",
+  "title": "The exact virtual requirement selects the replace link.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/composer.lock",
+        "sha256": "def9fd444c179b32ab5d3a47877c9ff57e2695abbbd0e999dc53d0845cc202cd"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "fd422e7ba394e17cea8495246100fe79033708eab7fddfb96adbe6dc813a35d7"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "The two link versions are disjoint. Only the matching locked package receives the edge. The virtual name has no release record.",
+    "specifications": [
+      "https://getcomposer.org/doc/04-schema.md#provide",
+      "https://getcomposer.org/doc/04-schema.md#replace"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/composer.lock",
+      "sha256": "def9fd444c179b32ab5d3a47877c9ff57e2695abbbd0e999dc53d0845cc202cd",
+      "method": "authored literal metadata",
+      "claim": "Core requires benchmark/api 2.0.0. Only benchmark/fork advertises that exact version via replace."
+    }
+  ],
+  "limitations": [
+    "Limited to exact link versions and a unique match in the supplied records. No solver run, ambiguous choices or root requirements are asserted."
+  ]
+}

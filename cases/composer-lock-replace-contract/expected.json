@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "composer-records",
+      "ecosystem": "composer",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "forbidden_packages"
+      ],
+      "coverage": "All three locked releases are in scope. The exact requirement matches one advertised version of benchmark/api, independent of the advertising package’s own release.",
+      "evidence": [
+        "input/composer.lock"
+      ],
+      "packages": [
+        {
+          "id": "core",
+          "name": "benchmark/core",
+          "version": "1.2.3"
+        },
+        {
+          "id": "provider",
+          "name": "benchmark/provider",
+          "version": "9.0.0"
+        },
+        {
+          "id": "fork",
+          "name": "benchmark/fork",
+          "version": "8.0.0"
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "core",
+          "to": "fork",
+          "relationship": "depends_on"
+        }
+      ],
+      "forbidden_packages": [
+        {
+          "name": "benchmark/api",
+          "version": "1.0.0"
+        },
+        {
+          "name": "benchmark/api",
+          "version": "2.0.0"
+        }
+      ]
+    }
+  ]
+}

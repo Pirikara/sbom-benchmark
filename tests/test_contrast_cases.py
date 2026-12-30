@@ -20,6 +20,30 @@ def population(home):
 
 
 class ContrastCases(unittest.TestCase):
+    def test_composer_exact_requirement_selects_one_advertised_version(self):
+        controls = []
+        for kind in ('provide', 'replace'):
+            home = CASES/f'composer-lock-{kind}-contract'
+            lock = read(home/'input/composer.lock')
+            releases = {p['name']: p for p in lock['packages']}
+            required = releases['benchmark/core'].pop('require')['benchmark/api']
+            offers = {key: (p['name'], p[key]['benchmark/api'])
+                      for p in releases.values() for key in ('provide', 'replace') if key in p}
+            self.assertEqual([key for key, (_, v) in offers.items() if v == required], [kind])
+            self.assertNotIn(required, {p['version'] for p in releases.values()})
+
+            pop = population(home)
+            self.assertTrue({'dependency_edges', 'forbidden_packages'} <= set(pop['metrics']))
+            names = {p['id']: p['name'] for p in pop['packages']}
+            self.assertEqual({p['name']: p['version'] for p in pop['packages']},
+                             {n: p['version'] for n, p in releases.items()})
+            self.assertCountEqual(pop['forbidden_packages'], [dict(name='benchmark/api', version=v)
+                                                             for _, v in offers.values()])
+            edge, = pop.pop('dependencies')
+            self.assertEqual((names[edge['from']], names[edge['to']]), ('benchmark/core', offers[kind][0]))
+            controls.append((lock, pop))
+        self.assertEqual(*controls)
+
     def test_pyproject_include_changes_only_the_check_group_target(self):
         controls = []
         for included in ['base', 'qa']:
