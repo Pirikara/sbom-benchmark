@@ -144,6 +144,39 @@ class ContrastCases(unittest.TestCase):
             controls.append((lock, pop))
         self.assertEqual(*controls)
 
+    def test_uv_platform_indexes_swap_only_record_origins(self):
+        markers = ["sys_platform == 'win32'", "sys_platform != 'win32'"]
+        controls = []
+        for first, second in [('alpha', 'beta'), ('beta', 'alpha')]:
+            home = CASES/f'uv-windows-index-{first}-contract'
+            manifest = tomllib.loads((home/'input/pyproject.toml').read_text())
+            lock = tomllib.loads((home/'input/uv.lock').read_text())
+            pop = population(home)
+            pkg, = pop['packages']
+            self.assertEqual(manifest['project']['dependencies'], [f"{pkg['name']}=={pkg['version']}"])
+            indexes = {i['name']: i['url'] for i in manifest['tool']['uv']['index'] if i['explicit']}
+            self.assertEqual(len(set(indexes.values())), 2)
+            self.assertEqual({o['url'] for o in pkg['declared_origins']}, set(indexes.values()))
+            self.assertEqual(lock['resolution-markers'], markers)
+            root, *entries = lock['package']
+            sources = manifest['tool']['uv']['sources'][pkg['name']]
+            records = {r['pointer']: r for r in pop.pop('source_records')}
+            self.assertEqual(set(records), {'/package/1', '/package/2'})
+            branches = zip((first, second), markers, sources, root['dependencies'], entries, strict=True)
+            for i, (index, marker, source, dep, row) in enumerate(branches, 1):
+                self.assertEqual(source.pop('index'), index)
+                self.assertEqual(source['marker'], marker)
+                self.assertEqual(dep['marker'], marker)
+                self.assertEqual(row['resolution-markers'], [marker])
+                for item in (dep, row):
+                    self.assertEqual((item['name'], item['version']), (pkg['name'], pkg['version']))
+                    self.assertEqual(item.pop('source'), {'registry': indexes[index]})
+                record = records[f'/package/{i}']
+                self.assertEqual((record['input'], record['package']), ('input/uv.lock', pkg['id']))
+                self.assertEqual(record['declared_origins'], [dict(kind='declared_registry', url=indexes[index])])
+            controls.append((manifest, lock, pop))
+        self.assertEqual(*controls)
+
     def test_uv_tools_keeps_extra_and_group_distinct(self):
         controls = []
         for kind, section in [('extra', 'optional-dependencies'), ('group', 'dev-dependencies')]:

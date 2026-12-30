@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 758 independently authored, minimized metadata
-contracts. There are 774 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 760 independently authored, minimized metadata
+contracts. There are 776 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -175,9 +175,13 @@ Five readers run by default.
 - npm checks virtual trees. For v3 locks, Arborist and npm-package-arg
   distinguish download URLs, Git URLs with revisions and omitted sources at
   each scored location. Only a `resolved` value in the lock counts as explicit.
-- The pinned uv CLI reads frozen universal project and script trees.
-  Project checks compare each direct target with its base, extra or group
-  scope and label. The script check covers targets without scope labels.
+- The pinned uv CLI reads frozen universal project and script trees using
+  its preview JSON output. Direct dependencies of the script and the base
+  project have base scope. Project extras and groups retain their labels.
+  The reader matches each external node to one TOML entry by name, version
+  and source. It checks the entry's position and explicit registry, direct
+  URL or Git URL with a full revision. Standalone project locks without a
+  manifest are outside this check.
 - `poetry-core` reads base declarations, extras and groups, including
   optional and included groups. Each requirement must match one candidate
   from `poetry.lock`. This checks direct targets and scopes only. The locked

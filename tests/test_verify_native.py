@@ -22,6 +22,35 @@ class BundlerRecords(unittest.TestCase):
             verify_native.check(home, 'gem', {core, leaf}, direct=None, records=wrong)
 
 
+class UvRecords(unittest.TestCase):
+    def test_lock_positions_follow_sources_even_when_uv_sorts_equal_releases(self):
+        home = verify_native.CASES/'uv-windows-index-beta-contract'
+        path = home/'input/uv.lock'
+        nodes = {
+            'app': dict(name='benchmark-app', version='0.1.0', kind='package', source={'virtual': '.'},
+                        dependencies=[{'id': 'alpha'}, {'id': 'beta'}]),
+        }
+        for index in ('alpha', 'beta'):
+            nodes[index] = dict(name='benchmark-core', version='1.2.3', kind='package', dependencies=[],
+                                source={'registry': {'url': f'https://{index}.example.invalid/simple'}})
+        tree = {'roots': [{'id': 'app'}], 'resolution': nodes}
+        coords, edges, scopes, records = verify_native.uv_graph(path, tree)
+        self.assertEqual(scopes, {(('benchmark-core', '1.2.3'), 'base', '')})
+        verify_native.check(home, 'pypi', coords, direct=coords, edges=edges, scopes=scopes, records=records)
+        other = verify_native.CASES/'uv-windows-index-alpha-contract'
+        with self.assertRaisesRegex(ValueError, 'source records'):
+            verify_native.check(other, 'pypi', coords, direct=coords, edges=edges, scopes=scopes, records=records)
+        nodes['beta']['source'] = nodes['alpha']['source']
+        with self.assertRaisesRegex(ValueError, 'missing uv record'):
+            verify_native.uv_graph(path, tree)
+
+    def test_unsupported_sources_are_not_silently_truncated(self):
+        for source in [{'git': 'https://code.example.invalid/demo.git#main'},
+                       {'url': 'https://archives.example.invalid/demo.zip', 'subdirectory': 'src'}]:
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, 'Unsupported uv source'):
+                verify_native.uv_source(source)
+
+
 class RootScopes(unittest.TestCase):
     def test_same_target_and_label_do_not_imply_the_same_scope(self):
         home = verify_native.CASES/'uv-tools-extra-contract'
