@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "maven-local-parent-override-contract",
+  "title": "The child overrides a locally managed version.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pom.xml",
+        "sha256": "9b34e1b795a7adb11dbd8e8d70aeb5d788b175d294b09610c52d56b1e7ed6961"
+      },
+      {
+        "path": "input/app/pom.xml",
+        "sha256": "4223c92458a2a1f4196f73afbeadfa26004ebc64f489342efa3528119ae63257"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "2f5dfbca37d8112345d3ee95f2f412737931245a562adfd788e355387e9bf41b"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "The relative parent path and all parent coordinates match. Management supplies a default only for a declared dependency without its own version.",
+    "specifications": [
+      "https://maven.apache.org/pom.html",
+      "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pom.xml",
+      "sha256": "9b34e1b795a7adb11dbd8e8d70aeb5d788b175d294b09610c52d56b1e7ed6961",
+      "method": "authored literal metadata",
+      "claim": "The child overrides a locally managed version."
+    },
+    {
+      "path": "input/app/pom.xml",
+      "sha256": "4223c92458a2a1f4196f73afbeadfa26004ebc64f489342efa3528119ae63257",
+      "method": "authored literal metadata",
+      "claim": "The child overrides a locally managed version."
+    }
+  ],
+  "limitations": [
+    "One literal parent and one direct dependency only. No reactor, external lookup, profile, transitive graph or build execution is asserted."
+  ]
+}
