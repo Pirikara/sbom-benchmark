@@ -28,6 +28,42 @@ def status_records(status):
 
 
 class ContrastCases(unittest.TestCase):
+    def test_berry_grouped_key_and_url_keep_distinct_incoming_edges(self):
+        controls = []
+        core = '@benchmark/core'
+        grouped = f'{core}@npm:^1.0.0, {core}@npm:~1.2.0'
+        url = 'https://archives.example.invalid/core-1.2.3.tgz'
+        tarball = f'{core}@{url}'
+
+        def pointer(key):
+            return '/0/' + key.replace('~', '~0').replace('/', '~1')
+
+        for variant, left, right in [('grouped', grouped, tarball), ('tarball', tarball, grouped)]:
+            home = CASES/f'yarn-berry-left-{variant}-contract'
+            manifest = (home/'input/package.json').read_bytes()
+            lock = yaml.safe_load((home/'input/yarn.lock').read_text())
+            app = lock['benchmark-app@workspace:.']
+            self.assertEqual(json.loads(manifest)['devDependencies'], {core: '^1.0.0'})
+            self.assertEqual(grouped.split(', ')[0], f"{core}@{app['dependencies'][core]}")
+            self.assertEqual(lock[grouped]['resolution'], f'{core}@npm:1.2.3')
+            self.assertEqual(lock[tarball]['resolution'], tarball)
+            self.assertEqual(lock[grouped]['version'], lock[tarball]['version'])
+            links = set()
+            for side, target in [('left', left), ('right', right)]:
+                parent = f'benchmark-{side}@npm:1.0.0'
+                request = lock[parent].pop('dependencies')[core]
+                self.assertEqual(f'{core}@{request}', target.split(', ')[-1])
+                links.add((pointer(parent), pointer(target)))
+
+            pop = population(home)
+            records = {r['pointer']: (r['package'], r['declared_origins']) for r in pop['source_records']}
+            self.assertEqual(records[pointer(grouped)], ('core', []))
+            self.assertEqual(records[pointer(tarball)], ('core', [dict(kind='download_url', url=url)]))
+            self.assertEqual({(e['from']['pointer'], e['to']['pointer']) for e in pop.pop('record_dependencies')},
+                             links)
+            controls.append((manifest, lock, pop))
+        self.assertEqual(*controls)
+
     def test_pnpm_bridge_follows_the_importers_peer_through_an_alias(self):
         controls = []
         for via, other in [('1.0.0', '2.0.0'), ('2.0.0', '1.0.0')]:

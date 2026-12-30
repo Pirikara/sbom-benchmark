@@ -93,6 +93,19 @@ class ComposerGraph(unittest.TestCase):
             verify_native.composer_graph({'records': records, 'roots': {}})
 
 
+class YarnBerryGraph(unittest.TestCase):
+    def test_swapping_equal_version_targets_preserves_only_coordinate_edges(self):
+        home = verify_native.CASES/'yarn-berry-left-grouped-contract'
+        other = verify_native.CASES/'yarn-berry-left-tarball-contract'
+        pop = verify_native.population(other, 'npm')
+        ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
+        edges = {(ids[e['from']], ids[e['to']]) for e in pop['dependencies']}
+        links = {tuple((e[k]['input'], e[k]['pointer']) for k in ('from', 'to'))
+                 for e in pop['record_dependencies']}
+        with self.assertRaisesRegex(ValueError, 'record dependencies'):
+            verify_native.check(home, 'npm', set(ids.values()), direct=None, edges=edges, record_edges=links)
+
+
 class PnpmGraph(unittest.TestCase):
     def test_same_coordinate_with_another_peer_fails_only_the_record_edge(self):
         home = verify_native.CASES/'pnpm-bridge-peer-v1-contract'
@@ -109,11 +122,11 @@ class PnpmGraph(unittest.TestCase):
             'roots': [], 'links': [],
         }
         path = home/'input/pnpm-lock.yaml'
-        coords, edges, _, _, links = verify_native.pnpm_graph(path, graph)
+        coords, edges, _, _, links = verify_native.node_lock_graph(path, graph)
         result = verify_native.check(home, 'npm', coords, edges=edges, direct=None, record_edges=links)
         self.assertIn('record_dependencies', result['checked'])
         graph['edges'][0] = bridge, second
-        coords, edges, _, _, wrong = verify_native.pnpm_graph(path, graph)
+        coords, edges, _, _, wrong = verify_native.node_lock_graph(path, graph)
         with self.assertRaisesRegex(ValueError, 'record dependencies'):
             verify_native.check(home, 'npm', coords, edges=edges, direct=None, record_edges=wrong)
 

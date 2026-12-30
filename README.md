@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 756 independently authored, minimized metadata
-contracts. There are 772 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 758 independently authored, minimized metadata
+contracts. There are 774 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -144,10 +144,11 @@ and run
 
 ```sh
 npm ci --prefix tools/pnpm-reader --ignore-scripts --no-audit --no-fund
+npm ci --prefix tools/yarn-reader --ignore-scripts --no-audit --no-fund
 cargo build --locked --manifest-path tools/cargo-reader/Cargo.toml
 (cd tools/nuget-reader && dotnet build)
 details="$(mktemp)"
-python3 tools/verify_native.py --details --rattler --pnpm \
+python3 tools/verify_native.py --details --rattler --pnpm --yarn-berry \
   --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks \
   --nuget-reader tools/nuget-reader/bin/Debug/net10.0/NuGetReader.dll \
   --composer-phar "$(command -v composer)" \
@@ -187,6 +188,13 @@ to read v9 locks. It checks importer scopes, aliases, explicit tarball URLs
 and snapshot links with their peer suffixes intact. In the link-only workspace,
 referenced members supply names and versions from their own manifests.
 The v6 locks and the basis for package exclusions remain outside this check.
+
+The Yarn Berry reader uses `@yarnpkg/core` and `@yarnpkg/parsers` for the
+v8 and v10 locks. It preserves grouped keys as single records and follows
+locked references from workspace manifests, including relative patch
+references and name-only root overrides. Standalone locks supply all external
+entries. Only explicit tarball URLs count as origins in these cases.
+The reader skips Yarn Classic and never installs packages or applies patches.
 
 The Cargo reader checks external coordinates, edges and requested source and
 record facts. Where a manifest accompanies the lock, `cargo_toml` reads

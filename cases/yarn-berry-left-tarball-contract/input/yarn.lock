@@ -1,0 +1,41 @@
+__metadata:
+  version: 10
+  cacheKey: 10c0
+
+"benchmark-app@workspace:.":
+  version: 0.0.0-use.local
+  resolution: benchmark-app@workspace:.
+  dependencies:
+    "@benchmark/core": "npm:^1.0.0"
+    benchmark-left: "npm:1.0.0"
+    benchmark-right: "npm:1.0.0"
+  languageName: unknown
+  linkType: soft
+
+"@benchmark/core@npm:^1.0.0, @benchmark/core@npm:~1.2.0":
+  version: 1.2.3
+  resolution: "@benchmark/core@npm:1.2.3"
+  languageName: node
+  linkType: hard
+
+"@benchmark/core@https://archives.example.invalid/core-1.2.3.tgz":
+  version: 1.2.3
+  resolution: "@benchmark/core@https://archives.example.invalid/core-1.2.3.tgz"
+  languageName: node
+  linkType: hard
+
+"benchmark-left@npm:1.0.0":
+  version: 1.0.0
+  resolution: benchmark-left@npm:1.0.0
+  dependencies:
+    "@benchmark/core": "https://archives.example.invalid/core-1.2.3.tgz"
+  languageName: node
+  linkType: hard
+
+"benchmark-right@npm:1.0.0":
+  version: 1.0.0
+  resolution: benchmark-right@npm:1.0.0
+  dependencies:
+    "@benchmark/core": "npm:~1.2.0"
+  languageName: node
+  linkType: hard
