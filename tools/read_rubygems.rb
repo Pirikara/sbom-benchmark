@@ -35,6 +35,13 @@ def read_gem(bytes)
       requirement = dep.requirement.to_s
       [dep.name, dep.type, requirement == '>= 0' ? '' : requirement]
     end,
+    exact_runtime_dependencies: spec.runtime_dependencies.filter_map do |dep|
+      constraints = dep.requirement&.requirements
+      next unless constraints&.one?
+
+      operator, version = constraints.first
+      [dep.name, version.to_s] if operator == '='
+    end,
     requirements: spec.requirements,
     jars: jars,
     nested: nested,

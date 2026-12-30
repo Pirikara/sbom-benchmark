@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 766 cases are minimized first-party metadata fixtures, not real projects.
+These 767 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -9,12 +9,16 @@ reports which package assertions the validation job cross-checks.
 
 Two more archive populations check six embedded JAR occurrences by owner, path, digest and identity.
 
-Nine artifact populations check physical containment and archive references separately. The WAR includes both a provided library and a launcher JAR outside the library directories. The package edge column counts dependency assertions only.
+Ten artifact populations check physical containment and archive references separately. The WAR includes both a provided library and a launcher JAR outside the library directories. The package edge column counts dependency assertions only.
 
 The two RubyGems containment cases have identical outer gem metadata and
 external dependency declarations. Removing the nested gem removes one
 coordinate and its containment edge. RubyGems reads the package metadata and
 the compressed payload, including embedded JARs where scored.
+
+A second RubyGems pair keeps an exact runtime declaration and the original
+notice file. The first payload lacks the declared coordinate. The second
+carries the matching nested gem and scores its physical containment.
 
 The installed gemspec pair keeps the three packages, version constraints and
 legacy fallback declarations. Changing the typed dependency method from
@@ -765,6 +769,7 @@ unscored unless a population explicitly defines them.
 | npm | npm v2 local link and compatibility tree | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [npm-v2-local-link-contract](../cases/npm-v2-local-link-contract/case.json) |
 | npm-archive | npm archive identity and exact digest | artifact_sha256, coordinate_precision, coordinate_recall, declared_origins, dependency_edges, forbidden_packages | [npm-archive-payload-contract](../cases/npm-archive-payload-contract/case.json) |
 | gem-archive | gem archive identity and exact digest | artifact_sha256, coordinate_precision, coordinate_recall, declared_origins, dependency_edges, forbidden_packages | [gem-archive-payload-contract](../cases/gem-archive-payload-contract/case.json) |
+| gem-archive | The pinned dependency is present as a nested gem. | coordinate_recall, coordinate_precision, containment_edges, archive_references | [gem-archive-pinned-dependency-bundled-contract](../cases/gem-archive-pinned-dependency-bundled-contract/case.json) |
 | shards | Crystal Shards v1 Git identity | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [shards-v1-git-contract](../cases/shards-v1-git-contract/case.json) |
 | shards | Crystal Shards v2 Git identity | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [shards-v2-git-contract](../cases/shards-v2-git-contract/case.json) |
 | github-actions | Action subpath and reusable workflow | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, forbidden_packages | [github-actions-uses-contract](../cases/github-actions-uses-contract/case.json) |
@@ -801,7 +806,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conda | 4 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | deb | 8 | 4 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| gem | 29 | 25 | 17 | 21 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
+| gem | 30 | 25 | 17 | 21 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | golang | 81 | 77 | 79 | 77 | 0 | 0 | 0 | 77 | 0 | 0 | 0 |
 | hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

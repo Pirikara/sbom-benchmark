@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "gem-records",
+      "ecosystem": "gem",
+      "lifecycle": "artifact",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "containment_edges",
+        "archive_references"
+      ],
+      "coverage": "The outer gem still declares the same exact runtime requirement. A complete gem with that coordinate is physically nested under vendor/cache.",
+      "evidence": [
+        "input/submission.gem"
+      ],
+      "packages": [
+        {
+          "id": "parcel",
+          "name": "benchmark-parcel",
+          "version": "3.0.0.pre.2"
+        },
+        {
+          "id": "nested",
+          "name": "benchmark-not-bundled",
+          "version": "1.2.3"
+        }
+      ],
+      "containment_edges": [
+        {
+          "from": "parcel",
+          "to": "nested"
+        }
+      ],
+      "archive_references": [
+        {
+          "owner": "parcel",
+          "path": "metadata.gz",
+          "ecosystem": "gem",
+          "name": "benchmark-not-bundled",
+          "kind": "declared",
+          "requirement": "= 1.2.3",
+          "scope": "runtime"
+        }
+      ]
+    }
+  ]
+}

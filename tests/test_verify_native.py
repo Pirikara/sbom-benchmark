@@ -8,6 +8,17 @@ from unittest.mock import patch
 from tools import verify_native
 
 
+class RubyGemsArchives(unittest.TestCase):
+    def test_an_exact_runtime_pin_is_excludable_only_when_absent(self):
+        cases = verify_native.CASES
+        paths = [cases/f'gem-archive-{variant}-contract/input/submission.gem'
+                 for variant in ('payload', 'pinned-dependency-bundled')]
+        graphs = json.loads(verify_native.command('ruby', verify_native.ROOT/'tools/read_rubygems.rb', *paths))
+        left, right = (verify_native.rubygems_archive(graphs[str(path)])[1] for path in paths)
+        self.assertEqual(left['forbidden_packages'], {('benchmark-not-bundled', '1.2.3')})
+        self.assertEqual(right['forbidden_packages'], set())
+
+
 class RubyGemspec(unittest.TestCase):
     def test_dynamic_version_is_read_without_running_the_expression(self):
         template = (verify_native.CASES/'gemspec-unknown-root-version-contract/input/benchmark.gemspec').read_text()

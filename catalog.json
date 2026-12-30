@@ -3910,6 +3910,11 @@
       "id": "gem-installed-development-only-contract",
       "path": "cases/gem-installed-development-only-contract/case.json",
       "sha256": "7f59ca2c8b108af95d1ae17f5c5fba786f4184aca905d7f21c4ee3005f3c1d95"
+    },
+    {
+      "id": "gem-archive-pinned-dependency-bundled-contract",
+      "path": "cases/gem-archive-pinned-dependency-bundled-contract/case.json",
+      "sha256": "643c66c78915dc077a1745ca3daa60586d7d025d35065d8eb55555207c2ee2eb"
     }
   ]
 }
