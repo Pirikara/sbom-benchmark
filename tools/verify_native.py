@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import tomllib
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / 'cases'
@@ -559,15 +560,37 @@ def maven_scopes(projects, output):
     return scopes
 
 
-def verify_maven(maven_home):
-    # Read only the applications in these three pairs, never the parent as a project.
+def standalone_maven_pom(path):
+    ns = {'': 'http://maven.apache.org/POM/4.0.0'}
+    pom = ET.parse(path).getroot()
+    imported_scopes = pom.findall('.//dependencyManagement/dependencies/dependency/scope', ns)
+    return pom.find('parent', ns) is None and all((e.text or '').strip() != 'import' for e in imported_scopes)
+
+
+def maven_projects():
+    # Explicitly list application POMs in the pairs with a local parent or BOM.
     patterns = ('maven-local-parent-*-contract/input/app/pom.xml',
                 'maven-local-bom-*-contract/input/pom.xml',
-                'maven-bom-*-first-contract/input/pom.xml')
-    projects = sorted(path for pattern in patterns for path in CASES.glob(pattern))
+                'maven-bom-*-first-contract/input/pom.xml',
+                'maven-managed-precedence-contract/input/pom.xml',
+                'maven-managed-reordered-contract/input/pom.xml')
+    projects = [path for pattern in patterns for path in CASES.glob(pattern)]
+    for home in sorted(CASES.glob('maven-interactions-*-contract')):
+        paths = sorted((home/'input').rglob('pom.xml'))
+        # An interaction case needs a complete local model for every project.
+        if all(standalone_maven_pom(path) for path in paths):
+            projects.extend(paths)
+    return sorted(projects)
+
+
+def verify_maven(maven_home):
+    projects = maven_projects()
     output = command('java', '--class-path', maven_home/'lib/*', ROOT/'tools/ReadMaven.java', *projects)
+    by_case = {}
     for path, scopes in maven_scopes(projects, output).items():
         home = CASES / path.relative_to(CASES).parts[0]
+        by_case.setdefault(home, set()).update(scopes)
+    for home, scopes in by_case.items():
         coords = {coord for coord, _ in scopes}
         yield check(home, 'maven', coords, direct=coords, scopes={(c, 'maven', s) for c, s in scopes})
 

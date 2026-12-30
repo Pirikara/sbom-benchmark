@@ -2,6 +2,7 @@
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from tools import verify_native
 
@@ -114,6 +115,35 @@ class PoetryGraph(unittest.TestCase):
 
 
 class MavenModels(unittest.TestCase):
+    def test_maven_uses_only_interaction_projects_with_local_models(self):
+        cases = verify_native.CASES
+        actual = {p.relative_to(cases).parts[0] for p in verify_native.maven_projects()
+                  if p.relative_to(cases).parts[0].startswith('maven-interactions-')}
+        want = set()
+        for path in cases.glob('maven-interactions-*/evidence/conditions.json'):
+            conditions = verify_native.read(path)
+            if conditions['parent'] == 'none' and conditions['version'] in {'explicit', 'managed'}:
+                want.add(path.parents[1].name)
+        self.assertTrue(want)
+        self.assertEqual(actual, want)
+
+    def test_nested_maven_projects_form_one_population(self):
+        home = verify_native.CASES/'maven-interactions-05-contract'
+        main = home/'input/pom.xml'
+        nested = home/'input/nested/pom.xml'
+        model_output = (
+            f'{main}\torg.benchmark:benchmark-core\t1.2.3\truntime\n'
+            f'{main}\torg.benchmark:benchmark-tools\t3.1.0\tcompile\n'
+            f'{nested}\torg.benchmark:benchmark-core\t2.2.3\truntime\n'
+            f'{nested}\torg.benchmark:benchmark-tools\t4.1.0\tcompile\n'
+        )
+        with patch.object(verify_native, 'maven_projects', return_value=[main, nested]), \
+                patch.object(verify_native, 'command', return_value=model_output):
+            row, = verify_native.verify_maven(Path('/unused'))
+        self.assertEqual(row['case'], home.name)
+        self.assertEqual(row['checked'], ['coordinates', 'root_scopes', 'root_targets'])
+        self.assertEqual(row['outside_reader_scope'], ['declared_origins', 'dependency_edges'])
+
     def test_scopes_and_versions_belong_to_each_application(self):
         child = Path('parent/input/app/pom.xml')
         app = Path('bom/input/pom.xml')
