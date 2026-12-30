@@ -3960,6 +3960,11 @@
       "id": "npm-archive-outside-bundled-contract",
       "path": "cases/npm-archive-outside-bundled-contract/case.json",
       "sha256": "01e05bd8ff51f9b166770f35a8525adbda71d34a189cf8a6fbc111c51bd4e996"
+    },
+    {
+      "id": "egg-vendored-payload-present-contract",
+      "path": "cases/egg-vendored-payload-present-contract/case.json",
+      "sha256": "5f024931b0a46cd0d400b801f7cfa8b61251744a66bf2ea903925027a4f21261"
     }
   ]
 }

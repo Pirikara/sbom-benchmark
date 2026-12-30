@@ -1,12 +1,15 @@
 """Check authored answers with package-manager readers. Never install or run a fixture."""
 import argparse
 import base64
+import csv
+from email.parser import BytesHeaderParser
 from hashlib import sha256
-from io import BytesIO
+from io import BytesIO, StringIO
 import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+from stat import S_IFMT, S_IFREG
 import subprocess
 import sys
 import tarfile
@@ -16,6 +19,8 @@ import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 import yaml
+from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / 'cases'
@@ -571,6 +576,89 @@ def verify_npm_archives():
         yield check_archive_fields(home, 'npm', row, observed)
 
 
+def python_archive_metadata(archive, member):
+    metadata = BytesHeaderParser().parsebytes(archive.read(str(member)))
+    name, = metadata.get_all('Name', [])
+    version, = metadata.get_all('Version', [])
+    owner = canonicalize_name(name.strip(), validate=True), version.strip()
+    if not owner[1]:
+        raise ValueError(f'{member}: missing distribution version')
+    references = set()
+    for header in metadata.get_all('Requires-Dist', []):
+        declaration = str(header).strip()
+        requirement = Requirement(declaration)
+        suffix = declaration[len(requirement.name):].strip()
+        references.add((owner, str(member), 'pypi', requirement.name, 'declared', suffix, '', ''))
+    return owner, references
+
+
+def record_python_payloads(archive, files, record):
+    with StringIO(archive.read(str(record)).decode('utf-8'), newline='') as content:
+        payloads = set()
+        for filename, _, _ in csv.reader(content, strict=True):
+            relative = PurePosixPath(filename)
+            if (relative.is_absolute() or '..' in relative.parts or str(relative) != filename or '\\' in filename):
+                continue
+            if relative.suffix != '.py' or any(part.lower().endswith(('.dist-info', '.egg-info'))
+                                               or part == 'EGG-INFO' for part in relative.parts):
+                continue
+            member = record.parent.parent / relative
+            if member in files:
+                archive.read(str(member))
+                payloads.add(member)
+    return payloads
+
+
+def python_zip_archive(path):
+    with ZipFile(path) as archive:
+        zip_member_names(archive, path)
+        files = set()
+        for entry in archive.infolist():
+            if entry.is_dir() or (entry.create_system == 3 and S_IFMT(entry.external_attr >> 16) not in (0, S_IFREG)):
+                continue
+            member = PurePosixPath(entry.filename)
+            if member.is_absolute() or '..' in member.parts or str(member) != entry.filename or '\\' in entry.filename:
+                raise ValueError(f'{path}: invalid ZIP member path {entry.filename}')
+            files.add(member)
+        dist_metadata = {file for file in files if file.name == 'METADATA' and file.parent.name.endswith('.dist-info')}
+        if path.suffix == '.whl':
+            root, = (file for file in dist_metadata if len(file.parts) == 2 and file.with_name('WHEEL') in files)
+        else:
+            root = PurePosixPath('EGG-INFO/PKG-INFO')
+        if root not in files:
+            raise ValueError(f'{path}: missing root distribution metadata')
+        outer, references = python_archive_metadata(archive, root)
+        coordinates, containment, claimed = {outer}, set(), set()
+        for metadata in sorted(dist_metadata):
+            if len(metadata.parts) < 3:
+                continue
+            record = metadata.with_name('RECORD')
+            if record not in files:
+                continue
+            payloads = record_python_payloads(archive, files, record)
+            if not payloads:
+                continue
+            owner, declared = python_archive_metadata(archive, metadata)
+            if owner in coordinates or payloads & claimed:
+                raise ValueError(f'{path}: ambiguous vendored distribution at {metadata}')
+            claimed.update(payloads)
+            coordinates.add(owner)
+            containment.add((outer, owner))
+            references.update(declared)
+    return coordinates, {'archive_references': references, 'containment_edges': containment}
+
+
+def verify_python_zip_archives():
+    for extension in ('whl', 'egg'):
+        for path in sorted(CASES.glob(f'*/input/*.{extension}')):
+            home = path.parents[1]
+            if 'containment_edges' not in population(home, 'pypi')['metrics']:
+                continue
+            coordinates, observed = python_zip_archive(path)
+            row = check(home, 'pypi', coordinates, direct=None, edges=set())
+            yield check_archive_fields(home, 'pypi', row, observed)
+
+
 def composer_graph(lock):
     packages, records = {}, set()
     for pointer, row in lock['records'].items():
@@ -1110,7 +1198,8 @@ if __name__ == '__main__':
     readers = [('go', verify_go), ('bundler', verify_bundler), ('rubygems', verify_rubygems),
                ('npm', verify_npm), ('uv', verify_uv),
                ('poetry', verify_poetry), ('gradle', verify_gradle), ('jvm-archives', verify_jvm_archives),
-               ('nuget-archives', verify_nuget_archives), ('npm-archives', verify_npm_archives)]
+               ('nuget-archives', verify_nuget_archives), ('npm-archives', verify_npm_archives),
+               ('python-zip-archives', verify_python_zip_archives)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:

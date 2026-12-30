@@ -54,6 +54,17 @@ class ArchiveRelationships(unittest.TestCase):
                 manifest = tomllib.loads(files['fixture_host-1.0.0/Cargo.toml'].decode())
                 self.assertEqual(manifest['dependencies']['renamed'], {'package':'leaf','version':'2'})
 
+    def test_egg_vendored_record_gains_containment_when_its_payload_is_added(self):
+        original, before = fixture('egg')
+        extended, after = fixture('egg', '-vendored-payload-present-contract')
+        files = unzip(extended)
+        self.assertEqual(files.pop('fixture_host/_vendor/ghost/missing.py'), b'__version__ = "3.0.0"\n')
+        self.assertEqual(files, unzip(original))
+        self.assertEqual(after['packages'], before['packages'] + [dict(id='p3', name='ghost', version='3.0.0')])
+        self.assertEqual(after['containment_edges'], before['containment_edges'] + [{'from': 'p1', 'to': 'p3'}])
+        for field in ('metrics', 'archive_references', 'dependencies'):
+            self.assertEqual(after[field], before[field])
+
     def test_embedded_jars(self):
         for fmt in ['gem-archive', 'nuget-archive']:
             raw, pop = fixture(fmt, '-embedded-jars-contract')

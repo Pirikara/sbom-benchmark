@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 776 cases are minimized first-party metadata fixtures, not real projects.
+These 777 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -82,6 +82,7 @@ unscored unless a population explicitly defines them.
 | sdist | sdist physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [sdist-physical-containment-contract](../cases/sdist-physical-containment-contract/case.json) |
 | wheel | wheel physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [wheel-physical-containment-contract](../cases/wheel-physical-containment-contract/case.json) |
 | egg | egg physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [egg-physical-containment-contract](../cases/egg-physical-containment-contract/case.json) |
+| egg | Egg archive includes the payload named in the vendored RECORD | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [egg-vendored-payload-present-contract](../cases/egg-vendored-payload-present-contract/case.json) |
 | npm-archive | npm-archive physical payload and separate dependency records | coordinate_recall, coordinate_precision, containment_edges, archive_references | [npm-archive-physical-containment-contract](../cases/npm-archive-physical-containment-contract/case.json) |
 | npm-archive | npm archive adds the locked outside package to its payload | coordinate_recall, coordinate_precision, containment_edges, archive_references | [npm-archive-outside-bundled-contract](../cases/npm-archive-outside-bundled-contract/case.json) |
 | gem-archive | gem-archive physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [gem-archive-physical-containment-contract](../cases/gem-archive-physical-containment-contract/case.json) |
@@ -828,7 +829,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | nuget | 69 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| pypi | 101 | 78 | 66 | 75 | 1 | 56 | 1 | 0 | 0 | 0 | 4 |
+| pypi | 102 | 79 | 66 | 75 | 1 | 56 | 1 | 0 | 0 | 0 | 4 |
 | r | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rpm | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shards | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -901,6 +902,15 @@ adds one manifest for the package already named in the shrinkwrap. It adds a
 coordinate and containment edge while preserving every archive reference.
 The standalone payload case checks the exact runtime pin absent from its
 physical inventory and the SHA-256 digest of its compressed bytes.
+
+The static wheel and egg reader checks three cases in the common CI report.
+It reads the outer Python metadata and checks whether a vendored
+`.dist-info/RECORD` names a Python payload present in the archive. The
+[egg payload contrast](../cases/egg-vendored-payload-present-contract/case.json)
+adds that one named file, leaving the existing `METADATA`, `RECORD` and
+outer `PKG-INFO` byte-identical. The added file makes the vendored package
+eligible for inventory and containment. The outer requirement remains an
+archive declaration reference.
 
 The RPM SQLite contract is an isolated two-package database built from first-party
 empty-payload specs and queried independently with RPM. It is not an OS snapshot.
