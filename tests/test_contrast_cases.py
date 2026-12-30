@@ -98,16 +98,27 @@ class ContrastCases(unittest.TestCase):
         self.assertEqual(*controls)
 
     def test_composer_exact_requirement_selects_one_advertised_version(self):
+        self.check_composer_links('lock', [('provide', 'provide'), ('replace', 'replace')])
+
+    def test_composer_self_version_matches_only_the_replacing_release(self):
+        self.check_composer_links('self-version', [('match', 'replace'), ('miss', 'provide')])
+
+    def check_composer_links(self, pair, variants):
         controls = []
-        for kind in ('provide', 'replace'):
-            home = CASES/f'composer-lock-{kind}-contract'
+        for variant, kind in variants:
+            home = CASES/f'composer-{pair}-{variant}-contract'
             lock = read(home/'input/composer.lock')
             releases = {p['name']: p for p in lock['packages']}
             required = releases['benchmark/core'].pop('require')['benchmark/api']
             offers = {key: (p['name'], p[key]['benchmark/api'])
                       for p in releases.values() for key in ('provide', 'replace') if key in p}
+            if pair == 'self-version':
+                fork, constraint = offers['replace']
+                self.assertEqual(constraint, 'self.version')
+                offers['replace'] = fork, releases[fork]['version']
+            else:
+                self.assertNotIn(required, {p['version'] for p in releases.values()})
             self.assertEqual([key for key, (_, v) in offers.items() if v == required], [kind])
-            self.assertNotIn(required, {p['version'] for p in releases.values()})
 
             pop = population(home)
             self.assertTrue({'dependency_edges', 'forbidden_packages'} <= set(pop['metrics']))
