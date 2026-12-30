@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 769 cases are minimized first-party metadata fixtures, not real projects.
+These 770 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -189,6 +189,7 @@ unscored unless a population explicitly defines them.
 | conan | retained candidates do not establish a selected graph | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [conan-v2-candidate-set-contract](../cases/conan-v2-candidate-set-contract/case.json) |
 | gradle | per-configuration project and buildscript locks | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-legacy-configurations-contract](../cases/gradle-legacy-configurations-contract/case.json) |
 | gradle | per-configuration fallback during migration | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-partial-migration-contract](../cases/gradle-partial-migration-contract/case.json) |
+| gradle | legacy annotation processor fallback after removing a unified empty record | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-annotation-processor-legacy-contract](../cases/gradle-annotation-processor-legacy-contract/case.json) |
 | gradle | explicit empty lock state overrides stale records | empty_inventory | [gradle-migrated-empty-contract](../cases/gradle-migrated-empty-contract/case.json) |
 | gradle | configuration-specific module versions and empty configurations | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [gradle-configurations-contract](../cases/gradle-configurations-contract/case.json) |
 | pub | hosted, Git subdirectory and local locked records | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [pub-hosted-git-path-contract](../cases/pub-hosted-git-path-contract/case.json) |
@@ -816,7 +817,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| maven | 106 | 100 | 82 | 102 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
+| maven | 107 | 101 | 82 | 103 | 0 | 0 | 2 | 0 | 0 | 17 | 0 |
 | npm | 241 | 228 | 166 | 217 | 0 | 142 | 4 | 0 | 91 | 0 | 1 |
 | nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1203,12 +1204,21 @@ into a project-wide configuration union. Comment-only module lookalikes and the
 order, configuration order, blank lines and LF/CRLF while retaining identical
 expectations and a prerelease version. A valid empty lock tests false positives.
 
-Three separate cases cover legacy locks and migration. A unified record, including
-an explicit empty configuration, supersedes only the corresponding legacy lock
+Four cases cover legacy locks and migration. A unified record, including
+an explicit empty configuration, supersedes the corresponding legacy lock
 in the same project and build context. Unmigrated configurations retain their
-own files as evidence. These inventories establish neither dependency edges
-nor acquisition URLs. Settings scripts, custom locations, build execution,
-configuration activation and hashes/licenses remain unscored.
+own files as evidence. The [annotation processor contrast](../cases/gradle-annotation-processor-legacy-contract/case.json)
+removes only `annotationProcessor` from the unified empty list. The unchanged
+legacy file now supplies the retired pin to that configuration. The separate
+legacy compile classpath pin is still superseded by the unified compile record.
+
+The static reader checks 20 cases in CI, including 17 with configuration
+memberships and two with explicit empty inventories. See the
+[Gradle migration guide](https://docs.gradle.org/current/userguide/dependency_locking.html#migrating_your_legacy_lockfile)
+and the [Gradle 8.14.7 fallback implementation](https://github.com/gradle/gradle/blob/v8.14.7/platforms/software/dependency-management/src/main/java/org/gradle/internal/locking/DefaultDependencyLockingProvider.java#L147-L154).
+Build execution, dependency graphs, acquisition URLs, settings scripts, custom
+locations, configuration activation, hashes and licenses are outside this
+reader's scope.
 
 ## Poetry manifest scopes
 

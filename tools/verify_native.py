@@ -36,7 +36,7 @@ def population(home, ecosystem):
 
 
 def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None, scopes=None,
-          records=None, record_edges=None, origins=None, forbidden=None):
+          records=None, record_edges=None, origins=None, forbidden=None, memberships=None):
     pop = population(home, ecosystem)
     ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
 
@@ -100,6 +100,11 @@ def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None
         compare('record dependencies', record_edges,
                 {tuple((e[k]['input'], e[k]['pointer']) for k in ('from', 'to')) for e in pop['record_dependencies']})
         checked.add('record_dependencies')
+    if memberships is not None and 'configuration_memberships' in pop['metrics']:
+        compare('configuration_memberships', memberships,
+                {(ids[m['package']], m['input'], config)
+                 for m in pop['configuration_memberships'] for config in m['configurations']})
+        checked.add('configuration_memberships')
     if forbidden is not None and 'forbidden_packages' in pop['metrics']:
         requested = {(p['name'], p['version']) for p in pop['forbidden_packages']}
         compare('forbidden_packages', forbidden & requested, requested)
@@ -731,6 +736,68 @@ def verify_maven(maven_home):
         yield check(home, 'maven', coords, direct=coords, scopes={(c, 'maven', s) for c, s in scopes})
 
 
+def gradle_coordinate(value):
+    group, artifact, version = value.split(':')
+    if not all((group, artifact, version)):
+        raise ValueError(f'incomplete Gradle coordinate {value!r}')
+    return f'{group}:{artifact}', version
+
+
+def gradle_locks(home):
+    inputs = home / 'input'
+    legacy = set(inputs.rglob('gradle/dependency-locks/*.lockfile'))
+    claimed, records = {}, {}
+    for name in ('gradle.lockfile', 'buildscript-gradle.lockfile'):
+        for file in sorted(set(inputs.rglob(name)) - legacy):
+            source = file.relative_to(home).as_posix()
+            rows, empty = {}, set()
+            for line in file.read_text().splitlines():
+                if not line or line.startswith('#'):
+                    continue
+                module, names = line.split('=')
+                configurations = set(names.split(',')) if names else set()
+                if module == 'empty':
+                    empty.update(configurations)
+                    continue
+                coord = gradle_coordinate(module)
+                if coord in rows or not configurations or '' in configurations:
+                    raise ValueError(f'{file}: invalid or duplicate module record')
+                rows[coord] = configurations
+            populated = set().union(*rows.values())
+            if empty & populated or '' in empty:
+                raise ValueError(f'{file}: invalid empty configurations')
+            records[source] = rows
+            claimed[file] = empty | populated
+    for file in sorted(legacy):
+        config = file.stem
+        name = 'gradle.lockfile'
+        if config.startswith('buildscript-'):
+            name = 'buildscript-gradle.lockfile'
+            config = config.removeprefix('buildscript-')
+        unified = file.parents[2] / name
+        # An explicit empty configuration also owns its lock state.
+        if config not in claimed.get(unified, ()):
+            records[file.relative_to(home).as_posix()] = {
+                gradle_coordinate(line): {config} for line in file.read_text().splitlines()
+                if line.strip() and not line.lstrip().startswith('#')
+            }
+    if not legacy and not any(claimed.values()):
+        raise ValueError(f'{home.name}: no Gradle configuration lock state')
+    return records
+
+
+def check_gradle(home, locks):
+    coordinates = {coord for records in locks.values() for coord in records}
+    memberships = {(coord, source, config) for source, records in locks.items()
+                   for coord, configurations in records.items() for config in configurations}
+    return check(home, 'maven', coordinates, direct=None, memberships=memberships)
+
+
+def verify_gradle():
+    for home in sorted(CASES.glob('gradle-*-contract')):
+        yield check_gradle(home, gradle_locks(home))
+
+
 def verify_cargo(reader):
     paths = sorted(CASES.glob('*/input/Cargo.lock'))
     parsed = json.loads(command(reader, *paths))
@@ -760,7 +827,7 @@ LIMITS = {
     'source_records': 'The reader does not verify each source location and its origins together.',
     'declared_origins': 'Origin checks cover Bundler, Cargo, npm v3, pnpm v6/v9, Yarn Berry, uv, Poetry, Composer and Rattler locks with supported sources.',
     'declared_distribution_urls': 'Standalone URL checks require supported lock records with explicit URLs.',
-    'dependency_edges': 'Go and Maven declarations and Rattler PyPI records are checked without package edges.',
+    'dependency_edges': 'Go and Maven declarations, Gradle locks and Rattler PyPI records are checked without package edges.',
     'forbidden_packages': 'The reader checks the inventory, not the basis for each exclusion.',
 }
 
@@ -778,7 +845,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     readers = [('go', verify_go), ('bundler', verify_bundler), ('rubygems', verify_rubygems),
                ('npm', verify_npm), ('uv', verify_uv),
-               ('poetry', verify_poetry)]
+               ('poetry', verify_poetry), ('gradle', verify_gradle)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:

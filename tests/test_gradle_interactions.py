@@ -5,6 +5,8 @@ import shutil
 import tempfile
 import unittest
 
+from tools.verify_native import check_gradle, gradle_locks
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -12,34 +14,10 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def locks(home):
-    result = {}
-    for path in sorted((home/'input').rglob('*gradle.lockfile')):
-        records = {}
-        empty = set()
-        for line in path.read_text().splitlines():
-            if not line or line.startswith('#'):
-                continue
-            coordinate, names = line.split('=')
-            configurations = set(names.split(',')) if names else set()
-            if coordinate == 'empty':
-                empty = configurations
-                continue
-            group, artifact, version = coordinate.split(':')
-            identity = group+':'+artifact, version
-            if identity in records or not configurations:
-                raise AssertionError('invalid or duplicate module record')
-            records[identity] = configurations
-        if empty & set().union(*records.values()):
-            raise AssertionError('a configuration is both populated and empty')
-        result[str(path.relative_to(home))] = records
-    return result
-
-
 class GradleInteractions(unittest.TestCase):
     def check_case(self, home):
         row = read(home/'evidence/conditions.json')
-        actual = locks(home)
+        actual = gradle_locks(home)
         prefixes = ['input/'] if row['layout'] == 'single' else ['input/', 'input/tools/cli/']
         kinds = ['project','buildscript'] if row['context'] == 'both' else [row['context']]
         filenames = {'project':'gradle.lockfile', 'buildscript':'buildscript-gradle.lockfile'}
@@ -51,13 +29,8 @@ class GradleInteractions(unittest.TestCase):
             self.assertEqual(set().union(*records.values()), configurations)
             core = records['invalid.example:benchmark-core','1.2.3']
             self.assertEqual(core, {sorted(configurations)[1]} if '/tools/cli/' in source else configurations)
+        self.assertEqual(check_gradle(home, actual)['checked'], ['configuration_memberships', 'coordinates'])
         population = read(home/'expected.json')['populations'][0]
-        ids = {p['id']:(p['name'],p['version']) for p in population['packages']}
-        self.assertEqual(set(ids.values()), set().union(*(set(r) for r in actual.values())))
-        expected = {(ids[m['package']],m['input']):set(m['configurations'])
-                    for m in population['configuration_memberships']}
-        self.assertEqual(expected, {(identity,source):names for source,records in actual.items()
-                                    for identity,names in records.items()})
         self.assertEqual(population['dependencies'], [])
         self.assertTrue(all(p['declared_origins'] == [] for p in population['packages']))
 
@@ -78,7 +51,7 @@ class GradleInteractions(unittest.TestCase):
                          if '/tools/cli/' in m['input'] and m['package'] == 'p1')
             entry['configurations'] = ['compileClasspath','runtimeClasspath']
             path.write_text(json.dumps(expected))
-            with self.assertRaises(AssertionError):
+            with self.assertRaisesRegex(ValueError, 'configuration_memberships'):
                 self.check_case(home)
 
     def test_factor_label_without_matching_input_fails(self):
@@ -97,47 +70,50 @@ class GradleInteractions(unittest.TestCase):
         reordered = ROOT/'cases/gradle-reordered-contract'
         self.assertNotEqual((ordered/'input/gradle.lockfile').read_bytes(),
                             (reordered/'input/gradle.lockfile').read_bytes())
-        self.assertEqual(locks(ordered), locks(reordered))
+        self.assertEqual(gradle_locks(ordered), gradle_locks(reordered))
         self.assertEqual(read(ordered/'expected.json'),read(reordered/'expected.json'))
-        self.assertIn(('invalid.example:benchmark-core','1.0.0-rc.1'),locks(ordered)['input/gradle.lockfile'])
+        self.assertIn(('invalid.example:benchmark-core','1.0.0-rc.1'),gradle_locks(ordered)['input/gradle.lockfile'])
 
     def test_locked_empty_configuration_is_an_explicit_empty_inventory(self):
         home = ROOT/'cases/gradle-empty-configurations-contract'
-        self.assertEqual(locks(home), {'input/gradle.lockfile':{}})
+        self.assertEqual(gradle_locks(home), {'input/gradle.lockfile':{}})
         population = read(home/'expected.json')['populations'][0]
         self.assertEqual(population['packages'], [])
         self.assertEqual(population['metrics'], ['empty_inventory'])
+        with tempfile.TemporaryDirectory() as td:
+            case = Path(td)
+            (case/'input').mkdir()
+            (case/'input/gradle.lockfile').write_text('empty=\n')
+            with self.assertRaisesRegex(ValueError, 'no Gradle configuration lock state'):
+                gradle_locks(case)
 
 
 class GradleMigration(unittest.TestCase):
     def test_effective_configuration_memberships(self):
-        for slug in ('legacy-configurations', 'partial-migration', 'migrated-empty'):
+        for slug in ('legacy-configurations', 'partial-migration', 'migrated-empty', 'annotation-processor-legacy'):
             with self.subTest(case=slug):
                 home = ROOT / 'cases' / f'gradle-{slug}-contract'
-                # A unified record owns a configuration even when its set is empty.
-                owners = {}
-                for lock in (home / 'input').rglob('*.lockfile'):
-                    if lock.parent.name == 'dependency-locks':
-                        continue
-                    for row in lock.read_text().splitlines():
-                        if not row or row.startswith('#'):
-                            continue
-                        key, names = row.split('=')
-                        for config in filter(None, names.split(',')):
-                            records = owners.setdefault((lock, config), set())
-                            if key != 'empty':
-                                records.add((key, lock))
-                for lock in (home / 'input').rglob('gradle/dependency-locks/*.lockfile'):
-                    build = lock.stem.startswith('buildscript-')
-                    unified = lock.parents[2] / ('buildscript-gradle.lockfile' if build else 'gradle.lockfile')
-                    config = lock.stem.removeprefix('buildscript-')
-                    owners.setdefault((unified, config), {(line, lock) for line in lock.read_text().splitlines()
-                                                         if line and not line.startswith('#')})
-                actual = {(coordinate, lock.relative_to(home).as_posix(), config)
-                          for (_, config), rows in owners.items() for coordinate, lock in rows}
-                pop = read(home / 'expected.json')['populations'][0]
-                packages = {p['id']: p['name'] + ':' + p['version'] for p in pop['packages']}
-                self.assertEqual(set(packages.values()), {row[0] for row in actual})
-                self.assertEqual(actual, {(packages[m['package']], m['input'], config)
-                                          for m in pop.get('configuration_memberships', [])
-                                          for config in m['configurations']})
+                checked = check_gradle(home, gradle_locks(home))['checked']
+                expected = ['empty_inventory'] if slug == 'migrated-empty' else [
+                    'configuration_memberships', 'coordinates']
+                self.assertEqual(checked, expected)
+
+    def test_removing_explicit_empty_annotation_processor_restores_one_legacy_pin(self):
+        control = ROOT / 'cases/gradle-partial-migration-contract'
+        changed = ROOT / 'cases/gradle-annotation-processor-legacy-contract'
+        legacy = 'input/gradle/dependency-locks/annotationProcessor.lockfile'
+        left, right = [set(file.relative_to(home) for file in (home/'input').rglob('*.lockfile'))
+                       for home in (control, changed)]
+        self.assertEqual(left, right)
+        self.assertIn(Path(legacy), left)
+        for file in left:
+            original = (control/file).read_bytes()
+            if file == Path('input/gradle.lockfile'):
+                self.assertEqual(original.count(b'empty=annotationProcessor,classpath'), 1)
+                original = original.replace(b'empty=annotationProcessor,classpath', b'empty=classpath')
+            self.assertEqual((changed/file).read_bytes(), original)
+
+        before, after = map(gradle_locks, (control, changed))
+        self.assertNotIn(legacy, before)
+        self.assertEqual(after.pop(legacy), {('invalid.example:benchmark-retired', '1.0'): {'annotationProcessor'}})
+        self.assertEqual(before, after)
