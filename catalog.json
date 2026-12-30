@@ -3600,6 +3600,36 @@
       "id": "gem-installed-compatibility-contract",
       "path": "cases/gem-installed-compatibility-contract/case.json",
       "sha256": "a56962770c694ffb6e5adcfe9179949cc40b2ca82cc2579905fcd2f41665fe94"
+    },
+    {
+      "id": "cargo-record-left-registry-contract",
+      "path": "cases/cargo-record-left-registry-contract/case.json",
+      "sha256": "6d5ccb45ef1a337a3bf7b81ba160108cfa4eddccdf854c7d7a8973f959466860"
+    },
+    {
+      "id": "cargo-record-left-git-contract",
+      "path": "cases/cargo-record-left-git-contract/case.json",
+      "sha256": "9c048a32ef4790cec2762bf71ef5d7ddc01c516adaeec4d04e808c2ccfccc4c0"
+    },
+    {
+      "id": "npm-readme-baseline-contract",
+      "path": "cases/npm-readme-baseline-contract/case.json",
+      "sha256": "6bd498991f3bd9147a9602f47fd852d55f96bfb04ffe63a763b07742597a57c7"
+    },
+    {
+      "id": "npm-readme-noise-contract",
+      "path": "cases/npm-readme-noise-contract/case.json",
+      "sha256": "f17d966d0b2cf4b3d6a18e2801256dd8a6c9837119812a2dcba5812831638d8c"
+    },
+    {
+      "id": "maven-local-parent-default-contract",
+      "path": "cases/maven-local-parent-default-contract/case.json",
+      "sha256": "39daf95c499ef7b25ad5a1eefedf17b4b5dd82ebeabedb2ab84aa57a5ba7fb94"
+    },
+    {
+      "id": "maven-local-parent-override-contract",
+      "path": "cases/maven-local-parent-override-contract/case.json",
+      "sha256": "1d0a16232f9658aa5d6e0cf09e4617208741c78c8e0153206acb543f9a649dee"
     }
   ]
 }

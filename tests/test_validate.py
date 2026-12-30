@@ -16,6 +16,61 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CorpusTests(unittest.TestCase):
+    def test_observed_populations_are_recall_only(self):
+        self.reset_case('alpine-3.23-arm64')
+        self.change_expected(lambda d: d['populations'][0].update(
+            metrics=['coordinate_recall', 'dependency_edges'], dependencies=[]))
+        with self.assertRaisesRegex(corpus.InvalidCorpus, 'recall-only'):
+            corpus.validate(self.root)
+
+    def test_observed_coordinate_changes_fail_even_with_new_hashes(self):
+        for name in ['alpine-3.23-arm64', 'wolfi-python-arm64', 'debian-bookworm-arm64',
+                     'pggb-0.7.4-amd64', 'ruby-3.3-arm64', 'node-24-arm64', 'composer-2.8-arm64']:
+            data = self.read(ROOT/'cases'/name/'expected.json')
+            for index, pop in enumerate(data['populations']):
+                with self.subTest(case=name, population=pop['id']):
+                    self.reset_case(name)
+                    self.change_expected(lambda d: d['populations'][index]['packages'][0].update(version='0.0.0'))
+                    with self.assertRaisesRegex(corpus.InvalidCorpus, 'evidence-only') as error:
+                        corpus.validate(self.root)
+                    for field in (name, pop['id'], pop['evidence'][0], '0.0.0'):
+                        self.assertIn(field, str(error.exception))
+
+    def test_observed_coordinates_are_complete_and_scoped(self):
+        def swap_scopes(ps):
+            ps[1]['id'], ps[2]['id'] = ps[2]['id'], ps[1]['id']
+
+        for edit in [lambda ps: ps[0]['packages'].pop(),
+                     lambda ps: ps[0]['packages'].append(dict(id='extra', name='extra', version='1')),
+                     lambda ps: ps[1].update(evidence=ps[2]['evidence']),
+                     swap_scopes,
+                     lambda ps: ps.pop()]:
+            self.reset_case('pggb-0.7.4-amd64')
+            self.change_expected(lambda d: edit(d['populations']))
+            with self.assertRaisesRegex(corpus.InvalidCorpus, 'evidence'):
+                corpus.validate(self.root)
+
+    def test_inventory_method_and_raw_format_are_checked(self):
+        self.reset_case('node-24-arm64')
+        self.change_case(lambda c: next(r for r in c['evidence'] if r['path'] == 'evidence/npm.json')
+                         ['method'].update(arguments=['query']))
+        with self.assertRaisesRegex(corpus.InvalidCorpus, 'observation command'):
+            corpus.validate(self.root)
+        for name, filename, suffix in [('alpine-3.23-arm64', 'apk.txt', 'unreadable'),
+                                       ('debian-bookworm-arm64', 'dpkg.tsv', 'bad columns'),
+                                       ('ruby-3.3-arm64', 'gem.json', '[]')]:
+            self.reset_case(name)
+            path = self.home/'evidence'/filename
+            path.write_text(path.read_text() + suffix)
+            self.change_case(lambda c: next(r for r in c['evidence'] if r['path'] == 'evidence/'+filename)
+                             .update(sha256=corpus.digest(path)))
+            with self.assertRaisesRegex(corpus.InvalidCorpus, 'invalid inventory evidence'):
+                corpus.validate(self.root)
+
+    def test_distinct_dpkg_coordinates_preserve_epoch_and_exclude_removed(self):
+        output = 'pkg\t1:2.0-3\tarm64\tii \npkg\t1:2.0-3\tamd64\tii \nold\t2\tall\trc \n'
+        self.assertEqual(set(corpus.observed_packages._text_pairs('deb', output, False)), {('pkg', '1:2.0-3')})
+
     def test_archive_digest_binds_to_the_actual_input_and_metric(self):
         for case in ['npm-archive-payload-contract', 'gem-archive-payload-contract']:
             for patch in [lambda pop: pop['packages'][0].update(artifact_sha256='0'*64),
@@ -71,6 +126,32 @@ class CorpusTests(unittest.TestCase):
             self.change_expected(lambda ex: ex['runtime_requirements'][0].update(patch))
             with self.assertRaises(corpus.InvalidCorpus):
                 corpus.validate(self.root)
+
+    def test_runtime_literals_and_pointers_are_bound_to_the_input(self):
+        for patch in [{'selector': '/missing'}, {'selector': '/engines/npm'}, {'value': '0.0.0'},
+                      {'selector': '/volta/node/0'}, {'selector': 'filename'}]:
+            with self.subTest(patch=patch):
+                self.reset_case('runtime-javascript-manifests-contract')
+                self.change_expected(lambda d: d['runtime_requirements'][0].update(patch))
+                with self.assertRaisesRegex(corpus.InvalidCorpus, 'runtime evidence mismatch'):
+                    corpus.validate(self.root)
+
+    def test_every_recorded_runtime_rejects_a_different_literal(self):
+        for path in (ROOT/'cases').glob('*/expected.json'):
+            for record in self.read(path).get('runtime_requirements', []):
+                with self.subTest(case=path.parent.name, selector=record['selector'], name=record['name']):
+                    source = path.parent/record['input']
+                    corpus.runtime_evidence.verify(source, record, corpus.load)
+                    with self.assertRaisesRegex(ValueError, 'runtime evidence mismatch'):
+                        corpus.runtime_evidence.verify(source, dict(record, value='unrelated'), corpus.load)
+
+    def test_pointer_decoding_distinguishes_keys_and_array_indices(self):
+        resolve = corpus.runtime_evidence.resolve
+        self.assertEqual(resolve({'': {'~/': ['v']}}, '//~0~1/0'), ('v', '0'))
+        self.assertEqual(resolve({'01': 1}, '/01'), (1, '01'))
+        for pointer in ['/-1', '/00', '/+0', '/~2', '/1']:
+            with self.assertRaises((IndexError, ValueError)):
+                resolve(['v'], pointer)
 
     def test_configuration_memberships_require_registered_unique_scopes(self):
         for patch in [{'package':'missing'}, {'input':'input/unknown/gradle.lockfile'},

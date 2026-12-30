@@ -99,7 +99,11 @@ binaries, vendored packages, build declarations, and installed distributions mus
 not be mixed solely because a producer uses the same package type for them.
 
 The GitHub Actions population uses the full repository and optional subpath as
-its name and the literal ref as its version. In Shards a commit-only pin has
+its name and the literal ref as its version. For example, `bench-lab/tools/build`
+at `v2` differs both from the repository alone and from the same path at `2`.
+PEAR keeps the registry record's `Bench_Core` distinct from `bench_core`.
+Composer's `v1.2.3` compares equal to `1.2.3`, while `vnext` keeps its prefix.
+In Shards a commit-only pin has
 unknown release version and a VCS revision. For npm, a local project explicitly
 referenced as a dependency counts as a dependency. Workspace membership alone
 does not establish such a reference.
@@ -212,6 +216,9 @@ Only evaluate metrics listed in a population's `metrics`.
   collapse under this metric, just as coordinate inventory collapses placement.
 
 Image observations are open populations in version 1. They permit recall only.
+The repository checks that the distinct expected package coordinates equal
+the recorded output after the population's documented exclusions. This
+equality applies only to the evidence and the answer key.
 Reporting every extra package as a false positive, or converting unscored fields
 into a universal accuracy percentage, is not supported by this corpus.
 
@@ -288,7 +295,13 @@ Selectors use JSON Pointer syntax for a logical field (including TOML and
 YAML tables and arrays), `line:N` for a line or the start of a declaration
 block, and `filename` for filename-based evidence. Named Go directives use
 `/go` and `/toolchain`. The Maven path indexes plugins and executions in
-document order. Formatting and absolute checkout locations are outside the
+document order. Runtime pointers start at a single decoded document. Source
+records in YAML use a document index. Preserve empty keys in both. The value
+is the version component of a compound field such as `runtime:22.14.0`,
+`go@latest` or `ghc-9.6.6`. A single line may supply multiple versions.
+The validator checks recorded values and locations in the supported static
+forms. This does not establish that every declaration was recorded.
+Formatting and absolute checkout locations are outside the
 comparison. Score distinct records using exact set equality. Report missing,
 extra and unlocatable records, including for expected-empty cases.
 The metric does not resolve version ranges, evaluate user code, assert
@@ -306,7 +319,9 @@ unrelated binaries cannot establish that fact. This is a positive recall check.
 Other runtimes in the image are unscored. The output file preserves the original
 command output. For `go env GOVERSION`, compare the value after the leading
 `go`. For `rustc --version`, compare the release field and retain the commit and
-date in the observation. The remaining observations print the version alone.
+date in the observation. For Java, use the build string in the runtime line
+of `java --version`, including any suffix. The remaining observations print
+the version alone.
 
 ### Image tool inventories and rendered workloads
 

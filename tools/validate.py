@@ -14,6 +14,11 @@ from urllib.parse import urlsplit
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 
+if __name__ == '__main__' and not __package__:
+    import observed_packages, runtime_evidence
+else:
+    from tools import observed_packages, runtime_evidence
+
 
 class InvalidCorpus(ValueError):
     pass
@@ -378,8 +383,10 @@ def validate(root):
                 require(scope.exists() and (scope == directory or scope in declared or any(p.is_relative_to(scope) for p in declared)), 'unknown runtime scope')
                 selector = record['selector']
                 require(selector == 'filename' or re.fullmatch(r'line:[1-9][0-9]*|(?:/(?:[^~]|~[01])*)+', selector), 'invalid runtime selector')
-                if selector.startswith('line:'):
-                    require(int(selector[5:]) <= len((home/source).read_text().splitlines()), 'runtime evidence line outside input')
+                try:
+                    runtime_evidence.verify(home/source, record, load)
+                except ValueError as exc:
+                    raise InvalidCorpus(f'{cid}: {exc}') from exc
             summary['runtime_cases'] += 1
             summary['runtime_records'] += len(expected['runtime_requirements'])
         population_ids = set()
@@ -396,7 +403,9 @@ def validate(root):
             require(metrics and len(metrics) == len(set(metrics)) and set(metrics) <= {'artifact_sha256','coordinate_recall','coordinate_precision','dependency_edges','declared_distribution_urls','declared_origins','recorded_origins','forbidden_packages','source_records','empty_inventory','root_dependencies','go_replacements','record_dependencies','configuration_memberships','embedded_jars','containment_edges','archive_references'}, 'invalid metrics')
             require('recorded_origins' not in metrics or pop.get('lifecycle') in {'installed','installed-metadata'}, 'recorded origins require installed metadata')
             require('coordinate_precision' not in metrics or pop['closed_world'], 'precision on an open population')
-            require(case['category'] != 'observed-image' or not pop['closed_world'], 'observed populations are open in schema v1')
+            if case['category'] == 'observed-image':
+                require(not pop['closed_world'] and metrics == ['coordinate_recall'],
+                        f'{cid} {pid}: observed populations are open and recall-only')
             require(pop.get('evidence') and set(pop['evidence']) <= evidence_paths, 'population evidence not registered')
             packages = pop.get('packages')
             require(isinstance(packages, list) and (bool(packages) or metrics == ['empty_inventory'] and pop['closed_world']), 'empty expected packages require empty_inventory')
@@ -502,9 +511,7 @@ def validate(root):
                             value = list(yaml.safe_load_all(path.read_text()))
                         else:
                             value = load(path) if path.suffix == '.json' else tomllib.loads(path.read_text())
-                        for token in record['pointer'].split('/')[1:]:
-                            token = token.replace('~1','/').replace('~0','~')
-                            value = value[int(token)] if isinstance(value,list) else value[token]
+                        value, token = runtime_evidence.resolve(value, record['pointer'])
                         require(isinstance(value,dict), 'source record must select an object')
                         package = by_id[record['package']]
                         name = value.get('name')
@@ -604,6 +611,11 @@ def validate(root):
             require('forbidden_packages' not in metrics or pop.get('forbidden_packages'), 'missing negative assertions')
             summary['populations'] += 1
             summary['coordinate_expectations'] += len(packages)
+        if case['category'] == 'observed-image':
+            try:
+                observed_packages.verify(home, populations, {r['path']: r['method'] for r in refs})
+            except ValueError as exc:
+                raise InvalidCorpus(str(exc)) from exc
         actual = {str(f.relative_to(home)) for f in home.rglob('*') if f.is_file()}
         require(not any(f.is_symlink() for f in home.rglob('*')), 'symlink in case data')
         require(actual == registered, 'unregistered case files: '+str(sorted(actual ^ registered)))

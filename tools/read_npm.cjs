@@ -12,6 +12,7 @@ async function readLocks(files) {
       location: node.location,
       name: node.packageName,
       version: node.version,
+      resolved: node.resolved,
       dependencies: [...node.edgesOut.values()]
         .filter(edge => edge.type !== 'workspace' && edge.to)
         .map(edge => ({ location: edge.to.target.location, type: edge.type })),

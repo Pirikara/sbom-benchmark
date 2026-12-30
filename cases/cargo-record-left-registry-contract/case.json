@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "cargo-record-left-registry-contract",
+  "title": "Left selects the registry and right selects Git for the same name and version.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/Cargo.lock",
+        "sha256": "52b892288902f8b63322ba6db314b6c961615f4125f027bd39ff8bc0d3d52abb"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "0a9144150b9d4597e35c16caec8d2ee821ed964fa5c4bd3a7816b56f238b8d6f"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Adapted from cargo-equal-version-source-records-contract. Each fully qualified dependency selects exactly one package entry by name, version and source.",
+    "specifications": [
+      "https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html",
+      "https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html",
+      "https://www.rfc-editor.org/rfc/rfc6901"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/Cargo.lock",
+      "sha256": "52b892288902f8b63322ba6db314b6c961615f4125f027bd39ff8bc0d3d52abb",
+      "method": "authored literal metadata",
+      "claim": "Left selects the registry and right selects Git for the same name and version."
+    }
+  ],
+  "limitations": [
+    "Only literal lock records are scored. No feature activation, root selection or installation is implied."
+  ]
+}

@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 704 cases are minimized first-party metadata fixtures, not real projects.
+These 710 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -15,6 +15,13 @@ unscored unless a population explicitly defines them.
 
 | Input family | Condition | Asserted metrics | Case |
 | --- | --- | --- | --- |
+| cargo | Left selects the registry and right selects Git for the same name and version. | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records, record_dependencies | [cargo-record-left-registry-contract](../cases/cargo-record-left-registry-contract/case.json) |
+| cargo | Left selects Git and right selects the registry for the same name and version. | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, source_records, record_dependencies | [cargo-record-left-git-contract](../cases/cargo-record-left-git-contract/case.json) |
+| npm | One locked dependency with no accompanying prose. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, forbidden_packages | [npm-readme-baseline-contract](../cases/npm-readme-baseline-contract/case.json) |
+| npm | A README example leaves the single locked dependency unchanged. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, forbidden_packages | [npm-readme-noise-contract](../cases/npm-readme-noise-contract/case.json) |
+| maven | The child inherits a version from the local parent. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, declared_origins, forbidden_packages | [maven-local-parent-default-contract](../cases/maven-local-parent-default-contract/case.json) |
+| maven | The child overrides a locally managed version. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, declared_origins, forbidden_packages | [maven-local-parent-override-contract](../cases/maven-local-parent-override-contract/case.json) |
+| pnpm | A legacy importer locks a registry package named node alongside runtime declarations. | coordinate_recall, coordinate_precision | [runtime-pnpm-runtime-protocol-contract](../cases/runtime-pnpm-runtime-protocol-contract/case.json) |
 | bun | A deliberately stale lock retains an isolated record without a root or package reference. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-disconnected-record-contract](../cases/bun-disconnected-record-contract/case.json) |
 | bun | An optional target with OS and CPU lists and a libc constraint stays in the lock graph regardless of host. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-platform-lists-contract](../cases/bun-platform-lists-contract/case.json) |
 | npm | A matching optional declaration takes precedence over the same ordinary requirement. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [npm-optional-precedence-contract](../cases/npm-optional-precedence-contract/case.json) |
@@ -720,7 +727,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | Ecosystem | Coordinates | Package edges | Root declarations | Declared origins | Recorded origins | Source records | Empty inventories | Go replacements | Record edges | Configuration memberships | Archive SHA-256 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | apk | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| cargo | 54 | 54 | 49 | 52 | 0 | 49 | 0 | 0 | 0 | 0 | 0 |
+| cargo | 56 | 56 | 49 | 54 | 0 | 51 | 0 | 0 | 2 | 0 | 0 |
 | cocoapods | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | composer | 18 | 17 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -734,8 +741,8 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| maven | 99 | 93 | 75 | 95 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
-| npm | 227 | 215 | 155 | 208 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
+| maven | 101 | 95 | 77 | 97 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
+| npm | 229 | 217 | 157 | 208 | 0 | 135 | 4 | 0 | 86 | 0 | 1 |
 | nuget | 62 | 58 | 54 | 58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -883,7 +890,9 @@ managed scope defaults, default jar/type/classifier matching and unused entries.
 The second reverses dependency, management and property order without changing
 semantics or expected coordinates/roots, providing one bounded metamorphic pair.
 These are static declarations, not proof of a buildable or resolved project.
-Local-parent inheritance, local BOM imports, profiles, actual reactor modules,
+Two further cases use a local parent with a matching relative path and
+coordinates. Only the declared child's version changes when it supplies an
+explicit override. Broader inheritance, local BOM imports, profiles, reactor modules,
 transitive mediation, repository selection and interactions with these additional
 factors remain gaps.
 
@@ -913,7 +922,9 @@ projects the outer root references when lock metadata does not say. Input-record
 project identities and physical graph placement are not asserted. Feed mappings
 only restrict eligible endpoints: no per-package acquisition records are supplied.
 Therefore the origin assertions are negative, not positive feed provenance.
-MSBuild evaluation, restore execution, central package management, private-assets
+Four standalone cases check static central package declarations, including
+nearest-file selection, overrides, local properties and opting out.
+MSBuild evaluation, restore execution, conditional central management, private-assets
 flow, framework activation and installed package-cache sources remain gaps.
 
 
@@ -1007,6 +1018,10 @@ are all asserted. Source-less lock records matching literal member manifests
 are projects outside the registry-distribution population. The manifest key is
 not a substitute for the canonical package identity. No current target/feature
 selection or feature propagation is evaluated.
+
+The two source-qualified record cases exchange the targets selected by two
+parents. The distinct coordinates, package edges and source records stay
+constant. Only the record-level edges distinguish the two locks.
 
 Literal members and literal package versions are supplied. Workspace inheritance,
 glob membership, inherited dependencies, patch/replace resolution, selected
@@ -1173,7 +1188,7 @@ These fixtures cover static repository metadata. Dynamic build evaluation, insta
 
 ## Installed runtime observations
 
-Three existing Linux/arm64 images include independently observed interpreter versions.
+Ten Linux/arm64 images include independently observed executable versions.
 Each command ran against the manifest pinned by the case. These observations have
 their own timestamps and do not expand the 28 project declaration cases.
 
@@ -1182,8 +1197,18 @@ their own timestamps and do not expand the 28 project declaration cases.
 | [Node](../cases/node-24-arm64/expected.json) | `process.versions.node` | 24.22.3 |
 | [Python](../cases/python-3.13-arm64/expected.json) | `platform.python_version()` | 3.13.18 |
 | [Ruby](../cases/ruby-3.3-arm64/expected.json) | `RUBY_VERSION` | 3.3.14 |
+| [Deno](../cases/deno-2.2.2-arm64/expected.json) | `Deno.version.deno` | 2.2.2 |
+| [Go](../cases/go-1.26.11-arm64/expected.json) | `go env GOVERSION` | 1.26.11 |
+| [Rust](../cases/rustc-1.91.1-arm64/expected.json) | `rustc --version` | 1.91.1 |
+| [Wolfi Python](../cases/wolfi-python-arm64/expected.json) | `platform.python_version()` | 3.15.3 |
+| [Distroless Node](../cases/distroless-node22-arm64/expected.json) | `process.versions.node` | 22.22.0 |
+| [Temurin JRE](../cases/temurin-jre-arm64/expected.json) | `java --version` | 21.0.13+9-LTS |
+| [Maven JDK](../cases/maven-jdk17-arm64/expected.json) | `java --version` | 17.0.20.1+1 |
 
 ### Deployment and image installation coverage
+
+Four images additionally supply six tool inventory groups for Java compilers,
+.NET frameworks and SDKs. Empty listings are retained.
 
 | Target | Scored observation |
 | --- | --- |

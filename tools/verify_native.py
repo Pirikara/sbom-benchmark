@@ -1,4 +1,5 @@
 """Check authored answers with package-manager readers. Never install or run a fixture."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -26,7 +27,8 @@ def population(home, ecosystem):
     return matches[0]
 
 
-def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None, scopes=None):
+def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None, scopes=None,
+          records=None, record_edges=None, bundler_records=False):
     pop = population(home, ecosystem)
     ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
 
@@ -34,16 +36,52 @@ def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None
         if actual != expected:
             raise ValueError(f'{home.name} {field}: reader-only {actual - expected}, answer-only {expected - actual}')
 
+    checked = {'coordinates' if ids else 'empty_inventory'}
+    remaining = set(pop['metrics']) - {'coordinate_precision', 'coordinate_recall', 'empty_inventory'}
     compare('coordinates', coordinates, set(ids.values()))
     if edges is not None and 'dependency_edges' in pop['metrics']:
         compare('edges', edges, {(ids[e['from']], ids[e['to']]) for e in pop['dependencies']})
-    if 'root_dependencies' in pop['metrics']:
+        checked.add('dependency_edges')
+    if direct is not None and 'root_dependencies' in pop['metrics']:
         compare('root targets', direct, {ids[e['to']] for e in pop['root_dependencies']})
+        checked.add('root_targets')
+        remaining.remove('root_dependencies')
         if scopes is not None:
             compare('root scopes', scopes, {(ids[e['to']], e['name']) for e in pop['root_dependencies']})
+            checked.add('root_scopes')
+        else:
+            remaining.add('root_scopes')
     if replacements is not None and 'go_replacements' in pop['metrics']:
         compare('replacements', replacements,
                 {(ids[r['package']], r['target'], r['version']) for r in pop['replacements']})
+        checked.add('go_replacements')
+    if bundler_records:
+        checked.update({'record_dependencies', 'source_pointers'})
+    if records is not None:
+        def origin(o):
+            if 'subdirectory' in o:
+                raise ValueError(f'{home.name}: the record reader cannot establish a VCS subdirectory')
+            return o['kind'], o['url'], o.get('revision')
+
+        if 'source_records' in pop['metrics']:
+            expected_records = set()
+            for r in pop['source_records']:
+                if len(r['declared_origins']) != 1:
+                    raise ValueError(f'{home.name}: expected one explicit source per record')
+                expected_records.add((r['input'], r['pointer'], ids[r['package']], origin(r['declared_origins'][0])))
+            compare('source records', records, expected_records)
+            checked.add('source_records')
+        # The npm record reader covers locks with explicit per-record downloads.
+        if 'declared_origins' in pop['metrics'] and (ecosystem == 'cargo' or 'source_records' in checked):
+            compare('declared origins', {(coord, o) for _, _, coord, o in records},
+                    {(ids[p['id']], origin(o)) for p in pop['packages'] for o in p['declared_origins']})
+            checked.add('declared_origins')
+    if record_edges is not None and 'record_dependencies' in pop['metrics']:
+        compare('record dependencies', record_edges,
+                {tuple((e[k]['input'], e[k]['pointer']) for k in ('from', 'to')) for e in pop['record_dependencies']})
+        checked.add('record_dependencies')
+    return {'case': home.name, 'population': pop['id'], 'checked': sorted(checked),
+            'outside_reader_scope': sorted(remaining - checked)}
 
 
 def verify_go():
@@ -64,8 +102,7 @@ def verify_go():
                 new = by_version.get(coord) or by_version.get((coord[0], None))
                 if new:
                     replacements.add((coord, new['Path'], new.get('Version')))
-        check(home, 'golang', coordinates, direct=direct, replacements=replacements)
-        yield home
+        yield check(home, 'golang', coordinates, direct=direct, replacements=replacements)
 
 
 def verify_bundler():
@@ -88,8 +125,8 @@ def verify_bundler():
         coords = {tuple(p) for p in metadata['packages']}
         direct = {p for p in coords if p[0] in metadata['direct']}
         edges = {(tuple(a), tuple(b)) for a, b in metadata['edges']}
-        check(file.parents[1], 'gem', coords, direct=direct, edges=edges)
-        yield file.parents[1]
+        yield check(file.parents[1], 'gem', coords, direct=direct, edges=edges,
+                    bundler_records=file in record_files)
 
 
 def verify_uv():
@@ -116,8 +153,7 @@ def verify_uv():
         else:
             direct.add(coord)
             parent = coord
-    check(home, 'pypi', coordinates, direct=direct, edges=edges)
-    yield home
+    yield check(home, 'pypi', coordinates, direct=direct, edges=edges)
 
     for home in sorted(CASES.glob('uv-interactions-*-contract')):
         tree = command(uv, 'tree', '--no-config', '--offline', '--frozen', '--universal',
@@ -142,8 +178,7 @@ def verify_uv():
             else:
                 direct.add(coord)
                 parent = coord
-        check(home, 'pypi', coordinates, direct=direct, edges=edges)
-        yield home
+        yield check(home, 'pypi', coordinates, direct=direct, edges=edges)
 
 
 def verify_npm():
@@ -158,6 +193,7 @@ def verify_npm():
                                 *(p for paths in files.values() for p in paths)))
     for home, paths in files.items():
         coords, edges, direct, scopes = set(), set(), set(), set()
+        records = set()
         for path in paths:
             nodes = parsed[str(path)]
             targets = {dest['location'] for node in nodes for dest in node['dependencies']}
@@ -165,6 +201,11 @@ def verify_npm():
                         if n['location'] and ('node_modules' in Path(n['location']).parts or n['location'] in targets)}
             coords.update(packages.values())
             for node in nodes:
+                location = node['location']
+                if location in packages:
+                    pointer = '/packages/' + location.replace('~', '~0').replace('/', '~1')
+                    records.add((path.relative_to(home).as_posix(), pointer, packages[location],
+                                 ('download_url', node.get('resolved'), None)))
                 for edge in node['dependencies']:
                     target = edge['location']
                     if target in packages:
@@ -173,13 +214,54 @@ def verify_npm():
                         elif not node['location']:
                             direct.add(packages[target])
                             scopes.add((packages[target], edge['type']))
-        check(home, 'npm', coords, direct=direct, edges=edges, scopes=scopes)
-        yield home
+        yield check(home, 'npm', coords, direct=direct, edges=edges, scopes=scopes, records=records)
+
+
+def verify_cargo(reader):
+    paths = sorted(CASES.glob('*/input/Cargo.lock'))
+    parsed = json.loads(command(reader, *paths))
+    for path in paths:
+        rows = parsed[str(path)]
+        identities = {r['index']: (r['name'], r['version']) for r in rows}
+        links = {(r['index'], target) for r in rows for target in r['targets']}
+
+        def endpoint(index):
+            return 'input/Cargo.lock', f'/package/{index}'
+
+        yield check(path.parents[1], 'cargo', set(identities.values()), direct=None,
+                    edges={(identities[a], identities[b]) for a, b in links},
+                    records={(*endpoint(r['index']), identities[r['index']], tuple(r['origin'])) for r in rows},
+                    record_edges={(endpoint(a), endpoint(b)) for a, b in links})
+
+
+LIMITS = {
+    'root_scopes': 'Direct targets are compared without reconstructing their scopes.',
+    'root_dependencies': 'The lock reader does not evaluate Cargo.toml declarations.',
+    'source_records': 'The reader does not verify each source location and its origins together.',
+    'declared_origins': 'Origin checks are limited to Cargo sources and explicit npm record URLs.',
+    'declared_distribution_urls': 'Standalone distribution URL assertions are outside the record checks.',
+    'dependency_edges': 'Go requirements do not supply a transitive dependency graph.',
+    'forbidden_packages': 'The reader checks the inventory, not the basis for each exclusion.',
+}
 
 
 if __name__ == '__main__':
-    for name, reader in [('go', verify_go), ('bundler', verify_bundler), ('npm', verify_npm), ('uv', verify_uv)]:
-        cases = set(reader())
-        if not cases:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--details', action='store_true', help='list the scope of each population check')
+    parser.add_argument('--cargo-reader', type=Path, help='path to the compiled read-corpus-locks helper')
+    args = parser.parse_args()
+    readers = [('go', verify_go), ('bundler', verify_bundler), ('npm', verify_npm), ('uv', verify_uv)]
+    if args.cargo_reader:
+        readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
+    for name, reader in readers:
+        rows = list(reader())
+        if not rows:
             raise ValueError(f'No {name} cases checked')
-        print(f'{name}: {len(cases)} contracts')
+        if args.details:
+            for row in rows:
+                print(json.dumps({'reader': name, **row}))
+            omitted = {k for row in rows for k in row['outside_reader_scope']}
+            if omitted:
+                print(json.dumps({'reader': name, 'limits': {k: LIMITS[k] for k in sorted(omitted)}}))
+        else:
+            print(f'{name}: {len(rows)} contracts')

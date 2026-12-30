@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "maven-records",
+      "ecosystem": "maven",
+      "lifecycle": "declared",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "root_dependencies",
+        "declared_origins",
+        "forbidden_packages"
+      ],
+      "coverage": "The child's direct dependency uses a matching local parent management default unless its own version is present.",
+      "packages": [
+        {
+          "id": "core",
+          "name": "org.benchmark:benchmark-core",
+          "version": "1.2.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [],
+      "root_dependencies": [
+        {
+          "to": "core",
+          "scope": "maven",
+          "name": "compile"
+        }
+      ],
+      "forbidden_packages": [
+        {
+          "name": "org.benchmark:benchmark-parent",
+          "version": "1.0.0"
+        },
+        {
+          "name": "org.benchmark:benchmark-unused",
+          "version": "9.9.9"
+        }
+      ],
+      "evidence": [
+        "input/pom.xml",
+        "input/app/pom.xml"
+      ]
+    }
+  ]
+}

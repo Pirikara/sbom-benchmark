@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "npm-readme-baseline-contract",
+  "title": "One locked dependency with no accompanying prose.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package.json",
+        "sha256": "e658ae696efafe6ac3611bb556d8e388e336a11758d8c21d4d4d343a0fdbbb2f"
+      },
+      {
+        "path": "input/package-lock.json",
+        "sha256": "d431be9fd55d2d321c8b1137b4bac02cd09faa8bd9023f33a88870be68412f6d"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "7ed6afcec266f8b1abbc9ae0733a5389a60b8135610e6b889a95405750212af8"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "The matching manifest and lock specify one production dependency. The pair differs only by the presence of a README example.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package.json",
+      "sha256": "e658ae696efafe6ac3611bb556d8e388e336a11758d8c21d4d4d343a0fdbbb2f",
+      "method": "authored literal metadata",
+      "claim": "One locked dependency with no accompanying prose."
+    },
+    {
+      "path": "input/package-lock.json",
+      "sha256": "d431be9fd55d2d321c8b1137b4bac02cd09faa8bd9023f33a88870be68412f6d",
+      "method": "authored literal metadata",
+      "claim": "One locked dependency with no accompanying prose."
+    }
+  ],
+  "limitations": [
+    "Only the supplied lock inventory and root targets are evaluated. No install or implicit source is inferred."
+  ]
+}

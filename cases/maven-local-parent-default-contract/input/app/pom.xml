@@ -1,0 +1,16 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.benchmark</groupId>
+    <artifactId>benchmark-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+  <artifactId>benchmark-app</artifactId>
+  <dependencies>
+    <dependency>
+      <groupId>org.benchmark</groupId>
+      <artifactId>benchmark-core</artifactId>
+    </dependency>
+  </dependencies>
+</project>

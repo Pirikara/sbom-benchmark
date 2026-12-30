@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 704 independently authored, minimized metadata
-contracts. There are 720 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 710 independently authored, minimized metadata
+contracts. There are 726 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -129,17 +129,32 @@ python3 -m unittest discover -s tests -v
 ```
 
 The checks include JSON Schema, JSON/TOML/YAML/XML fixture syntax, file integrity,
-and reference consistency. These commands validate repository data only. They do
+and reference consistency. The validator compares each image package inventory
+with its recorded output and checks runtime declaration values at their recorded
+locations. These commands validate repository data only. They do
 not download images, invoke SBOM producers, execute fixture code, or score a
 producer. Rattler reads the selected Pixi and conda-lock environments and checks
 package coordinates, URLs and Conda edges.
 
-CI also runs `python3 tools/verify_native.py` with Go, Ruby with Bundler and
-Node 22.19.0 (npm 10.9.3 with Arborist, including shrinkwrap support). The readers
+CI also uses Go, Ruby with Bundler, Node 22.19.0 (npm 10.9.3 with Arborist,
+including shrinkwrap support) and Rust for the standalone Cargo.lock reader.
+To repeat the full cross-check with the virtual environment active, run
+
+```sh
+cargo build --locked --manifest-path tools/cargo-reader/Cargo.toml
+python3 tools/verify_native.py --details --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks
+```
+
+Only the reader is built. Its dependencies are pinned in its own lockfile.
+Omitting `--cargo-reader` runs the other four readers. The readers
 check Go requirements and replacements, Bundler lock entries and satisfiable
 links, npm virtual trees and the universal dependency trees in the uv
 interaction model and standalone script lock (using the pinned uv CLI in the virtual environment).
-They compare direct targets where specified.
+Arborist also checks explicit download URLs at npm record locations. The Cargo
+reader checks external coordinates, edges and requested source and record facts.
+It leaves manifest roots and activation to separate checks. Use `--details` to
+see the exact fields compared for each population and the fields outside that
+reader's scope. These fields do not indicate support by a producer.
 These checks cover static records, without installing packages or resolving
 a fresh dependency graph. CI runs on pushes, pull requests, weekly schedules,
 and manual dispatch.
@@ -155,8 +170,9 @@ Repository-authored material is available under [MIT](LICENSE). Referenced image
 and software retain their respective upstream licenses. Provenance records do not
 redistribute or relicense those images.
 
-Maven declaration contracts include a bounded complete interaction design and a
-management/order-invariance pair. They assert local version/scope defaults and
+Maven declaration contracts include a bounded complete interaction design,
+a management/order-invariance pair and a local parent default/override pair.
+They assert local version/scope defaults and
 unknown external parent/BOM information without executing Maven or pretending
 that direct declarations are a selected transitive graph.
 
