@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 729 cases are minimized first-party metadata fixtures, not real projects.
+These 734 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -25,6 +25,8 @@ unscored unless a population explicitly defines them.
 | maven | The child overrides a locally managed version. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, declared_origins, forbidden_packages | [maven-local-parent-override-contract](../cases/maven-local-parent-override-contract/case.json) |
 | maven | An imported local BOM supplies the direct version. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, declared_origins, forbidden_packages | [maven-local-bom-default-contract](../cases/maven-local-bom-default-contract/case.json) |
 | maven | Project management overrides the imported local BOM. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, declared_origins, forbidden_packages | [maven-local-bom-override-contract](../cases/maven-local-bom-override-contract/case.json) |
+| maven | Importing alpha-bom first selects core 1.2.3. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, declared_origins, forbidden_packages | [maven-bom-alpha-first-contract](../cases/maven-bom-alpha-first-contract/case.json) |
+| maven | Importing beta-bom first selects core 2.0.0. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, declared_origins, forbidden_packages | [maven-bom-beta-first-contract](../cases/maven-bom-beta-first-contract/case.json) |
 | pnpm | A legacy importer locks a registry package named node alongside runtime declarations. | coordinate_recall, coordinate_precision | [runtime-pnpm-runtime-protocol-contract](../cases/runtime-pnpm-runtime-protocol-contract/case.json) |
 | bun | A deliberately stale lock retains an isolated record without a root or package reference. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-disconnected-record-contract](../cases/bun-disconnected-record-contract/case.json) |
 | bun | An optional target with OS and CPU lists and a libc constraint stays in the lock graph regardless of host. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-platform-lists-contract](../cases/bun-platform-lists-contract/case.json) |
@@ -97,6 +99,8 @@ unscored unless a population explicitly defines them.
 | nuget | central opt out | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-central-opt-out-contract](../cases/nuget-central-opt-out-contract/case.json) |
 | nuget | Central package versions assign Benchmark.Core 1.0.0 to net8.0 and 2.0.0 to net9.0. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-conditional-net8-v1-contract](../cases/nuget-conditional-net8-v1-contract/case.json) |
 | nuget | Central package versions assign Benchmark.Core 2.0.0 to net8.0 and 1.0.0 to net9.0. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-conditional-net8-v2-contract](../cases/nuget-conditional-net8-v2-contract/case.json) |
+| nuget | Compound conditions select core v1 for net9.0. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-compound-net9-v1-contract](../cases/nuget-compound-net9-v1-contract/case.json) |
+| nuget | Compound conditions select core v2 for net9.0. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [nuget-compound-net9-v2-contract](../cases/nuget-compound-net9-v2-contract/case.json) |
 | nuget | framework-specific selected versions | coordinate_recall, coordinate_precision | [nuget-lock-frameworks-contract](../cases/nuget-lock-frameworks-contract/case.json) |
 | nuget | package and project entries in the same assets target | coordinate_recall, coordinate_precision | [nuget-assets-project-boundary-contract](../cases/nuget-assets-project-boundary-contract/case.json) |
 | swift | resolved identities and exact tagged versions | coordinate_recall, coordinate_precision | [swift-v3-pins-contract](../cases/swift-v3-pins-contract/case.json) |
@@ -104,6 +108,7 @@ unscored unless a population explicitly defines them.
 | apk | two installed records and one dependency declaration | coordinate_recall, coordinate_precision, dependency_edges | [apk-v2-installed-records-contract](../cases/apk-v2-installed-records-contract/case.json) |
 | dpkg | epoch preservation and configuration-only records | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [dpkg-epoch-status-contract](../cases/dpkg-epoch-status-contract/case.json) |
 | dpkg | A versioned Provides entry leaves the installed package inventory unchanged. | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [dpkg-versioned-provides-contract](../cases/dpkg-versioned-provides-contract/case.json) |
+| dpkg | An exact virtual dependency points to its installed provider. | coordinate_recall, coordinate_precision, forbidden_packages, dependency_edges | [dpkg-virtual-dependency-contract](../cases/dpkg-virtual-dependency-contract/case.json) |
 | renv | repository and Git package records | coordinate_recall, coordinate_precision, declared_origins | [renv-source-records-contract](../cases/renv-source-records-contract/case.json) |
 | conda | Conda prefix records and build strings | coordinate_recall, coordinate_precision, recorded_origins, dependency_edges | [conda-installed-prefix-contract](../cases/conda-installed-prefix-contract/case.json) |
 | gemspec | a dynamic root version remains unknown | coordinate_recall, coordinate_precision | [gemspec-unknown-root-version-contract](../cases/gemspec-unknown-root-version-contract/case.json) |
@@ -751,7 +756,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | composer | 20 | 19 | 13 | 14 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conda | 4 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| deb | 7 | 3 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| deb | 8 | 4 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | gem | 23 | 19 | 15 | 17 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | golang | 79 | 77 | 77 | 77 | 0 | 0 | 0 | 77 | 0 | 0 | 0 |
@@ -760,9 +765,9 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| maven | 104 | 98 | 80 | 100 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
+| maven | 106 | 100 | 82 | 102 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
 | npm | 233 | 221 | 159 | 210 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
-| nuget | 66 | 62 | 58 | 60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pypi | 91 | 70 | 56 | 69 | 1 | 52 | 1 | 0 | 0 | 0 | 4 |
@@ -914,9 +919,11 @@ coordinates. Only the declared child's version changes when it supplies an
 explicit override. Another pair imports a BOM from a declared file repository.
 The import coordinates match both the repository path and the supplied POM.
 Only a matching management entry in the application changes the direct version.
-The BOM and unused entries stay outside the package population. Broader
-inheritance, multiple imports, profiles, reactor modules, transitive mediation
-and repository selection remain gaps.
+The BOM and unused entries stay outside the package population. A further
+pair reverses two local imports that manage the same jar. With no local
+override, the first import supplies its version in each order. Nested imports,
+broader inheritance, profiles, reactor modules, transitive mediation and
+repository selection remain gaps.
 
 
 ## NuGet restore-graph interactions
@@ -950,9 +957,11 @@ only restrict eligible endpoints: no per-package acquisition records are supplie
 Therefore the origin assertions are negative, not positive feed provenance.
 Four single-framework cases check nearest-file selection, overrides, local
 properties and opting out of central package management. Two more exchange
-the exact central versions assigned to net8.0 and net9.0. Only the root
-targets by framework distinguish the answers. The test reads literal
-TargetFramework equality conditions. General MSBuild evaluation, restore,
+the exact central versions assigned to net8.0 and net9.0. A further pair
+combines `Or` and `And` with a literal property. Changing that property
+switches the net9.0 pin while net8.0 and net10.0 keep their versions.
+Only the root targets by framework distinguish the answers in each pair.
+Tests check these exact conditions. General MSBuild evaluation, restore,
 private-assets flow, framework activation and installed package-cache sources
 remain outside its scope.
 

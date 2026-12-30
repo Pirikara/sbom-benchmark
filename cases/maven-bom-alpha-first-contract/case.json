@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "maven-bom-alpha-first-contract",
+  "title": "Importing alpha-bom first selects core 1.2.3.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/pom.xml",
+        "sha256": "ffee076754b5047652323f931897ebcca8d604996f3719396d1b8d24ac66dd89"
+      },
+      {
+        "path": "input/repo/org/benchmark/alpha-bom/1.0.0/alpha-bom-1.0.0.pom",
+        "sha256": "274fc1d6a2862e4c1eb44d0db3f14d4f53dcff9d8f1a5a93af28393862f274d0"
+      },
+      {
+        "path": "input/repo/org/benchmark/beta-bom/1.0.0/beta-bom-1.0.0.pom",
+        "sha256": "09c841f2cb93f2e3c6f17354f864fdea6990ed84519adb06c6ecb58bb661a75c"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "af1b4ef02b64a42f4248d5fe19212b239496bc2200e384fb7da17b710f27dc39"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Each import identifies a POM in the declared file repository. The first matching import takes precedence for the same group, artifact, default type and classifier in the absence of project management.",
+    "specifications": [
+      "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#importing-dependencies",
+      "https://maven.apache.org/repositories/layout.html"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/pom.xml",
+      "sha256": "ffee076754b5047652323f931897ebcca8d604996f3719396d1b8d24ac66dd89",
+      "method": "authored literal metadata",
+      "claim": "The project imports alpha-bom before beta-bom. It declares core without a version or a local management entry."
+    },
+    {
+      "path": "input/repo/org/benchmark/alpha-bom/1.0.0/alpha-bom-1.0.0.pom",
+      "sha256": "274fc1d6a2862e4c1eb44d0db3f14d4f53dcff9d8f1a5a93af28393862f274d0",
+      "method": "authored literal metadata",
+      "claim": "The alpha-bom POM matches its repository path and manages benchmark-core at 1.2.3."
+    },
+    {
+      "path": "input/repo/org/benchmark/beta-bom/1.0.0/beta-bom-1.0.0.pom",
+      "sha256": "09c841f2cb93f2e3c6f17354f864fdea6990ed84519adb06c6ecb58bb661a75c",
+      "method": "authored literal metadata",
+      "claim": "The beta-bom POM matches its repository path and manages benchmark-core at 2.0.0."
+    }
+  ],
+  "limitations": [
+    "Two literal non-nested imports and one direct dependency. No external downloads, profile activation or transitive dependency selection are asserted."
+  ]
+}

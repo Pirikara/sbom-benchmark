@@ -19,6 +19,12 @@ def population(home):
     return pop
 
 
+def status_records(status):
+    # These minimized dpkg paragraphs have only single-line fields.
+    return [dict(line.split(': ', 1) for line in block.splitlines())
+            for block in status.strip().split('\n\n')]
+
+
 class ContrastCases(unittest.TestCase):
     def test_nuget_direct_leaf_adds_only_a_framework_root(self):
         controls = []
@@ -261,9 +267,7 @@ class ContrastCases(unittest.TestCase):
         self.assertEqual(status.count(provides), 1)
         self.assertEqual(status.replace(provides, ''), (control/path).read_text())
 
-        # These minimized status paragraphs have only single-line fields.
-        records = [dict(line.split(': ', 1) for line in block.splitlines())
-                   for block in status.strip().split('\n\n')]
+        records = status_records(status)
         provider, = [r for r in records if 'Provides' in r]
         self.assertEqual(provider['Package'], 'benchmark-leaf')
         installed = {(r['Package'], r['Version']) for r in records if r['Status'] == 'install ok installed'}
@@ -272,6 +276,27 @@ class ContrastCases(unittest.TestCase):
         original = population(control)
         self.assertCountEqual(pop.pop('forbidden_packages'), original.pop('forbidden_packages') +
                               [dict(name='benchmark-virtual', version='1.0')])
+        self.assertEqual(dict(pop, coverage=original['coverage']), original)
+
+    def test_dpkg_exact_virtual_dependency_keeps_the_physical_edge(self):
+        control = CASES/'dpkg-versioned-provides-contract'
+        home = CASES/'dpkg-virtual-dependency-contract'
+        self.assertEqual((control/'input/etc/os-release').read_bytes(), (home/'input/etc/os-release').read_bytes())
+        path = 'input/var/lib/dpkg/status'
+        status = (home/path).read_text()
+        self.assertEqual(status.replace('Depends: benchmark-virtual (= 1.0)', 'Depends: benchmark-leaf (>= 2.0)'),
+                         (control/path).read_text())
+        installed = [r for r in status_records(status) if r['Status'] == 'install ok installed']
+        core, = [r for r in installed if 'Depends' in r]
+        self.assertEqual(core['Depends'], 'benchmark-virtual (= 1.0)')
+        provider, = [r for r in installed if r.get('Provides') == core['Depends']]
+        self.assertNotEqual(provider['Version'], '1.0')
+
+        pop = population(home)
+        coords = {p['id']: (p['name'], p['version']) for p in pop['packages']}
+        self.assertEqual([(coords[e['from']], coords[e['to']]) for e in pop['dependencies']],
+                         [((core['Package'], core['Version']), (provider['Package'], provider['Version']))])
+        original = population(control)
         self.assertEqual(dict(pop, coverage=original['coverage']), original)
 
     def test_go_version_specific_replacement_must_match_the_requirement(self):
@@ -332,6 +357,18 @@ class ContrastCases(unittest.TestCase):
         self.assertEqual(nested, direct)
 
     def test_maven_project_management_overrides_a_matching_bom_import(self):
+        default = CASES/'maven-local-bom-default-contract'
+        override = CASES/'maven-local-bom-override-contract'
+        self.assertEqual(self.check_bom_imports(default, ['benchmark-bom']),
+                         self.check_bom_imports(override, ['benchmark-bom'], override=True))
+
+    def test_maven_first_import_wins_without_local_management(self):
+        alpha = CASES/'maven-bom-alpha-first-contract'
+        beta = CASES/'maven-bom-beta-first-contract'
+        self.assertEqual(self.check_bom_imports(alpha, ['alpha-bom', 'beta-bom']),
+                         self.check_bom_imports(beta, ['beta-bom', 'alpha-bom']))
+
+    def check_bom_imports(self, home, order, override=False):
         ns = {'': 'http://maven.apache.org/POM/4.0.0'}
         management = 'dependencyManagement/dependencies'
 
@@ -344,48 +381,54 @@ class ContrastCases(unittest.TestCase):
             group, artifact, version = gav(node)
             return group + ':' + artifact, version
 
-        controls = []
-        for variant in ('default', 'override'):
-            home = CASES/f'maven-local-bom-{variant}-contract'
-            app = ET.parse(home/'input/pom.xml').getroot()
-            self.assertEqual(app.findtext('repositories/repository/url', namespaces=ns),
-                             'file://${project.basedir}/repo')
-            entries = app.find(management, ns)
-            imported, *local = entries.findall('dependency', ns)
+        app = ET.parse(home/'input/pom.xml').getroot()
+        self.assertEqual(app.findtext('repositories/repository/url', namespaces=ns),
+                         'file://${project.basedir}/repo')
+        dep, = app.findall('dependencies/dependency', ns)
+        name, declared = jar(dep)
+        self.assertIsNone(declared)
+        self.assertIsNone(dep.find('scope', ns))
+        entries = app.find(management, ns)
+        if override:
+            local = entries[-1]
+            key, local_version = jar(local)
+            self.assertEqual(key, name)
+            entries.remove(local)
+        imports = entries.findall('dependency', ns)
+        self.assertEqual([gav(d)[1] for d in imports], order)
+        remaining = set((home/'input/repo').rglob('*.pom'))
+        files, excluded, versions = {}, set(), []
+        for imported in imports:
             self.assertEqual(imported.findtext('type', namespaces=ns), 'pom')
             self.assertEqual(imported.findtext('scope', namespaces=ns), 'import')
             group, artifact, version = gav(imported)
             path = home/'input/repo'/group.replace('.', '/')/artifact/version/f'{artifact}-{version}.pom'
-            self.assertEqual([path], list((home/'input/repo').rglob('*.pom')))
-            bom = ET.parse(path).getroot()
+            self.assertIn(path, remaining)
+            remaining.remove(path)
+            files[artifact] = path.read_bytes()
+            bom = ET.fromstring(files[artifact])
             self.assertEqual(gav(bom), gav(imported))
             self.assertEqual(bom.findtext('packaging', namespaces=ns), 'pom')
             managed = dict(jar(d) for d in bom.findall(management + '/dependency', ns))
-            dep, = app.findall('dependencies/dependency', ns)
-            name, declared = jar(dep)
-            self.assertIsNone(declared)
-            self.assertIsNone(dep.find('scope', ns))
-            selected = managed.pop(name)
-            if variant == 'override':
-                override, = local
-                key, value = jar(override)
-                self.assertEqual(key, name)
-                self.assertNotEqual(value, selected)
-                selected = value
-                entries.remove(override)
-            else:
-                self.assertFalse(local)
+            versions.append(managed.pop(name))
+            excluded.add((group + ':' + artifact, version))
+            excluded.update(managed.items())
+        self.assertFalse(remaining)
+        self.assertEqual(len(set(versions)), len(order))
+        if override:
+            self.assertNotIn(local_version, versions)
+        pop = population(home)
+        pkg, = pop['packages']
+        self.assertEqual((pkg['name'], pkg.pop('version'), pkg['declared_origins']),
+                         (name, local_version if override else versions[0], []))
+        self.assertEqual(pop['root_dependencies'], [dict(to=pkg['id'], scope='maven', name='compile')])
+        self.assertEqual(pop['dependencies'], [])
+        self.assertEqual({(p['name'], p['version']) for p in pop['forbidden_packages']}, excluded)
 
-            pop = population(home)
-            pkg, = pop['packages']
-            self.assertEqual((pkg['name'], pkg.pop('version'), pkg['declared_origins']), (name, selected, []))
-            self.assertEqual(pop['root_dependencies'], [dict(to=pkg['id'], scope='maven', name='compile')])
-            self.assertEqual(pop['dependencies'], [])
-            self.assertEqual({(p['name'], p['version']) for p in pop['forbidden_packages']},
-                             {(group + ':' + artifact, version), *managed.items()})
-            ET.indent(app)
-            controls.append((path.read_bytes(), ET.tostring(app), pop))
-        self.assertEqual(*controls)
+        # Compare the rest of the inputs after normalizing the one intended difference.
+        entries[:] = sorted(imports, key=gav)
+        ET.indent(app)
+        return files, ET.tostring(app), pop
 
     def test_parent_management_only_supplies_a_missing_version(self):
         results = []

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "dpkg-virtual-dependency-contract",
+  "title": "An exact virtual dependency points to its installed provider.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "rootfs",
+    "files": [
+      {
+        "path": "input/etc/os-release",
+        "sha256": "280140cdebf52d2d404ced30b19da6302fc144948fe503228f24583c554d0d4d"
+      },
+      {
+        "path": "input/var/lib/dpkg/status",
+        "sha256": "1c8a574b4b93adcb261a4c28c06f05282103c34085551b816f51c1f934ddba5a"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "5b3f3668f5cc7a470d999bbd948bf24977d89b4a3546fd177a36acc50b0182c0"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Only the Depends field changes from dpkg-versioned-provides-contract. Match the exact version in Provides and retain the installed package version for the edge endpoint.",
+    "specifications": [
+      "https://www.debian.org/doc/debian-policy/ap-pkg-controlfiles.html",
+      "https://www.debian.org/doc/debian-policy/ch-relationships.html#virtual-packages-provides"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/etc/os-release",
+      "sha256": "280140cdebf52d2d404ced30b19da6302fc144948fe503228f24583c554d0d4d",
+      "method": "authored literal metadata",
+      "claim": "The same Debian environment is used as in the direct dependency case."
+    },
+    {
+      "path": "input/var/lib/dpkg/status",
+      "sha256": "1c8a574b4b93adcb261a4c28c06f05282103c34085551b816f51c1f934ddba5a",
+      "method": "authored literal metadata",
+      "claim": "Core requires benchmark-virtual at exactly 1.0. Only installed benchmark-leaf provides that name and version."
+    }
+  ],
+  "limitations": [
+    "One exact dependency and a single installed provider. Alternative dependencies, multiple providers and architecture qualifiers are outside scope."
+  ]
+}

@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 729 independently authored, minimized metadata
-contracts. There are 745 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 734 independently authored, minimized metadata
+contracts. There are 750 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -137,7 +137,7 @@ producer. Rattler reads the selected Pixi and conda-lock environments and checks
 package coordinates, URLs and Conda edges.
 
 CI also uses Go, Ruby with Bundler, Node 22.19.0 (npm 10.9.3 with Arborist,
-including shrinkwrap support), Rust and the .NET 10.0.1xx SDK.
+including shrinkwrap support), Rust, the .NET 10.0.1xx SDK and PHP with Composer 2.
 To repeat the full cross-check with the virtual environment active, run
 
 ```sh
@@ -145,11 +145,13 @@ cargo build --locked --manifest-path tools/cargo-reader/Cargo.toml
 (cd tools/nuget-reader && dotnet build)
 python3 tools/verify_native.py --details \
   --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks \
-  --nuget-reader tools/nuget-reader/bin/Debug/net10.0/NuGetReader.dll
+  --nuget-reader tools/nuget-reader/bin/Debug/net10.0/NuGetReader.dll \
+  --composer-phar "$(command -v composer)"
 ```
 
 Only the two standalone readers are built. Cargo uses its own lockfile and
-NuGet uses the SDK's bundled assemblies. Omit either flag to skip that reader.
+NuGet uses the SDK's bundled assemblies. Pass a trusted Composer PHAR directly
+if `composer` is a wrapper script. Omit any reader flag to skip that reader.
 Build from `tools/nuget-reader` so its `global.json` selects the tested SDK
 feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
@@ -168,7 +170,13 @@ NuGet.ProjectModel reads `project.assets.json` v3 and `packages.lock.json` v1/v2
 It checks package coordinates, dependencies within each target and root packages
 by framework and runtime identifier where scored. Roots come from framework
 groups in assets or `Direct` entries in locks, plus recorded project-to-package
-links. Feed origins remain outside this check. Use `--details` to
+links. Feed origins remain outside this check.
+
+Composer's package loader and dependency pool check both sections of
+`composer.lock`, including exact virtual matches and unsatisfied constraints.
+The reader compares ZIP URLs, Git URLs and revisions, and production/development
+roots from `composer.json` where scored. Ambiguous matches fail the check.
+No fixture plugins or scripts run. Use `--details` to
 see the exact fields compared for each population and the fields outside that
 reader's scope. These fields do not indicate support by a producer.
 These checks cover static records, without installing packages or resolving
@@ -187,8 +195,8 @@ and software retain their respective upstream licenses. Provenance records do no
 redistribute or relicense those images.
 
 Maven declaration contracts include a bounded complete interaction design,
-a management/order-invariance pair and default/override pairs for a local
-parent and an imported BOM in a fixture file repository.
+a management/order-invariance pair, default/override pairs for a local
+parent and an imported BOM, and two orders of conflicting local BOM imports.
 They assert local version/scope defaults and
 unknown external parent/BOM information without executing Maven or pretending
 that direct declarations are a selected transitive graph.

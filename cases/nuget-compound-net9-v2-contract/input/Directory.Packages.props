@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <UseCoreV2>true</UseCoreV2>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Benchmark.Core" Version="[1.0.0]"
+      Condition="'$(TargetFramework)' == 'net8.0' Or ('$(TargetFramework)' == 'net9.0' And '$(UseCoreV2)' == 'false')" />
+    <PackageVersion Include="Benchmark.Core" Version="[2.0.0]"
+      Condition="'$(TargetFramework)' == 'net10.0' Or ('$(TargetFramework)' == 'net9.0' And '$(UseCoreV2)' == 'true')" />
+  </ItemGroup>
+</Project>
