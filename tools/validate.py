@@ -333,7 +333,7 @@ def validate(root):
                         docs = list(yaml.safe_load_all(fp.read_text()))
                         require(docs and all(isinstance(d,dict) for d in docs), 'invalid YAML document type: '+str(fp))
                     except yaml.YAMLError as error: raise InvalidCorpus('invalid YAML fixture: '+str(fp)) from error
-                elif fp.suffix == '.xml':
+                elif fp.suffix in {'.xml', '.pom'}:
                     try: ET.fromstring(fp.read_bytes())
                     except ET.ParseError as error: raise InvalidCorpus('invalid XML fixture: '+str(fp)) from error
                 declared.add(fp)

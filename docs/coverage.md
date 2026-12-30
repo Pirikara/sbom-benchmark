@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 727 cases are minimized first-party metadata fixtures, not real projects.
+These 729 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -23,6 +23,8 @@ unscored unless a population explicitly defines them.
 | npm | A README example leaves the single locked dependency unchanged. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, forbidden_packages | [npm-readme-noise-contract](../cases/npm-readme-noise-contract/case.json) |
 | maven | The child inherits a version from the local parent. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, declared_origins, forbidden_packages | [maven-local-parent-default-contract](../cases/maven-local-parent-default-contract/case.json) |
 | maven | The child overrides a locally managed version. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, declared_origins, forbidden_packages | [maven-local-parent-override-contract](../cases/maven-local-parent-override-contract/case.json) |
+| maven | An imported local BOM supplies the direct version. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, declared_origins, forbidden_packages | [maven-local-bom-default-contract](../cases/maven-local-bom-default-contract/case.json) |
+| maven | Project management overrides the imported local BOM. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, declared_origins, forbidden_packages | [maven-local-bom-override-contract](../cases/maven-local-bom-override-contract/case.json) |
 | pnpm | A legacy importer locks a registry package named node alongside runtime declarations. | coordinate_recall, coordinate_precision | [runtime-pnpm-runtime-protocol-contract](../cases/runtime-pnpm-runtime-protocol-contract/case.json) |
 | bun | A deliberately stale lock retains an isolated record without a root or package reference. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-disconnected-record-contract](../cases/bun-disconnected-record-contract/case.json) |
 | bun | An optional target with OS and CPU lists and a libc constraint stays in the lock graph regardless of host. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-platform-lists-contract](../cases/bun-platform-lists-contract/case.json) |
@@ -758,7 +760,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| maven | 102 | 96 | 78 | 98 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
+| maven | 104 | 98 | 80 | 100 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
 | npm | 233 | 221 | 159 | 210 | 0 | 137 | 4 | 0 | 86 | 0 | 1 |
 | nuget | 66 | 62 | 58 | 60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -909,9 +911,12 @@ semantics or expected coordinates/roots, providing one bounded metamorphic pair.
 These are static declarations, not proof of a buildable or resolved project.
 Two further cases use a local parent with a matching relative path and
 coordinates. Only the declared child's version changes when it supplies an
-explicit override. Broader inheritance, local BOM imports, profiles, reactor modules,
-transitive mediation, repository selection and interactions with these additional
-factors remain gaps.
+explicit override. Another pair imports a BOM from a declared file repository.
+The import coordinates match both the repository path and the supplied POM.
+Only a matching management entry in the application changes the direct version.
+The BOM and unused entries stay outside the package population. Broader
+inheritance, multiple imports, profiles, reactor modules, transitive mediation
+and repository selection remain gaps.
 
 
 ## NuGet restore-graph interactions
