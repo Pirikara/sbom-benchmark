@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 767 cases are minimized first-party metadata fixtures, not real projects.
+These 768 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -52,6 +52,7 @@ unscored unless a population explicitly defines them.
 | pnpm | Default and named catalog specifiers retain the locked versions and distinct root scopes. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [pnpm-named-catalog-contract](../cases/pnpm-named-catalog-contract/case.json) |
 | pnpm | The default catalog selects core 1.0.0 for production. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [pnpm-catalog-prod-v1-contract](../cases/pnpm-catalog-prod-v1-contract/case.json) |
 | pnpm | The default catalog selects core 2.0.0 for production. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies | [pnpm-catalog-prod-v2-contract](../cases/pnpm-catalog-prod-v2-contract/case.json) |
+| pnpm | An unchanged override becomes a locked package when the importer adds a direct requirement. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records, record_dependencies | [pnpm-override-used-directly-contract](../cases/pnpm-override-used-directly-contract/case.json) |
 | go | The version-specific replacement wins over a wildcard for the same required module. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, go_replacements, root_dependencies | [go-exact-over-fallback-contract](../cases/go-exact-over-fallback-contract/case.json) |
 | go | The wildcard replacement applies when the version-specific rule names a different release. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements | [go-exact-miss-fallback-contract](../cases/go-exact-miss-fallback-contract/case.json) |
 | bun | A referenced workspace uses its nested package while the root uses the hoisted version. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [bun-workspace-nested-contract](../cases/bun-workspace-nested-contract/case.json) |
@@ -815,7 +816,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 106 | 100 | 82 | 102 | 0 | 0 | 2 | 0 | 0 | 16 | 0 |
-| npm | 240 | 227 | 165 | 216 | 0 | 141 | 4 | 0 | 90 | 0 | 1 |
+| npm | 241 | 228 | 166 | 217 | 0 | 142 | 4 | 0 | 91 | 0 | 1 |
 | nuget | 68 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1149,6 +1150,11 @@ The 48 pnpm v9 rows exhaust project layout (single/workspace), peer context
 the older package-record layout. Snapshot links preserve distinct peer contexts
 when coordinates coincide. Overrides are already reflected in locked versions;
 unused override rules do not introduce packages. No resolver is executed.
+
+The pnpm reader checks override exclusions when both the workspace and the
+v9 lock contain the matching exact pin. A separate case preserves the
+override and adds a direct importer dependency, package entry and snapshot
+for the formerly unused target.
 
 The 36 Yarn Berry rows exhaust npm/URL/relative-patch descriptors, single/member
 layouts, one/two leaf versions, and prod/dev/optional declarations. A relative

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "pnpm-override-used-directly-contract",
+  "title": "An unchanged override becomes a locked package when the importer adds a direct requirement.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/package.json",
+        "sha256": "4028db7e803bc9339453bc003d36879389f782d79999522648ae6a37f1b3d3e3"
+      },
+      {
+        "path": "input/pnpm-lock.yaml",
+        "sha256": "4067b6c739cef7c02fc4d0335891dad98c2e439678dd944c4a33b766652d488c"
+      },
+      {
+        "path": "input/pnpm-workspace.yaml",
+        "sha256": "ba54fb35e7ef03fca401eaf410bcdeacba9785b36858465c90d47a845da4e87e"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "e25a84ea317cf3eaccce6e646eede9354f037145667d3a607bbe53b94ef52edf"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Derived from the first-party pnpm-interactions-02 contract. With the override unchanged, the importer selects an added explicit package and snapshot for the pinned version.",
+    "specifications": [
+      "https://pnpm.io/settings#overrides",
+      "https://github.com/pnpm/spec/blob/master/lockfile/9.0.md"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/package.json",
+      "sha256": "4028db7e803bc9339453bc003d36879389f782d79999522648ae6a37f1b3d3e3",
+      "method": "authored literal metadata",
+      "claim": "Adds a production dependency on the previously unused override target."
+    },
+    {
+      "path": "input/pnpm-lock.yaml",
+      "sha256": "4067b6c739cef7c02fc4d0335891dad98c2e439678dd944c4a33b766652d488c",
+      "method": "authored literal metadata",
+      "claim": "Adds the importer dependency, package metadata and snapshot for the same version."
+    },
+    {
+      "path": "input/pnpm-workspace.yaml",
+      "sha256": "ba54fb35e7ef03fca401eaf410bcdeacba9785b36858465c90d47a845da4e87e",
+      "method": "authored literal metadata",
+      "claim": "The override table is byte-identical to the unused control."
+    }
+  ],
+  "limitations": [
+    "The case scores locked metadata and potential direct dependencies. Installation and resolution are outside this scope."
+  ]
+}

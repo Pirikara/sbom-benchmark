@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 767 independently authored, minimized metadata
-contracts. There are 783 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 768 independently authored, minimized metadata
+contracts. There are 784 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -207,7 +207,9 @@ to read v6 and v9 locks. It checks importer scopes, aliases, explicit tarball
 URLs and record links. Links preserve peer suffixes and use the original
 slash-prefixed `packages` keys in v6 and `snapshots` keys in v9. In the
 link-only workspace, referenced members supply names and versions from their
-own manifests. The basis for package exclusions remains outside this check.
+own manifests. For v9 override exclusions, the reader compares the exact
+name and version in the workspace and lock, and checks for absence in both
+the package and snapshot tables.
 
 The Yarn Berry reader uses `@yarnpkg/core` and `@yarnpkg/parsers` for the
 v8 and v10 locks and requires Node.js 22 or newer. It preserves grouped keys

@@ -3915,6 +3915,11 @@
       "id": "gem-archive-pinned-dependency-bundled-contract",
       "path": "cases/gem-archive-pinned-dependency-bundled-contract/case.json",
       "sha256": "643c66c78915dc077a1745ca3daa60586d7d025d35065d8eb55555207c2ee2eb"
+    },
+    {
+      "id": "pnpm-override-used-directly-contract",
+      "path": "cases/pnpm-override-used-directly-contract/case.json",
+      "sha256": "ff871d71ff3cc6104d3997d8a01ba28dbfcbfdcead08abb0b1a48030dbeae2a8"
     }
   ]
 }

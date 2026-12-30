@@ -219,6 +219,19 @@ class YarnBerryGraph(unittest.TestCase):
 
 
 class PnpmGraph(unittest.TestCase):
+    def test_override_exclusion_requires_agreement_with_workspace_and_absence(self):
+        target = ('benchmark-unused', '7.0.0')
+        graph = {'unusedExactOverrides': [target]}
+        with tempfile.TemporaryDirectory() as tmp:
+            lock = Path(tmp)/'pnpm-lock.yaml'
+            workspace = lock.with_name('pnpm-workspace.yaml')
+            self.assertIsNone(verify_native.pnpm_override_exclusions(lock, graph, set()))
+            workspace.write_text('overrides:\n  benchmark-unused: 7.0.1\n')
+            self.assertEqual(verify_native.pnpm_override_exclusions(lock, graph, set()), set())
+            workspace.write_text('overrides:\n  benchmark-unused: 7.0.0\n')
+            self.assertEqual(verify_native.pnpm_override_exclusions(lock, graph, set()), {target})
+            self.assertEqual(verify_native.pnpm_override_exclusions(lock, graph, {target}), set())
+
     def test_v6_shared_leaf_keeps_both_slash_prefixed_peer_records(self):
         core = ('@benchmark/core', '1.0.0')
         leaf = ('benchmark-leaf', '1.0.0')

@@ -14,6 +14,8 @@ import tomllib
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / 'cases'
 
@@ -34,7 +36,7 @@ def population(home, ecosystem):
 
 
 def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None, scopes=None,
-          records=None, record_edges=None, origins=None):
+          records=None, record_edges=None, origins=None, forbidden=None):
     pop = population(home, ecosystem)
     ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
 
@@ -98,6 +100,10 @@ def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None
         compare('record dependencies', record_edges,
                 {tuple((e[k]['input'], e[k]['pointer']) for k in ('from', 'to')) for e in pop['record_dependencies']})
         checked.add('record_dependencies')
+    if forbidden is not None and 'forbidden_packages' in pop['metrics']:
+        requested = {(p['name'], p['version']) for p in pop['forbidden_packages']}
+        compare('forbidden_packages', forbidden & requested, requested)
+        checked.add('forbidden_packages')
     return {'case': home.name, 'population': pop['id'], 'checked': sorted(checked),
             'outside_reader_scope': sorted(remaining - checked)}
 
@@ -250,7 +256,8 @@ def check_rubygems(home, graph):
     coordinates, observed = rubygems_archive(graph)
     # The artifact records supply dependencies as declarations. There is no
     # locked resolution or explicit acquisition source in these archives.
-    row = check(home, 'gem', coordinates, direct=None, edges=set(), origins=set())
+    row = check(home, 'gem', coordinates, direct=None, edges=set(), origins=set(),
+                forbidden=observed.pop('forbidden_packages'))
     pop = population(home, 'gem')
     ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
     expected = {
@@ -264,16 +271,11 @@ def check_rubygems(home, graph):
                           for j in pop.get('embedded_jars', [])},
         'artifact_sha256': {(ids[p['id']], p['artifact_sha256']) for p in pop['packages']
                             if 'artifact_sha256' in p},
-        'forbidden_packages': {(p['name'], p['version']) for p in pop.get('forbidden_packages', [])},
     }
     for field in sorted(set(observed) & set(pop['metrics'])):
         actual, wanted = observed[field], expected[field]
-        # A case can choose which exclusions to score. Each needs evidence of
-        # a literal runtime pin and absence from the packaged coordinates.
-        extra = set() if field == 'forbidden_packages' else actual - wanted
-        missing = wanted - actual
-        if extra or missing:
-            raise ValueError(f'{home.name} {field}: reader-only {extra}, answer-only {missing}')
+        if actual != wanted:
+            raise ValueError(f'{home.name} {field}: reader-only {actual - wanted}, answer-only {wanted - actual}')
         row['checked'].append(field)
         row['outside_reader_scope'].remove(field)
     row['checked'].sort()
@@ -586,15 +588,27 @@ def node_lock_graph(path, graph):
     return set(coords.values()), edges, scopes, records, record_edges
 
 
+def pnpm_override_exclusions(path, graph, coordinates):
+    workspace = path.with_name('pnpm-workspace.yaml')
+    if 'unusedExactOverrides' not in graph or not workspace.is_file():
+        return None
+    overrides = (yaml.safe_load(workspace.read_text()) or {}).get('overrides')
+    if not overrides:
+        return None
+    return {(name, version) for name, version in graph['unusedExactOverrides']
+            if overrides.get(name) == version} - coordinates
+
+
 def verify_node_locks(pattern, reader):
     paths = sorted(CASES.glob(pattern))
     parsed = json.loads(command('node', ROOT/'tools'/reader/'read.mjs', *paths))
     for path in paths:
         graph = parsed[str(path)]
         coords, edges, scopes, records, record_edges = node_lock_graph(path, graph)
+        forbidden = pnpm_override_exclusions(path, graph, coords) if reader == 'pnpm-reader' else None
         yield check(path.parents[1], 'npm', coords, direct={c for c, _, _ in scopes},
                     edges=edges, scopes=scopes, records=records, record_edges=record_edges,
-                    origins=set() if graph.get('links') else None)
+                    origins=set() if graph.get('links') else None, forbidden=forbidden)
 
 
 def verify_pnpm():
