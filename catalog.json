@@ -3730,6 +3730,16 @@
       "id": "dpkg-virtual-dependency-contract",
       "path": "cases/dpkg-virtual-dependency-contract/case.json",
       "sha256": "659b6778c1a5c42b0bf83f45d66ea536d2971a413646a81055908ff489e63808"
+    },
+    {
+      "id": "maven-bom-alpha-first-contract",
+      "path": "cases/maven-bom-alpha-first-contract/case.json",
+      "sha256": "b626d8e3512e309b0f77a1e04fdec73e9144d940ac88bb031c20285dbeba1cc4"
+    },
+    {
+      "id": "maven-bom-beta-first-contract",
+      "path": "cases/maven-bom-beta-first-contract/case.json",
+      "sha256": "2a6dc73347389632f3638fcf8b7663f61d8613703316dfc754f0c0b1959bd7c9"
     }
   ]
 }

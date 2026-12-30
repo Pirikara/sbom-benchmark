@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 730 independently authored, minimized metadata
-contracts. There are 746 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 732 independently authored, minimized metadata
+contracts. There are 748 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -187,8 +187,8 @@ and software retain their respective upstream licenses. Provenance records do no
 redistribute or relicense those images.
 
 Maven declaration contracts include a bounded complete interaction design,
-a management/order-invariance pair and default/override pairs for a local
-parent and an imported BOM in a fixture file repository.
+a management/order-invariance pair, default/override pairs for a local
+parent and an imported BOM, and two orders of conflicting local BOM imports.
 They assert local version/scope defaults and
 unknown external parent/BOM information without executing Maven or pretending
 that direct declarations are a selected transitive graph.
