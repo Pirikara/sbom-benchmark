@@ -5,6 +5,22 @@ import { convertToLockfileObject, readWantedLockfileFile } from '@pnpm/lockfile.
 
 const scopes = { dependencies: 'prod', devDependencies: 'dev', optionalDependencies: 'optional' }
 
+function unusedExactOverrides(lock) {
+  const present = new Set()
+  for (const key of [...Object.keys(lock.packages ?? {}), ...Object.keys(lock.snapshots ?? {})]) {
+    const { name, version } = parse(key)
+    if (name && version) present.add(`${name}@${version}`)
+  }
+  return Object.entries(lock.overrides ?? {}).filter(([name, version]) => {
+    if (!/^(?:@[a-z0-9._-]+\/)?[a-z0-9._-]+$/.test(name) ||
+        typeof version !== 'string' || !/^\d\S*$/.test(version)) {
+      return false
+    }
+    const key = `${name}@${version}`
+    return parse(key).version === version && !present.has(key)
+  })
+}
+
 async function read(file) {
   const data = await readWantedLockfileFile(dirname(file), { ignoreIncompatible: false })
   const v6 = data?.lockfileVersion === '6.0'
@@ -66,7 +82,10 @@ async function read(file) {
       }
     }
   }
-  return { lockfileVersion: data.lockfileVersion, records, edges, roots, links: [...links] }
+  return {
+    lockfileVersion: data.lockfileVersion, records, edges, roots, links: [...links],
+    unusedExactOverrides: v6 ? undefined : unusedExactOverrides(data),
+  }
 }
 
 const result = {}

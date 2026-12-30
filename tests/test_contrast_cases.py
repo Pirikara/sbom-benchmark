@@ -64,6 +64,35 @@ class ContrastCases(unittest.TestCase):
             controls.append((manifest, lock, pop))
         self.assertEqual(*controls)
 
+    def test_pnpm_override_target_enters_inventory_with_a_direct_requirement(self):
+        control = CASES/'pnpm-interactions-02-contract'
+        changed = CASES/'pnpm-override-used-directly-contract'
+        name, version = 'benchmark-unused', '7.0.0'
+        key = f'{name}@{version}'
+        url = f'https://archives.example.invalid/{name}-{version}.tgz'
+        self.assertEqual((control/'input/pnpm-workspace.yaml').read_bytes(),
+                         (changed/'input/pnpm-workspace.yaml').read_bytes())
+        before, after = [read(home/'input/package.json') for home in (control, changed)]
+        self.assertEqual(after['dependencies'].pop(name), version)
+        self.assertEqual(before, after)
+        before, after = [yaml.safe_load((home/'input/pnpm-lock.yaml').read_text()) for home in (control, changed)]
+        self.assertEqual(after['importers']['.']['dependencies'].pop(name), dict(specifier=version, version=version))
+        self.assertEqual(after['packages'].pop(key), {'resolution': {'tarball': url}})
+        self.assertEqual(after['snapshots'].pop(key), {})
+        self.assertEqual(before, after)
+
+        absent, present = population(control), population(changed)
+        excluded, = absent['forbidden_packages']
+        package, = [p for p in present['packages'] if p not in absent['packages']]
+        self.assertEqual((package['name'], package['version']), (excluded['name'], excluded['version']))
+        self.assertEqual(present['root_dependencies'], absent['root_dependencies'] +
+                         [dict(to=package['id'], scope='node', name='prod')])
+        self.assertEqual(present['source_records'], absent['source_records'] + [
+            dict(package=package['id'], input='input/pnpm-lock.yaml', pointer=f'/0/snapshots/{key}',
+                 declared_origins=[dict(kind='download_url', url=url)])])
+        self.assertEqual(present['dependencies'], absent['dependencies'])
+        self.assertEqual(present['record_dependencies'], absent['record_dependencies'])
+
     def test_pnpm_bridge_follows_the_importers_peer_through_an_alias(self):
         controls = []
         for via, other in [('1.0.0', '2.0.0'), ('2.0.0', '1.0.0')]:
