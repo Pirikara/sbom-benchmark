@@ -4,6 +4,32 @@ import unittest
 from tools import verify_native
 
 
+class ComposerGraph(unittest.TestCase):
+    def test_locked_links_use_physical_versions_and_manifest_scopes(self):
+        origin = ['vcs', 'https://code.example.invalid/core.git', 'a' * 40]
+        lock = {
+            'records': {
+                '/packages-dev/0': dict(name='demo/core', version='v1.0.0', origin=origin,
+                                        requires=['demo/fork']),
+                '/packages/0': dict(name='demo/fork', version='vnext', origin=None, requires=[]),
+            },
+            'roots': {'prod': [], 'dev': ['demo/core']},
+        }
+        core, fork = ('demo/core', '1.0.0'), ('demo/fork', 'vnext')
+        coords, edges, scopes, records = verify_native.composer_graph(lock)
+        self.assertEqual(coords, {core, fork})
+        self.assertEqual(edges, {(core, fork)})
+        self.assertEqual(scopes, {(core, 'dev')})
+        self.assertEqual(records, {('input/composer.lock', '/packages-dev/0', core, tuple(origin)),
+                                   ('input/composer.lock', '/packages/0', fork, None)})
+
+    def test_duplicate_locked_names_are_ambiguous(self):
+        row = dict(name='demo/core', version='1.0.0', origin=None, requires=[])
+        records = {'/packages/0': row, '/packages-dev/0': dict(row, version='2.0.0')}
+        with self.assertRaisesRegex(ValueError, 'ambiguous Composer package demo/core'):
+            verify_native.composer_graph({'records': records, 'roots': {}})
+
+
 class NpmGraph(unittest.TestCase):
     def test_peer_constraints_do_not_create_dependencies(self):
         plugin, host = ('plugin', '1.0.0'), ('host', '1.0.0')

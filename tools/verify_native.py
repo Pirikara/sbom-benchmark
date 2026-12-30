@@ -130,6 +130,32 @@ def verify_bundler():
                     bundler_records=file in record_files)
 
 
+def composer_graph(lock):
+    packages, records = {}, set()
+    for pointer, row in lock['records'].items():
+        name = row['name']
+        if name in packages:
+            raise ValueError(f'ambiguous Composer package {name}')
+        coord = name, re.sub(r'^v(?=[0-9])', '', row['version'])
+        packages[name] = coord
+        origin = tuple(row['origin']) if row['origin'] else None
+        records.add(('input/composer.lock', pointer, coord, origin))
+    edges = {(packages[row['name']], packages[child])
+             for row in lock['records'].values() for child in row['requires']}
+    scopes = {(packages[name], scope) for scope, names in lock['roots'].items() for name in names}
+    return set(packages.values()), edges, scopes, records
+
+
+def verify_composer(phar):
+    # The separate runtime-composer fixture asserts only PHP version declarations.
+    paths = sorted(CASES.glob('composer-*/input/composer.lock'))
+    parsed = json.loads(command('php', ROOT/'tools/read_composer.php', phar, *paths))
+    for path in paths:
+        coords, edges, scopes, records = composer_graph(parsed[str(path)])
+        yield check(path.parents[1], 'composer', coords, direct={coord for coord, _ in scopes},
+                    edges=edges, scopes=scopes, records=records)
+
+
 def verify_uv():
     uv = Path(sys.executable).parent / 'uv'
     # The script lock stands alone. Provide an empty metadata block so the
@@ -313,7 +339,7 @@ LIMITS = {
     'root_scopes': 'Direct targets are compared without reconstructing their scopes.',
     'root_dependencies': 'The lock reader does not evaluate Cargo.toml declarations.',
     'source_records': 'The reader does not verify each source location and its origins together.',
-    'declared_origins': 'Origin checks cover Cargo sources and explicit npm v3 downloads and Git revisions.',
+    'declared_origins': 'Origin checks cover Cargo sources and explicit npm v3 and Composer downloads and Git revisions.',
     'declared_distribution_urls': 'Standalone distribution URL assertions are outside the record checks.',
     'dependency_edges': 'Go requirements do not supply a transitive dependency graph.',
     'forbidden_packages': 'The reader checks the inventory, not the basis for each exclusion.',
@@ -325,12 +351,15 @@ if __name__ == '__main__':
     parser.add_argument('--details', action='store_true', help='list the scope of each population check')
     parser.add_argument('--cargo-reader', type=Path, help='path to the compiled read-corpus-locks helper')
     parser.add_argument('--nuget-reader', type=Path, help='path to the compiled NuGetReader.dll helper')
+    parser.add_argument('--composer-phar', type=Path, help='path to a trusted Composer 2 PHAR')
     args = parser.parse_args()
     readers = [('go', verify_go), ('bundler', verify_bundler), ('npm', verify_npm), ('uv', verify_uv)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:
         readers.append(('nuget', lambda: verify_nuget(args.nuget_reader.resolve())))
+    if args.composer_phar:
+        readers.append(('composer', lambda: verify_composer(args.composer_phar.resolve())))
     for name, reader in readers:
         rows = list(reader())
         if not rows:

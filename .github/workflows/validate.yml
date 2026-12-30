@@ -47,9 +47,12 @@ jobs:
           go version
           rustc --version
           ruby -rbundler -e 'puts Bundler::VERSION'
+          php --version
+          composer --no-plugins --no-scripts --version
           node --version
           npm --version
           .venv/bin/uv --version
           .venv/bin/python tools/verify_native.py --details \
             --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks \
-            --nuget-reader tools/nuget-reader/bin/Debug/net10.0/NuGetReader.dll
+            --nuget-reader tools/nuget-reader/bin/Debug/net10.0/NuGetReader.dll \
+            --composer-phar "$(command -v composer)"
