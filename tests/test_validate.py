@@ -127,6 +127,20 @@ class CorpusTests(unittest.TestCase):
             with self.assertRaises(corpus.InvalidCorpus):
                 corpus.validate(self.root)
 
+    def test_go_runtime_directives_must_be_unique(self):
+        for case, path in [('go-pseudo-version-contract', 'input/go.mod'),
+                           ('runtime-rust-go-workspace-contract', 'input/go.work')]:
+            self.reset_case(case)
+            original = (self.home/path).read_text()
+            self.change_input(path, '// go 1.19.0\n' + original.replace('go1.24.2', 'go1.24.2 // toolchain go1.19.0'))
+            corpus.validate(self.root)
+            for key, value in [('go', '1.23.0'), ('go', '1.22.0'),
+                               ('toolchain', 'go1.24.2'), ('toolchain', 'go1.23.0')]:
+                with self.subTest(path=path, key=key, value=value):
+                    self.change_input(path, f'\t{key} {value}\n' + original)
+                    with self.assertRaisesRegex(corpus.InvalidCorpus, f'duplicate {key} directive'):
+                        corpus.validate(self.root)
+
     def test_runtime_literals_and_pointers_are_bound_to_the_input(self):
         for patch in [{'selector': '/missing'}, {'selector': '/engines/npm'}, {'value': '0.0.0'},
                       {'selector': '/volta/node/0'}, {'selector': 'filename'}]:
