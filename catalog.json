@@ -3650,6 +3650,11 @@
       "id": "npm-host-peer-contract",
       "path": "cases/npm-host-peer-contract/case.json",
       "sha256": "8ef97976e62505409fca96330f7eb4c06fc4ef7c3fd77ccd8d1cb0b9ed9afff5"
+    },
+    {
+      "id": "go-exact-miss-fallback-contract",
+      "path": "cases/go-exact-miss-fallback-contract/case.json",
+      "sha256": "b6ef91780519ea91122a15f725b2786c4069c3d6dff7df45812d6fc9e01d3282"
     }
   ]
 }
