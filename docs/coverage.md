@@ -912,6 +912,14 @@ outer `PKG-INFO` byte-identical. The added file makes the vendored package
 eligible for inventory and containment. The outer requirement remains an
 archive declaration reference.
 
+The [sdist containment case](../cases/sdist-physical-containment-contract/case.json)
+has its own static reader in the common CI report. It uses the same
+`RECORD` evidence for contained Python payloads and reads the outer `PKG-INFO`.
+The adjacent `Cargo.toml` supplies a declaration under the Rust package name
+specified by the manifest alias. `Cargo.lock` supplies separate locked references.
+The Rust `leaf` reference retains its Cargo ecosystem even though it shares a
+name and version with the contained Python `leaf`.
+
 The RPM SQLite contract is an isolated two-package database built from first-party
 empty-payload specs and queried independently with RPM. It is not an OS snapshot.
 Archive variants, executable contents, signature verification, package hash metrics,
