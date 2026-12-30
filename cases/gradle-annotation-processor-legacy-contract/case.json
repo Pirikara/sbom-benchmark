@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "gradle-annotation-processor-legacy-contract",
+  "title": "Gradle annotation processor falls back to its legacy lock",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/gradle.lockfile",
+        "sha256": "8bd21b9c32b7cddd8c28ed8c430a0f5dac11c272c93f882d30d17121f6f611da"
+      },
+      {
+        "path": "input/gradle/dependency-locks/compileClasspath.lockfile",
+        "sha256": "b09067fbeb70fae2ef5ff954bf94f50ddacde3b91124371a0715628bfda19734"
+      },
+      {
+        "path": "input/gradle/dependency-locks/annotationProcessor.lockfile",
+        "sha256": "b09067fbeb70fae2ef5ff954bf94f50ddacde3b91124371a0715628bfda19734"
+      },
+      {
+        "path": "input/gradle/dependency-locks/runtimeClasspath.lockfile",
+        "sha256": "f7c968a1e3960cae21fe312f3c39aee911d7b9d7c13def1477267984b795678b"
+      },
+      {
+        "path": "input/gradle/dependency-locks/buildscript-classpath.lockfile",
+        "sha256": "6ba9eb6e5a97d525809efda266247a8532b1cf18ee1aa9f25016080ccea8cc37"
+      },
+      {
+        "path": "input/app/gradle/dependency-locks/compileClasspath.lockfile",
+        "sha256": "f7c968a1e3960cae21fe312f3c39aee911d7b9d7c13def1477267984b795678b"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "e2c05b853f8015d854d24b6063903af9c6552edbe104babdebf3b233ea59c855"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "specifications": [
+      "https://docs.gradle.org/current/userguide/dependency_locking.html#migrating_your_legacy_lockfile",
+      "https://github.com/gradle/gradle/blob/v8.14.7/platforms/software/dependency-management/src/main/java/org/gradle/internal/locking/DefaultDependencyLockingProvider.java#L147-L154",
+      "https://github.com/gradle/gradle/blob/v8.14.7/platforms/software/dependency-management/src/main/java/org/gradle/internal/locking/LockFileReaderWriter.java#L129-L166"
+    ],
+    "basis": "First-party contrast derived from gradle-partial-migration-contract. Python 3.12.13 copied all six inputs and removed annotationProcessor from the unified empty list with a single byte replacement. Expected identities and memberships follow the documented fallback and the literal legacy pin."
+  },
+  "evidence": [
+    {
+      "path": "input/gradle.lockfile",
+      "sha256": "8bd21b9c32b7cddd8c28ed8c430a0f5dac11c272c93f882d30d17121f6f611da",
+      "method": "authored fixture metadata",
+      "claim": "Removing annotationProcessor from the unified empty list allows its legacy lock to apply. The unified compileClasspath record stays in effect."
+    },
+    {
+      "path": "input/gradle/dependency-locks/compileClasspath.lockfile",
+      "sha256": "b09067fbeb70fae2ef5ff954bf94f50ddacde3b91124371a0715628bfda19734",
+      "method": "authored fixture metadata",
+      "claim": "The unified compileClasspath record still supersedes this legacy pin of benchmark-retired."
+    },
+    {
+      "path": "input/gradle/dependency-locks/annotationProcessor.lockfile",
+      "sha256": "b09067fbeb70fae2ef5ff954bf94f50ddacde3b91124371a0715628bfda19734",
+      "method": "authored fixture metadata",
+      "claim": "This unchanged legacy file now supplies benchmark-retired 1.0 to annotationProcessor."
+    },
+    {
+      "path": "input/gradle/dependency-locks/runtimeClasspath.lockfile",
+      "sha256": "f7c968a1e3960cae21fe312f3c39aee911d7b9d7c13def1477267984b795678b",
+      "method": "authored fixture metadata",
+      "claim": "The unchanged legacy runtimeClasspath lock supplies benchmark-core 3.0."
+    },
+    {
+      "path": "input/gradle/dependency-locks/buildscript-classpath.lockfile",
+      "sha256": "6ba9eb6e5a97d525809efda266247a8532b1cf18ee1aa9f25016080ccea8cc37",
+      "method": "authored fixture metadata",
+      "claim": "The legacy buildscript classpath retains its own benchmark-core 2.0 record."
+    },
+    {
+      "path": "input/app/gradle/dependency-locks/compileClasspath.lockfile",
+      "sha256": "f7c968a1e3960cae21fe312f3c39aee911d7b9d7c13def1477267984b795678b",
+      "method": "authored fixture metadata",
+      "claim": "The nested app keeps its own legacy compileClasspath lock of benchmark-core 3.0."
+    }
+  ],
+  "limitations": [
+    "First-party metadata contract, not an empirical project or installation sample.",
+    "Only listed metrics are scored. Coordinate identity collapses placement; configuration memberships retain the input file boundary.",
+    "Only default project and buildscript locations are evaluated. Custom paths, settings scripts, dependency resolution and configuration activation are unscored.",
+    "Empty origins reject unsupported explicit acquisition URLs; separately labeled ecosystem inference is not acquisition evidence.",
+    "PURL correctness, package hashes, licenses, installed contents and runtime reachability are unscored."
+  ]
+}

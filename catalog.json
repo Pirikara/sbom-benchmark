@@ -3925,6 +3925,11 @@
       "id": "go-sum-required-module-contract",
       "path": "cases/go-sum-required-module-contract/case.json",
       "sha256": "790c983e40a4be5e62fe34a58aa005571e602c948a65f190299aa1d78fe9c0fd"
+    },
+    {
+      "id": "gradle-annotation-processor-legacy-contract",
+      "path": "cases/gradle-annotation-processor-legacy-contract/case.json",
+      "sha256": "74d37338c7c93cbde486fd220fe38f183a5c9a43c79b3ebed8e70ce0386c74c2"
     }
   ]
 }
