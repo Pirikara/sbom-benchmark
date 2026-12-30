@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 765 cases are minimized first-party metadata fixtures, not real projects.
+These 766 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -15,6 +15,11 @@ The two RubyGems containment cases have identical outer gem metadata and
 external dependency declarations. Removing the nested gem removes one
 coordinate and its containment edge. RubyGems reads the package metadata and
 the compressed payload, including embedded JARs where scored.
+
+The installed gemspec pair keeps the three packages, version constraints and
+legacy fallback declarations. Changing the typed dependency method from
+runtime to development removes the sole runtime edge. The Ruby reader parses
+these declarations with Ripper and keeps dynamic versions unknown.
 
 The table describes assertions, not complete support for every feature of a format.
 Peer occurrences, marker activation, installation, and archive authenticity are
@@ -64,6 +69,7 @@ unscored unless a population explicitly defines them.
 | yarn | Berry root resolution redirects a transitive request | coordinate_recall, coordinate_precision, dependency_edges | [yarn-berry-root-override-contract](../cases/yarn-berry-root-override-contract/case.json) |
 | poetry | Legacy lock 1.0 with a shared file table | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [poetry-v1-metadata-contract](../cases/poetry-v1-metadata-contract/case.json) |
 | gem-installed | RubyGems runtime and development declarations with legacy fallbacks | coordinate_recall, coordinate_precision, dependency_edges | [gem-installed-compatibility-contract](../cases/gem-installed-compatibility-contract/case.json) |
+| gem-installed | Changing the typed codec declaration to development removes the runtime edge. | coordinate_recall, coordinate_precision, dependency_edges | [gem-installed-development-only-contract](../cases/gem-installed-development-only-contract/case.json) |
 | gem-archive | JRuby declarations with matching payloads and conflicting inner metadata | coordinate_recall, coordinate_precision, archive_references, embedded_jars | [gem-archive-embedded-jars-contract](../cases/gem-archive-embedded-jars-contract/case.json) |
 | nuget-archive | NuGet archives with repeated Java payloads and an unnamed library | coordinate_recall, coordinate_precision, archive_references, embedded_jars | [nuget-archive-embedded-jars-contract](../cases/nuget-archive-embedded-jars-contract/case.json) |
 | sdist | sdist physical payload and separate dependency records | coordinate_recall, coordinate_precision, dependency_edges, containment_edges, archive_references | [sdist-physical-containment-contract](../cases/sdist-physical-containment-contract/case.json) |
@@ -795,7 +801,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | conan | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conda | 4 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | deb | 8 | 4 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| gem | 28 | 24 | 17 | 21 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
+| gem | 29 | 25 | 17 | 21 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | golang | 81 | 77 | 79 | 77 | 0 | 0 | 0 | 77 | 0 | 0 | 0 |
 | hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
