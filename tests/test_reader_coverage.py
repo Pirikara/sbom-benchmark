@@ -1,4 +1,8 @@
 """Exercise coverage accounting independently of the package-manager readers."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
 from tools import reader_coverage as report
@@ -73,3 +77,88 @@ class ReaderCoverage(unittest.TestCase):
                     row('case', 'p', ['coordinates', 'dependency_edges'], ['dependency_edges'])]:
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 report.coverage(inventory, [bad])
+
+    def test_omitted_population_loses_its_previously_checked_fields(self):
+        inventory = {('case', 'inventory'): ('npm', {'coordinates', 'dependency_edges'})}
+        cases = {'case': ({}, {})}
+        baseline = report.checked_fields(inventory, [
+            row('case', 'inventory', ['coordinates', 'dependency_edges']),
+        ])
+        current = report.checked_fields(inventory, [])
+        self.assertEqual(report.coverage_regressions(cases, cases, baseline, current), [
+            ('case', 'inventory', 'coordinates'),
+            ('case', 'inventory', 'dependency_edges'),
+        ])
+
+    def test_gain_in_another_population_does_not_offset_a_lost_scope(self):
+        required = {'coordinates', 'root_targets', 'root_scopes'}
+        inventory = {('case', part): ('npm', required) for part in ('a', 'b')}
+        cases = {'case': ({}, {})}
+        baseline = report.checked_fields(inventory, [
+            row('case', 'a', required),
+            row('case', 'b', ['coordinates', 'root_targets'], ['root_scopes']),
+        ])
+        partial = row('case', 'a', ['coordinates', 'root_targets'], ['root_scopes'])
+        current = report.checked_fields(inventory, [
+            partial, partial, row('case', 'b', required),
+        ])
+        self.assertEqual(report.coverage_regressions(cases, cases, baseline, current), [
+            ('case', 'a', 'root_scopes'),
+        ])
+
+    def test_explicit_contract_changes_and_new_coverage_are_allowed(self):
+        target = {'files': [{'path': 'input/lock.json', 'sha256': '1' * 64}]}
+        changed_target = {'files': [{'path': 'input/lock.json', 'sha256': '2' * 64}]}
+        expected = {'populations': [{'id': 'p', 'packages': [{'name': 'original'}]}]}
+        changed_expected = {'populations': [{'id': 'p', 'packages': [{'name': 'corrected'}]}]}
+        baseline_cases = {
+            'changed_input': (target, expected),
+            'changed_answer': (target, expected),
+            'unchanged': (target, expected),
+        }
+        cases = {
+            'changed_input': (changed_target, expected),
+            'changed_answer': (target, changed_expected),
+            'unchanged': (target, expected),
+            'new': (target, expected),
+        }
+        baseline = {(case, 'p'): {'coordinates'} for case in baseline_cases}
+        current = {
+            ('unchanged', 'p'): {'coordinates', 'dependency_edges'},
+            ('new', 'p'): {'coordinates'},
+        }
+        self.assertEqual(report.coverage_regressions(baseline_cases, cases, baseline, current), [])
+
+    def test_descriptor_edits_do_not_exempt_an_unchanged_contract(self):
+        expected = {'populations': [{'id': 'p'}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            descriptor = root / 'cases/case/case.json'
+            descriptor.parent.mkdir(parents=True)
+            (root / 'catalog.json').write_text(json.dumps({
+                'cases': [{'id': 'case', 'path': 'cases/case/case.json'}],
+            }))
+            answer = descriptor.with_name('expected.json')
+            files = [{'path': 'input/' + name, 'sha256': '1' * 64} for name in ('a.json', 'b.json')]
+            case = {
+                'id': 'case',
+                'category': 'authored-contract',
+                'target': {'kind': 'files', 'directory': 'input', 'files': files},
+                'expectations': {'path': 'expected.json'},
+                'title': 'Original title',
+            }
+            answer.write_text(json.dumps(expected))
+            case['expectations']['sha256'] = sha256(answer.read_bytes()).hexdigest()
+            descriptor.write_text(json.dumps(case))
+            baseline = report.authored_cases(root)
+
+            case['title'] = 'Edited title'
+            case['target']['files'].reverse()
+            answer.write_text(json.dumps(expected, indent=2) + '\n')
+            case['expectations']['sha256'] = sha256(answer.read_bytes()).hexdigest()
+            descriptor.write_text(json.dumps(case))
+            current = report.authored_cases(root)
+        self.assertEqual(baseline, current)
+        self.assertEqual(report.coverage_regressions(baseline, current, {('case', 'p'): {'coordinates'}}, {}), [
+            ('case', 'p', 'coordinates'),
+        ])

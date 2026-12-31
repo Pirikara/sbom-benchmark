@@ -302,6 +302,13 @@ These rates describe the scope of automated checks on static metadata. They
 do not estimate producer accuracy or establish the correctness of every answer.
 CI runs on pushes, pull requests, weekly schedules and manual dispatch.
 
+For pull requests, CI reruns the readers from the base revision in a separate
+checkout. Each revision supplies its reader code and invocation. CI compares
+the union of checked fields for each case and population.
+Cases with the same target and parsed expectations must retain all previously
+checked fields, regardless of which reader reports them. The failure lists
+each lost case, population and field.
+
 The corpus is maintained by Pirikara, who also develops Ravel. Expectations must
 be justified by input metadata, specifications, or independent observations;
 Ravel's output and another producer's majority result are not sources of truth.
