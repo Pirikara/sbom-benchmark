@@ -1,6 +1,7 @@
 """Checks on the projection from reader output to corpus claims."""
 import json
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -71,6 +72,46 @@ class PythonOriginPopulations(unittest.TestCase):
             [('pypi-resolved-declaration', ['coordinates', 'declared_origins'], []),
              ('pypi-installed-metadata', ['coordinates', 'recorded_origins'], [])],
         )
+
+
+class DenoV4(unittest.TestCase):
+    def test_removing_the_import_removes_the_root_even_with_the_same_specifier(self):
+        original = verify_native.CASES/'deno-interactions-11-contract'
+        with tempfile.TemporaryDirectory() as tmp:
+            cases = Path(tmp)
+            home = cases/original.name
+            shutil.copytree(original, home)
+            with patch.object(verify_native, 'CASES', cases):
+                result, = verify_native.verify_deno_v4()
+                self.assertIn('root_targets', result['checked'])
+                self.assertIn('root_scopes', result['checked'])
+                (home/'input/main.ts').unlink()
+                with self.assertRaisesRegex(ValueError, 'root targets'):
+                    list(verify_native.verify_deno_v4())
+
+    def test_the_edge_uses_the_referenced_version_when_both_versions_are_locked(self):
+        original = verify_native.CASES/'deno-v4-npm-contract'
+        with tempfile.TemporaryDirectory() as tmp:
+            cases = Path(tmp)
+            home = cases/original.name
+            shutil.copytree(original, home)
+            lock_path = home/'input/deno.lock'
+            lock = verify_native.read(lock_path)
+            lock['npm']['benchmark-leaf@3.0.0'] = lock['npm']['benchmark-leaf@2.4.0']
+            lock['specifiers'].update({'npm:benchmark-leaf@2.4.0': '2.4.0', 'npm:benchmark-leaf@3.0.0': '3.0.0'})
+            lock_path.write_text(json.dumps(lock))
+            answer = home/'expected.json'
+            expected = verify_native.read(answer)
+            expected['populations'][0]['packages'].append(dict(id='p3', name='benchmark-leaf', version='3.0.0'))
+            answer.write_text(json.dumps(expected))
+
+            with patch.object(verify_native, 'CASES', cases):
+                result, = verify_native.verify_deno_v4()
+                self.assertIn('dependency_edges', result['checked'])
+                lock['npm']['@benchmark/core@1.2.3']['dependencies'] = ['benchmark-leaf@3.0.0']
+                lock_path.write_text(json.dumps(lock))
+                with self.assertRaisesRegex(ValueError, 'edges'):
+                    list(verify_native.verify_deno_v4())
 
 
 class UvRecords(unittest.TestCase):
