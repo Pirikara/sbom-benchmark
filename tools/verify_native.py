@@ -42,7 +42,7 @@ def population(home, ecosystem):
 
 
 def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None, scopes=None,
-          records=None, record_edges=None, origins=None, forbidden=None, memberships=None):
+          records=None, record_edges=None, origins=None, recorded_origins=None, forbidden=None, memberships=None):
     pop = population(home, ecosystem)
     ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
 
@@ -98,10 +98,11 @@ def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None
                     {(ids[p['id']], ('download_url', p['declared_distribution_url'], None))
                      for p in pop['packages']})
             checked.add('declared_distribution_urls')
-    if origins is not None and 'declared_origins' in pop['metrics']:
-        compare('declared origins', origins,
-                {(ids[p['id']], origin(o)) for p in pop['packages'] for o in p['declared_origins']})
-        checked.add('declared_origins')
+    for field, observed in (('declared_origins', origins), ('recorded_origins', recorded_origins)):
+        if observed is not None and field in pop['metrics']:
+            compare(field.replace('_', ' '), observed,
+                    {(ids[p['id']], origin(o)) for p in pop['packages'] for o in p[field]})
+            checked.add(field)
     if record_edges is not None and 'record_dependencies' in pop['metrics']:
         compare('record dependencies', record_edges,
                 {tuple((e[k]['input'], e[k]['pointer']) for k in ('from', 'to')) for e in pop['record_dependencies']})
@@ -716,26 +717,30 @@ def verify_python_sdist_archives():
         yield check_archive_fields(home, 'pypi', row, observed)
 
 
-def composer_graph(lock):
+def composer_graph(document, input_path='input/composer.lock'):
     packages, records = {}, set()
-    for pointer, row in lock['records'].items():
+    for pointer, row in document['records'].items():
         name = row['name']
         if name in packages:
             raise ValueError(f'ambiguous Composer package {name}')
         coord = name, re.sub(r'^v(?=[0-9])', '', row['version'])
         packages[name] = coord
         origin = tuple(row['origin']) if row['origin'] else None
-        records.add(('input/composer.lock', pointer, coord, origin))
+        records.add((input_path, pointer, coord, origin))
     edges = {(packages[row['name']], packages[child])
-             for row in lock['records'].values() for child in row['requires']}
-    scopes = {(packages[name], scope) for scope, names in lock['roots'].items() for name in names}
+             for row in document['records'].values() for child in row['requires']}
+    scopes = {(packages[name], scope) for scope, names in document['roots'].items() for name in names}
     return set(packages.values()), edges, scopes, records
 
 
 def verify_composer(phar):
     # The separate runtime-composer fixture asserts only PHP version declarations.
     paths = sorted(CASES.glob('composer-*/input/composer.lock'))
-    parsed = json.loads(command('php', ROOT/'tools/read_composer.php', phar, *paths))
+    installed = {}
+    for home in sorted(CASES.glob('composer-installed-*-contract')):
+        path, = (home/'input').rglob('vendor/composer/installed.json')
+        installed[home] = path
+    parsed = json.loads(command('php', ROOT/'tools/read_composer.php', phar, *paths, *installed.values()))
     for path in paths:
         lock = parsed[str(path)]
         coords, edges, scopes, records = composer_graph(lock)
@@ -743,6 +748,10 @@ def verify_composer(phar):
         yield check(path.parents[1], 'composer', coords, direct={coord for coord, _ in scopes},
                     edges=edges, scopes={(c, 'composer', s) for c, s in scopes}, records=records,
                     forbidden={tuple(coord) for coord in exclusions} if exclusions is not None else None)
+    for home, path in installed.items():
+        coords, edges, _, records = composer_graph(parsed[str(path)], path.relative_to(home).as_posix())
+        recorded = {(coord, origin) for _, _, coord, origin in records if origin is not None}
+        yield check(home, 'composer', coords, direct=None, edges=edges, recorded_origins=recorded)
 
 
 def poetry_origin(package):

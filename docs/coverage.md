@@ -1353,6 +1353,16 @@ remains excluded. The reader checks exclusions supported by three-component rele
 outside this exclusion check. Ambiguous alternatives, general solver semantics,
 branch aliases and platform activation remain gaps.
 
+The Composer reader also checks the
+[runtime](../cases/composer-installed-runtime-contract/case.json),
+[conflicting pin](../cases/composer-installed-conflicting-pin-contract/case.json)
+and [virtual capability](../cases/composer-installed-virtual-capability-contract/case.json)
+cases using `installed.json`. Composer's package loader supplies the installed
+coordinates, and its dependency pool matches literal requirements against
+candidates in that inventory. ZIP locators from these installed records are
+compared as `recorded_origins`. The lock cases compare source locators as
+`declared_origins`.
+
 Bundler covers all 12 assignments of core source (registry/Git/path), leaf
 platform (ruby/native), and dependency target (present/missing). Native artifact
 platform suffixes are separate from the release version. The lock's direct

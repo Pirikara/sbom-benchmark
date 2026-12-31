@@ -15,9 +15,9 @@ function targets(Pool $pool, array $links): array
     foreach ($links as $link) {
         $matches = $pool->whatProvides($link->getTarget(), $link->getConstraint());
         if (count($matches) > 1) {
-            throw new UnexpectedValueException("Ambiguous locked providers for $link");
+            throw new UnexpectedValueException("Ambiguous package providers for $link");
         }
-        // Platform requirements and unsatisfied pins have no matching locked package.
+        // Platform requirements and unsatisfied pins have no matching package record.
         if ($matches) {
             $names[] = $matches[0]->getName();
         }
@@ -38,7 +38,7 @@ function origin(PackageInterface $package): ?array
     if ($source === null && ($dist === null || $dist === 'path')) {
         return null;
     }
-    throw new UnexpectedValueException("Unsupported locked origin for " . $package->getName());
+    throw new UnexpectedValueException("Unsupported package origin for " . $package->getName());
 }
 
 function offeredExclusions(array $packages): ?array
@@ -72,13 +72,18 @@ function offeredExclusions(array $packages): ?array
     return $exclusions;
 }
 
-function readLock(string $path): array
+function readPackageData(string $path): array
 {
     $loader = new ArrayLoader();
-    $lock = (new JsonFile($path))->read();
+    $document = (new JsonFile($path))->read();
+    $installed = basename($path) === 'installed.json';
+    $sections = $installed ? ['packages'] : ['packages', 'packages-dev'];
     $packages = [];
-    foreach (['packages', 'packages-dev'] as $section) {
-        foreach ($lock[$section] as $index => $entry) {
+    foreach ($sections as $section) {
+        if (!is_array($document[$section] ?? null)) {
+            throw new UnexpectedValueException("Missing $section records in $path");
+        }
+        foreach ($document[$section] as $index => $entry) {
             $packages["/$section/$index"] = $loader->load($entry);
         }
     }
@@ -95,7 +100,7 @@ function readLock(string $path): array
 
     $manifest = dirname($path) . '/composer.json';
     $roots = [];
-    if (is_file($manifest)) {
+    if (!$installed && is_file($manifest)) {
         $root = (new JsonFile($manifest))->read();
         foreach (['require' => 'prod', 'require-dev' => 'dev'] as $section => $scope) {
             $links = $loader->parseLinks($root['name'] ?? '__root__', $root['version'] ?? '',
@@ -103,11 +108,15 @@ function readLock(string $path): array
             $roots[$scope] = targets($pool, $links);
         }
     }
-    return ['records' => (object) $records, 'roots' => (object) $roots, 'exclusions' => offeredExclusions($packages)];
+    return [
+        'records' => (object) $records,
+        'roots' => (object) $roots,
+        'exclusions' => $installed ? null : offeredExclusions($packages),
+    ];
 }
 
 $results = [];
 foreach (array_slice($argv, 2) as $path) {
-    $results[$path] = readLock($path);
+    $results[$path] = readPackageData($path);
 }
 echo json_encode($results, JSON_THROW_ON_ERROR);

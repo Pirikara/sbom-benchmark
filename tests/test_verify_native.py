@@ -45,6 +45,23 @@ class BundlerRecords(unittest.TestCase):
             verify_native.check(home, 'gem', {core, leaf}, direct=None, records=wrong)
 
 
+class ComposerInstalled(unittest.TestCase):
+    def test_declared_origins_do_not_satisfy_recorded_origins(self):
+        home = verify_native.CASES/'composer-installed-runtime-contract'
+        installed = verify_native.read(home/'input/app/vendor/composer/installed.json')
+        evidence = {((package['name'], package['version'].removeprefix('v')),
+                     ('download_url', package['dist']['url'], None))
+                    for package in installed['packages']}
+        coordinates = {coordinate for coordinate, _ in evidence}
+
+        declared = verify_native.check(home, 'composer', coordinates, direct=None, origins=evidence)
+        self.assertNotIn('recorded_origins', declared['checked'])
+        self.assertIn('recorded_origins', declared['outside_reader_scope'])
+        recorded = verify_native.check(home, 'composer', coordinates, direct=None, recorded_origins=evidence)
+        self.assertIn('recorded_origins', recorded['checked'])
+        self.assertNotIn('recorded_origins', recorded['outside_reader_scope'])
+
+
 class UvRecords(unittest.TestCase):
     def test_lock_positions_follow_sources_even_when_uv_sorts_equal_releases(self):
         home = verify_native.CASES/'uv-windows-index-beta-contract'
