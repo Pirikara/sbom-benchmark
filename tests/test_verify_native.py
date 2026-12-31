@@ -189,6 +189,46 @@ class DenoV5(unittest.TestCase):
                             list(verify_native.verify_deno('5'))
 
 
+class BunV2(unittest.TestCase):
+    def test_a_renamed_requirement_keeps_the_locked_package_and_optional_scope(self):
+        original = verify_native.CASES/'bun-interactions-18-contract'
+        with tempfile.TemporaryDirectory() as tmp:
+            cases = Path(tmp)
+            home = cases/original.name
+            shutil.copytree(original, home)
+            with patch.object(verify_native, 'CASES', cases):
+                result, = verify_native.verify_bun_v2()
+                self.assertIn('root_scopes', result['checked'])
+                answer = home/'expected.json'
+                expected = verify_native.read(answer)
+                root, = expected['populations'][0]['root_dependencies']
+                self.assertEqual(root, dict(to='core', scope='node', name='optional'))
+                root['name'] = 'prod'
+                answer.write_text(json.dumps(expected))
+                with self.assertRaisesRegex(ValueError, 'root scopes'):
+                    list(verify_native.verify_bun_v2())
+
+    def test_a_git_revision_is_checked_as_origin_of_an_unknown_version(self):
+        original = verify_native.CASES/'bun-git-unknown-version-contract'
+        with tempfile.TemporaryDirectory() as tmp:
+            cases = Path(tmp)
+            home = cases/original.name
+            shutil.copytree(original, home)
+            with patch.object(verify_native, 'CASES', cases):
+                result, = verify_native.verify_bun_v2()
+                self.assertIn('coordinates', result['checked'])
+                self.assertIn('declared_origins', result['checked'])
+                answer = home/'expected.json'
+                expected = verify_native.read(answer)
+                core, = (package for package in expected['populations'][0]['packages'] if package['id'] == 'core')
+                self.assertIsNone(core['version'])
+                origin, = core['declared_origins']
+                origin['revision'] = 'b' * 40
+                answer.write_text(json.dumps(expected))
+                with self.assertRaisesRegex(ValueError, 'declared origins'):
+                    list(verify_native.verify_bun_v2())
+
+
 class UvRecords(unittest.TestCase):
     def test_lock_positions_follow_sources_even_when_uv_sorts_equal_releases(self):
         home = verify_native.CASES/'uv-windows-index-beta-contract'

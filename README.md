@@ -167,8 +167,12 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Seventeen reader entries run by default.
+Eighteen reader entries run by default.
 
+- The static Bun v2 reader checks nine text locks. It compares exact registry
+  pins and root scopes, explicit Git and archive URL origins, and an empty
+  package table. When present, `package.json` corroborates the lock's root
+  declarations.
 - The static Deno reader runs separately for lock versions 2 through 5 and
   checks 22 cases offline. It checks selected npm coordinates and edges,
   plus JSR records in v4 and v5. Two cases per version supply literal imports

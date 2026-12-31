@@ -1331,6 +1331,16 @@ a valid empty inventory. Git records include the format's resolved tag field;
 that tag is not a distribution release version. Workspace selection, platform
 activation, peer contexts, overrides and binary bun.lockb files remain gaps.
 
+The default `bun-v2` reader checks nine existing text locks offline. Six
+cases exercise exact registry pins in flat slots with canonical and aliased
+names and production, development and optional scopes. It reads root
+declarations from `workspaces['']` and checks them against `package.json`
+where the manifest is present. Two other cases retain explicit Git or archive
+URL origins and an unknown release version. The Git origin includes the
+recorded commit ID. One case requires an explicit empty `packages` table.
+The reader covers the single-root layouts exercised here.
+[Bun lockfile writer](https://github.com/oven-sh/bun/blob/8b442ad85c8ca2ef6c6e60a50bd382849cd62d54/src/install/lockfile/bun.lock.rs#L3524-L3688)
+
 Deno covers all 16 assignments of lock version (2/3/4/5), evidence (standalone
 lock/literal runtime import) and package graph (chain/cycle). All modeled records
 belong to the package closure, so this is not a stale-record filtering benchmark.

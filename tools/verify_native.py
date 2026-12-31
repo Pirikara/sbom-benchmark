@@ -1068,6 +1068,80 @@ def verify_npm():
                     forbidden=missing - locked_versions if missing else None)
 
 
+BUN_PACKAGE_NAME = r'(?:@[^@/\s]+/)?[^@/\s]+'
+
+
+def bun_v2_record(path, slot, entry):
+    if not isinstance(entry, list) or not entry or not isinstance(entry[0], str):
+        raise ValueError(f'{path}: invalid Bun package record for {slot}')
+    match = re.fullmatch(rf'({BUN_PACKAGE_NAME})@(.+)', entry[0])
+    if not match:
+        raise ValueError(f'{path}: invalid Bun package identifier {entry[0]}')
+    name, resolution = match.groups()
+    version, origin = None, None
+    if len(entry) == 4 and entry[1] == '' and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', resolution):
+        version, metadata = resolution, entry[2]
+    elif len(entry) == 3 and resolution.startswith(('git+https://', 'git+http://')):
+        url, _, _ = resolution.removeprefix('git+').partition('#')
+        metadata, revision = entry[1:]
+        if not isinstance(revision, str) or not re.fullmatch(r'[0-9a-f]{40}', revision):
+            raise ValueError(f'{path}: expected a resolved Git revision for {slot}')
+        origin = 'vcs', url, revision
+    elif len(entry) == 2 and resolution.startswith(('https://', 'http://')):
+        metadata = entry[1]
+        origin = 'download_url', resolution, None
+    else:
+        raise ValueError(f'{path}: unsupported Bun package resolution for {slot}')
+    if not isinstance(metadata, dict) or metadata.keys() - {'dependencies'}:
+        raise ValueError(f'{path}: unsupported Bun package metadata for {slot}')
+    return (name, version), origin, metadata.get('dependencies', {})
+
+
+def verify_bun_v2():
+    root_scopes = {'dependencies': 'prod', 'devDependencies': 'dev', 'optionalDependencies': 'optional'}
+    for path in sorted(CASES.glob('bun-*-contract/input/bun.lock')):
+        lock = read(path)
+        if lock['lockfileVersion'] != 2:
+            continue
+        if lock.keys() - {'lockfileVersion', 'configVersion', 'workspaces', 'packages'}:
+            raise ValueError(f'{path}: unsupported Bun v2 lock fields')
+        workspaces = lock['workspaces']
+        if workspaces.keys() != {''} or workspaces[''].keys() - {'name', *root_scopes}:
+            raise ValueError(f'{path}: expected one Bun root workspace with supported dependency declarations')
+        root = workspaces['']
+        manifest_path = path.with_name('package.json')
+        if manifest_path.is_file():
+            manifest = read(manifest_path)
+            if any(manifest.get(field, {}) != root.get(field, {}) for field in root_scopes):
+                raise ValueError(f'{path}: Bun root dependencies differ from package.json')
+
+        entries = lock['packages']
+        if not isinstance(entries, dict) or any(not re.fullmatch(BUN_PACKAGE_NAME, slot) for slot in entries):
+            raise ValueError(f'{path}: expected a Bun package table with flat slots')
+        coordinates, origins, dependencies = {}, set(), {}
+        for slot, entry in entries.items():
+            coordinate, origin, requires = bun_v2_record(path, slot, entry)
+            coordinates[slot] = coordinate
+            dependencies[slot] = requires
+            if origin is not None:
+                origins.add((coordinate, origin))
+
+        def targets(requests):
+            if not isinstance(requests, dict):
+                raise ValueError(f'{path}: expected a Bun dependency map')
+            for slot, request in requests.items():
+                target = request.removeprefix('npm:') if request.startswith('npm:') else f'{slot}@{request}'
+                if slot not in entries or entries[slot][0] != target:
+                    raise ValueError(f'{path}: Bun request {slot}={request} does not match its locked record')
+                yield coordinates[slot]
+
+        edges = {(coordinates[slot], target) for slot, requests in dependencies.items() for target in targets(requests)}
+        scopes = {(target, 'node', scope) for field, scope in root_scopes.items()
+                  for target in targets(root.get(field, {}))}
+        yield check(path.parents[1], 'npm', set(coordinates.values()), direct={coord for coord, _, _ in scopes},
+                    edges=edges, scopes=scopes, origins=origins)
+
+
 def node_lock_graph(path, graph):
     """Project pnpm or Yarn Berry entries while retaining their exact keys."""
     coords, records = {}, set()
@@ -1424,7 +1498,8 @@ if __name__ == '__main__':
                ('python-zip-archives', verify_python_zip_archives), ('python-sdist-archives', verify_python_sdist_archives),
                ('python-origins', verify_python_origins),
                ('deno-v2', lambda: verify_deno('2')), ('deno-v3', lambda: verify_deno('3')),
-               ('deno-v4', lambda: verify_deno('4')), ('deno-v5', lambda: verify_deno('5'))]
+               ('deno-v4', lambda: verify_deno('4')), ('deno-v5', lambda: verify_deno('5')),
+               ('bun-v2', verify_bun_v2)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:
