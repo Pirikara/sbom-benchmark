@@ -167,12 +167,13 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Fifteen reader entries run by default.
+Seventeen reader entries run by default.
 
-- The static Deno reader runs separately for v4 and v5 locks. It reads selected
-  npm and JSR coordinates and edges in eight v4 and six v5 cases offline. Two
-  cases per version supply literal imports for checking direct runtime roots.
-  The empty v5 case requires explicit empty npm and JSR tables.
+- The static Deno reader runs separately for lock versions 2 through 5 and
+  checks 22 cases offline. It checks selected npm coordinates and edges,
+  plus JSR records in v4 and v5. Two cases per version supply literal imports
+  for checking direct runtime roots. The empty v5 case requires explicit
+  empty npm and JSR tables.
 - The static Python origin reader checks both populations of the same-coordinate
   origin case. It reads the registry declared in a standalone `uv.lock` and
   uses `METADATA` with the HTTP(S) archive URL recorded in `direct_url.json`

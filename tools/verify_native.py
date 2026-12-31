@@ -1130,15 +1130,30 @@ def verify_yarn_berry():
     return verify_node_locks('yarn-berry-*-contract/input/yarn.lock', 'yarn-reader')
 
 
+def deno_tables(path, lock):
+    version = lock['version']
+    if version in {'2', '3'}:
+        section_key, table_key = ('npm', 'packages') if version == '2' else ('packages', 'npm')
+        section = lock[section_key]
+        if (lock.keys() - {'version', 'remote', section_key}
+                or lock.get('remote')
+                or section.keys() - {table_key, 'specifiers'}):
+            raise ValueError(f'{path}: unsupported Deno v{version} lock fields')
+        return {'npm': section[table_key]}, section.get('specifiers', {})
+    if lock.keys() - {'version', 'npm', 'jsr', 'specifiers'}:
+        raise ValueError(f'{path}: unsupported Deno v{version} lock fields')
+    records = {ecosystem: lock[ecosystem] for ecosystem in ('npm', 'jsr') if ecosystem in lock}
+    return records, lock.get('specifiers', {})
+
+
 def verify_deno(lock_version):
+    legacy = lock_version in {'2', '3'}
+    dependency_type = dict if legacy else list
     for path in sorted(CASES.glob('deno-*-contract/input/deno.lock')):
         lock = read(path)
         if lock['version'] != lock_version:
             continue
-        if lock.keys() - {'version', 'npm', 'jsr', 'specifiers'}:
-            raise ValueError(f'{path}: unsupported Deno v{lock_version} lock fields')
-
-        records = {ecosystem: lock[ecosystem] for ecosystem in ('npm', 'jsr') if ecosystem in lock}
+        records, specifiers = deno_tables(path, lock)
         if any(not isinstance(entries, dict) for entries in records.values()):
             raise ValueError(f'{path}: expected package tables')
         home = path.parents[1]
@@ -1146,14 +1161,20 @@ def verify_deno(lock_version):
         # An empty population needs an explicit table. Extra empty tables carry no packages.
         if not ecosystems <= records.keys() or any(records[ecosystem] for ecosystem in records.keys() - ecosystems):
             raise ValueError(f'{path}: package tables and expected ecosystems differ')
-        specifiers = lock.get('specifiers', {})
 
         def resolve(specifier):
             ecosystem, _, request = specifier.partition(':')
-            name, _, constraint = request.rpartition('@')
-            version = specifiers.get(specifier)
-            target = f'{name}@{version}'
-            if not name or not constraint or not version or target not in records.get(ecosystem, {}):
+            if lock_version == '2':
+                target = specifiers.get(request)
+            elif lock_version == '3':
+                target_ecosystem, _, target = specifiers.get(specifier, '').partition(':')
+                if target_ecosystem != ecosystem:
+                    target = None
+            else:
+                name, _, constraint = request.rpartition('@')
+                version = specifiers.get(specifier)
+                target = f'{name}@{version}' if name and constraint and version else None
+            if target not in records.get(ecosystem, {}):
                 raise ValueError(f'{path}: unresolved specifier {specifier}')
             return ecosystem, target
 
@@ -1177,9 +1198,11 @@ def verify_deno(lock_version):
             for key, entry in entries.items():
                 if entry.keys() - {'integrity', 'dependencies'}:
                     raise ValueError(f'{path}: unsupported fields for {key}')
-                dependencies = entry.get('dependencies', [])
-                if not isinstance(dependencies, list):
-                    raise ValueError(f'{path}: expected a dependency list for {key}')
+                dependencies = entry.get('dependencies', dependency_type())
+                if not isinstance(dependencies, dependency_type):
+                    raise ValueError(f'{path}: invalid dependency entries for {key}')
+                if legacy:
+                    dependencies = dependencies.values()
                 for dependency in dependencies:
                     target_ecosystem, target = resolve(dependency) if ecosystem == 'jsr' else ('npm', dependency)
                     if target_ecosystem != ecosystem or target not in coordinates:
@@ -1400,6 +1423,7 @@ if __name__ == '__main__':
                ('nuget-archives', verify_nuget_archives), ('npm-archives', verify_npm_archives),
                ('python-zip-archives', verify_python_zip_archives), ('python-sdist-archives', verify_python_sdist_archives),
                ('python-origins', verify_python_origins),
+               ('deno-v2', lambda: verify_deno('2')), ('deno-v3', lambda: verify_deno('3')),
                ('deno-v4', lambda: verify_deno('4')), ('deno-v5', lambda: verify_deno('5'))]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))

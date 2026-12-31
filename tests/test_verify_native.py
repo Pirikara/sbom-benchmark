@@ -74,6 +74,43 @@ class PythonOriginPopulations(unittest.TestCase):
         )
 
 
+class DenoV2V3(unittest.TestCase):
+    def test_retargeted_import_changes_the_root_without_changing_coordinates(self):
+        for version, number, section, package_table, prefix in [
+            ('2', '03', 'npm', 'packages', ''),
+            ('3', '07', 'packages', 'npm', 'npm:'),
+        ]:
+            with self.subTest(version=version), tempfile.TemporaryDirectory() as tmp:
+                cases = Path(tmp)
+                case = f'deno-interactions-{number}-contract'
+                home = cases/case
+                shutil.copytree(verify_native.CASES/case, home)
+                lock_path = home/'input/deno.lock'
+                lock = verify_native.read(lock_path)
+                entries = lock[section][package_table]
+                specifiers = lock[section]['specifiers']
+                first, second = 'benchmark-core@1.2.3', 'benchmark-core@1.3.0'
+                entries[second] = dict(entries[first], dependencies={})
+                specifiers.update({prefix + first: prefix + first, prefix + second: prefix + second})
+                lock_path.write_text(json.dumps(lock))
+
+                answer = home/'expected.json'
+                expected = verify_native.read(answer)
+                expected['populations'][0]['packages'].append(
+                    dict(id='core-later', name='benchmark-core', version='1.3.0', declared_origins=[]),
+                )
+                answer.write_text(json.dumps(expected))
+
+                with patch.object(verify_native, 'CASES', cases):
+                    result, = verify_native.verify_deno(version)
+                    self.assertIn('root_targets', result['checked'])
+                    self.assertIn('root_scopes', result['checked'])
+                    specifiers[prefix + 'benchmark-core@^1.0.0'] = prefix + second
+                    lock_path.write_text(json.dumps(lock))
+                    with self.assertRaisesRegex(ValueError, 'root targets'):
+                        list(verify_native.verify_deno(version))
+
+
 class DenoV4(unittest.TestCase):
     def test_removing_the_import_removes_the_root_even_with_the_same_specifier(self):
         original = verify_native.CASES/'deno-interactions-11-contract'
