@@ -1130,6 +1130,62 @@ def verify_yarn_berry():
     return verify_node_locks('yarn-berry-*-contract/input/yarn.lock', 'yarn-reader')
 
 
+def verify_deno_v4():
+    for path in sorted(CASES.glob('deno-*-contract/input/deno.lock')):
+        lock = read(path)
+        if lock['version'] != '4':
+            continue
+        if lock.keys() - {'version', 'npm', 'jsr', 'specifiers'}:
+            raise ValueError(f'{path}: unsupported Deno v4 lock fields')
+
+        records = {ecosystem: lock.get(ecosystem, {}) for ecosystem in ('npm', 'jsr')}
+        specifiers = lock.get('specifiers', {})
+
+        def resolve(specifier):
+            ecosystem, _, request = specifier.partition(':')
+            name, _, constraint = request.rpartition('@')
+            version = specifiers.get(specifier)
+            target = f'{name}@{version}'
+            if not name or not constraint or not version or target not in records.get(ecosystem, {}):
+                raise ValueError(f'{path}: unresolved specifier {specifier}')
+            return ecosystem, target
+
+        roots = {'npm': set(), 'jsr': set()}
+        source = path.with_name('main.ts')
+        if source.is_file():
+            # These fixtures contain only side-effect imports with literal specifiers.
+            for line in source.read_text().splitlines():
+                if not line.strip():
+                    continue
+                match = re.fullmatch(r'''\s*import\s+(["'])([^\s"']+)\1\s*;?\s*''', line)
+                if not match:
+                    raise ValueError(f'{source}: expected a literal side-effect import')
+                ecosystem, target = resolve(match[2])
+                roots[ecosystem].add(target)
+
+        for ecosystem, entries in records.items():
+            if not entries:
+                continue
+            coordinates = {key: tuple(key.rsplit('@', 1)) for key in entries}
+            edges = set()
+            for key, entry in entries.items():
+                if entry.keys() - {'integrity', 'dependencies'}:
+                    raise ValueError(f'{path}: unsupported fields for {key}')
+                dependencies = entry.get('dependencies', [])
+                if not isinstance(dependencies, list):
+                    raise ValueError(f'{path}: expected a dependency list for {key}')
+                for dependency in dependencies:
+                    target_ecosystem, target = resolve(dependency) if ecosystem == 'jsr' else ('npm', dependency)
+                    if target_ecosystem != ecosystem or target not in coordinates:
+                        raise ValueError(f'{path}: unsupported or missing target {dependency} for {key}')
+                    edges.add((coordinates[key], coordinates[target]))
+            direct = {coordinates[target] for target in roots[ecosystem]}
+            scopes = {(coord, 'deno', 'runtime') for coord in direct}
+            # These lock records contain integrity and dependency data, with no per-package URLs.
+            yield check(path.parents[1], ecosystem, set(coordinates.values()), direct=direct,
+                        edges=edges, scopes=scopes, origins=set())
+
+
 def nuget_graph(graph):
     coordinates, edges, scopes = set(), set(), set()
     for target in graph['targets']:
@@ -1337,7 +1393,7 @@ if __name__ == '__main__':
                ('poetry', verify_poetry), ('gradle', verify_gradle), ('jvm-archives', verify_jvm_archives),
                ('nuget-archives', verify_nuget_archives), ('npm-archives', verify_npm_archives),
                ('python-zip-archives', verify_python_zip_archives), ('python-sdist-archives', verify_python_sdist_archives),
-               ('python-origins', verify_python_origins)]
+               ('python-origins', verify_python_origins), ('deno-v4', verify_deno_v4)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:
