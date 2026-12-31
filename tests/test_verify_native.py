@@ -82,12 +82,12 @@ class DenoV4(unittest.TestCase):
             home = cases/original.name
             shutil.copytree(original, home)
             with patch.object(verify_native, 'CASES', cases):
-                result, = verify_native.verify_deno_v4()
+                result, = verify_native.verify_deno('4')
                 self.assertIn('root_targets', result['checked'])
                 self.assertIn('root_scopes', result['checked'])
                 (home/'input/main.ts').unlink()
                 with self.assertRaisesRegex(ValueError, 'root targets'):
-                    list(verify_native.verify_deno_v4())
+                    list(verify_native.verify_deno('4'))
 
     def test_the_edge_uses_the_referenced_version_when_both_versions_are_locked(self):
         original = verify_native.CASES/'deno-v4-npm-contract'
@@ -106,12 +106,50 @@ class DenoV4(unittest.TestCase):
             answer.write_text(json.dumps(expected))
 
             with patch.object(verify_native, 'CASES', cases):
-                result, = verify_native.verify_deno_v4()
+                result, = verify_native.verify_deno('4')
                 self.assertIn('dependency_edges', result['checked'])
                 lock['npm']['@benchmark/core@1.2.3']['dependencies'] = ['benchmark-leaf@3.0.0']
                 lock_path.write_text(json.dumps(lock))
                 with self.assertRaisesRegex(ValueError, 'edges'):
-                    list(verify_native.verify_deno_v4())
+                    list(verify_native.verify_deno('4'))
+
+
+class DenoV5(unittest.TestCase):
+    def test_npm_and_jsr_empty_inventories_require_present_empty_tables(self):
+        authored = verify_native.CASES
+        original = authored/'deno-empty-lock-contract'
+        populated = [
+            ('npm', 'benchmark-tail@3.5.0', 'deno-interactions-13-contract'),
+            ('jsr', '@benchmark/leaf@2.4.0', 'deno-jsr-v5-dependency-contract'),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            cases = Path(tmp)
+            home = cases/original.name
+            shutil.copytree(original, home)
+            lock_path = home/'input/deno.lock'
+            baseline = lock_path.read_text()
+            with patch.object(verify_native, 'CASES', cases):
+                rows = list(verify_native.verify_deno('5'))
+                self.assertCountEqual(
+                    [(row['population'], row['checked'], row['outside_reader_scope']) for row in rows],
+                    [('fixture-records', ['empty_inventory'], []), ('jsr-empty', ['empty_inventory'], [])],
+                )
+                for ecosystem, coordinate, fixture in populated:
+                    with self.subTest(ecosystem=ecosystem, table='nonempty'):
+                        lock = json.loads(baseline)
+                        other = verify_native.read(authored/fixture/'input/deno.lock')
+                        lock[ecosystem][coordinate] = other[ecosystem][coordinate]
+                        lock['specifiers'][f'{ecosystem}:{coordinate}'] = coordinate.rsplit('@', 1)[1]
+                        lock_path.write_text(json.dumps(lock))
+                        with self.assertRaisesRegex(ValueError, 'coordinates'):
+                            list(verify_native.verify_deno('5'))
+
+                    with self.subTest(ecosystem=ecosystem, table='missing'):
+                        lock = json.loads(baseline)
+                        del lock[ecosystem]
+                        lock_path.write_text(json.dumps(lock))
+                        with self.assertRaisesRegex(ValueError, 'package tables and expected ecosystems differ'):
+                            list(verify_native.verify_deno('5'))
 
 
 class UvRecords(unittest.TestCase):
