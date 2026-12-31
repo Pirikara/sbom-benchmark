@@ -269,6 +269,10 @@ roots from `composer.json` where scored. Ambiguous matches fail the check.
 For exclusion checks, the reader compares three-component release pins from
 `provide` and `replace`, including `self.version` links, with the concrete
 versions in the lock inventory.
+The same loader and pool check three `installed.json` cases. They compare
+installed coordinates, recorded ZIP locators and dependency edges supported
+by literal requirements and matching installed records. The locators come
+from installation metadata and are scored as recorded origins.
 No fixture plugins or scripts run.
 
 The Java source launcher runs the Maven model reader with the libraries in
