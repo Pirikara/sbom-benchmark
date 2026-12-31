@@ -1130,15 +1130,22 @@ def verify_yarn_berry():
     return verify_node_locks('yarn-berry-*-contract/input/yarn.lock', 'yarn-reader')
 
 
-def verify_deno_v4():
+def verify_deno(lock_version):
     for path in sorted(CASES.glob('deno-*-contract/input/deno.lock')):
         lock = read(path)
-        if lock['version'] != '4':
+        if lock['version'] != lock_version:
             continue
         if lock.keys() - {'version', 'npm', 'jsr', 'specifiers'}:
-            raise ValueError(f'{path}: unsupported Deno v4 lock fields')
+            raise ValueError(f'{path}: unsupported Deno v{lock_version} lock fields')
 
-        records = {ecosystem: lock.get(ecosystem, {}) for ecosystem in ('npm', 'jsr')}
+        records = {ecosystem: lock[ecosystem] for ecosystem in ('npm', 'jsr') if ecosystem in lock}
+        if any(not isinstance(entries, dict) for entries in records.values()):
+            raise ValueError(f'{path}: expected package tables')
+        home = path.parents[1]
+        ecosystems = {pop['ecosystem'] for pop in read(home/'expected.json')['populations']}
+        # An empty population needs an explicit table. Extra empty tables carry no packages.
+        if not ecosystems <= records.keys() or any(records[ecosystem] for ecosystem in records.keys() - ecosystems):
+            raise ValueError(f'{path}: package tables and expected ecosystems differ')
         specifiers = lock.get('specifiers', {})
 
         def resolve(specifier):
@@ -1163,9 +1170,8 @@ def verify_deno_v4():
                 ecosystem, target = resolve(match[2])
                 roots[ecosystem].add(target)
 
-        for ecosystem, entries in records.items():
-            if not entries:
-                continue
+        for ecosystem in sorted(ecosystems):
+            entries = records[ecosystem]
             coordinates = {key: tuple(key.rsplit('@', 1)) for key in entries}
             edges = set()
             for key, entry in entries.items():
@@ -1182,7 +1188,7 @@ def verify_deno_v4():
             direct = {coordinates[target] for target in roots[ecosystem]}
             scopes = {(coord, 'deno', 'runtime') for coord in direct}
             # These lock records contain integrity and dependency data, with no per-package URLs.
-            yield check(path.parents[1], ecosystem, set(coordinates.values()), direct=direct,
+            yield check(home, ecosystem, set(coordinates.values()), direct=direct,
                         edges=edges, scopes=scopes, origins=set())
 
 
@@ -1393,7 +1399,8 @@ if __name__ == '__main__':
                ('poetry', verify_poetry), ('gradle', verify_gradle), ('jvm-archives', verify_jvm_archives),
                ('nuget-archives', verify_nuget_archives), ('npm-archives', verify_npm_archives),
                ('python-zip-archives', verify_python_zip_archives), ('python-sdist-archives', verify_python_sdist_archives),
-               ('python-origins', verify_python_origins), ('deno-v4', verify_deno_v4)]
+               ('python-origins', verify_python_origins),
+               ('deno-v4', lambda: verify_deno('4')), ('deno-v5', lambda: verify_deno('5'))]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:

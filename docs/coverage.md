@@ -1343,13 +1343,16 @@ first-party parser requires that reference independently of package presence.
 Remote module resolution, mixed protocol edges, workspaces, peer activation and stale-record
 selection remain outside this model.
 
-The default `deno-v4` reader checks eight existing cases in the common CI
-report. It reads selected npm and JSR coordinates and follows exact package
-keys in v4 npm dependency arrays and requests in the JSR specifier table. The two
-cases with supported literal source imports attest direct targets and the
-runtime scope. Lock-only cases supply the selected records and their links.
-Per-package registry URLs are absent from these locks. The reader projects
-the recorded graph and literal source imports from the supplied files offline.
+The shared static Deno reader runs separately as `deno-v4` and `deno-v5`
+in the common CI report. The v4 invocation checks eight cases. The v5 invocation
+checks seven populations across six cases, including five nonempty cases and
+one lock with explicit empty npm and JSR tables. Both invocations read selected
+npm and JSR coordinates and follow exact npm dependency entries and requests
+in the JSR specifier table. Two cases per version supply literal source imports
+that establish direct targets and their runtime scope. Lock-only cases supply
+the selected records and their links. Per-package registry URLs are absent
+from these fixtures. The reader projects the recorded graph and literal source
+imports from the supplied files offline.
 
 ## Composer and Bundler declaration interactions
 
