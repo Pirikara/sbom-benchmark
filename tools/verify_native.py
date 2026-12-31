@@ -34,16 +34,18 @@ def command(*args, **env):
     return subprocess.check_output(args, cwd=ROOT, text=True, timeout=60, env={**os.environ, **env})
 
 
-def population(home, ecosystem):
-    matches = [p for p in read(home / 'expected.json')['populations'] if p['ecosystem'] == ecosystem]
+def population(home, ecosystem, *, lifecycle=None):
+    matches = [p for p in read(home / 'expected.json')['populations']
+               if p['ecosystem'] == ecosystem and (lifecycle is None or p['lifecycle'] == lifecycle)]
     if len(matches) != 1:
         raise ValueError(f'{home.name}: need a single {ecosystem} population')
     return matches[0]
 
 
 def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None, scopes=None,
-          records=None, record_edges=None, origins=None, recorded_origins=None, forbidden=None, memberships=None):
-    pop = population(home, ecosystem)
+          records=None, record_edges=None, origins=None, recorded_origins=None, forbidden=None, memberships=None,
+          lifecycle=None):
+    pop = population(home, ecosystem, lifecycle=lifecycle)
     ids = {p['id']: (p['name'], p['version']) for p in pop['packages']}
 
     def compare(field, actual, expected):
@@ -160,6 +162,39 @@ def verify_rattler():
             for ecosystem, sources in sorted(origins.items()):
                 yield check(home, ecosystem, {coord for coord, _ in sources}, direct=None,
                             edges=edges if ecosystem == 'conda' else None, origins=sources)
+    yield from verify_conda_installed()
+
+
+def verify_conda_installed():
+    from rattler import MatchSpec, PackageRecord
+
+    def coordinate(record):
+        return record.name.source, str(record.version)
+
+    for home in sorted(CASES.glob('conda-installed-*-contract')):
+        paths = sorted((home/'input').rglob('conda-meta/*.json'))
+        if len({path.parent for path in paths}) != 1:
+            raise ValueError(f'{home.name}: expected package records from one Conda prefix')
+        records, origins = [], set()
+        for path in paths:
+            # Read the package fields without supplying absent prefix-only fields.
+            record = PackageRecord.from_index_json(path)
+            records.append(record)
+            url = read(path).get('url')
+            if url:
+                origins.add((coordinate(record), ('download_url', url, None)))
+        edges = set()
+        for record in records:
+            for dependency in record.depends:
+                if dependency.startswith('__'):
+                    continue
+                spec = MatchSpec(dependency)
+                matches = [candidate for candidate in records if candidate.matches(spec)]
+                if len(matches) != 1:
+                    raise ValueError(f'{home.name}: unresolved or ambiguous installed dependency {dependency}')
+                edges.add((coordinate(record), coordinate(matches[0])))
+        yield check(home, 'conda', {coordinate(record) for record in records}, direct=None, edges=edges,
+                    recorded_origins=origins, lifecycle='installed-metadata')
 
 
 def go_checksum_history(file):
@@ -577,13 +612,18 @@ def verify_npm_archives():
         yield check_archive_fields(home, 'npm', row, observed)
 
 
-def python_archive_metadata(read_member, member):
-    metadata = BytesHeaderParser().parsebytes(read_member(member))
+def python_metadata(data, source):
+    metadata = BytesHeaderParser().parsebytes(data)
     name, = metadata.get_all('Name', [])
     version, = metadata.get_all('Version', [])
     owner = canonicalize_name(name.strip(), validate=True), version.strip()
     if not owner[1]:
-        raise ValueError(f'{member}: missing distribution version')
+        raise ValueError(f'{source}: missing distribution version')
+    return owner, metadata
+
+
+def python_archive_metadata(read_member, member):
+    owner, metadata = python_metadata(read_member(member), member)
     references = set()
     for header in metadata.get_all('Requires-Dist', []):
         declaration = str(header).strip()
@@ -919,6 +959,37 @@ def verify_uv():
 
     for manifest in sorted(CASES.glob('uv-*-contract/input/pyproject.toml')):
         yield verify(manifest.parent/'uv.lock', '--all-groups', '--project', manifest.parent)
+
+
+def verify_python_origins():
+    for home in sorted(CASES.glob('python-declared-installed-origin-*-contract')):
+        inputs = home/'input'
+        # This standalone lock records registry declarations without a project manifest.
+        lock = tomllib.loads((inputs/'uv.lock').read_text())
+        declared = set()
+        for row in lock['package']:
+            source = row['source']
+            if source.keys() != {'registry'} or not isinstance(source['registry'], str) or not source['registry']:
+                raise ValueError(f'{home.name}: expected a literal uv registry source')
+            coordinate = canonicalize_name(row['name'], validate=True), row['version']
+            declared.add((coordinate, ('declared_registry', source['registry'], None)))
+        yield check(home, 'pypi', {coord for coord, _ in declared}, direct=None, origins=declared,
+                    lifecycle='resolved-declaration')
+
+        coordinates, recorded = set(), set()
+        for path in sorted(inputs.rglob('site-packages/*.dist-info/METADATA')):
+            coordinate, _ = python_metadata(path.read_bytes(), path)
+            coordinates.add(coordinate)
+            direct_url = path.with_name('direct_url.json')
+            if direct_url.is_file():
+                document = read(direct_url)
+                url = document['url']
+                if (not isinstance(document.get('archive_info'), dict)
+                        or {'dir_info', 'vcs_info', 'subdirectory'} & document.keys()
+                        or not isinstance(url, str) or not url.startswith(('https://', 'http://'))):
+                    raise ValueError(f'{direct_url}: expected a recorded HTTP(S) archive URL')
+                recorded.add((coordinate, ('download_url', url, None)))
+        yield check(home, 'pypi', coordinates, direct=None, recorded_origins=recorded, lifecycle='installed-metadata')
 
 
 def npm_origin(entry, node):
@@ -1257,7 +1328,7 @@ if __name__ == '__main__':
     parser.add_argument('--nuget-reader', type=Path, help='path to the compiled NuGetReader.dll helper')
     parser.add_argument('--composer-phar', type=Path, help='path to a trusted Composer 2 PHAR')
     parser.add_argument('--maven-home', type=Path, help='Maven 3 installation containing lib/ for the model reader')
-    parser.add_argument('--rattler', action='store_true', help='check Pixi and conda-lock with py-rattler')
+    parser.add_argument('--rattler', action='store_true', help='check Pixi, conda-lock and installed Conda with py-rattler')
     parser.add_argument('--pnpm', action='store_true', help='check v6 and v9 locks with the pnpm reader')
     parser.add_argument('--yarn-berry', action='store_true', help='check Berry locks with Yarn core')
     args = parser.parse_args()
@@ -1265,7 +1336,8 @@ if __name__ == '__main__':
                ('npm', verify_npm), ('uv', verify_uv),
                ('poetry', verify_poetry), ('gradle', verify_gradle), ('jvm-archives', verify_jvm_archives),
                ('nuget-archives', verify_nuget_archives), ('npm-archives', verify_npm_archives),
-               ('python-zip-archives', verify_python_zip_archives), ('python-sdist-archives', verify_python_sdist_archives)]
+               ('python-zip-archives', verify_python_zip_archives), ('python-sdist-archives', verify_python_sdist_archives),
+               ('python-origins', verify_python_origins)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:

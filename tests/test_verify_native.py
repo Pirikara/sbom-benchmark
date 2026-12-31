@@ -62,6 +62,17 @@ class ComposerInstalled(unittest.TestCase):
         self.assertNotIn('recorded_origins', recorded['outside_reader_scope'])
 
 
+class PythonOriginPopulations(unittest.TestCase):
+    def test_identical_coordinates_keep_declared_and_recorded_origins_separate(self):
+        case = 'python-declared-installed-origin-boundary-contract'
+        rows = [row for row in verify_native.verify_python_origins() if row['case'] == case]
+        self.assertCountEqual(
+            [(row['population'], row['checked'], row['outside_reader_scope']) for row in rows],
+            [('pypi-resolved-declaration', ['coordinates', 'declared_origins'], []),
+             ('pypi-installed-metadata', ['coordinates', 'recorded_origins'], [])],
+        )
+
+
 class UvRecords(unittest.TestCase):
     def test_lock_positions_follow_sources_even_when_uv_sorts_equal_releases(self):
         home = verify_native.CASES/'uv-windows-index-beta-contract'
