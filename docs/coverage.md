@@ -1343,9 +1343,16 @@ first-party parser requires that reference independently of package presence.
 Remote module resolution, mixed protocol edges, workspaces, peer activation and stale-record
 selection remain outside this model.
 
-The shared static Deno reader runs separately as `deno-v4` and `deno-v5`
-in the common CI report. The v4 invocation checks eight cases. The v5 invocation
-checks seven populations across six cases, including five nonempty cases and
+The shared static Deno reader runs separately as `deno-v2`, `deno-v3`,
+`deno-v4` and `deno-v5` and checks 22 cases in the common CI report.
+The v2 and v3 invocations each check four existing npm cases. Their dependency
+maps supply exact selected records in the values. The two source-backed cases
+per legacy version use bare specifier mappings for v2 and protocol-qualified
+mappings for v3 to establish direct targets and runtime scope.
+[Deno lockfile conversion](https://github.com/denoland/deno_lockfile/blob/43ed4953fe91d630088134c7609bf3a0b5f48253/src/transforms.rs#L1686-L1727)
+
+The v4 invocation checks eight cases. The v5 invocation checks seven
+populations across six cases, including five nonempty cases and
 one lock with explicit empty npm and JSR tables. Both invocations read selected
 npm and JSR coordinates and follow exact npm dependency entries and requests
 in the JSR specifier table. Two cases per version supply literal source imports
