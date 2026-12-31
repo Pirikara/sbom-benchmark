@@ -801,6 +801,11 @@ package records lacked the Conda locator. The corrected cases retain the
 original expected files byte for byte. The validation suite now reads both
 locks and the unified conda-lock fixture through Rattler and checks the
 selected packages, distribution URLs and locked Conda edges offline.
+The same `--rattler` option checks the
+[installed Conda prefix](../cases/conda-installed-prefix-contract/case.json).
+Rattler's `PackageRecord` supplies installed coordinates, and its `MatchSpec`
+matches dependency targets within that prefix. Literal `url` values from
+`conda-meta` supply recorded archive origins.
 
 ## Scored fields by ecosystem
 
@@ -999,6 +1004,14 @@ A separate pair pins the same release to two explicit indexes under
 complementary Windows and non-Windows markers. Swapping the indexes preserves
 the single base target and the package's set of registry URLs. Only the
 origins assigned to `/package/1` and `/package/2` change in the answers.
+
+The static Python origin reader checks both populations in the
+[same-coordinate origin case](../cases/python-declared-installed-origin-boundary-contract/case.json).
+The standalone `uv.lock` supplies the declared registry for its literal
+package row. The installed `METADATA` supplies the same coordinate, and the
+[direct URL record](https://packaging.python.org/en/latest/specifications/direct-url-data-structure/)
+supplies an HTTP(S) archive origin through its `url` and `archive_info` fields.
+Each origin is compared within its own lifecycle population.
 
 Three Poetry contracts independently check base/extra/group root declarations
 and version-pinned package dependencies across two locked versions. The corpus

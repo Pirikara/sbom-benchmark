@@ -133,8 +133,11 @@ and reference consistency. The validator compares each image package inventory
 with its recorded output and checks runtime declaration values at their recorded
 locations. These commands validate repository data only. They do
 not download images, invoke SBOM producers, execute fixture code, or score a
-producer. Rattler reads the selected Pixi and conda-lock environments and checks
-package coordinates, URLs and Conda edges.
+producer. With `--rattler`, Rattler reads the selected Pixi and conda-lock
+environments and checks package coordinates, URLs and Conda edges. It also
+checks the installed Conda prefix case, using `PackageRecord` for identities,
+`MatchSpec` for dependency targets within the prefix and the literal record
+URLs for recorded origins.
 
 CI also uses Go, Ruby with Bundler, Node 22.19.0 (npm 10.9.3 with Arborist,
 including shrinkwrap support), Rust, the .NET 10.0.1xx SDK, PHP with Composer 2
@@ -164,8 +167,12 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Twelve readers run by default.
+Thirteen readers run by default.
 
+- The static Python origin reader checks both populations of the same-coordinate
+  origin case. It reads the registry declared in a standalone `uv.lock` and
+  uses `METADATA` with the HTTP(S) archive URL recorded in `direct_url.json`
+  for the installed population.
 - The static Python sdist reader checks the physical containment case. It reads
   the outer `PKG-INFO` and uses `RECORD` to match vendored Python metadata to
   packaged files. Adjacent Cargo manifests and locks supply declaration and
