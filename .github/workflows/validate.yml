@@ -32,40 +32,45 @@ jobs:
         with:
           node-version: '22.19.0'
           package-manager-cache: false
-      - name: Install the standalone pnpm lock reader
-        run: npm ci --prefix tools/pnpm-reader --ignore-scripts --no-audit --no-fund
-      - name: Install the standalone Yarn Berry lock reader
-        run: npm ci --prefix tools/yarn-reader --ignore-scripts --no-audit --no-fund
-      - name: Build the standalone Cargo.lock reader
-        run: cargo build --locked --manifest-path tools/cargo-reader/Cargo.toml
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: '10.0.1xx'
-      - name: Build the standalone NuGet reader
-        working-directory: tools/nuget-reader
-        run: |
-          dotnet --version
-          dotnet build
       - name: Cross-check package answers with independent readers
         shell: bash
         run: |
-          go version
-          rustc --version
-          ruby -rbundler -e 'puts Bundler::VERSION'
-          php --version
-          composer --no-plugins --no-scripts --version
-          java -version
-          mvn -B --version
-          maven_bin="$(readlink -f "$(command -v mvn)")"
-          node --version
-          npm --version
-          .venv/bin/uv --version
-          .venv/bin/python tools/verify_native.py --details --rattler --pnpm --yarn-berry \
-            --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks \
-            --nuget-reader tools/nuget-reader/bin/Debug/net10.0/NuGetReader.dll \
-            --composer-phar "$(command -v composer)" \
-            --maven-home "${maven_bin%/bin/mvn}" | tee "$RUNNER_TEMP/reader-checks.jsonl"
+          candidate_python="$PWD/.venv/bin/python"
+          candidate_runner="$PWD/tools/run_ci_readers.sh"
+          bash "$candidate_runner" "$candidate_python" > "$RUNNER_TEMP/reader-checks.jsonl"
+          cat "$RUNNER_TEMP/reader-checks.jsonl"
+
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            baseline="$RUNNER_TEMP/reader-base"
+            git worktree add --detach "$baseline" "$(git rev-parse HEAD^1)"
+            baseline_python="$candidate_python"
+            if ! cmp -s requirements-dev.txt "$baseline/requirements-dev.txt"; then
+              python3 -m venv "$baseline/.venv"
+              baseline_python="$baseline/.venv/bin/python"
+              "$baseline_python" -m pip install -r "$baseline/requirements-dev.txt"
+            fi
+            baseline_runner="$baseline/tools/run_ci_readers.sh"
+            if [[ ! -f "$baseline_runner" ]]; then
+              # Bootstrap comparisons against revisions before the reader script was introduced.
+              baseline_runner="$candidate_runner"
+            fi
+            (
+              cd "$baseline"
+              bash "$baseline_runner" "$baseline_python"
+            ) > "$RUNNER_TEMP/base-reader-checks.jsonl"
+          fi
       - name: Summarize independent reader coverage
         shell: bash
         run: |
-          .venv/bin/python tools/reader_coverage.py "$RUNNER_TEMP/reader-checks.jsonl" | tee -a "$GITHUB_STEP_SUMMARY"
+          baseline_args=()
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            baseline_args=(
+              --baseline-root "$RUNNER_TEMP/reader-base"
+              --baseline-details "$RUNNER_TEMP/base-reader-checks.jsonl"
+            )
+          fi
+          .venv/bin/python tools/reader_coverage.py "$RUNNER_TEMP/reader-checks.jsonl" "${baseline_args[@]}" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
