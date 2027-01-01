@@ -25,13 +25,13 @@ from packaging.utils import canonicalize_name
 
 if __name__ == '__main__' and not __package__:
     import read_conan, read_gradle_module, read_hackage, read_pub, read_renv, read_shards, read_wordpress
-    import read_maven_declarations, read_maven_exclusions, read_maven_local
+    import read_lock_exclusions, read_maven_declarations, read_maven_exclusions, read_maven_local
     import read_mix, read_npm_installed, read_nuget_cache, read_nuget_packages_config
     import read_pnpm_runtime, read_uv_static
     import read_pdm, read_pear, read_pipenv, read_pyproject, read_rebar, read_requirements
 else:
     from tools import read_conan, read_gradle_module, read_hackage, read_pub, read_renv, read_shards, read_wordpress
-    from tools import read_maven_declarations, read_maven_exclusions, read_maven_local
+    from tools import read_lock_exclusions, read_maven_declarations, read_maven_exclusions, read_maven_local
     from tools import read_mix, read_npm_installed, read_nuget_cache, read_nuget_packages_config
     from tools import read_pnpm_runtime, read_uv_static
     from tools import read_pdm, read_pear, read_pipenv, read_pyproject, read_rebar, read_requirements
@@ -1439,6 +1439,14 @@ def npm_legacy_origin(lock, node):
     return npm_origin(entry, node)
 
 
+def closed_lock_exclusions(home, coordinates, raw_inventory):
+    pop = population(home, 'npm', lifecycle='resolved-declaration')
+    if not pop['closed_world'] or coordinates != raw_inventory:
+        raise ValueError(f'{home.name}: complete lock inventories disagree or the package scope is open')
+    queries = {(item['name'], item['version']) for item in pop['forbidden_packages']}
+    return queries - raw_inventory
+
+
 def verify_npm():
     files = {}
     for home in sorted(CASES.iterdir()):
@@ -1495,6 +1503,9 @@ def verify_npm():
             candidates = {match.groups() for line in readme.read_text().splitlines()
                           if (match := example.fullmatch(line.strip()))}
             forbidden = (forbidden or set()) | (candidates - coords - locked_versions)
+        elif home.name == 'npm-readme-baseline-contract':
+            path, = paths
+            forbidden = closed_lock_exclusions(home, coords, read_lock_exclusions.npm_lock_inventory(path))
         yield check(home, 'npm', coords, direct={coord for coord, _ in scopes},
                     edges=edges, scopes={(c, 'node', s) for c, s in scopes}, records=records, origins=origins,
                     forbidden=forbidden)
@@ -1677,13 +1688,24 @@ def pnpm_override_exclusions(path, graph, coordinates):
             if overrides.get(name) == version} - coordinates
 
 
+def pnpm_exclusions(path, graph, coordinates):
+    forbidden = pnpm_override_exclusions(path, graph, coordinates)
+    home = path.parents[1]
+    if (forbidden is None
+            and (home.name.startswith('pnpm-interactions-')
+                 or home.name in {'pnpm-v6-single-records-contract', 'pnpm-v6-split-records-contract'})
+            and 'forbidden_packages' in population(home, 'npm')['metrics']):
+        return closed_lock_exclusions(home, coordinates, read_lock_exclusions.pnpm_lock_inventory(path))
+    return forbidden
+
+
 def verify_node_locks(pattern, reader):
     paths = sorted(CASES.glob(pattern))
     parsed = json.loads(command('node', ROOT/'tools'/reader/'read.mjs', *paths))
     for path in paths:
         graph = parsed[str(path)]
         coords, edges, scopes, records, record_edges = node_lock_graph(path, graph)
-        forbidden = pnpm_override_exclusions(path, graph, coords) if reader == 'pnpm-reader' else None
+        forbidden = pnpm_exclusions(path, graph, coords) if reader == 'pnpm-reader' else None
         yield check(path.parents[1], 'npm', coords, direct={c for c, _, _ in scopes},
                     edges=edges, scopes=scopes, records=records, record_edges=record_edges,
                     origins=set() if graph.get('links') else None, forbidden=forbidden)
@@ -1697,6 +1719,19 @@ def verify_pnpm_runtime():
     for path in CASES.glob('runtime-pnpm-runtime-protocol-contract/input/pnpm-lock.yaml'):
         coordinates = read_pnpm_runtime.pnpm_runtime_coordinates(path)
         yield check(path.parents[1], 'npm', coordinates, direct=None, lifecycle='resolved-declaration')
+
+
+def verify_yarn_classic():
+    paths = sorted(CASES.glob('yarn-classic-*-contract/input/yarn.lock'))
+    parsed = json.loads(command('node', ROOT/'tools/yarn-reader/read-classic.mjs', *paths))
+    for path in paths:
+        graph = parsed[str(path)]
+        coordinates = {tuple(coord) for coord in graph['coordinates']}
+        edges = {(tuple(source), tuple(target)) for source, target in graph['edges']}
+        origins = {(tuple(coord), tuple(origin)) for coord, origin in graph['origins']}
+        scopes = {(tuple(coord), kind, scope) for coord, kind, scope in graph['scopes']}
+        yield check(path.parents[1], 'npm', coordinates, direct={coord for coord, _, _ in scopes},
+                    scopes=scopes, edges=edges, origins=origins, lifecycle='resolved-declaration')
 
 
 def verify_yarn_berry():
@@ -2422,6 +2457,7 @@ if __name__ == '__main__':
     parser.add_argument('--rpm-python', type=Path, help='Python executable with system RPM bindings')
     parser.add_argument('--pnpm', action='store_true', help='check v6 and v9 locks with the pnpm reader')
     parser.add_argument('--yarn-berry', action='store_true', help='check Berry locks with Yarn core')
+    parser.add_argument('--yarn-classic', action='store_true', help='check v1 locks with the Yarn parser')
     args = parser.parse_args()
     readers = [('go', verify_go), ('bundler', verify_bundler), ('rubygems', verify_rubygems),
                ('npm', verify_npm), ('uv', verify_uv),
@@ -2484,6 +2520,8 @@ if __name__ == '__main__':
         readers.append(('pnpm', verify_pnpm))
     if args.yarn_berry:
         readers.append(('yarn-berry', verify_yarn_berry))
+    if args.yarn_classic:
+        readers.append(('yarn-classic', verify_yarn_classic))
     for name, reader in readers:
         rows = list(reader())
         if not rows:
