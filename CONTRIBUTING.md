@@ -19,8 +19,9 @@ Keep claims narrow enough that the input and evidence actually establish them.
    text-only case. See the [binary limits](docs/data-contract.md#identity-and-reproducibility).
    A larger regression must be reduced before submission.
 6. Register all files and hashes, and add the descriptor to the catalog.
-7. Install the pinned data-validation dependencies, then run the offline validator and tests. Review the case against its cited input
-   specification or raw evidence before submission.
+7. Run the [local validation checks](docs/validation.md#minimal-validation).
+   Review the case against its cited input specification or raw evidence
+   before submission.
 
 Do not submit private repositories, host paths, credentials, proprietary archives,
 scanner outputs used as truth, or unattributed third-party source trees. Reference
@@ -49,6 +50,8 @@ A disagreement with a scanner is an investigation lead. The scanner, its test
 fixtures, and agreement between multiple tools do not determine the expected answer.
 Contributions affecting disputed identities or boundaries should include a second
 human review where available; self-review must disclose the evidence used.
+
+See the [maintenance guide](docs/maintenance.md) for CI and dependency updates.
 
 ## Repository boundary
 

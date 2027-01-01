@@ -45,9 +45,11 @@ class PublishedInventory(unittest.TestCase):
             families.update(family.split(', '))
         self.assertEqual(listed, expected)
         authored = sum(case['category'] == 'authored-contract' for case, _ in self.cases.values())
+        observed = sum(case['category'] == 'observed-image' for case, _ in self.cases.values())
         readme = (ROOT/'README.md').read_text()
         self.assertIn(f'These {authored} cases', self.coverage)
-        self.assertIn(f'plus {authored} independently authored', readme)
+        self.assertIn(f'{authored} authored fixtures', readme)
+        self.assertIn(f'{observed} observed OCI', readme)
         self.assertIn(f'{len(self.cases)} cases in total', readme)
         self.assertIn(f'{len(families)} input families', readme)
 
@@ -63,6 +65,14 @@ class PublishedInventory(unittest.TestCase):
         self.assertCountEqual([row[0] for row in rows], counts.keys())
         for eco, *values in rows:
             self.assertEqual(list(map(int, values)), [counts[eco][metric] for metric in metrics], eco)
+
+    def test_observed_image_index(self):
+        images = table(self.coverage.split('## Observed container images')[1])
+        self.assertCountEqual(
+            [(case_id(link, 'case.json'), platform) for link, platform, _ in images],
+            [(cid, case['target']['platform']) for cid, (case, _) in self.cases.items()
+             if case['category'] == 'observed-image'],
+        )
 
     def test_runtime_tables(self):
         declarations, installed = self.coverage.split('## Installed runtime observations')
