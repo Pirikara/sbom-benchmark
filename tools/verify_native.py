@@ -23,6 +23,11 @@ import yaml
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
 
+if __name__ == '__main__' and not __package__:
+    import read_conan, read_hackage, read_pub, read_renv, read_shards, read_wordpress
+else:
+    from tools import read_conan, read_hackage, read_pub, read_renv, read_shards, read_wordpress
+
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / 'cases'
 
@@ -80,9 +85,8 @@ def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None
         checked.add('go_replacements')
 
     def origin(o):
-        if 'subdirectory' in o:
-            raise ValueError(f'{home.name}: the record reader cannot establish a VCS subdirectory')
-        return o['kind'], o['url'], o.get('revision')
+        locator = o['kind'], o['url'], o.get('revision')
+        return (*locator, o['subdirectory']) if 'subdirectory' in o else locator
 
     if records is not None:
         if 'source_records' in pop['metrics']:
@@ -1831,6 +1835,14 @@ def cocoapods_graph(path):
     return set(packages), edges, origins
 
 
+def verify_static_cases(ecosystem, read_graph, *patterns):
+    for pattern in patterns:
+        for path in sorted(CASES.glob(pattern)):
+            home = CASES/path.relative_to(CASES).parts[0]
+            coordinates, edges, origins = read_graph(path)
+            yield check(home, ecosystem, coordinates, direct=None, edges=edges, origins=origins)
+
+
 def verify_cocoapods():
     for path in CASES.glob('cocoapods-subspec-sources-contract/input/Podfile.lock'):
         coordinates, edges, origins = cocoapods_graph(path)
@@ -2203,7 +2215,16 @@ if __name__ == '__main__':
                ('bun-v0', lambda: verify_bun(0)), ('bun-v1', lambda: verify_bun(1)),
                ('bun-v2', lambda: verify_bun(2)), ('swiftpm', verify_swiftpm), ('apk-installed', verify_apk_installed),
                ('helm', verify_helm), ('maven-tree', verify_maven_tree), ('github-actions', verify_github_actions),
-               ('julia', verify_julia), ('cocoapods', verify_cocoapods)]
+               ('julia', verify_julia), ('cocoapods', verify_cocoapods),
+               ('conan', lambda: verify_static_cases('conan', read_conan.conan_graph, 'conan-*-contract/input/conan.lock')),
+               ('renv', lambda: verify_static_cases('r', read_renv.renv_graph, 'renv-*-contract/input/renv.lock')),
+               ('pub', lambda: verify_static_cases('pub', read_pub.pub_graph, 'pub-*-contract/input/pubspec.lock')),
+               ('shards', lambda: verify_static_cases('shards', read_shards.shards_graph, 'shards-*-contract/input/shard.lock')),
+               ('hackage', lambda: verify_static_cases('hackage', read_hackage.hackage_graph,
+                                                        'cabal-*-contract/input/cabal.project.freeze',
+                                                        'stack-*-contract/input/stack.yaml.lock')),
+               ('wordpress', lambda: verify_static_cases('wordpress', read_wordpress.wordpress_graph,
+                                                           'wordpress-*-contract/input'))]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:
