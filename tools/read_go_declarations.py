@@ -44,7 +44,8 @@ def go_declarations(input_root, documents, workspace=None):
     if workspace is not None:
         members = [use["DiskPath"] for use in workspace.get("Use") or []]
         if (
-            workspace.keys() - {"Go", "Toolchain", "Use"}
+            workspace.keys() - {"Go", "Toolchain", "Use", "Replace"}
+            or workspace.get("Replace") is not None
             or any(not _LOCAL.fullmatch(member) for member in members)
             or len(set(members)) != len(members)
             or documents.keys() != {input_root / member / "go.mod" for member in members}
@@ -61,8 +62,11 @@ def go_declarations(input_root, documents, workspace=None):
         raise ValueError(f"{input_root}: unsupported file for Go root declarations: {path.name}")
 
     coordinates, scopes, roots = set(), set(), set()
+    # Earlier Go versions serialize unused optional declarations as null.
+    optional_null = {"Retract", "Tool", "Ignore"}
+    supported = {"Module", "Go", "Toolchain", "Require", "Exclude", "Replace"} | optional_null
     for file, document in documents.items():
-        if document.keys() - {"Module", "Go", "Toolchain", "Require", "Exclude", "Replace"}:
+        if document.keys() - supported or any(document.get(name) is not None for name in optional_null):
             raise ValueError(f"{file}: unsupported Go declaration fields")
         root = (document.get("Module") or {}).get("Path")
         if not _module(root) or root in roots:

@@ -335,6 +335,30 @@ class NuGetLockOrigins(unittest.TestCase):
                     read_origins(changed)
 
 
+class GoDeclarations(unittest.TestCase):
+    def test_native_null_fields_match_omitted_fields(self):
+        inputs = verify_native.CASES/'go-workspace-lower-direct-contract/input'
+        modules = {inputs/'a/go.mod': dict(Module=dict(Path='modules.example.invalid/workspace-a')),
+                   inputs/'b/go.mod': dict(Module=dict(Path='modules.example.invalid/workspace-b'))}
+        core = 'modules.example.invalid/benchmark-core'
+        modules[inputs/'a/go.mod']['Require'] = [dict(Path=core, Version='v1.2.3')]
+        modules[inputs/'b/go.mod']['Require'] = [dict(Path=core, Version='v1.4.0', Indirect=True)]
+        workspace = dict(Use=[dict(DiskPath='./a'), dict(DiskPath='./b')])
+        declarations = verify_native.read_go_declarations.go_declarations
+        expected = (
+            {(core, 'v1.2.3'), (core, 'v1.4.0')},
+            {((core, 'v1.2.3'), 'go', 'direct')},
+        )
+        self.assertEqual(declarations(inputs, modules, workspace), expected)
+        for doc in modules.values():
+            doc.update(Exclude=None, Replace=None, Retract=None, Tool=None, Ignore=None)
+        workspace['Replace'] = None
+        self.assertEqual(declarations(inputs, modules, workspace), expected)
+        modules[inputs/'a/go.mod']['Tool'] = [dict(Path='modules.example.invalid/benchmark-tool')]
+        with self.assertRaisesRegex(ValueError, 'unsupported Go declaration fields'):
+            declarations(inputs, modules, workspace)
+
+
 class GoMVS(unittest.TestCase):
     def test_high_version_requirement_changes_parent_without_changing_selection(self):
         left = verify_native.CASES/'go-mvs-left-higher-contract'
