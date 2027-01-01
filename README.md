@@ -169,8 +169,12 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Twenty reader entries run by default.
+Twenty-one reader entries run by default.
 
+- The static Python installed metadata reader checks two cases using
+  distribution `METADATA` and unmarked `Requires-Dist` declarations. It
+  checks cyclic dependency edges and exclusions for an unmatched requirement
+  and a README example.
 - The static apk reader checks four installed database cases. It preserves
   package revisions, matches dependency requirements to installed records
   or their virtual capabilities, and compares numeric fuzzy requests at

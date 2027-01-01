@@ -1190,6 +1190,61 @@ def verify_python_origins():
         yield check(home, 'pypi', coordinates, direct=None, recorded_origins=recorded, lifecycle='installed-metadata')
 
 
+def verify_python_installed():
+    for home in sorted(CASES.glob('python-installed-*-contract')):
+        inputs = home/'input'
+        paths = sorted(inputs.rglob('site-packages/*.dist-info/METADATA'))
+        if len({path.parents[1] for path in paths}) != 1:
+            raise ValueError(f'{home.name}: expected METADATA from one site-packages directory')
+        records = {}
+        for path in paths:
+            coordinate, metadata = python_metadata(path.read_bytes(), path)
+            if coordinate in records:
+                raise ValueError(f'{path}: duplicate installed Python coordinate {coordinate}')
+            records[coordinate] = metadata
+
+        def match_requirement(text):
+            requirement = Requirement(text.strip())
+            if requirement.marker or requirement.extras or requirement.url:
+                raise ValueError(f'{home.name}: unsupported installed requirement {text}')
+            name = canonicalize_name(requirement.name, validate=True)
+            matches = {coord for coord in records if coord[0] == name
+                       and requirement.specifier.contains(coord[1], prereleases=True)}
+            return name, requirement.specifier, matches
+
+        edges, absences = set(), {}
+        for owner, metadata in records.items():
+            for header in metadata.get_all('Requires-Dist', []):
+                name, version_range, matches = match_requirement(str(header))
+                if len(matches) > 1:
+                    raise ValueError(f'{home.name}: ambiguous installed target for {header}')
+                if matches:
+                    target, = matches
+                    edges.add((owner, target))
+                else:
+                    absences.setdefault(name, []).append(version_range)
+
+        readme = inputs/'README.txt'
+        if readme.is_file():
+            for line in readme.read_text().splitlines():
+                if not line.startswith('Example text: '):
+                    continue
+                name, version_range, matches = match_requirement(line.removeprefix('Example text: '))
+                clauses = list(version_range)
+                if len(clauses) != 1 or clauses[0].operator != '==' or '*' in clauses[0].version:
+                    raise ValueError(f'{readme}: expected a literal exact-version example')
+                if not matches:
+                    absences.setdefault(name, []).append(version_range)
+
+        # An unmatched range can establish absence for a matching candidate supplied by the contract.
+        expected = population(home, 'pypi', lifecycle='installed-metadata')
+        forbidden = {(item['name'], item['version']) for item in expected.get('forbidden_packages', [])
+                     if any(spec.contains(item['version'], prereleases=True)
+                            for spec in absences.get(item['name'], ()))}
+        yield check(home, 'pypi', set(records), direct=None, edges=edges, forbidden=forbidden,
+                    lifecycle='installed-metadata')
+
+
 def npm_origin(entry, node):
     # Arborist can infer a source. Only the original lock can establish presence.
     if 'resolved' not in entry:
@@ -1753,7 +1808,7 @@ if __name__ == '__main__':
                ('poetry', verify_poetry), ('gradle', verify_gradle), ('jvm-archives', verify_jvm_archives),
                ('nuget-archives', verify_nuget_archives), ('npm-archives', verify_npm_archives),
                ('python-zip-archives', verify_python_zip_archives), ('python-sdist-archives', verify_python_sdist_archives),
-               ('python-origins', verify_python_origins),
+               ('python-origins', verify_python_origins), ('python-installed', verify_python_installed),
                ('deno-v2', lambda: verify_deno('2')), ('deno-v3', lambda: verify_deno('3')),
                ('deno-v4', lambda: verify_deno('4')), ('deno-v5', lambda: verify_deno('5')),
                ('bun-v2', verify_bun_v2), ('swiftpm', verify_swiftpm), ('apk-installed', verify_apk_installed)]
