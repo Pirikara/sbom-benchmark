@@ -1764,6 +1764,80 @@ def verify_julia():
                     lifecycle='resolved-declaration')
 
 
+def cocoapods_graph(path):
+    lock = yaml.safe_load(path.read_text())
+    fields = {'PODS', 'DEPENDENCIES', 'SPEC REPOS', 'EXTERNAL SOURCES', 'CHECKOUT OPTIONS',
+              'SPEC CHECKSUMS', 'PODFILE CHECKSUM', 'COCOAPODS'}
+    if not isinstance(lock, dict) or lock.keys() - fields or not isinstance(lock.get('PODS'), list):
+        raise ValueError(f'{path}: unsupported CocoaPods lock shape')
+    pod_pin = re.compile(r'([^\s()]+) \((= )?([0-9]+\.[0-9]+\.[0-9]+)\)')
+
+    def coordinate(pin, *, dependency=False):
+        match = pod_pin.fullmatch(pin) if isinstance(pin, str) else None
+        if not match or bool(match[2]) != dependency:
+            raise ValueError(f'{path}: unsupported CocoaPods pin {pin!r}')
+        return match[1], match[3]
+
+    packages = {}
+    for entry in lock['PODS']:
+        if isinstance(entry, str):
+            pin, requires = entry, []
+        elif isinstance(entry, dict) and len(entry) == 1:
+            (pin, requires), = entry.items()
+        else:
+            raise ValueError(f'{path}: unsupported CocoaPods PODS entry {entry!r}')
+        owner = coordinate(pin)
+        if owner in packages or not isinstance(requires, list):
+            raise ValueError(f'{path}: duplicate pod or invalid dependencies for {owner}')
+        packages[owner] = {coordinate(dep, dependency=True) for dep in requires}
+
+    edges = {(owner, target) for owner, requires in packages.items() for target in requires}
+    if any(target not in packages for _, target in edges):
+        raise ValueError(f'{path}: CocoaPods exact dependency is absent from PODS')
+
+    sources = {}
+    pod_roots = {name.split('/', 1)[0] for name, _ in packages}
+
+    def add_source(root, kind, url, revision=None):
+        if (root not in pod_roots or root in sources or not isinstance(url, str)
+                or not re.fullmatch(r'https?://[^/\s@?#]+(?:/[^\s?#]*)?', url)):
+            raise ValueError(f'{path}: ambiguous or unsupported CocoaPods source for {root}')
+        sources[root] = kind, url, revision
+
+    for url, roots in lock.get('SPEC REPOS', {}).items():
+        if not isinstance(roots, list):
+            raise ValueError(f'{path}: expected a list of pods for {url}')
+        for root in roots:
+            add_source(root, 'declared_registry', url)
+    checkouts = lock.get('CHECKOUT OPTIONS', {})
+    external = lock.get('EXTERNAL SOURCES', {})
+    if set(checkouts) != {root for root, source in external.items() if ':git' in source}:
+        raise ValueError(f'{path}: missing or unmatched CocoaPods checkout')
+    for root, source in external.items():
+        if root in checkouts:
+            checkout = checkouts[root]
+            url, revision = checkout.get(':git'), checkout.get(':commit')
+            if (set(checkout) != {':git', ':commit'} or set(source) - {':git', ':branch'}
+                    or not isinstance(url, str) or url != source[':git']
+                    or not isinstance(revision, str) or not re.fullmatch(r'[0-9a-f]{40}', revision)):
+                raise ValueError(f'{path}: unsupported CocoaPods Git checkout for {root}')
+            add_source(root, 'vcs', url, revision)
+        elif (root not in pod_roots or root in sources or set(source) != {':path'}
+              or not isinstance(source[':path'], str)):
+            raise ValueError(f'{path}: unsupported or ambiguous CocoaPods external source for {root}')
+
+    origins = {(coord, sources[root]) for coord in packages
+               if (root := coord[0].split('/', 1)[0]) in sources}
+    return set(packages), edges, origins
+
+
+def verify_cocoapods():
+    for path in CASES.glob('cocoapods-subspec-sources-contract/input/Podfile.lock'):
+        coordinates, edges, origins = cocoapods_graph(path)
+        yield check(path.parents[1], 'cocoapods', coordinates, direct=None, edges=edges, origins=origins,
+                    lifecycle='resolved-declaration')
+
+
 def verify_helm():
     release = r'(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}'
     for filename, lifecycle in (('Chart.yaml', 'declared'), ('Chart.lock', 'resolved-declaration')):
@@ -2129,7 +2203,7 @@ if __name__ == '__main__':
                ('bun-v0', lambda: verify_bun(0)), ('bun-v1', lambda: verify_bun(1)),
                ('bun-v2', lambda: verify_bun(2)), ('swiftpm', verify_swiftpm), ('apk-installed', verify_apk_installed),
                ('helm', verify_helm), ('maven-tree', verify_maven_tree), ('github-actions', verify_github_actions),
-               ('julia', verify_julia)]
+               ('julia', verify_julia), ('cocoapods', verify_cocoapods)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:

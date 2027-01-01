@@ -49,6 +49,27 @@ class BundlerRecords(unittest.TestCase):
             verify_native.check(home, 'gem', {core, leaf}, direct=None, records=wrong)
 
 
+class CocoaPods(unittest.TestCase):
+    def test_checkout_commit_is_compared_separately_from_the_pod_version(self):
+        home = verify_native.CASES/'cocoapods-subspec-sources-contract'
+        lock = home/'input/Podfile.lock'
+        original = lock.read_text()
+        commit = '0123456789abcdef0123456789abcdef01234567'
+        self.assertEqual(original.count(commit), 1)
+        coordinates, edges, origins = verify_native.cocoapods_graph(lock)
+        result = verify_native.check(home, 'cocoapods', coordinates, direct=None, edges=edges, origins=origins)
+        self.assertEqual(result['checked'], ['coordinates', 'declared_origins', 'dependency_edges'])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            changed = Path(tmp)/'Podfile.lock'
+            changed.write_text(original.replace(commit, 'f'*40))
+            actual_coordinates, actual_edges, actual_origins = verify_native.cocoapods_graph(changed)
+        self.assertEqual((actual_coordinates, actual_edges), (coordinates, edges))
+        with self.assertRaisesRegex(ValueError, 'declared origins'):
+            verify_native.check(home, 'cocoapods', actual_coordinates, direct=None,
+                                edges=actual_edges, origins=actual_origins)
+
+
 class ComposerInstalled(unittest.TestCase):
     def test_declared_origins_do_not_satisfy_recorded_origins(self):
         home = verify_native.CASES/'composer-installed-runtime-contract'

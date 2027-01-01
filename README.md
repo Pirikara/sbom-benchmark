@@ -180,7 +180,14 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Twenty-seven reader entries run by default.
+Twenty-eight reader entries run by default.
+
+- The static CocoaPods reader checks one `Podfile.lock` fixture. It compares
+  root-pod and subspec coordinates, exact dependency links and declared
+  origins. Subspecs inherit their root's spec repository. A Git checkout URL
+  and commit are kept separately from the pod's release version. Local
+  paths add no remote origins.
+  [CocoaPods Core 1.16.2 lockfile](https://github.com/CocoaPods/Core/blob/1.16.2/lib/cocoapods-core/lockfile.rb)
 
 - The static Julia reader checks one Manifest v1 and one format 2.0 fixture.
   It matches an unambiguous dependency name or an explicit name and UUID,
