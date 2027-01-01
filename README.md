@@ -180,7 +180,15 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Twenty-five reader entries run by default.
+Twenty-six reader entries run by default.
+
+- The static GitHub Actions reader checks one repository workflow. It
+  compares the repository and subpath in each remote step action and reusable
+  workflow, the literal ref and the repository URL. The two declarations form
+  separate references from the project. A quoted `uses:` example echoed in
+  a `run` step supplies evidence for an exclusion.
+  [Step actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsuses) ·
+  [Reusable workflows](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows#calling-a-reusable-workflow)
 
 - The static Maven tree reader checks two standalone JSON fixtures offline.
   It compares dependency coordinates, nested edges, and the targets and
