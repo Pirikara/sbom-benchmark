@@ -15,6 +15,7 @@ import sys
 import tarfile
 import tempfile
 import tomllib
+from uuid import UUID
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
@@ -1628,6 +1629,85 @@ def verify_swiftpm():
         yield check(path.parents[1], 'swift', coordinates, direct=None, origins=origins)
 
 
+def julia_manifest_graph(path):
+    manifest = tomllib.loads(path.read_text())
+    if 'manifest_format' not in manifest:
+        packages = manifest
+    elif manifest['manifest_format'] == '2.0' and manifest.keys() <= {
+            'manifest_format', 'julia_version', 'project_hash', 'deps'}:
+        packages = manifest.get('deps')
+    else:
+        raise ValueError(f'{path}: unsupported Julia manifest format')
+    if not isinstance(packages, dict):
+        raise ValueError(f'{path}: expected Julia package tables')
+
+    def package_id(value):
+        if not isinstance(value, str):
+            raise ValueError(f'{path}: expected a Julia package UUID')
+        try:
+            return UUID(value)
+        except ValueError as error:
+            raise ValueError(f'{path}: invalid Julia package UUID {value!r}') from error
+
+    coordinates, requirements, names, origins = {}, {}, {}, set()
+    fields = {'uuid', 'deps', 'version', 'git-tree-sha1', 'repo-url', 'repo-rev', 'path'}
+    for name, entries in packages.items():
+        if not name or not isinstance(entries, list) or not entries:
+            raise ValueError(f'{path}: expected a Julia package array for {name!r}')
+        for entry in entries:
+            if not isinstance(entry, dict) or entry.keys() - fields:
+                raise ValueError(f'{path}: unsupported Julia package fields for {name}')
+            identity = package_id(entry.get('uuid'))
+            if identity in coordinates:
+                raise ValueError(f'{path}: duplicate Julia package UUID {identity}')
+            version = entry.get('version')
+            if version is not None and (not isinstance(version, str) or not version):
+                raise ValueError(f'{path}: invalid Julia package version for {name}')
+            coordinate = name, version
+            coordinates[identity] = coordinate
+            names.setdefault(name, []).append(identity)
+            requirements[identity] = entry.get('deps', [])
+            if 'repo-url' in entry:
+                url, revision = entry['repo-url'], entry.get('repo-rev')
+                if ('path' in entry or not isinstance(url, str) or not url.startswith(('https://', 'http://'))
+                        or (revision is not None and (not isinstance(revision, str) or not revision))):
+                    raise ValueError(f'{path}: unsupported Julia repository for {name}')
+                origins.add((coordinate, ('vcs', url, revision)))
+            elif 'repo-rev' in entry:
+                raise ValueError(f'{path}: Julia repository revision without a URL for {name}')
+
+    inventory = set(coordinates.values())
+    if len(inventory) != len(coordinates):
+        raise ValueError(f'{path}: multiple Julia package UUIDs share a coordinate')
+
+    def unique_id(name):
+        matches = names.get(name, ())
+        if len(matches) != 1:
+            raise ValueError(f'{path}: Julia dependency name {name!r} has no unique package')
+        return matches[0]
+
+    edges = set()
+    for source, dependencies in requirements.items():
+        if isinstance(dependencies, list) and all(isinstance(name, str) for name in dependencies):
+            targets = ((name, unique_id(name)) for name in dependencies)
+        elif isinstance(dependencies, dict):
+            targets = ((name, package_id(identity)) for name, identity in dependencies.items())
+        else:
+            raise ValueError(f'{path}: unsupported Julia dependency declarations for {coordinates[source][0]}')
+        for name, target in targets:
+            if target not in coordinates or coordinates[target][0] != name:
+                raise ValueError(f'{path}: Julia dependency {name!r} does not match UUID {target}')
+            edges.add((coordinates[source], coordinates[target]))
+    return inventory, edges, origins
+
+
+def verify_julia():
+    for path in sorted(CASES.glob('julia-*-contract/input/Manifest.toml')):
+        coordinates, edges, origins = julia_manifest_graph(path)
+        yield check(path.parents[1], 'julia', coordinates, direct=None, edges=edges, origins=origins,
+                    lifecycle='resolved-declaration')
+
+
 def verify_helm():
     release = r'(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}'
     for filename, lifecycle in (('Chart.yaml', 'declared'), ('Chart.lock', 'resolved-declaration')):
@@ -1992,7 +2072,8 @@ if __name__ == '__main__':
                ('deno-v4', lambda: verify_deno('4')), ('deno-v5', lambda: verify_deno('5')),
                ('bun-v0', lambda: verify_bun(0)), ('bun-v1', lambda: verify_bun(1)),
                ('bun-v2', lambda: verify_bun(2)), ('swiftpm', verify_swiftpm), ('apk-installed', verify_apk_installed),
-               ('helm', verify_helm), ('maven-tree', verify_maven_tree), ('github-actions', verify_github_actions)]
+               ('helm', verify_helm), ('maven-tree', verify_maven_tree), ('github-actions', verify_github_actions),
+               ('julia', verify_julia)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:
