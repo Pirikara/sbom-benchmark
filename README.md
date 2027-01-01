@@ -180,7 +180,7 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Forty reader entries run by default.
+Forty-five reader entries run by default.
 
 - The Hex readers compare one Mix lock and two Rebar locks as literal data.
   They use the recorded package name for aliased packages and keep Git refs
@@ -193,12 +193,17 @@ Forty reader entries run by default.
   [PEAR 1.10.18 registry](https://github.com/pear/pear-core/blob/v1.10.18/PEAR/Registry.php#L1140-L1185)
 
 - The static PyPI readers check two PDM locks, two Pipenv locks and three
-  requirements cases. PDM checks dependency targets and explicit origins
-  across recorded groups. Pipenv checks the default and development
+  requirements cases, plus five static `pyproject.toml` cases. PDM checks
+  dependency targets and explicit origins across recorded groups. Pipenv
+  checks the default and development
   inventories and the named indexes used by individual entries.
   The requirements reader follows local includes, uses constraint-only pins
   as exclusion evidence and keeps Git revisions and package subdirectories
-  separate from the source URL.
+  separate from the source URL. The pyproject reader compares base, optional
+  and dependency-group declarations, including the group membership created
+  by an include. It also checks direct URLs and build-only pins where scored.
+  [PEP 621 metadata](https://peps.python.org/pep-0621/#dependencies-optional-dependencies) ·
+  [PEP 735 dependency groups](https://peps.python.org/pep-0735/) ·
   [PDM lockfiles](https://pdm-project.org/latest/usage/lockfile/) ·
   [Pipenv indexes](https://pipenv.pypa.io/en/stable/indexes.html#specifying-package-index) ·
   [pip requirements file format](https://pip.pypa.io/en/stable/reference/requirements-file-format/)
@@ -240,6 +245,16 @@ Forty reader entries run by default.
   recorded scopes of project children. The accepted tree fields do not carry
   declared package origins. The fixtures are authored examples of the
   [Maven Dependency Plugin JSON format](https://maven.apache.org/components/plugins-archives/maven-dependency-plugin-3.9.0/examples/tree-mojo.html).
+- The static Maven requirements reader compares pins in a standalone POM
+  and preserves unknown versions for ranges and unresolved properties. The
+  sbt lock reader uses recorded Scala-suffixed module names and versions.
+  Multiple artifacts can belong to one module. Its supported lock fields
+  have no dependency edges or package origins.
+- The static npm installed reader takes package identities from the included
+  `node_modules` manifests, including scoped names, and checks the README pin
+  as an exclusion. The static NuGet packages.config reader compares exact
+  package versions. The two configured feeds do not assign an origin to
+  either package.
 - The static Helm reader checks an authored manifest and a separate lock.
   It uses dependency names, retains the declared repository for the version
   range, and reads the exact dependency version recorded in the lock.
@@ -399,10 +414,10 @@ No fixture plugins or scripts run.
 
 The Java source launcher runs the Maven model reader with the libraries in
 `$MAVEN_HOME/lib` (tested locally with JDK 17 and Maven 3.9.11). It compares
-direct coordinates and root scopes for 32 cases. These cover local parents
-and BOMs, local dependency management, and standalone or nested interaction
-projects whose effective model can be built from their own POMs. Nested
-projects contribute to the same case inventory. The resolver reads fixture
+direct coordinates and root scopes where scored for 33 cases. These cover
+local parents and BOMs, dependency management, local POM properties, and
+standalone or nested interaction projects whose effective model can be built
+from their own POMs. Nested projects contribute to the same case inventory. The resolver reads fixture
 POMs with plugin processing disabled. Transitive edges and artifact origins
 remain outside the check.
 

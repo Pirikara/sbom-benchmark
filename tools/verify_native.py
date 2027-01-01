@@ -25,10 +25,12 @@ from packaging.utils import canonicalize_name
 
 if __name__ == '__main__' and not __package__:
     import read_conan, read_hackage, read_pub, read_renv, read_shards, read_wordpress
-    import read_mix, read_pdm, read_pear, read_pipenv, read_rebar, read_requirements
+    import read_maven_declarations, read_mix, read_npm_installed, read_nuget_packages_config
+    import read_pdm, read_pear, read_pipenv, read_pyproject, read_rebar, read_requirements
 else:
     from tools import read_conan, read_hackage, read_pub, read_renv, read_shards, read_wordpress
-    from tools import read_mix, read_pdm, read_pear, read_pipenv, read_rebar, read_requirements
+    from tools import read_maven_declarations, read_mix, read_npm_installed, read_nuget_packages_config
+    from tools import read_pdm, read_pear, read_pipenv, read_pyproject, read_rebar, read_requirements
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / 'cases'
@@ -1852,6 +1854,20 @@ def verify_requirements():
                     forbidden=forbidden, lifecycle='declared')
 
 
+def verify_pyproject():
+    for path in sorted(CASES.glob('pyproject-*-contract/input/pyproject.toml')):
+        coordinates, scopes, origins, forbidden = read_pyproject.pyproject_graph(path)
+        yield check(path.parents[1], 'pypi', coordinates, direct={coord for coord, _, _ in scopes},
+                    scopes=scopes, origins=origins, forbidden=forbidden, lifecycle='declared')
+
+
+def verify_npm_installed():
+    for inputs in sorted(CASES.glob('npm-installed-*-contract/input')):
+        coordinates, forbidden = read_npm_installed.npm_installed_graph(inputs)
+        yield check(inputs.parent, 'npm', coordinates, direct=None, forbidden=forbidden,
+                    lifecycle='installed-metadata')
+
+
 def verify_pear():
     for inputs in sorted(CASES.glob('pear-*-contract/input')):
         coordinates, edges, origins, forbidden = read_pear.pear_graph(inputs)
@@ -2039,12 +2055,13 @@ def standalone_maven_pom(path):
 
 
 def maven_projects():
-    # Explicitly list application POMs in the pairs with a local parent or BOM.
+    # Only include the application POMs for cases with multiple local models.
     patterns = ('maven-local-parent-*-contract/input/app/pom.xml',
                 'maven-local-bom-*-contract/input/pom.xml',
                 'maven-bom-*-first-contract/input/pom.xml',
                 'maven-managed-precedence-contract/input/pom.xml',
-                'maven-managed-reordered-contract/input/pom.xml')
+                'maven-managed-reordered-contract/input/pom.xml',
+                'maven-property-version-contract/input/pom.xml')
     projects = [path for pattern in patterns for path in CASES.glob(pattern)]
     for home in sorted(CASES.glob('maven-interactions-*-contract')):
         paths = sorted((home/'input').rglob('pom.xml'))
@@ -2064,6 +2081,12 @@ def verify_maven(maven_home):
     for home, scopes in by_case.items():
         coords = {coord for coord, _ in scopes}
         yield check(home, 'maven', coords, direct=coords, scopes={(c, 'maven', s) for c, s in scopes})
+
+
+def verify_maven_requirements():
+    for path in CASES.glob('maven-version-requirements-contract/input/pom.xml'):
+        coordinates = read_maven_declarations.maven_requirements(path)
+        yield check(path.parents[1], 'maven', coordinates, direct=None, lifecycle='declared')
 
 
 def maven_tree(path):
@@ -2243,7 +2266,14 @@ if __name__ == '__main__':
                                                           'wordpress-*-contract/input')),
                ('pdm', lambda: verify_static_cases('pypi', read_pdm.pdm_graph, 'pdm-*-contract/input/pdm.lock')),
                ('pipenv', lambda: verify_static_cases('pypi', read_pipenv.pipenv_graph, 'pipenv-*-contract/input/Pipfile.lock')),
-               ('requirements', verify_requirements),
+               ('requirements', verify_requirements), ('pyproject', verify_pyproject),
+               ('maven-version-requirements', verify_maven_requirements),
+               ('sbt', lambda: verify_static_cases('maven', read_maven_declarations.sbt_graph,
+                                                   'sbt-*-contract/input/build.sbt.lock')),
+               ('npm-installed', verify_npm_installed),
+               ('nuget-packages-config', lambda: verify_static_cases(
+                   'nuget', read_nuget_packages_config.nuget_packages_config_graph,
+                   'nuget-packages-config-*-contract/input/packages.config')),
                ('mix', lambda: verify_static_cases('hex', read_mix.mix_graph, 'mix-*-contract/input/mix.lock')),
                ('rebar', lambda: verify_static_cases('hex', read_rebar.rebar_graph, 'rebar-*-contract/input/rebar.lock')),
                ('pear', verify_pear)]

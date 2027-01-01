@@ -53,6 +53,14 @@ def direct_origin(url):
     return *origin, paths[0]
 
 
+def requirement_coordinate(requirement):
+    specifiers = list(requirement.specifier)
+    version = None
+    if len(specifiers) == 1 and specifiers[0].operator == '==' and '*' not in specifiers[0].version:
+        version = specifiers[0].version
+    return canonicalize_name(requirement.name), version
+
+
 def requirements_graph(path):
     root = path.resolve()
     entrypoints = sorted(root.glob('*-requirements.txt'))
@@ -91,14 +99,9 @@ def requirements_graph(path):
                 requirement = Requirement(line)
             except InvalidRequirement as error:
                 raise ValueError(f'{file}: unsupported requirement declaration') from error
-            name = canonicalize_name(requirement.name)
-            specifiers = list(requirement.specifier)
-            version = None
-            if len(specifiers) == 1 and specifiers[0].operator == '==' and '*' not in specifiers[0].version:
-                version = specifiers[0].version
-            coordinate = name, version
+            coordinate = requirement_coordinate(requirement)
             if constrained:
-                if version is not None:
+                if coordinate[1] is not None:
                     constraints.add(coordinate)
                 continue
             coordinates.add(coordinate)
