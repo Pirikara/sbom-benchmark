@@ -25,11 +25,13 @@ from packaging.utils import canonicalize_name
 
 if __name__ == '__main__' and not __package__:
     import read_conan, read_hackage, read_pub, read_renv, read_shards, read_wordpress
-    import read_maven_declarations, read_mix, read_npm_installed, read_nuget_packages_config
+    import read_maven_declarations, read_maven_exclusions, read_maven_local
+    import read_mix, read_npm_installed, read_nuget_packages_config
     import read_pdm, read_pear, read_pipenv, read_pyproject, read_rebar, read_requirements
 else:
     from tools import read_conan, read_hackage, read_pub, read_renv, read_shards, read_wordpress
-    from tools import read_maven_declarations, read_mix, read_npm_installed, read_nuget_packages_config
+    from tools import read_maven_declarations, read_maven_exclusions, read_maven_local
+    from tools import read_mix, read_npm_installed, read_nuget_packages_config
     from tools import read_pdm, read_pear, read_pipenv, read_pyproject, read_rebar, read_requirements
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -766,11 +768,18 @@ def nuget_archive(path):
 
 
 def verify_nuget_archives():
-    for home in sorted(CASES.glob('nuget-archive-*-contract')):
+    homes = {home for pattern in ('nuget-archive-*-contract', 'nuget-artifact-identity-contract')
+             for home in CASES.glob(pattern)}
+    exact_version = re.compile(rf'\[({read_nuget_packages_config.VERSION})\]')
+    for home in sorted(homes):
         path, = (home / 'input').glob('*.nupkg')
         coordinates, observed = nuget_archive(path)
         # The nuspec describes requirements. Physical children come from the ZIP payload.
-        row = check(home, 'nuget', coordinates, direct=None, edges=set())
+        # A repository in nuspec metadata describes the development repository.
+        forbidden = {(name.lower(), pin[1]) for _, _, _, name, _, requirement, _, _ in observed['archive_references']
+                     if (pin := exact_version.fullmatch(requirement.strip()))}
+        row = check(home, 'nuget', coordinates, direct=None, edges=set(), origins=set(),
+                    forbidden=forbidden - coordinates)
         yield check_archive_fields(home, 'nuget', row, observed)
 
 
@@ -870,13 +879,25 @@ def python_metadata(data, source):
 
 def python_archive_metadata(read_member, member):
     owner, metadata = python_metadata(read_member(member), member)
-    references = set()
+    references, candidates, origins = set(), set(), set()
     for header in metadata.get_all('Requires-Dist', []):
         declaration = str(header).strip()
         requirement = Requirement(declaration)
         suffix = declaration[len(requirement.name):].strip()
         references.add((owner, str(member), 'pypi', requirement.name, 'declared', suffix, '', ''))
-    return owner, references
+        specifiers = list(requirement.specifier)
+        if len(specifiers) == 1:
+            pin, = specifiers
+            if pin.operator in {'==', '>='} and '*' not in pin.version:
+                # A declared bound identifies an exclusion candidate, without resolving the requirement.
+                candidates.add((canonicalize_name(requirement.name), pin.version))
+    for header in metadata.get_all('Download-URL', []):
+        origin = read_requirements.direct_origin(str(header).strip())
+        if origin[0] != 'download_url':
+            raise ValueError(f'{member}: expected a distribution download URL')
+        origins.add((owner, origin))
+    return owner, {'archive_references': references, 'declared_origins': origins,
+                   'forbidden_packages': candidates}
 
 
 def record_python_payloads(read_member, files, record):
@@ -899,7 +920,7 @@ def record_python_payloads(read_member, files, record):
 def python_archive_inventory(read_member, files, root, source):
     if root not in files:
         raise ValueError(f'{source}: missing root distribution metadata')
-    outer, references = python_archive_metadata(read_member, root)
+    outer, observed = python_archive_metadata(read_member, root)
     coordinates, containment, claimed = {outer}, set(), set()
     for metadata in sorted(files):
         if len(metadata.parts) < 3 or metadata.name != 'METADATA' or not metadata.parent.name.endswith('.dist-info'):
@@ -916,12 +937,16 @@ def python_archive_inventory(read_member, files, root, source):
         claimed.update(payloads)
         coordinates.add(owner)
         containment.add((outer, owner))
-        references.update(declared)
-    return outer, coordinates, {'archive_references': references, 'containment_edges': containment}
+        for field, rows in declared.items():
+            observed[field].update(rows)
+    observed['containment_edges'] = containment
+    observed['forbidden_packages'].difference_update(coordinates)
+    return outer, coordinates, observed
 
 
-def python_zip_archive(path):
-    with ZipFile(path) as archive:
+def python_zip_archive(path, *, digest=False):
+    raw = path.read_bytes() if digest else None
+    with ZipFile(BytesIO(raw) if raw is not None else path) as archive:
         zip_member_names(archive, path)
         files = set()
         for entry in archive.infolist():
@@ -936,19 +961,29 @@ def python_zip_archive(path):
                      and file.name == 'METADATA' and file.with_name('WHEEL') in files)
         else:
             root = PurePosixPath('EGG-INFO/PKG-INFO')
-        _, coordinates, observed = python_archive_inventory(lambda member: archive.read(str(member)), files, root, path)
+        outer, coordinates, observed = python_archive_inventory(
+            lambda member: archive.read(str(member)), files, root, path)
+    if raw is not None:
+        observed['artifact_sha256'] = {(outer, sha256(raw).hexdigest())}
     return coordinates, observed
 
 
+def check_python_archive(home, coordinates, observed):
+    row = check(home, 'pypi', coordinates, direct=None, edges=set(),
+                origins=observed.pop('declared_origins'), forbidden=observed.pop('forbidden_packages'))
+    return check_archive_fields(home, 'pypi', row, observed)
+
+
 def verify_python_zip_archives():
-    for extension in ('whl', 'egg'):
+    for extension, single_dist in (('whl', 'wheel-artifact-identity-contract'),
+                                   ('egg', 'python-egg-metadata-contract')):
         for path in sorted(CASES.glob(f'*/input/*.{extension}')):
             home = path.parents[1]
-            if 'containment_edges' not in population(home, 'pypi')['metrics']:
+            metrics = population(home, 'pypi')['metrics']
+            if 'containment_edges' not in metrics and home.name != single_dist:
                 continue
-            coordinates, observed = python_zip_archive(path)
-            row = check(home, 'pypi', coordinates, direct=None, edges=set())
-            yield check_archive_fields(home, 'pypi', row, observed)
+            coordinates, observed = python_zip_archive(path, digest='artifact_sha256' in metrics)
+            yield check_python_archive(home, coordinates, observed)
 
 
 def sdist_cargo_references(read_member, files, directory, owner):
@@ -970,8 +1005,9 @@ def sdist_cargo_references(read_member, files, directory, owner):
     return references
 
 
-def python_sdist_archive(path):
-    with tarfile.open(path, 'r:gz') as archive:
+def python_sdist_archive(path, *, digest=False):
+    raw = path.read_bytes() if digest else None
+    with tarfile.open(path, 'r:*', fileobj=BytesIO(raw) if raw is not None else None) as archive:
         members = {}
         for entry in archive:
             if not entry.isfile():
@@ -992,15 +1028,20 @@ def python_sdist_archive(path):
 
         outer, coordinates, observed = python_archive_inventory(read_member, members, root, path)
         observed['archive_references'].update(sdist_cargo_references(read_member, members, root.parent, outer))
+    if raw is not None:
+        observed['artifact_sha256'] = {(outer, sha256(raw).hexdigest())}
     return coordinates, observed
 
 
 def verify_python_sdist_archives():
-    for home in sorted(CASES.glob('sdist-*-containment-contract')):
-        path, = (home / 'input').glob('*.tar.gz')
-        coordinates, observed = python_sdist_archive(path)
-        row = check(home, 'pypi', coordinates, direct=None, edges=set())
-        yield check_archive_fields(home, 'pypi', row, observed)
+    patterns = ('sdist-*-containment-contract', 'python-sdist-legacy-contract',
+                'python-sdist-compression-contract', 'python-sdist-metadata-contract')
+    for pattern in patterns:
+        for home in sorted(CASES.glob(pattern)):
+            path, = (path for path in (home / 'input').iterdir() if path.name.endswith(('.tar.gz', '.tar.bz2')))
+            metrics = population(home, 'pypi')['metrics']
+            coordinates, observed = python_sdist_archive(path, digest='artifact_sha256' in metrics)
+            yield check_python_archive(home, coordinates, observed)
 
 
 def composer_graph(document, input_path='input/composer.lock'):
@@ -2054,33 +2095,67 @@ def standalone_maven_pom(path):
     return pom.find('parent', ns) is None and all((e.text or '').strip() != 'import' for e in imported_scopes)
 
 
-def maven_projects():
-    # Only include the application POMs for cases with multiple local models.
+def maven_local_model_paths():
     patterns = ('maven-local-parent-*-contract/input/app/pom.xml',
                 'maven-local-bom-*-contract/input/pom.xml',
-                'maven-bom-*-first-contract/input/pom.xml',
-                'maven-managed-precedence-contract/input/pom.xml',
-                'maven-managed-reordered-contract/input/pom.xml',
-                'maven-property-version-contract/input/pom.xml')
-    projects = [path for pattern in patterns for path in CASES.glob(pattern)]
+                'maven-bom-*-first-contract/input/pom.xml')
+    return {path for pattern in patterns for path in CASES.glob(pattern)}
+
+
+def maven_interaction_projects():
     for home in sorted(CASES.glob('maven-interactions-*-contract')):
         paths = sorted((home/'input').rglob('pom.xml'))
+        if not paths:
+            raise ValueError(f'{home.name}: missing Maven interaction POM')
+        yield home, paths
+
+
+def maven_projects():
+    # Only include the application POMs for cases with multiple local models.
+    patterns = ('maven-managed-precedence-contract/input/pom.xml',
+                'maven-managed-reordered-contract/input/pom.xml',
+                'maven-property-version-contract/input/pom.xml')
+    projects = maven_local_model_paths()
+    projects.update(path for pattern in patterns for path in CASES.glob(pattern))
+    for _, paths in maven_interaction_projects():
         # An interaction case needs a complete local model for every project.
         if all(standalone_maven_pom(path) for path in paths):
-            projects.extend(paths)
+            projects.update(paths)
     return sorted(projects)
 
 
 def verify_maven(maven_home):
     projects = maven_projects()
     output = command('java', '--class-path', maven_home/'lib/*', ROOT/'tools/ReadMaven.java', *projects)
-    by_case = {}
+    by_case, exclusions = {}, {}
+    local_models = maven_local_model_paths()
     for path, scopes in maven_scopes(projects, output).items():
         home = CASES / path.relative_to(CASES).parts[0]
-        by_case.setdefault(home, set()).update(scopes)
+        roots = {(coord, 'maven', scope) for coord, scope in scopes}
+        if home.name.startswith('maven-interactions-'):
+            incomplete, declarations = read_maven_local.maven_local_declarations(path)
+            if incomplete or declarations != roots:
+                raise ValueError(f'{path}: local declarations differ from the complete Maven model')
+        if path in local_models:
+            exclusions[home] = read_maven_exclusions.maven_local_exclusions(
+                path, {coord for coord, _, _ in roots})
+        by_case.setdefault(home, set()).update(roots)
     for home, scopes in by_case.items():
-        coords = {coord for coord, _ in scopes}
-        yield check(home, 'maven', coords, direct=coords, scopes={(c, 'maven', s) for c, s in scopes})
+        coords = {coord for coord, _, _ in scopes}
+        yield check(home, 'maven', coords, direct=coords, scopes=scopes, forbidden=exclusions.get(home))
+
+
+def verify_maven_local_declarations():
+    for home, paths in maven_interaction_projects():
+        # Complete interaction cases keep their existing ModelBuilder results.
+        if all(standalone_maven_pom(path) for path in paths):
+            continue
+        models = [read_maven_local.maven_local_declarations(path) for path in paths]
+        if not any(incomplete for incomplete, _ in models):
+            raise ValueError(f'{home.name}: expected an unavailable parent or BOM')
+        scopes = {scope for _, roots in models for scope in roots}
+        coordinates = {coord for coord, _, _ in scopes}
+        yield check(home, 'maven', coordinates, direct=coordinates, scopes=scopes, lifecycle='declared')
 
 
 def verify_maven_requirements():
@@ -2254,6 +2329,7 @@ if __name__ == '__main__':
                ('bun-v0', lambda: verify_bun(0)), ('bun-v1', lambda: verify_bun(1)),
                ('bun-v2', lambda: verify_bun(2)), ('swiftpm', verify_swiftpm), ('apk-installed', verify_apk_installed),
                ('helm', verify_helm), ('maven-tree', verify_maven_tree), ('github-actions', verify_github_actions),
+               ('maven-local-declarations', verify_maven_local_declarations),
                ('julia', verify_julia), ('cocoapods', verify_cocoapods),
                ('conan', lambda: verify_static_cases('conan', read_conan.conan_graph, 'conan-*-contract/input/conan.lock')),
                ('renv', lambda: verify_static_cases('r', read_renv.renv_graph, 'renv-*-contract/input/renv.lock')),
