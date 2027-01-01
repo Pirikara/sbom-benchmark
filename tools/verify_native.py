@@ -1408,6 +1408,48 @@ def verify_deno(lock_version):
                         edges=edges, scopes=scopes, origins=set())
 
 
+def verify_swiftpm():
+    for path in sorted(CASES.glob('swift-*-contract/input/Package.resolved')):
+        lock = read(path)
+        lock_version = lock['version']
+        if type(lock_version) is not int:
+            raise ValueError(f'{path}: expected an integer SwiftPM lock version')
+        if lock_version == 1:
+            pins = lock['object']['pins']
+        elif lock_version in (2, 3):
+            pins = lock['pins']
+        else:
+            raise ValueError(f'{path}: unsupported SwiftPM lock version {lock_version}')
+        if not isinstance(pins, list):
+            raise ValueError(f'{path}: expected a SwiftPM pin list')
+
+        coordinates, origins = set(), set()
+        for pin in pins:
+            if lock_version == 1:
+                name, kind, location = pin['package'], 'remoteSourceControl', pin['repositoryURL']
+            else:
+                name, kind, location = pin['identity'], pin['kind'], pin['location']
+            state = pin['state']
+            version, revision = state.get('version'), state.get('revision')
+            if not isinstance(name, str) or not name:
+                raise ValueError(f'{path}: expected a literal package identity')
+            if any(value is not None and (not isinstance(value, str) or not value)
+                   for value in (version, revision)):
+                raise ValueError(f'{path}: invalid release or revision for {name}')
+            coordinate = name, version
+            coordinates.add(coordinate)
+            if kind == 'registry':
+                if location != '' or version is None or revision is not None:
+                    raise ValueError(f'{path}: unsupported registry pin for {name}')
+                # originalLocation is the mapped package's former SCM URL.
+                continue
+            if (kind != 'remoteSourceControl' or not isinstance(location, str)
+                    or not location.startswith(('https://', 'http://')) or (version is None and revision is None)):
+                raise ValueError(f'{path}: expected a remote SCM pin with a version or revision for {name}')
+            origins.add((coordinate, ('vcs', location, revision)))
+        yield check(path.parents[1], 'swift', coordinates, direct=None, origins=origins)
+
+
 def nuget_graph(graph):
     coordinates, edges, scopes = set(), set(), set()
     for target in graph['targets']:
@@ -1634,7 +1676,7 @@ if __name__ == '__main__':
                ('python-origins', verify_python_origins),
                ('deno-v2', lambda: verify_deno('2')), ('deno-v3', lambda: verify_deno('3')),
                ('deno-v4', lambda: verify_deno('4')), ('deno-v5', lambda: verify_deno('5')),
-               ('bun-v2', verify_bun_v2)]
+               ('bun-v2', verify_bun_v2), ('swiftpm', verify_swiftpm)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:

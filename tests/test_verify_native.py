@@ -252,6 +252,43 @@ class BunV2(unittest.TestCase):
                     list(verify_native.verify_bun_v2())
 
 
+class SwiftPMOrigins(unittest.TestCase):
+    def test_git_location_preserves_trailing_slash(self):
+        original = verify_native.CASES/'swift-v2-git-trailing-slash-contract'
+        with tempfile.TemporaryDirectory() as tmp:
+            cases = Path(tmp)
+            home = cases/original.name
+            shutil.copytree(original, home)
+            answer = home/'expected.json'
+            with patch.object(verify_native, 'CASES', cases):
+                row, = verify_native.verify_swiftpm()
+                self.assertIn('declared_origins', row['checked'])
+                expected = verify_native.read(answer)
+                origin, = expected['populations'][0]['packages'][0]['declared_origins']
+                origin['url'] = origin['url'].removesuffix('/')
+                answer.write_text(json.dumps(expected))
+                with self.assertRaisesRegex(ValueError, 'declared origins'):
+                    list(verify_native.verify_swiftpm())
+
+    def test_original_scm_location_is_not_a_registry_origin(self):
+        original = verify_native.CASES/'swift-v3-registry-origin-boundary-contract'
+        with tempfile.TemporaryDirectory() as tmp:
+            cases = Path(tmp)
+            home = cases/original.name
+            shutil.copytree(original, home)
+            answer = home/'expected.json'
+            with patch.object(verify_native, 'CASES', cases):
+                row, = verify_native.verify_swiftpm()
+                self.assertIn('declared_origins', row['checked'])
+                expected = verify_native.read(answer)
+                registry = expected['populations'][0]['packages'][0]
+                pins = verify_native.read(home/'input/Package.resolved')['pins']
+                registry['declared_origins'].append({'kind': 'declared_registry', 'url': pins[0]['originalLocation']})
+                answer.write_text(json.dumps(expected))
+                with self.assertRaisesRegex(ValueError, 'declared origins'):
+                    list(verify_native.verify_swiftpm())
+
+
 class UvRecords(unittest.TestCase):
     def test_lock_positions_follow_sources_even_when_uv_sorts_equal_releases(self):
         home = verify_native.CASES/'uv-windows-index-beta-contract'

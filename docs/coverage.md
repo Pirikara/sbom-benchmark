@@ -860,6 +860,14 @@ Gradle and Conan 2 check that an inventory is not turned into a package graph.
 Mix Git revisions are compared as source refs, not distribution versions.
 Conan 2 populations inventory locked candidates, not selected installations.
 
+The `swiftpm` reader checks the five `Package.resolved` contracts. For v1
+it reads the legacy pin's package name and repository URL. For v2/v3 it uses
+the pin's identity and source kind. Remote SCM pins retain the location
+spelling and recorded revision. Branch and revision-only pins carry an
+unknown release version. A registry pin with an empty location carries only
+its coordinate; `originalLocation` describes the prior SCM mapping.
+[SwiftPM resolved package storage](https://github.com/swiftlang/swift-package-manager/blob/237cd2fe1946eb6c38391a0974144bd320d668d6/Sources/PackageGraph/ResolvedPackagesStore.swift#L1911-L2255)
+
 ## Deliberate gaps
 
 This corpus does not currently establish complete ecosystem coverage, physical
