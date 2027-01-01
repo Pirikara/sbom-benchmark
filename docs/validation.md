@@ -423,30 +423,31 @@ No fixture plugins or scripts run.
 
 ## Independent reader coverage
 
-CI publishes a summary after the readers succeed. The `--details` JSON lines
-in the job log or local `$details` file identify the reader, case, population,
-checked fields and fields outside its scope. Use output from the same checkout.
-`--rattler` includes the Pixi and conda-lock checks in this report. Omitting a
-reader leaves its cases in the denominator.
-
-- **Any field** counts an authored case if a reader checked at least one
-  scored field. **All fields** requires every scored field of every package
-  population in that case. Explicit empty inventories count. Observed images
-  and cases without package populations are excluded.
-- Each case counts once overall. Each ecosystem row considers just the
-  populations in that ecosystem, so a mixed case can appear in multiple rows.
-- Field rates use only populations scoring that field. Exact coordinate
-  comparison covers recall and precision together. Root targets and scopes
-  count separately. Checking a record pointer alone does not verify its source.
-
-These rates describe which fields the readers cross-check against their
-inputs. Producer accuracy is measured separately.
 The [validation workflow](../.github/workflows/validate.yml) runs on pushes
 to `main`, pull requests, weekly schedules and manual dispatch.
 
-For pull requests, CI reruns the readers from the base revision in a separate
-checkout at `HEAD^1`. Each revision supplies its reader code and invocation.
-CI compares the union of checked fields for each case and population.
-Cases with the same target and parsed expectations must retain all previously
-checked fields, regardless of which reader reports them. The failure lists
-each lost case, population and field.
+The top of the CI summary counts authored cases with package populations,
+including explicit empty inventories. Each case counts once. A case is
+**fully checked** when readers check every scored field in every package
+population, **partial** when at least one field is checked and at least one
+remains, and **unchecked** when no fields are checked. Omitting a reader
+leaves its cases in the denominator.
+
+For pull requests, the summary compares full coverage with the base revision
+and shows the regression verdict near the top. CI reruns the base revision's
+readers in a separate checkout at `HEAD^1`. Cases with the same target and
+parsed expectations must retain every previously checked field, regardless
+of which reader checks it. Failures list the case, population and field for
+each lost check.
+
+The expandable ecosystem breakdown considers only populations in that
+ecosystem, so a mixed case can appear in several rows. The scored-field
+breakdown counts checked populations out of those scoring each field. Exact
+coordinate checks cover recall and precision together. Root targets and root
+scopes count separately. Source record checks require the record and its
+declared source.
+
+The `--details` JSON lines in the job log or local `$details` file identify
+the reader, case, population, checked fields and fields outside its scope.
+Use output from the same checkout. These counts measure independent reader
+checks against corpus inputs. Producer accuracy is measured separately.

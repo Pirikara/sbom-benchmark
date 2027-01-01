@@ -98,29 +98,67 @@ def coverage_regressions(baseline_cases, cases, baseline_checked, checked):
     return sorted(losses)
 
 
-def markdown(cases, by_field):
+def markdown(cases, by_field, *, baseline_totals=None, losses=()):
     def rate(count, total):
         return f'{count} ({count / total:.1%})'
 
     yield '## Independent reader coverage'
     yield ''
-    yield 'Authored cases with package populations, including explicit empty inventories.'
-    yield 'Each case counts once overall and once in each applicable ecosystem.'
-    yield 'The **All fields** column counts cases with every scored field checked across all applicable populations.'
+    total, some, full = cases.get('All', (0, 0, 0))
+    if total:
+        yield f'**{full}/{total} authored package cases fully checked ({full / total:.1%})**'
+        yield ''
+        yield f'{some - full} partially checked · {total - some} unchecked'
+    else:
+        yield 'No authored package cases in this run.'
     yield ''
-    yield '| Ecosystem | Cases | Any field | All fields | Unchecked |'
+
+    if baseline_totals is not None:
+        if losses:
+            yield '**PR regression check failed.**'
+            yield ''
+            yield f'Lost checks on unchanged cases ({len(losses)})'
+            yield ''
+            for case_id, population, field in losses:
+                yield f'- `{case_id}` / `{population}` / `{field}`'
+        else:
+            yield '**PR regression check passed.**'
+            yield ''
+            yield 'Previously checked fields retained on unchanged cases.'
+        yield ''
+        base_total, _, base_full = baseline_totals
+        yield f'The PR base fully checked **{base_full}/{base_total}** authored package cases.'
+        yield ''
+
+    if not total:
+        return
+
+    yield '<details>'
+    yield '<summary>Coverage by ecosystem</summary>'
+    yield ''
+    yield '| Ecosystem | Cases | Fully checked | Partially checked | Unchecked |'
     yield '| --- | ---: | ---: | ---: | ---: |'
     for name, (total, some, full) in sorted(cases.items()):
-        yield f'| {name} | {total} | {rate(some, total)} | {rate(full, total)} | {total - some} |'
+        if name != 'All':
+            yield f'| {name} | {total} | {rate(full, total)} | {some - full} | {total - some} |'
     yield ''
-    yield 'Each field counts only populations that score it. Root targets and scopes are separate.'
+    yield 'Cases with multiple ecosystems count once within each applicable ecosystem.'
+    yield ''
+    yield '</details>'
+    yield ''
+    yield '<details>'
+    yield '<summary>Coverage by scored field</summary>'
     yield ''
     yield '| Field | Eligible populations | Checked |'
     yield '| --- | ---: | ---: |'
     for name, (total, count) in sorted(by_field.items()):
         yield f'| `{name}` | {total} | {rate(count, total)} |'
     yield ''
-    yield 'These counts describe reader checks in this run. They do not measure producer accuracy.'
+    yield 'Each field counts only package populations that score it.'
+    yield ''
+    yield '</details>'
+    yield ''
+    yield 'Fully checked cases have an independent check for every scored field in each package population.'
 
 
 if __name__ == '__main__':
@@ -136,18 +174,23 @@ if __name__ == '__main__':
     populations = case_populations(cases)
     with args.details.open() as stream:
         checked = checked_fields(populations, map(json.loads, stream))
-    print(*markdown(*summarize(populations, checked)), sep='\n', flush=True)
-
+    baseline_totals = None
+    losses = []
     if args.baseline_root is not None:
         baseline_cases = authored_cases(args.baseline_root)
+        baseline_populations = case_populations(baseline_cases)
         with args.baseline_details.open() as stream:
-            baseline_checked = checked_fields(case_populations(baseline_cases), map(json.loads, stream))
+            baseline_checked = checked_fields(baseline_populations, map(json.loads, stream))
         if not any(baseline_checked.values()):
             raise SystemExit('Baseline run contains no checked fields.')
+        baseline_summary, _ = summarize(baseline_populations, baseline_checked)
+        baseline_totals = baseline_summary['All']
         losses = coverage_regressions(baseline_cases, cases, baseline_checked, checked)
-        if losses:
-            print('Independent reader coverage regressed on unchanged cases.', file=sys.stderr)
-            for case_id, population, field in losses:
-                print(f'{case_id} / {population}: {field}', file=sys.stderr)
-            raise SystemExit(1)
-        print('\nPreviously checked fields retained on unchanged cases.')
+
+    print(*markdown(*summarize(populations, checked),
+                    baseline_totals=baseline_totals, losses=losses), sep='\n', flush=True)
+    if losses:
+        print('Independent reader coverage regressed on unchanged cases.', file=sys.stderr)
+        for case_id, population, field in losses:
+            print(f'{case_id} / {population}: {field}', file=sys.stderr)
+        raise SystemExit(1)
