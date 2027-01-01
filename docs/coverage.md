@@ -1202,6 +1202,12 @@ trailing replacement-only headers do not add modules. The locked declaration
 coordinate and its replacement annotation remain distinct. No package import
 graph, compiled identity or proof of a buildable source tree is asserted.
 
+The Go reader runs `go list -mod=vendor -m` to check that the Go tool agrees
+with the supplied requirements and replacement records. It also matches
+listed packages under the original module headers to the directories that
+contain Go source files in the fixture. Both checks run offline.
+[Go module vendoring](https://go.dev/ref/mod#vendoring)
+
 ## Cargo declaration interactions
 
 The 48 `cargo-interactions-*` cases exhaust these five axes:

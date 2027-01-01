@@ -210,6 +210,9 @@ Eighteen reader entries run by default.
   legacy fallback separately for each configuration, project, and build context.
 - Go checks requirements and replacements before build list selection.
   For workspace cases it compares the member list with the input modules.
+  For three vendor cases, Go checks agreement between `go.mod` and
+  `vendor/modules.txt`, and the reader matches listed packages to the
+  supplied Go source directories.
   When both an `exclude` directive and checksum history are present, it checks
   exclusions against explicit excluded versions, `go.sum` entries and versioned
   replacement destinations that are absent from the requirements.

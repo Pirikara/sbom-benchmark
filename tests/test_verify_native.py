@@ -74,6 +74,29 @@ class PythonOriginPopulations(unittest.TestCase):
         )
 
 
+class GoVendor(unittest.TestCase):
+    def test_vendor_manifest_and_source_directories_must_agree(self):
+        original = verify_native.CASES/'go-vendor-none-contract'
+        requirements = {(package['name'], package['version'])
+                        for package in verify_native.population(original, 'golang')['packages']}
+        package = 'modules.example.invalid/benchmark-leaf'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'command', return_value=''):
+            inputs = Path(tmp)/'input'
+            shutil.copytree(original/'input', inputs)
+            manifest = inputs/'vendor/modules.txt'
+            baseline = manifest.read_text()
+            verify_native.check_go_vendor(inputs, requirements)
+
+            manifest.write_text(baseline.replace(f'\n{package}\n', '\n'))
+            with self.assertRaisesRegex(ValueError, 'files-only.*benchmark-leaf'):
+                verify_native.check_go_vendor(inputs, requirements)
+
+            manifest.write_text(baseline)
+            (inputs/'vendor'/package/'package.go').unlink()
+            with self.assertRaisesRegex(ValueError, 'listed-only.*benchmark-leaf'):
+                verify_native.check_go_vendor(inputs, requirements)
+
+
 class DenoV2V3(unittest.TestCase):
     def test_retargeted_import_changes_the_root_without_changing_coordinates(self):
         for version, number, section, package_table, prefix in [
