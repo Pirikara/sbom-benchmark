@@ -260,6 +260,22 @@ class PythonOriginPopulations(unittest.TestCase):
         )
 
 
+class PythonReadmeNoise(unittest.TestCase):
+    def test_prose_preserves_an_empty_inventory_within_npm_only_inputs(self):
+        original = verify_native.CASES/'readme-package-noise-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
+            shutil.copytree(original, home)
+            inputs = home/'input'
+            (inputs/'README.md').write_text('Name: another-example\nVersion: 4.2.0\n')
+            row, = verify_native.verify_python_readme_noise()
+            self.assertEqual(row['checked'], ['empty_inventory'])
+
+            (inputs/'requirements.txt').write_text('another-example==4.2.0\n')
+            with self.assertRaisesRegex(ValueError, 'expected README and npm-only machine-readable input'):
+                list(verify_native.verify_python_readme_noise())
+
+
 class PythonInstalledMetadata(unittest.TestCase):
     def test_single_file_egg_info_identity_comes_from_metadata(self):
         original = verify_native.CASES/'python-legacy-egg-info-contract'

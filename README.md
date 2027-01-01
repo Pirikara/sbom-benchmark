@@ -134,8 +134,10 @@ with its recorded output and checks runtime declaration values at their recorded
 locations. These commands validate repository data only. They do
 not download images, invoke SBOM producers, execute fixture code, or score a
 producer. With `--rattler`, Rattler reads the selected Pixi and conda-lock
-environments and checks package coordinates, URLs and Conda edges. It also
-checks the installed Conda prefix case, using `PackageRecord` for identities,
+environments and checks package coordinates, URLs and Conda edges. For the
+two locked PyPI populations, the reader also compares the empty dependency
+graph using both the raw declarations and Rattler's decoded requirements.
+It checks the installed Conda prefix case using `PackageRecord` for identities,
 `MatchSpec` for dependency targets within the prefix and the literal record
 URLs for recorded origins.
 
@@ -180,7 +182,7 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Forty-nine reader entries run by default.
+Fifty reader entries run by default.
 
 - The Hex readers compare one Mix lock and two Rebar locks as literal data.
   They use the recorded package name for aliased packages and keep Git refs
@@ -265,6 +267,8 @@ Forty-nine reader entries run by default.
 - The static Helm reader checks an authored manifest and a separate lock.
   It uses dependency names, retains the declared repository for the version
   range, and reads the exact dependency version recorded in the lock.
+- The README noise case checks that a README beside an npm-only manifest
+  and lock leaves the closed PyPI inventory empty.
 - The static Python installed metadata reader checks cyclic dependency edges
   and exclusions in two cases using distribution `METADATA` and unmarked
   `Requires-Dist` declarations. A third case reads the name and version from a

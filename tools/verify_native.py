@@ -135,7 +135,36 @@ def check(home, ecosystem, coordinates, *, direct, edges=None, replacements=None
             'outside_reader_scope': sorted(remaining - checked)}
 
 
-def rattler_graph(path):
+def check_rattler_pypi_declarations(path, native_origins):
+    lock = yaml.safe_load(path.read_text())
+    format_key = path.name, lock.get('version')
+    if format_key == ('conda-lock.yml', 1):
+        records = (record for record in lock['package'] if record['manager'] in ('pip', 'pypi'))
+        locator = 'url'
+        dependency_fields = ('dependencies', 'requires_dist')
+        empty_shapes = ({}, [])
+    elif format_key == ('pixi.lock', 7):
+        records = (record for record in lock['packages'] if 'pypi' in record)
+        locator = 'pypi'
+        dependency_fields = ('requires_dist',)
+        empty_shapes = ([],)
+    else:
+        raise ValueError(f'{path}: unsupported format for PyPI dependency declarations')
+
+    # Inspect the input as well as the native API, since lock conversion may
+    # discard declarations. Match the audited records to the native population.
+    audited_origins = set()
+    for record in records:
+        coordinate = canonicalize_name(record['name'], validate=True), record['version']
+        for field in dependency_fields:
+            if field in record and record[field] not in empty_shapes:
+                raise ValueError(f'{path}: unsupported PyPI dependencies in {field} for {coordinate}')
+        audited_origins.add((coordinate, ('download_url', record[locator], None)))
+    if audited_origins != native_origins:
+        raise ValueError(f'{path}: PyPI dependency records differ from the selected native population')
+
+
+def rattler_graph(path, *, check_pypi_edges=False):
     from rattler import CondaLockedBinaryPackage, LockFile, MatchSpec, PypiLockedPackage
 
     origins, edges = {}, set()
@@ -148,6 +177,8 @@ def rattler_graph(path):
                     ecosystem = 'conda'
                 elif isinstance(item, PypiLockedPackage):
                     ecosystem = 'pypi'
+                    if check_pypi_edges and item.requires_dist:
+                        raise ValueError(f'{path}: unsupported PyPI dependencies from {item.name}')
                 else:
                     raise ValueError(f'unhandled package type {type(item)}')
                 coord = str(item.name), str(item.version)
@@ -161,6 +192,8 @@ def rattler_graph(path):
                         raise ValueError(f'unresolved or ambiguous dependency {dependency}')
                     target = candidates[0]
                     edges.add(((str(source.name), str(source.version)), (str(target.name), str(target.version))))
+    if check_pypi_edges:
+        check_rattler_pypi_declarations(path, origins.get('pypi', set()))
     return origins, edges
 
 
@@ -168,13 +201,17 @@ def verify_rattler():
     for name in ('conda-lock.yml', 'pixi.lock'):
         for path in sorted(CASES.glob('*/input/' + name)):
             home = path.parents[1]
-            origins, edges = rattler_graph(path)
+            check_pypi_edges = home.name in {'conda-lock-managers-contract', 'pixi-v7-environment-contract'}
+            origins, edges = rattler_graph(path, check_pypi_edges=check_pypi_edges)
+            scoped_edges = {'conda': edges}
+            if check_pypi_edges:
+                scoped_edges['pypi'] = set()
             ecosystems = {p['ecosystem'] for p in read(home/'expected.json')['populations']}
             if set(origins) != ecosystems:
                 raise ValueError(f'{home.name}: environments and expected ecosystems differ')
             for ecosystem, sources in sorted(origins.items()):
                 yield check(home, ecosystem, {coord for coord, _ in sources}, direct=None,
-                            edges=edges if ecosystem == 'conda' else None, origins=sources)
+                            edges=scoped_edges.get(ecosystem), origins=sources)
     yield from verify_conda_installed()
 
 
@@ -1321,6 +1358,20 @@ def verify_python_origins():
         yield check(home, 'pypi', coordinates, direct=None, recorded_origins=recorded, lifecycle='installed-metadata')
 
 
+def verify_python_readme_noise():
+    for inputs in CASES.glob('readme-package-noise-contract/input'):
+        entries = list(inputs.iterdir())
+        if ({path.name for path in entries} != {'README.md', 'package.json', 'package-lock.json'}
+                or any(path.is_symlink() or not path.is_file() for path in entries)):
+            raise ValueError(f'{inputs}: expected README and npm-only machine-readable input')
+        manifest = read(inputs/'package.json')
+        if not isinstance(manifest, dict) or not all(
+                isinstance(manifest.get(field), str) and manifest[field] for field in ('name', 'version')):
+            raise ValueError(f'{inputs}: expected a named npm project manifest')
+        read_lock_exclusions.npm_lock_inventory(inputs/'package-lock.json')
+        yield check(inputs.parent, 'pypi', set(), direct=None, lifecycle='resolved-declaration')
+
+
 def verify_python_installed():
     for home in sorted(CASES.glob('python-installed-*-contract')):
         inputs = home/'input'
@@ -2440,7 +2491,7 @@ LIMITS = {
     'source_records': 'The reader does not verify each source location and its origins together.',
     'declared_origins': 'Origin checks require supported source fields in the input.',
     'declared_distribution_urls': 'Standalone URL checks require supported lock records with explicit URLs.',
-    'dependency_edges': 'Go, Maven and NuGet declarations, Gradle locks and Rattler PyPI records are checked without package edges.',
+    'dependency_edges': 'Package edge checks require a supported dependency graph in the input.',
     'forbidden_packages': 'The reader checks the inventory, not the basis for each exclusion.',
 }
 
@@ -2472,6 +2523,7 @@ if __name__ == '__main__':
                ('npm-archives', verify_npm_archives),
                ('python-zip-archives', verify_python_zip_archives), ('python-sdist-archives', verify_python_sdist_archives),
                ('python-origins', verify_python_origins), ('python-installed', verify_python_installed),
+               ('python-readme-noise', verify_python_readme_noise),
                ('deno-v2', lambda: verify_deno('2')), ('deno-v3', lambda: verify_deno('3')),
                ('deno-v4', lambda: verify_deno('4')), ('deno-v5', lambda: verify_deno('5')),
                ('bun-v0', lambda: verify_bun(0)), ('bun-v1', lambda: verify_bun(1)),
