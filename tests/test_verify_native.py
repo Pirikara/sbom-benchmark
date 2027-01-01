@@ -312,6 +312,35 @@ class PythonInstalledMetadata(unittest.TestCase):
                     list(verify_native.verify_python_installed())
 
 
+class GoMVS(unittest.TestCase):
+    def test_high_version_requirement_changes_parent_without_changing_selection(self):
+        left = verify_native.CASES/'go-mvs-left-higher-contract'
+        right = verify_native.CASES/'go-mvs-right-higher-contract'
+        graph = 'module-graph.txt'
+        parse = verify_native.read_go_mvs.go_mvs_graph
+        coords, left_edges, scopes, forbidden = parse(left/'input')
+        self.assertEqual(parse(right/'input'), (coords, {
+            (('modules.example.invalid/benchmark-right', 'v1.0.0'),
+             ('modules.example.invalid/benchmark-core', 'v1.2.0'))
+        }, scopes, forbidden))
+        self.assertEqual(left_edges, {
+            (('modules.example.invalid/benchmark-left', 'v1.0.0'),
+             ('modules.example.invalid/benchmark-core', 'v1.2.0'))
+        })
+        self.assertEqual(forbidden, {('modules.example.invalid/benchmark-core', 'v1.1.0')})
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/left.name
+            shutil.copytree(left, home)
+            row, = verify_native.verify_go()
+            self.assertEqual(row['outside_reader_scope'], [])
+            self.assertEqual(set(row['checked']), {
+                'coordinates', 'dependency_edges', 'root_targets', 'root_scopes', 'forbidden_packages',
+            })
+            shutil.copyfile(right/'input'/graph, home/'input'/graph)
+            with self.assertRaisesRegex(ValueError, 'edges'):
+                list(verify_native.verify_go())
+
+
 class GoVendor(unittest.TestCase):
     def package_rows(self, inputs, requirements):
         return [

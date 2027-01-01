@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "go-mvs-left-higher-contract",
+  "title": "Go MVS selects the higher core version required by the left parent",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/module-graph.txt",
+        "sha256": "fc06116870d9cf0182c580d7ec34ff38716fe181cae0aa0e28058dcc59cd7ad3"
+      },
+      {
+        "path": "input/selected-modules.json",
+        "sha256": "f45ca9f4750ba577a8098ac000756651f6b205c275565ec0edd376d92107414a"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "2423ad1c1ade35fa08bdf37fcb79978f3b1a1fb10a68ea9c30716227d00e8b36"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "First-party pair generated with Go 1.27.4 using an isolated file proxy. Go 1.16 module directives keep the requirement graph unpruned. The pair swaps only the core version required by each parent manifest.",
+    "specifications": [
+      "https://go.dev/ref/mod#minimal-version-selection",
+      "https://go.dev/ref/mod#go-mod-graph",
+      "https://go.dev/ref/mod#go-list-m"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/module-graph.txt",
+      "sha256": "fc06116870d9cf0182c580d7ec34ff38716fe181cae0aa0e28058dcc59cd7ad3",
+      "method": "Go 1.27.4 mod graph",
+      "claim": "Native unpruned exact-version requirement graph, including the nonselected lower core requirement."
+    },
+    {
+      "path": "input/selected-modules.json",
+      "sha256": "f45ca9f4750ba577a8098ac000756651f6b205c275565ec0edd376d92107414a",
+      "method": "Go 1.27.4 list -m",
+      "claim": "Portable native build list records. The main module is identified separately from the selected external versions."
+    },
+    {
+      "path": "evidence/root.mod",
+      "sha256": "62dd95f4b50f93a854fdd46cc58aa9a7d5dbe5c9621998a515e3ed5eb2184dc5",
+      "method": "first-party generator input",
+      "claim": "Module metadata for the disposable Go project and file proxy."
+    },
+    {
+      "path": "evidence/left.mod",
+      "sha256": "ad3b6025038b4001229cbbd47f3e18adb17fc190e7b8debf121dd17c1705d5e4",
+      "method": "first-party generator input",
+      "claim": "Module metadata for the disposable Go project and file proxy."
+    },
+    {
+      "path": "evidence/right.mod",
+      "sha256": "9a0bcd97aefbbdba9e3e79677d5a1d47f4e95d34711376702ad3e18f65b755b1",
+      "method": "first-party generator input",
+      "claim": "Module metadata for the disposable Go project and file proxy."
+    },
+    {
+      "path": "evidence/core.mod",
+      "sha256": "ef6697e4583aa648a530b217435472d6c07bc552ec43f40735f67686f988a30b",
+      "method": "first-party generator input",
+      "claim": "Module metadata for the disposable Go project and file proxy."
+    },
+    {
+      "path": "evidence/reproduction.txt",
+      "sha256": "356f05eca57de6c640d60c1274543ec562b2024cdbd798944b2e8f903d45fcf3",
+      "method": "fixture generation procedure",
+      "claim": "Offline command and local proxy construction for both native outputs."
+    }
+  ],
+  "limitations": [
+    "Scored dependency edges preserve exact versioned requirement endpoints. A requirement for a nonselected version is outside that edge set and remains visible in the input graph.",
+    "Main module and synthetic Go metadata rows are outside the external package inventory. The evidence concerns module selection without loading or executing Go source packages."
+  ]
+}

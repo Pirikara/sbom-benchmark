@@ -2157,6 +2157,16 @@
       "sha256": "c0ba677300afc69c09f1855e878cee28e457c88969911796813d9b46990a423e"
     },
     {
+      "id": "go-mvs-left-higher-contract",
+      "path": "cases/go-mvs-left-higher-contract/case.json",
+      "sha256": "3697a32eb45567941df53597748f8e537b5283849149569c874f7ec58ab30842"
+    },
+    {
+      "id": "go-mvs-right-higher-contract",
+      "path": "cases/go-mvs-right-higher-contract/case.json",
+      "sha256": "26e8d52131a13a15a48d46bf3159b19d19f9907c84cc48a75c20c7841f1df7cf"
+    },
+    {
       "id": "go-vendor-module-contract",
       "path": "cases/go-vendor-module-contract/case.json",
       "sha256": "2084aca96469ecadf3b33cacf0aa13a42bf9b93f07eb942a1183592625897e9b"
