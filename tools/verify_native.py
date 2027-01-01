@@ -1344,7 +1344,7 @@ def verify_npm():
 BUN_PACKAGE_NAME = r'(?:@[^@/\s]+/)?[^@/\s]+'
 
 
-def bun_v2_record(path, slot, entry):
+def bun_text_record(path, slot, entry, lock_version):
     if not isinstance(entry, list) or not entry or not isinstance(entry[0], str):
         raise ValueError(f'{path}: invalid Bun package record for {slot}')
     match = re.fullmatch(rf'({BUN_PACKAGE_NAME})@(.+)', entry[0])
@@ -1352,15 +1352,16 @@ def bun_v2_record(path, slot, entry):
         raise ValueError(f'{path}: invalid Bun package identifier {entry[0]}')
     name, resolution = match.groups()
     version, origin = None, None
-    if len(entry) == 4 and entry[1] == '' and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', resolution):
+    if (len(entry) == 4 and entry[1] == '' and isinstance(entry[3], str)
+            and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', resolution)):
         version, metadata = resolution, entry[2]
-    elif len(entry) == 3 and resolution.startswith(('git+https://', 'git+http://')):
+    elif lock_version == 2 and len(entry) == 3 and resolution.startswith(('git+https://', 'git+http://')):
         url, _, _ = resolution.removeprefix('git+').partition('#')
         metadata, revision = entry[1:]
         if not isinstance(revision, str) or not re.fullmatch(r'[0-9a-f]{40}', revision):
             raise ValueError(f'{path}: expected a resolved Git revision for {slot}')
         origin = 'vcs', url, revision
-    elif len(entry) == 2 and resolution.startswith(('https://', 'http://')):
+    elif lock_version == 2 and len(entry) == 2 and resolution.startswith(('https://', 'http://')):
         metadata = entry[1]
         origin = 'download_url', resolution, None
     else:
@@ -1370,14 +1371,18 @@ def bun_v2_record(path, slot, entry):
     return (name, version), origin, metadata.get('dependencies', {})
 
 
-def verify_bun_v2():
+def verify_bun(version):
     root_scopes = {'dependencies': 'prod', 'devDependencies': 'dev', 'optionalDependencies': 'optional'}
-    for path in sorted(CASES.glob('bun-*-contract/input/bun.lock')):
+    pattern = 'bun-*-contract' if version == 2 else 'bun-interactions-*-contract'
+    for path in sorted(CASES.glob(pattern + '/input/bun.lock')):
         lock = read(path)
-        if lock['lockfileVersion'] != 2:
+        lock_version = lock['lockfileVersion']
+        if type(lock_version) is not int:
+            raise ValueError(f'{path}: expected an integer Bun lockfile version')
+        if lock_version != version:
             continue
         if lock.keys() - {'lockfileVersion', 'configVersion', 'workspaces', 'packages'}:
-            raise ValueError(f'{path}: unsupported Bun v2 lock fields')
+            raise ValueError(f'{path}: unsupported Bun v{version} lock fields')
         workspaces = lock['workspaces']
         if workspaces.keys() != {''} or workspaces[''].keys() - {'name', *root_scopes}:
             raise ValueError(f'{path}: expected one Bun root workspace with supported dependency declarations')
@@ -1393,14 +1398,14 @@ def verify_bun_v2():
             raise ValueError(f'{path}: expected a Bun package table with flat slots')
         coordinates, origins, dependencies = {}, set(), {}
         for slot, entry in entries.items():
-            coordinate, origin, requires = bun_v2_record(path, slot, entry)
+            coordinate, origin, requires = bun_text_record(path, slot, entry, version)
             coordinates[slot] = coordinate
             dependencies[slot] = requires
             if origin is not None:
                 origins.add((coordinate, origin))
 
         def targets(requests):
-            if not isinstance(requests, dict):
+            if not isinstance(requests, dict) or any(not isinstance(spec, str) for spec in requests.values()):
                 raise ValueError(f'{path}: expected a Bun dependency map')
             for slot, request in requests.items():
                 target = request.removeprefix('npm:') if request.startswith('npm:') else f'{slot}@{request}'
@@ -1906,7 +1911,8 @@ if __name__ == '__main__':
                ('python-origins', verify_python_origins), ('python-installed', verify_python_installed),
                ('deno-v2', lambda: verify_deno('2')), ('deno-v3', lambda: verify_deno('3')),
                ('deno-v4', lambda: verify_deno('4')), ('deno-v5', lambda: verify_deno('5')),
-               ('bun-v2', verify_bun_v2), ('swiftpm', verify_swiftpm), ('apk-installed', verify_apk_installed),
+               ('bun-v0', lambda: verify_bun(0)), ('bun-v1', lambda: verify_bun(1)),
+               ('bun-v2', lambda: verify_bun(2)), ('swiftpm', verify_swiftpm), ('apk-installed', verify_apk_installed),
                ('helm', verify_helm), ('maven-tree', verify_maven_tree)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
