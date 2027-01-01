@@ -825,6 +825,14 @@ member supplies the package coordinate and the explicit external dependency.
 The payload stream establishes the absence of additional contained packages.
 [dpkg-deb manual](https://manpages.debian.org/bookworm/dpkg/dpkg-deb.1.en.html)
 
+The `helm` reader checks chart dependencies from the supplied v2 manifest
+and lock. It uses each dependency's `name` field as the package identity.
+The manifest's tilde range supplies an unknown release version and its
+literal repository supplies a declared origin. The lock supplies a fixed
+numeric version. The reader projects these declarations before chart
+activation and reads the YAML offline.
+[Helm chart dependencies](https://helm.sh/docs/v3/topics/charts/#chart-dependencies) · [Helm lock behavior](https://helm.sh/docs/v3/helm/helm_dependency_build/)
+
 ## Scored fields by ecosystem
 
 Counts are scoped populations, not independent project samples or accuracy

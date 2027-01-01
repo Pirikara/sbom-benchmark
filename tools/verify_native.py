@@ -1584,6 +1584,37 @@ def verify_swiftpm():
         yield check(path.parents[1], 'swift', coordinates, direct=None, origins=origins)
 
 
+def verify_helm():
+    release = r'(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}'
+    for filename, lifecycle in (('Chart.yaml', 'declared'), ('Chart.lock', 'resolved-declaration')):
+        manifest = filename == 'Chart.yaml'
+        for path in sorted(CASES.glob(f'helm-*-contract/input/{filename}')):
+            chart = yaml.safe_load(path.read_text())
+            if manifest and chart.get('apiVersion') != 'v2':
+                raise ValueError(f'{path}: expected a Helm v2 chart manifest')
+            dependencies = chart['dependencies']
+            if not isinstance(dependencies, list):
+                raise ValueError(f'{path}: expected a Helm dependency list')
+
+            coordinates, origins = set(), set()
+            for entry in dependencies:
+                name, version = entry['name'], entry['version']
+                if not isinstance(name, str) or not name or not isinstance(version, str):
+                    raise ValueError(f'{path}: expected a chart dependency name and version string')
+                match = re.fullmatch(rf'(~)?({release})', version)
+                if not match or (not manifest and match[1]):
+                    raise ValueError(f'{path}: unsupported chart dependency version {version}')
+                coordinate = name, None if match[1] else match[2]
+                coordinates.add(coordinate)
+                if manifest:
+                    repository = entry['repository']
+                    if not isinstance(repository, str) or not repository.startswith(('https://', 'http://')):
+                        raise ValueError(f'{path}: expected a literal HTTP(S) chart repository')
+                    origins.add((coordinate, ('declared_registry', repository, None)))
+            yield check(path.parents[1], 'helm', coordinates, direct=None, origins=origins if manifest else None,
+                        lifecycle=lifecycle)
+
+
 def nuget_graph(graph):
     coordinates, edges, scopes = set(), set(), set()
     for target in graph['targets']:
@@ -1811,7 +1842,8 @@ if __name__ == '__main__':
                ('python-origins', verify_python_origins), ('python-installed', verify_python_installed),
                ('deno-v2', lambda: verify_deno('2')), ('deno-v3', lambda: verify_deno('3')),
                ('deno-v4', lambda: verify_deno('4')), ('deno-v5', lambda: verify_deno('5')),
-               ('bun-v2', verify_bun_v2), ('swiftpm', verify_swiftpm), ('apk-installed', verify_apk_installed)]
+               ('bun-v2', verify_bun_v2), ('swiftpm', verify_swiftpm), ('apk-installed', verify_apk_installed),
+               ('helm', verify_helm)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:

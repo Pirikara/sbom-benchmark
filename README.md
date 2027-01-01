@@ -169,8 +169,11 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Twenty-one reader entries run by default.
+Twenty-two reader entries run by default.
 
+- The static Helm reader checks an authored manifest and a separate lock.
+  It uses dependency names, retains the declared repository for the version
+  range, and reads the exact dependency version recorded in the lock.
 - The static Python installed metadata reader checks two cases using
   distribution `METADATA` and unmarked `Requires-Dist` declarations. It
   checks cyclic dependency edges and exclusions for an unmatched requirement

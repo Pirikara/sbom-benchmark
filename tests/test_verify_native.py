@@ -328,6 +328,30 @@ class SwiftPMOrigins(unittest.TestCase):
                     list(verify_native.verify_swiftpm())
 
 
+class HelmDeclarations(unittest.TestCase):
+    def test_manifest_uses_dependency_identity_and_keeps_a_range_unresolved(self):
+        original = verify_native.CASES/'helm-chart-manifest-contract'
+        with tempfile.TemporaryDirectory() as tmp:
+            cases = Path(tmp)
+            home = cases/original.name
+            shutil.copytree(original, home)
+            answer = home/'expected.json'
+            baseline = answer.read_text()
+            with patch.object(verify_native, 'CASES', cases):
+                row, = verify_native.verify_helm()
+                self.assertIn('declared_origins', row['checked'])
+                for field, value in [('name', 'cache'), ('version', '2.1.0')]:
+                    with self.subTest(field=field):
+                        expected = json.loads(baseline)
+                        package, = expected['populations'][0]['packages']
+                        package[field] = value
+                        if field == 'version':
+                            package.pop('version_status')
+                        answer.write_text(json.dumps(expected))
+                        with self.assertRaisesRegex(ValueError, 'coordinates'):
+                            list(verify_native.verify_helm())
+
+
 class UvRecords(unittest.TestCase):
     def test_lock_positions_follow_sources_even_when_uv_sorts_equal_releases(self):
         home = verify_native.CASES/'uv-windows-index-beta-contract'
