@@ -18,20 +18,22 @@ internal static class CentralDeclarations
         var buildFile = NearestFile(directory, root, "Directory.Build.props");
         var centralFile = NearestFile(directory, root, "Directory.Packages.props")
             ?? throw new InvalidDataException("Expected local Directory.Packages.props.");
-        var central = ReadLayer(centralFile, false, "PackageVersion", "GlobalPackageReference");
-        var project = ReadLayer(projectFile, true, "PackageReference");
+        var layersByPath = Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories)
+            .ToDictionary(path => path, path => Path.GetFileName(path) switch
+            {
+                "Directory.Build.props" => ReadLayer(path, false),
+                "Directory.Packages.props" => ReadLayer(path, false, "PackageVersion", "GlobalPackageReference"),
+                _ when path == projectFile => ReadLayer(path, true, "PackageReference"),
+                _ => throw new InvalidDataException($"Unsupported central declaration input {path}.")
+            });
+        var central = layersByPath[centralFile];
+        var project = layersByPath[projectFile];
         var properties = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         var layers = buildFile == null
             ? new[] { central, project }
-            : new[] { ReadLayer(buildFile, false), central, project };
+            : new[] { layersByPath[buildFile], central, project };
         foreach (var property in layers.SelectMany(layer => layer.Elements("PropertyGroup").Elements()))
-        {
-            var value = property.Value.Trim();
-            if (property.Name.Namespace != XNamespace.None ||
-                property.HasElements || property.HasAttributes || value.Contains('$'))
-                throw new InvalidDataException($"Expected a literal property: {property.Name}.");
-            properties[property.Name.LocalName] = value;
-        }
+            properties[property.Name.LocalName] = property.Value.Trim();
 
         if (!properties.TryGetValue("ManagePackageVersionsCentrally", out var centralProperty) ||
             !bool.TryParse(centralProperty, out var enabled))
@@ -54,7 +56,9 @@ internal static class CentralDeclarations
             properties["TargetFramework"] = framework;
             targets.Add(ReadTarget(framework, central, project, properties, enabled));
         }
-        return new { targets };
+        // These validated item types declare either project roots or their version metadata.
+        // The supplied layers contain no resolved package relationship or package source records.
+        return new { targets, edges = Array.Empty<object>(), origins = Array.Empty<object>() };
     }
 
     private static object ReadTarget(string framework, XElement central, XElement project,
@@ -175,22 +179,28 @@ internal static class CentralDeclarations
         using var reader = XmlReader.Create(path,
             new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null });
         var layer = XDocument.Load(reader).Root;
-        if (layer == null || layer.Name != "Project" ||
+        if (layer == null || layer.Name != "Project" || HasDirectText(layer) ||
             layer.Attributes().Any(a => !project || a.Name != "Sdk" || a.Value != "Microsoft.NET.Sdk"))
             throw new InvalidDataException($"Unsupported project root in {path}.");
         foreach (var group in layer.Elements())
         {
-            if (group.HasAttributes || (group.Name != "PropertyGroup" && group.Name != "ItemGroup"))
+            if (group.HasAttributes || HasDirectText(group) || (group.Name != "PropertyGroup" && group.Name != "ItemGroup"))
                 throw new InvalidDataException($"Unsupported project declaration {group.Name} in {path}.");
             if (group.Name == "PropertyGroup")
+            {
+                foreach (var property in group.Elements())
+                    if (property.Name.Namespace != XNamespace.None || property.HasElements ||
+                        property.HasAttributes || property.Value.Contains('$'))
+                        throw new InvalidDataException($"Expected a literal property: {property.Name}.");
                 continue;
+            }
             foreach (var item in group.Elements())
             {
                 var metadata = item.Name == "PackageReference"
                     ? new XName[] { "Version", "VersionOverride", "PrivateAssets" }
                     : new XName[] { "Version" };
                 var allowCondition = item.Name == "PackageVersion";
-                if (item.Name.Namespace != XNamespace.None || !itemNames.Contains(item.Name.LocalName) ||
+                if (item.Name.Namespace != XNamespace.None || !itemNames.Contains(item.Name.LocalName) || HasDirectText(item) ||
                     item.Attributes().Any(a => a.Name != "Include" &&
                         !(allowCondition && a.Name == "Condition") && !metadata.Contains(a.Name)) ||
                     item.Elements().Any(e => !metadata.Contains(e.Name) || e.HasElements || e.HasAttributes))
@@ -199,6 +209,9 @@ internal static class CentralDeclarations
         }
         return layer;
     }
+
+    private static bool HasDirectText(XElement element) =>
+        element.Nodes().OfType<XText>().Any(node => !string.IsNullOrWhiteSpace(node.Value));
 
     private static string PackageName(XElement item)
     {

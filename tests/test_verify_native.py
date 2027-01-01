@@ -312,6 +312,29 @@ class PythonInstalledMetadata(unittest.TestCase):
                     list(verify_native.verify_python_installed())
 
 
+class NuGetLockOrigins(unittest.TestCase):
+    def test_package_source_fields_are_not_silently_ignored(self):
+        read_origins = verify_native.read_nuget_lock_origins.nuget_lock_origins
+        cases = (
+            ('nuget-assets-origins-edges-contract', 'obj/project.assets.json', 'libraries'),
+            ('nuget-lock-origins-edges-contract', 'packages.lock.json', 'dependencies'),
+        )
+        for case, filename, section in cases:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as tmp:
+                original = verify_native.CASES/case/'input'/filename
+                self.assertEqual(read_origins(original), set())
+                doc = verify_native.read(original)
+                rows = doc[section]
+                if section == 'dependencies':
+                    rows = next(iter(rows.values()))
+                package = next(row for row in rows.values() if row['type'].lower() != 'project')
+                package['source'] = 'https://packages.example.invalid/feed'
+                changed = Path(tmp)/original.name
+                changed.write_text(json.dumps(doc))
+                with self.assertRaisesRegex(ValueError, 'unsupported NuGet fields'):
+                    read_origins(changed)
+
+
 class GoMVS(unittest.TestCase):
     def test_high_version_requirement_changes_parent_without_changing_selection(self):
         left = verify_native.CASES/'go-mvs-left-higher-contract'
@@ -997,22 +1020,33 @@ class MavenModels(unittest.TestCase):
         self.assertTrue(want)
         self.assertEqual(actual, want)
 
-    def test_nested_maven_projects_form_one_population(self):
-        home = verify_native.CASES/'maven-interactions-05-contract'
-        main = home/'input/pom.xml'
-        nested = home/'input/nested/pom.xml'
-        model_output = (
-            f'{main}\torg.benchmark:benchmark-core\t1.2.3\truntime\n'
-            f'{main}\torg.benchmark:benchmark-tools\t3.1.0\tcompile\n'
-            f'{nested}\torg.benchmark:benchmark-core\t2.2.3\truntime\n'
-            f'{nested}\torg.benchmark:benchmark-tools\t4.1.0\tcompile\n'
-        )
-        with patch.object(verify_native, 'maven_projects', return_value=[main, nested]), \
-                patch.object(verify_native, 'command', return_value=model_output):
-            row, = verify_native.verify_maven(Path('/unused'))
-        self.assertEqual(row['case'], home.name)
-        self.assertEqual(row['checked'], ['coordinates', 'root_scopes', 'root_targets'])
-        self.assertEqual(row['outside_reader_scope'], ['declared_origins', 'dependency_edges'])
+    def test_nested_maven_projects_supply_edges_only_for_in_scope_owners(self):
+        original = verify_native.CASES/'maven-interactions-05-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
+            shutil.copytree(original, home)
+            main = home/'input/pom.xml'
+            nested = home/'input/nested/pom.xml'
+            model_output = (
+                f'{main}\torg.benchmark:benchmark-core\t1.2.3\truntime\n'
+                f'{main}\torg.benchmark:benchmark-tools\t3.1.0\tcompile\n'
+                f'{nested}\torg.benchmark:benchmark-core\t2.2.3\truntime\n'
+                f'{nested}\torg.benchmark:benchmark-tools\t4.1.0\tcompile\n'
+            )
+            with patch.object(verify_native, 'command', return_value=model_output):
+                row, = verify_native.verify_maven(Path('/unused'))
+                self.assertEqual(row['case'], home.name)
+                self.assertEqual(row['checked'], [
+                    'coordinates', 'declared_origins', 'dependency_edges', 'root_scopes', 'root_targets',
+                ])
+                self.assertEqual(row['outside_reader_scope'], [])
+                pom = nested.read_text()
+                self.assertIn('<artifactId>benchmark-app-1</artifactId>', pom)
+                nested.write_text(pom.replace('<artifactId>benchmark-app-1</artifactId>',
+                                              '<artifactId>benchmark-core</artifactId>', 1)
+                                  .replace('<version>0.1.0</version>', '<version>1.2.3</version>', 1))
+                with self.assertRaisesRegex(ValueError, 'edges'):
+                    list(verify_native.verify_maven(Path('/unused')))
 
     def test_scopes_and_versions_belong_to_each_application(self):
         child = Path('parent/input/app/pom.xml')

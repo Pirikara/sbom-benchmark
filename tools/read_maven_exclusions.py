@@ -22,8 +22,11 @@ def value(parent, name):
     return (element.text or '').strip()
 
 
-def coordinate(element):
+def coordinate(element, *, inherited=None):
     group, artifact, version = (value(element, key) for key in ('groupId', 'artifactId', 'version'))
+    if inherited is not None:
+        group = group or value(inherited, 'groupId')
+        version = version or value(inherited, 'version')
     if (not re.fullmatch(r'[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*', group)
             or not re.fullmatch(r'[A-Za-z0-9_-][A-Za-z0-9_.-]*', artifact)
             or not re.fullmatch(r'[0-9][A-Za-z0-9_.+-]*', version)):
