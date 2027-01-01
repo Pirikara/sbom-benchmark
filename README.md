@@ -243,10 +243,14 @@ Twenty-six reader entries run by default.
   files and checks nested `.nupkg` containment. Embedded JAR records retain
   paths, SHA-256 digests and identities when Maven descriptors supply them.
   The package inventory is scoped to NuGet.
-- The JAR/WAR reader checks physical containment in three archive cases. It
-  identifies the host and nested JARs from Maven descriptors and reads direct
-  POM declarations as literal archive references. It uses archive contents
-  for containment, including JARs outside the standard library directories.
+- The JAR/WAR reader identifies the host archive and nested JARs from Maven
+  descriptors. Three cases compare physical containment and literal archive
+  references. Two metadata-only inventory cases compare declared POM versions
+  against the physical inventory for exclusions, and check that their restricted
+  metadata carries no package origins. The WAR inventory includes JARs under
+  `WEB-INF/lib-provided`.
+  [Maven archive descriptors](https://maven.apache.org/shared/maven-archiver/)
+  · [Spring Boot nested JAR layout](https://docs.spring.io/spring-boot/specification/executable-jar/nested-jars.html)
 - Gradle's static reader checks coordinates, per-file configuration memberships,
   and explicit empty inventories in unified and legacy lockfiles. It applies
   legacy fallback separately for each configuration, project, and build context.

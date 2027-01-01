@@ -597,11 +597,15 @@ def zip_member_names(archive, source):
     return names
 
 
-def maven_archive_metadata(archive, names, source):
+def maven_archive_metadata(archive, names, source, *, inventory_only=False):
     identities, poms = set(), {}
+    identity_fields = ('groupId', 'artifactId', 'version')
     for name in names:
         match = re.fullmatch(r'META-INF/maven/([^/]+)/([^/]+)/pom\.(properties|xml)', name)
         if not match:
+            if inventory_only and not name.endswith(('/', '.jar')):
+                if name != 'META-INF/MANIFEST.MF' or archive.read(name).strip() != b'Manifest-Version: 1.0':
+                    raise ValueError(f'{source}: unsupported inventory member {name}')
             continue
         raw = archive.read(name)
         if match[3] == 'properties':
@@ -610,12 +614,19 @@ def maven_archive_metadata(archive, names, source):
             props = {key.strip(): value.strip() for key, value in pairs}
             if len(props) != len(pairs):
                 raise ValueError(f'{source}: duplicate Maven properties in {name}')
-            fields = tuple(props.get(key, '') for key in ('groupId', 'artifactId', 'version'))
+            if inventory_only and props.keys() - set(identity_fields):
+                raise ValueError(f'{source}: unsupported inventory properties in {name}')
+            fields = tuple(props.get(key, '') for key in identity_fields)
         else:
             pom = ET.fromstring(raw)
             namespace = pom.tag.removesuffix('project')
             if pom.tag != namespace + 'project' or namespace not in ('', '{http://maven.apache.org/POM/4.0.0}'):
                 raise ValueError(f'{source}: unsupported Maven descriptor {name}')
+            if inventory_only:
+                tags = {namespace + field for field in (*identity_fields, 'project', 'modelVersion',
+                                                        'dependencies', 'dependency', 'scope')}
+                if any(node.tag not in tags for node in pom.iter()):
+                    raise ValueError(f'{source}: unsupported inventory POM fields in {name}')
             fields = maven_pom_fields(pom, namespace)
             poms[name] = pom, namespace
         group, artifact, version = fields
@@ -627,12 +638,12 @@ def maven_archive_metadata(archive, names, source):
     return next(iter(identities), None), poms
 
 
-def jvm_archive(path):
+def jvm_archive(path, *, inventory_only=False):
     coordinates, containment, references = set(), set(), set()
 
     def visit(archive, source):
         names = zip_member_names(archive, source)
-        owner, poms = maven_archive_metadata(archive, names, source)
+        owner, poms = maven_archive_metadata(archive, names, source, inventory_only=inventory_only)
         if owner is None:
             raise ValueError(f'{source}: missing Maven archive descriptor')
         if owner in coordinates:
@@ -666,6 +677,14 @@ def verify_jvm_archives():
             coordinates, observed = jvm_archive(path)
             row = check(home, 'maven', coordinates, direct=None)
             yield check_archive_fields(home, 'maven', row, observed)
+        for home in sorted(CASES.glob(f'{kind}-*-inventory-contract')):
+            path, = (home / 'input').glob(f'*.{kind}')
+            coordinates, observed = jvm_archive(path, inventory_only=True)
+            # These POM versions identify candidates for exclusion from the physical inventory.
+            mentioned = {(name, version) for _, _, _, name, _, version, _, _ in observed['archive_references']
+                         if re.fullmatch(r'[0-9]+(?:\.[0-9]+)*', version)}
+            yield check(home, 'maven', coordinates, direct=None, origins=set(), forbidden=mentioned - coordinates,
+                        lifecycle='artifact')
 
 
 def nuget_archive_metadata(archive, names, source):

@@ -1,10 +1,12 @@
 """Checks on the projection from reader output to corpus claims."""
+from io import BytesIO
 import json
 from pathlib import Path
 import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 from tools import verify_native
 
@@ -367,6 +369,26 @@ class HelmDeclarations(unittest.TestCase):
                         answer.write_text(json.dumps(expected))
                         with self.assertRaisesRegex(ValueError, 'coordinates'):
                             list(verify_native.verify_helm())
+
+
+class JvmArchiveInventory(unittest.TestCase):
+    def test_exclusion_follows_the_pom_version_when_the_nested_inventory_is_unchanged(self):
+        original = verify_native.CASES/'jar-bundled-inventory-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
+            shutil.copytree(original, home)
+            path, = (home/'input').glob('*.jar')
+            row, = verify_native.verify_jvm_archives()
+            self.assertEqual(row['outside_reader_scope'], [])
+            baseline = path.read_bytes()
+            with ZipFile(BytesIO(baseline)) as original_archive, ZipFile(path, 'w') as changed:
+                for member in original_archive.namelist():
+                    data = original_archive.read(member)
+                    if member.endswith('/pom.xml'):
+                        data = data.replace(b'<version>9.9.9</version>', b'<version>8.0.0</version>')
+                    changed.writestr(member, data)
+            with self.assertRaisesRegex(ValueError, 'forbidden_packages'):
+                list(verify_native.verify_jvm_archives())
 
 
 class GitHubActionsUses(unittest.TestCase):
