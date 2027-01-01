@@ -295,6 +295,35 @@ def go_checksum_history(file):
     return history
 
 
+def check_go_vendor(input_root, requirements, **env):
+    vendor = input_root/'vendor'
+    manifest = vendor/'modules.txt'
+    lines = manifest.read_text().splitlines()
+    # Module listing checks Go's own requirement and replacement consistency.
+    command('go', '-C', input_root, 'list', '-mod=vendor', '-m',
+            GOFLAGS='', GOENV='off', GONOPROXY='none', GOSUMDB='off', **env)
+
+    module = None
+    listed, vendored_modules = set(), set()
+    for line in lines:
+        if line.startswith('# '):
+            module = tuple(line[2:].partition(' => ')[0].split())
+        elif line and not line.startswith('## '):
+            if module not in requirements or not (line == module[0] or line.startswith(module[0] + '/')):
+                raise ValueError(f'{manifest}: package {line} does not belong to a required module header')
+            if line in listed:
+                raise ValueError(f'{manifest}: duplicate listed package {line}')
+            listed.add(line)
+            vendored_modules.add(module)
+
+    sources = {file.parent.relative_to(vendor).as_posix() for file in vendor.rglob('*.go') if file.is_file()}
+    if listed != sources:
+        raise ValueError(f'{manifest}: listed packages and vendor source directories differ: '
+                         f'listed-only {sorted(listed - sources)}, files-only {sorted(sources - listed)}')
+    if vendored_modules != requirements:
+        raise ValueError(f'{manifest}: each required module in this fixture must supply a listed package')
+
+
 def verify_go():
     # Check literal requirements. Vendor contracts also assert agreement with go.mod.
     env = dict(GOPROXY='off', GOWORK='off', GOTOOLCHAIN='local')
@@ -323,6 +352,9 @@ def verify_go():
                 new = by_version.get(coord) or by_version.get((coord[0], None))
                 if new:
                     replacements.add((coord, new['Path'], new.get('Version')))
+        if home.name.startswith('go-vendor-'):
+            module, = modules
+            check_go_vendor(module.parent, coordinates, **env)
         forbidden = None
         # Both metadata sources are present in the contracts with literal exclusion evidence.
         if excluded and history:
