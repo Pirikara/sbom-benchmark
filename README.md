@@ -152,7 +152,7 @@ npm ci --prefix tools/yarn-reader --ignore-scripts --no-audit --no-fund
 cargo build --locked --manifest-path tools/cargo-reader/Cargo.toml
 (cd tools/nuget-reader && dotnet build)
 details="$(mktemp)"
-python3 tools/verify_native.py --details --rattler --debian --pnpm --yarn-berry \
+python3 tools/verify_native.py --details --rattler --debian --pnpm --yarn-berry --yarn-classic \
   --rpm-python /usr/bin/python3 \
   --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks \
   --nuget-reader tools/nuget-reader/bin/Debug/net10.0/NuGetReader.dll \
@@ -390,9 +390,18 @@ slash-prefixed `packages` keys in v6 and `snapshots` keys in v9. In the
 link-only workspace, referenced members supply names and versions from their
 own manifests. For v9 override exclusions, the reader compares the exact
 name and version in the workspace and lock, and checks for absence in both
-the package and snapshot tables. A separate static check compares the
+the package and snapshot tables. In the closed pnpm interaction and v6 record
+cases, a second reader checks the complete literal lock inventory before
+testing exclusion candidates for absence. The same check reads the npm
+README baseline's package table. A separate static check compares the
 registry `node` package in the runtime-protocol fixture with its importer and
 snapshot records. Interpreter binary variations remain runtime declarations.
+
+The Yarn Classic reader uses the pinned `@yarnpkg/parsers` lock grammar
+for all 27 v1 cases. It retains grouped selectors, follows exact dependency
+requests, checks explicit locators, and derives scoped roots from the supplied
+project and workspace manifests. Workspace paths and selector matching are
+interpreted offline.
 
 The Yarn Berry reader uses `@yarnpkg/core` and `@yarnpkg/parsers` for the
 v8 and v10 locks and requires Node.js 22 or newer. It preserves grouped keys

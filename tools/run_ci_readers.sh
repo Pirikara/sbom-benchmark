@@ -30,7 +30,7 @@ composer_phar="$(command -v composer)"
   )
 } >&2
 
-exec "$reader_python" tools/verify_native.py --details --rattler --debian --pnpm --yarn-berry \
+exec "$reader_python" tools/verify_native.py --details --rattler --debian --pnpm --yarn-berry --yarn-classic \
   --rpm-python "$rpm_python" \
   --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks \
   --nuget-reader tools/nuget-reader/bin/Debug/net10.0/NuGetReader.dll \

@@ -146,8 +146,10 @@ Only evaluate metrics listed in a population's `metrics`.
 - `forbidden_packages`: listed coordinates must not be classified inside the
   named population. Examples are ordinary README text, constraints that do not
   introduce a dependency, and configuration-only records outside an installed
-  package population. This does not forbid a correctly distinguished record in
-  another population or lifecycle stage.
+  package population. A complete independently read lock inventory supplies
+  negative membership evidence for that closed population. Evidence explaining
+  the absence can come from a separate declaration or a control input. A record
+  in another population or lifecycle stage is evaluated in its own scope.
 - `source_records`: exact logical declaration records, separate from distinct
   coordinates. Each `source_records` entry references a population-local package,
   a registered input file and a JSON Pointer selecting its record in the decoded

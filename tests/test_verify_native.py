@@ -1021,6 +1021,38 @@ class YarnBerryGraph(unittest.TestCase):
             verify_native.check(home, 'npm', set(ids.values()), direct=None, edges=edges, record_edges=links)
 
 
+class ClosedLockExclusions(unittest.TestCase):
+    def test_npm_queried_package_is_no_longer_absent_when_in_the_raw_lock(self):
+        home = verify_native.CASES/'npm-readme-baseline-contract'
+        original = home/'input/package-lock.json'
+        inventory = verify_native.read_lock_exclusions.npm_lock_inventory(original)
+        sample = ('benchmark-sample', '9.9.9')
+        self.assertEqual(verify_native.closed_lock_exclusions(home, inventory, inventory), {sample})
+        lock = verify_native.read(original)
+        lock['packages']['node_modules/benchmark-sample'] = {'version': sample[1]}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            changed = Path(tmp)/original.name
+            changed.write_text(json.dumps(lock))
+            observed = verify_native.read_lock_exclusions.npm_lock_inventory(changed)
+        self.assertEqual(observed, inventory | {sample})
+        with self.assertRaisesRegex(ValueError, 'complete lock inventories disagree'):
+            verify_native.closed_lock_exclusions(home, inventory, observed)
+        self.assertEqual(verify_native.closed_lock_exclusions(home, observed, observed), set())
+
+    def test_pnpm_exclusion_requires_consistent_package_and_snapshot_tables(self):
+        home = verify_native.CASES/'pnpm-interactions-01-contract'
+        original = home/'input/pnpm-lock.yaml'
+        contents = original.read_text()
+        snapshot = '\n  benchmark-leaf@1.0.0: {}'
+        self.assertEqual(contents.count(snapshot), 1)
+        with tempfile.TemporaryDirectory() as tmp:
+            changed = Path(tmp)/original.name
+            changed.write_text(contents.replace(snapshot, ''))
+            with self.assertRaisesRegex(ValueError, 'pnpm packages and snapshot bases disagree'):
+                verify_native.read_lock_exclusions.pnpm_lock_inventory(changed)
+
+
 class PnpmGraph(unittest.TestCase):
     def test_override_exclusion_requires_agreement_with_workspace_and_absence(self):
         target = ('benchmark-unused', '7.0.0')
