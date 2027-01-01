@@ -180,7 +180,7 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Forty-five reader entries run by default.
+Forty-six reader entries run by default.
 
 - The Hex readers compare one Mix lock and two Rebar locks as literal data.
   They use the recorded package name for aliased packages and keep Git refs
@@ -245,6 +245,11 @@ Forty-five reader entries run by default.
   recorded scopes of project children. The accepted tree fields do not carry
   declared package origins. The fixtures are authored examples of the
   [Maven Dependency Plugin JSON format](https://maven.apache.org/components/plugins-archives/maven-dependency-plugin-3.9.0/examples/tree-mojo.html).
+- The static Maven declaration reader checks 48 interaction cases with an
+  unavailable parent model or BOM. It compares direct dependency coordinates,
+  root targets and scopes using the supplied POMs and their local properties
+  and management defaults. Versions requiring the missing model remain
+  unknown. Artifact origins and transitive edges require other evidence.
 - The static Maven requirements reader compares pins in a standalone POM
   and preserves unknown versions for ranges and unresolved properties. The
   sbt lock reader uses recorded Scala-suffixed module names and versions.
@@ -290,23 +295,25 @@ Forty-five reader entries run by default.
   origin case. It reads the registry declared in a standalone `uv.lock` and
   uses `METADATA` with the HTTP(S) archive URL recorded in `direct_url.json`
   for the installed population.
-- The static Python sdist reader checks the physical containment case. It reads
-  the outer `PKG-INFO` and uses `RECORD` to match vendored Python metadata to
-  packaged files. Adjacent Cargo manifests and locks supply declaration and
-  locked references, with manifest aliases recorded under the Rust package name.
-- The static Python ZIP reader checks three wheel and egg cases. It reads the
-  outer Python metadata and uses vendored `.dist-info` records whose `RECORD`
-  names a Python payload present in the archive. Requirements from package
-  metadata are recorded as declaration references.
+- The static Python sdist reader checks four cases. It reads the outer
+  `PKG-INFO` in gzip and bzip2 archives and compares the SHA-256 digest of
+  the submitted bytes where scored. In the containment case, `RECORD` matches
+  vendored Python metadata to packaged files. Adjacent Cargo manifests and
+  locks supply declaration and locked references.
+- The static Python ZIP reader checks five wheel and egg cases. It reads
+  the outer metadata and uses vendored `.dist-info` records whose `RECORD`
+  names a Python payload present in the archive. The wheel identity case
+  checks a requirement version absent from the packaged inventory. The egg
+  identity case also checks the SHA-256 digest of the archive.
 - The static npm tarball reader checks three cases. It reads physical package
   manifests, scoped and nested containment, literal dependency declarations
   and v3 shrinkwrap records. The payload case also checks an exact runtime pin
   absent from the payload and the SHA-256 digest of the compressed archive.
-- The static NuGet archive reader checks three cases. It reads identities and
-  literal dependency declarations, including framework groups, from `.nuspec`
-  files and checks nested `.nupkg` containment. Embedded JAR records retain
+- The static NuGet archive reader checks four cases. It reads identities and
+  dependency declarations, including framework groups, from `.nuspec` files
+  and checks nested `.nupkg` containment. The identity case checks an exact
+  requirement absent from the archive inventory. Embedded JAR records retain
   paths, SHA-256 digests and identities when Maven descriptors supply them.
-  The package inventory is scoped to NuGet.
 - The JAR/WAR reader identifies the host archive and nested JARs from Maven
   descriptors. Three cases compare physical containment and literal archive
   references. Two metadata-only inventory cases compare declared POM versions
@@ -417,9 +424,11 @@ The Java source launcher runs the Maven model reader with the libraries in
 direct coordinates and root scopes where scored for 33 cases. These cover
 local parents and BOMs, dependency management, local POM properties, and
 standalone or nested interaction projects whose effective model can be built
-from their own POMs. Nested projects contribute to the same case inventory. The resolver reads fixture
-POMs with plugin processing disabled. Transitive edges and artifact origins
-remain outside the check.
+from their own POMs. For 24 interaction cases, the static POM reader and
+ModelBuilder must agree for each project. Nested projects contribute to the
+same case inventory. The resolver reads fixture POMs with plugin processing
+disabled. Six local parent and BOM cases also compare excluded parent and
+BOM coordinates and unused managed versions with the model's direct inventory.
 
 ### Independent reader coverage
 

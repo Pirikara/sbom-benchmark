@@ -594,6 +594,36 @@ class JuliaManifest(unittest.TestCase):
                 list(verify_native.verify_julia())
 
 
+class ArtifactIdentity(unittest.TestCase):
+    def test_nuget_archive_exclusion_uses_the_declared_exact_version(self):
+        original = verify_native.CASES/'nuget-artifact-identity-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
+            shutil.copytree(original, home)
+            archive, = (home/'input').glob('*.nupkg')
+            with ZipFile(archive) as source:
+                entries = [(name, source.read(name)) for name in source.namelist()]
+            with ZipFile(archive, 'w') as changed:
+                for name, contents in entries:
+                    if name.endswith('.nuspec'):
+                        self.assertIn(b'[9.9.9]', contents)
+                        contents = contents.replace(b'[9.9.9]', b'[9.9.8]')
+                    changed.writestr(name, contents)
+            with self.assertRaisesRegex(ValueError, 'forbidden_packages'):
+                list(verify_native.verify_nuget_archives())
+
+    def test_sdist_distinguishes_archive_bytes_with_the_same_identity(self):
+        original = verify_native.CASES/'python-sdist-legacy-contract'
+        other = verify_native.CASES/'python-sdist-compression-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
+            shutil.copytree(original, home)
+            archive, = (home/'input').glob('*.tar.bz2')
+            archive.write_bytes((other/'input'/archive.name).read_bytes())
+            with self.assertRaisesRegex(ValueError, 'artifact_sha256'):
+                list(verify_native.verify_python_sdist_archives())
+
+
 class JvmArchiveInventory(unittest.TestCase):
     def test_exclusion_follows_the_pom_version_when_the_nested_inventory_is_unchanged(self):
         original = verify_native.CASES/'jar-bundled-inventory-contract'
@@ -745,6 +775,37 @@ class MavenTree(unittest.TestCase):
 
 
 class MavenModels(unittest.TestCase):
+    def test_unavailable_maven_bom_leaves_version_unknown_and_scope_is_checked(self):
+        original = verify_native.CASES/'maven-interactions-06-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
+            shutil.copytree(original, home)
+            pom = home/'input/pom.xml'
+            incomplete, roots = verify_native.read_maven_local.maven_local_declarations(pom)
+            self.assertTrue(incomplete)
+            self.assertIn((('org.benchmark:benchmark-core', None), 'maven', 'compile'), roots)
+            contents = pom.read_text()
+            marker = '<artifactId>benchmark-core</artifactId>'
+            self.assertEqual(contents.count(marker), 1)
+            pom.write_text(contents.replace(marker, marker + '<scope>test</scope>'))
+            with self.assertRaisesRegex(ValueError, 'root scopes'):
+                list(verify_native.verify_maven_local_declarations())
+
+    def test_maven_unused_parent_management_version_supplies_exclusion_evidence(self):
+        original = verify_native.CASES/'maven-local-parent-default-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
+            shutil.copytree(original, home)
+            parent = home/'input/pom.xml'
+            contents = parent.read_text()
+            self.assertIn('9.9.9', contents)
+            parent.write_text(contents.replace('9.9.9', '9.9.8'))
+            child = home/'input/app/pom.xml'
+            model_output = f'{child}\torg.benchmark:benchmark-core\t1.2.0\tcompile\n'
+            with patch.object(verify_native, 'command', return_value=model_output):
+                with self.assertRaisesRegex(ValueError, 'forbidden_packages'):
+                    list(verify_native.verify_maven(Path('/unused')))
+
     def test_maven_range_does_not_supply_its_lower_bound_as_a_version(self):
         home = verify_native.CASES/'maven-version-requirements-contract'
         original = (home/'input/pom.xml').read_text()
