@@ -180,7 +180,7 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Twenty-three reader entries run by default.
+Twenty-five reader entries run by default.
 
 - The static Maven tree reader checks two standalone JSON fixtures offline.
   It compares dependency coordinates, nested edges, and the targets and
@@ -201,10 +201,14 @@ Twenty-three reader entries run by default.
 - The static SwiftPM reader checks `Package.resolved` v1 through v3. It
   preserves literal Git URLs and revisions, including trailing slashes in
   URLs, and reads release versions only when the pin supplies one.
-- The static Bun v2 reader checks nine text locks. It compares exact registry
-  pins and root scopes, explicit Git and archive URL origins, and an empty
-  package table. When present, `package.json` corroborates the lock's root
-  declarations.
+- The static Bun readers check six v0, six v1 and nine v2 text locks. For the
+  v0 and v1 interaction cases, they compare exact registry pins, alias targets,
+  dependency edges and production, development or optional root scopes. The
+  empty registry tarball field carries no explicit origin. The v2 reader also
+  covers explicit Git and archive URL origins and an empty package table.
+  When present, `package.json` corroborates the lock's root declarations.
+  [Bun v0 writer](https://github.com/oven-sh/bun/blob/bun-v1.1.39/src/install/bun.lock.zig#L661-L681) ·
+  [Bun v1 writer](https://github.com/oven-sh/bun/blob/bun-v1.2.22/src/install/lockfile/bun.lock.zig#L579-L608)
 - The static Deno reader runs separately for lock versions 2 through 5 and
   checks 22 cases offline. It checks selected npm coordinates and edges,
   plus JSR records in v4 and v5. Two cases per version supply literal imports

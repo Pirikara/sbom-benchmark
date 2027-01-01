@@ -231,24 +231,41 @@ class DenoV5(unittest.TestCase):
                             list(verify_native.verify_deno('5'))
 
 
-class BunV2(unittest.TestCase):
+class BunTextLocks(unittest.TestCase):
     def test_a_renamed_requirement_keeps_the_locked_package_and_optional_scope(self):
-        original = verify_native.CASES/'bun-interactions-18-contract'
-        with tempfile.TemporaryDirectory() as tmp:
-            cases = Path(tmp)
-            home = cases/original.name
+        for version, number in [(0, '06'), (1, '12'), (2, '18')]:
+            original = verify_native.CASES/f'bun-interactions-{number}-contract'
+            with self.subTest(version=version), tempfile.TemporaryDirectory() as tmp:
+                cases = Path(tmp)
+                home = cases/original.name
+                shutil.copytree(original, home)
+                with patch.object(verify_native, 'CASES', cases):
+                    result, = verify_native.verify_bun(version)
+                    self.assertIn('root_scopes', result['checked'])
+                    answer = home/'expected.json'
+                    expected = verify_native.read(answer)
+                    root, = expected['populations'][0]['root_dependencies']
+                    self.assertEqual(root, dict(to='core', scope='node', name='optional'))
+                    root['name'] = 'prod'
+                    answer.write_text(json.dumps(expected))
+                    with self.assertRaisesRegex(ValueError, 'root scopes'):
+                        list(verify_native.verify_bun(version))
+
+    def test_a_legacy_alias_request_must_match_its_slot_even_if_the_target_is_locked(self):
+        original = verify_native.CASES/'bun-interactions-10-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
             shutil.copytree(original, home)
-            with patch.object(verify_native, 'CASES', cases):
-                result, = verify_native.verify_bun_v2()
-                self.assertIn('root_scopes', result['checked'])
-                answer = home/'expected.json'
-                expected = verify_native.read(answer)
-                root, = expected['populations'][0]['root_dependencies']
-                self.assertEqual(root, dict(to='core', scope='node', name='optional'))
-                root['name'] = 'prod'
-                answer.write_text(json.dumps(expected))
-                with self.assertRaisesRegex(ValueError, 'root scopes'):
-                    list(verify_native.verify_bun_v2())
+            lock_path = home/'input/bun.lock'
+            manifest_path = home/'input/package.json'
+            lock = verify_native.read(lock_path)
+            manifest = verify_native.read(manifest_path)
+            lock['workspaces']['']['dependencies']['chosen-core'] = 'npm:benchmark-leaf@2.4.0'
+            manifest['dependencies']['chosen-core'] = 'npm:benchmark-leaf@2.4.0'
+            lock_path.write_text(json.dumps(lock))
+            manifest_path.write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, 'Bun request chosen-core=.*locked record'):
+                list(verify_native.verify_bun(1))
 
     def test_a_git_revision_is_checked_as_origin_of_an_unknown_version(self):
         original = verify_native.CASES/'bun-git-unknown-version-contract'
@@ -257,7 +274,7 @@ class BunV2(unittest.TestCase):
             home = cases/original.name
             shutil.copytree(original, home)
             with patch.object(verify_native, 'CASES', cases):
-                result, = verify_native.verify_bun_v2()
+                result, = verify_native.verify_bun(2)
                 self.assertIn('coordinates', result['checked'])
                 self.assertIn('declared_origins', result['checked'])
                 answer = home/'expected.json'
@@ -268,7 +285,7 @@ class BunV2(unittest.TestCase):
                 origin['revision'] = 'b' * 40
                 answer.write_text(json.dumps(expected))
                 with self.assertRaisesRegex(ValueError, 'declared origins'):
-                    list(verify_native.verify_bun_v2())
+                    list(verify_native.verify_bun(2))
 
 
 class ApkInstalled(unittest.TestCase):
