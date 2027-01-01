@@ -125,6 +125,54 @@ class PyPIDeclarationEvidence(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'coordinates'):
                 list(verify_native.verify_requirements())
 
+    def test_pyproject_include_membership_changes_without_changing_inventory_or_root_targets(self):
+        base, qa = (verify_native.CASES/f'pyproject-include-{group}-contract' for group in ('base', 'qa'))
+        contents = (qa/'input/pyproject.toml').read_text()
+        coordinates, scopes, origins, forbidden = verify_native.read_pyproject.pyproject_graph(
+            base/'input/pyproject.toml')
+        targets = {coord for coord, _, _ in scopes}
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/base.name
+            shutil.copytree(base, home)
+            manifest = home/'input/pyproject.toml'
+            manifest.write_text(contents)
+            changed, changed_scopes, changed_origins, changed_forbidden = (
+                verify_native.read_pyproject.pyproject_graph(manifest))
+            self.assertEqual((changed, changed_origins, changed_forbidden), (coordinates, origins, forbidden))
+            self.assertEqual({coord for coord, _, _ in changed_scopes}, targets)
+            with self.assertRaisesRegex(ValueError, 'root scopes'):
+                list(verify_native.verify_pyproject())
+
+
+class InstalledAndResolvedDeclarations(unittest.TestCase):
+    def test_npm_readme_pin_is_excluded_only_for_the_version_it_mentions(self):
+        original = verify_native.CASES/'npm-installed-scoped-package-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
+            shutil.copytree(original, home)
+            readme = home/'input/app/README.txt'
+            self.assertIn('benchmark-phantom@9.9.9', readme.read_text())
+            readme.write_text(readme.read_text().replace('benchmark-phantom@9.9.9', 'benchmark-phantom@9.9.8'))
+            with self.assertRaisesRegex(ValueError, 'forbidden_packages'):
+                list(verify_native.verify_npm_installed())
+
+    def test_nuget_configured_feed_does_not_establish_a_package_origin(self):
+        home = verify_native.CASES/'nuget-packages-config-origins-contract'
+        coordinates, edges, origins = verify_native.read_nuget_packages_config.nuget_packages_config_graph(
+            home/'input/packages.config')
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp)/home.name
+            shutil.copytree(home, copy)
+            expected = verify_native.read(copy/'expected.json')
+            package = expected['populations'][0]['packages'][0]
+            package['declared_origins'] = [
+                {'kind': 'declared_registry', 'url': 'https://packages.example.invalid/v3/index.json'}
+            ]
+            (copy/'expected.json').write_text(json.dumps(expected))
+            with self.assertRaisesRegex(ValueError, 'declared origins'):
+                verify_native.check(copy, 'nuget', coordinates, direct=None, edges=edges, origins=origins)
+
 
 class RubyGemsArchives(unittest.TestCase):
     def test_an_exact_runtime_pin_is_excludable_only_when_absent(self):
@@ -697,6 +745,17 @@ class MavenTree(unittest.TestCase):
 
 
 class MavenModels(unittest.TestCase):
+    def test_maven_range_does_not_supply_its_lower_bound_as_a_version(self):
+        home = verify_native.CASES/'maven-version-requirements-contract'
+        original = (home/'input/pom.xml').read_text()
+        self.assertIn('[2.0,)', original)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            copy = Path(tmp)/home.name
+            shutil.copytree(home, copy)
+            (copy/'input/pom.xml').write_text(original.replace('[2.0,)', '2.0'))
+            with self.assertRaisesRegex(ValueError, 'coordinates'):
+                list(verify_native.verify_maven_requirements())
+
     def test_maven_uses_only_interaction_projects_with_local_models(self):
         cases = verify_native.CASES
         actual = {p.relative_to(cases).parts[0] for p in verify_native.maven_projects()
