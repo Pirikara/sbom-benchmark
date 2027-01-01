@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 779 cases are minimized first-party metadata fixtures, not real projects.
+These 780 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -789,6 +789,7 @@ unscored unless a population explicitly defines them.
 | wordpress | WordPress plugin dependencies by slug | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [wordpress-plugin-headers-contract](../cases/wordpress-plugin-headers-contract/case.json) |
 | maven-tree | Resolved Maven JSON dependency tree | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [maven-tree-resolved-contract](../cases/maven-tree-resolved-contract/case.json) |
 | maven-tree | The runtime leaf is a direct project dependency alongside the compile and test dependencies. | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-tree-direct-leaf-contract](../cases/maven-tree-direct-leaf-contract/case.json) |
+| maven-tree | The same transitive leaf moves from the compile dependency to the test dependency with fixed direct roots. | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [maven-tree-transitive-parent-contract](../cases/maven-tree-transitive-parent-contract/case.json) |
 | sbt | sbt Scala binary suffix and multiple artifacts | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [sbt-lock-cross-build-contract](../cases/sbt-lock-cross-build-contract/case.json) |
 | conda-lock | Conda unified lock with pip records | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [conda-lock-managers-contract](../cases/conda-lock-managers-contract/case.json) |
 | pixi | Pixi v6 selected package records | coordinate_precision, coordinate_recall, declared_origins, dependency_edges | [pixi-v6-environment-contract](../cases/pixi-v6-environment-contract/case.json) |
@@ -857,7 +858,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| maven | 108 | 101 | 82 | 103 | 0 | 0 | 2 | 0 | 0 | 17 | 0 |
+| maven | 109 | 102 | 83 | 104 | 0 | 0 | 2 | 0 | 0 | 17 | 0 |
 | npm | 243 | 229 | 166 | 218 | 0 | 143 | 4 | 0 | 91 | 0 | 1 |
 | nuget | 70 | 64 | 60 | 62 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

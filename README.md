@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 779 independently authored, minimized metadata
-contracts. There are 795 cases in total. Package inventories cover 59 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 780 independently authored, minimized metadata
+contracts. There are 796 cases in total. Package inventories cover 59 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -240,11 +240,13 @@ Forty-nine reader entries run by default.
   [Step actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsuses) ·
   [Reusable workflows](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows#calling-a-reusable-workflow)
 
-- The static Maven tree reader checks two standalone JSON fixtures offline.
+- The static Maven tree reader checks three standalone JSON fixtures offline.
   It compares dependency coordinates, nested edges, and the targets and
-  recorded scopes of project children. The accepted tree fields do not carry
-  declared package origins. The fixtures are authored examples of the
-  [Maven Dependency Plugin JSON format](https://maven.apache.org/components/plugins-archives/maven-dependency-plugin-3.9.0/examples/tree-mojo.html).
+  recorded scopes of project children. The transitive-parent case moves the
+  same leaf between two direct dependencies while keeping the root scopes fixed.
+  Its tree was captured offline with Maven Dependency Plugin 3.9.0.
+  The fixture format is documented in the
+  [Maven Dependency Plugin reference](https://maven.apache.org/components/plugins-archives/maven-dependency-plugin-3.9.0/examples/tree-mojo.html).
 - The static Maven declaration reader checks 48 interaction cases with an
   unavailable parent model or BOM. It compares direct dependency coordinates,
   root targets and scopes using the supplied POMs and their local properties

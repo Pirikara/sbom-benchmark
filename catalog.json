@@ -3672,6 +3672,11 @@
       "sha256": "5c3e40c89b90d3b3999c5d60b69dc2d6781aa2b543d9cb4fbaf3e549ed56cf09"
     },
     {
+      "id": "maven-tree-transitive-parent-contract",
+      "path": "cases/maven-tree-transitive-parent-contract/case.json",
+      "sha256": "446cea799caefa333a5c18fa45b391af042a32858d672bf9a3956f2daf9d19a0"
+    },
+    {
       "id": "pyproject-include-base-contract",
       "path": "cases/pyproject-include-base-contract/case.json",
       "sha256": "f19630d387b176bd79e55c41f665fd8ab60c634d2abba9b6da1d6d36e203b1ad"

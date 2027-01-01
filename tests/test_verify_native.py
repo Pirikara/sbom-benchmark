@@ -809,6 +809,26 @@ class PoetryGraph(unittest.TestCase):
 
 
 class MavenTree(unittest.TestCase):
+    def test_transitive_parent_changes_with_the_same_coordinates_and_direct_scopes(self):
+        control = verify_native.CASES/'maven-tree-resolved-contract'
+        changed = verify_native.CASES/'maven-tree-transitive-parent-contract'
+        tree = 'input/dependency-tree.json'
+        coordinates, edges, scopes = verify_native.maven_tree(control/tree)
+        new_coordinates, new_edges, new_scopes = verify_native.maven_tree(changed/tree)
+
+        leaf = ('invalid.example:benchmark-leaf', '3.1.0')
+        self.assertEqual(new_coordinates, coordinates)
+        self.assertEqual(new_scopes, scopes)
+        self.assertEqual(edges, {(('invalid.example:benchmark-mid', '2.0.0'), leaf)})
+        self.assertEqual(new_edges, {(('invalid.example:benchmark-tests', '4.2.0'), leaf)})
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/changed.name
+            shutil.copytree(changed, home)
+            (home/tree).write_bytes((control/tree).read_bytes())
+            with self.assertRaisesRegex(ValueError, 'maven-tree-transitive-parent-contract edges:'):
+                list(verify_native.verify_maven_tree())
+
     def test_reparenting_the_runtime_leaf_changes_edges_and_direct_scopes(self):
         original = verify_native.CASES/'maven-tree-resolved-contract'
         with tempfile.TemporaryDirectory() as tmp:

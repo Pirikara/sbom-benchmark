@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "maven-tree-transitive-parent-contract",
+  "title": "Maven tree with a transitive leaf under the test dependency",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/dependency-tree.json",
+        "sha256": "b6fe9be2fae171de08a466c2aba975d69b49babdb64fe2012829ac7a3bf1d9f7"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "First-party contrast for maven-tree-resolved-contract generated offline with Maven 3.9.11 and Maven Dependency Plugin 3.9.0. Local fixture POMs move the runtime dependency declaration from benchmark-mid to benchmark-tests. A separate control run reproduces the original tree after the same normalization of empty classifier fields and JSON indentation.",
+    "specifications": [
+      "https://maven.apache.org/plugins-archives/maven-dependency-plugin-3.9.0/examples/tree-mojo.html",
+      "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#dependency-scope"
+    ]
+  },
+  "limitations": [
+    "The benchmark reads the supplied resolved tree. Its input contains no repository origin records."
+  ],
+  "evidence": [
+    {
+      "path": "input/dependency-tree.json",
+      "sha256": "b6fe9be2fae171de08a466c2aba975d69b49babdb64fe2012829ac7a3bf1d9f7",
+      "method": "offline Maven Dependency Plugin 3.9.0 tree",
+      "claim": "The compile and test roots retain their declared scopes. The test root depends on the leaf, whose declared runtime scope resolves to test in the consumer's Maven tree."
+    },
+    {
+      "path": "evidence/consumer.pom",
+      "sha256": "51e8c6760c678d8455241040b72d120758b1f1f141c5ff43369a721b5acb845d",
+      "method": "first-party generator input",
+      "claim": "The consumer declares the compile and test root dependencies."
+    },
+    {
+      "path": "evidence/fixture-mid.pom",
+      "sha256": "4bd68959b2a7f069fc4b9f5d6a452b717208996f2f7d1d5c4c2894e8d6ce41a8",
+      "method": "first-party generator input",
+      "claim": "The compile root has no dependencies."
+    },
+    {
+      "path": "evidence/fixture-tests.pom",
+      "sha256": "eb3414c1718f259d8c0b27e397501bd73146777b109d4fd6d568d091a8278fe0",
+      "method": "first-party generator input",
+      "claim": "The test root declares the transitive leaf with runtime scope."
+    },
+    {
+      "path": "evidence/fixture-leaf.pom",
+      "sha256": "be801826855bef44cec761303fa42d4145ff45149f88756bd7abc7339e972dd3",
+      "method": "first-party generator input",
+      "claim": "The leaf has no dependencies."
+    },
+    {
+      "path": "evidence/reproduction.txt",
+      "sha256": "64860df2d7c92f7e7a18ef8344924aa5d0c06b91131b90ed673c5c7725df6667",
+      "method": "fixture generation procedure",
+      "claim": "Reproduces the contrast and control trees using the supplied first-party POMs."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "3fbb7af7845656b3a5b51d5932be2dea55f01137d22b944360428aa8989f2529"
+  }
+}

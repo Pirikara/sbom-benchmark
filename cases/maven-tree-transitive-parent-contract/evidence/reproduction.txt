@@ -1,0 +1,26 @@
+Use Maven 3.9.11 with JDK 17. Copy a local Maven cache containing
+maven-dependency-plugin 3.9.0 and its dependencies into a disposable
+repository directory. In the scratch working directory, copy consumer.pom
+and create settings.xml with the following contents.
+
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"/>
+
+Copy each fixture-*.pom to the local repository by Maven coordinates.
+For example, copy fixture-mid.pom to
+repository/invalid/example/benchmark-mid/2.0.0/benchmark-mid-2.0.0.pom.
+Create a valid empty ZIP archive at the corresponding .jar path for each
+of benchmark-mid 2.0.0, benchmark-tests 4.2.0 and benchmark-leaf 3.1.0.
+Python zipfile.ZipFile(path, "w").close() creates such an archive.
+
+mvn --offline --batch-mode --no-transfer-progress \
+  --settings settings.xml --global-settings settings.xml \
+  -Dmaven.repo.local=repository --file consumer.pom \
+  org.apache.maven.plugins:maven-dependency-plugin:3.9.0:tree \
+  -DoutputType=json -DoutputFile=dependency-tree.json
+
+Normalize the generated JSON by recursively dropping classifier fields
+whose value is the empty string, then serialize with two-space indentation
+and a final newline. The raw tree reports the leaf with test scope.
+
+To reproduce the control, move the dependencies element from fixture-tests
+to fixture-mid in the scratch repository POMs and rerun the same command.
