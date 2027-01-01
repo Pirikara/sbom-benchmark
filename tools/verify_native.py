@@ -25,8 +25,10 @@ from packaging.utils import canonicalize_name
 
 if __name__ == '__main__' and not __package__:
     import read_conan, read_hackage, read_pub, read_renv, read_shards, read_wordpress
+    import read_pdm, read_pipenv, read_requirements
 else:
     from tools import read_conan, read_hackage, read_pub, read_renv, read_shards, read_wordpress
+    from tools import read_pdm, read_pipenv, read_requirements
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / 'cases'
@@ -1843,6 +1845,13 @@ def verify_static_cases(ecosystem, read_graph, *patterns):
             yield check(home, ecosystem, coordinates, direct=None, edges=edges, origins=origins)
 
 
+def verify_requirements():
+    for inputs in sorted(CASES.glob('requirements-*-contract/input')):
+        coordinates, edges, origins, forbidden = read_requirements.requirements_graph(inputs)
+        yield check(inputs.parent, 'pypi', coordinates, direct=None, edges=edges, origins=origins,
+                    forbidden=forbidden, lifecycle='declared')
+
+
 def verify_cocoapods():
     for path in CASES.glob('cocoapods-subspec-sources-contract/input/Podfile.lock'):
         coordinates, edges, origins = cocoapods_graph(path)
@@ -2224,7 +2233,10 @@ if __name__ == '__main__':
                                                         'cabal-*-contract/input/cabal.project.freeze',
                                                         'stack-*-contract/input/stack.yaml.lock')),
                ('wordpress', lambda: verify_static_cases('wordpress', read_wordpress.wordpress_graph,
-                                                           'wordpress-*-contract/input'))]
+                                                          'wordpress-*-contract/input')),
+               ('pdm', lambda: verify_static_cases('pypi', read_pdm.pdm_graph, 'pdm-*-contract/input/pdm.lock')),
+               ('pipenv', lambda: verify_static_cases('pypi', read_pipenv.pipenv_graph, 'pipenv-*-contract/input/Pipfile.lock')),
+               ('requirements', verify_requirements)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:

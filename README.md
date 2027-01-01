@@ -180,7 +180,18 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Thirty-four reader entries run by default.
+Thirty-seven reader entries run by default.
+
+- The static PyPI readers check two PDM locks, two Pipenv locks and three
+  requirements cases. PDM checks dependency targets and explicit origins
+  across recorded groups. Pipenv checks the default and development
+  inventories and the named indexes used by individual entries.
+  The requirements reader follows local includes, uses constraint-only pins
+  as exclusion evidence and keeps Git revisions and package subdirectories
+  separate from the source URL.
+  [PDM lockfiles](https://pdm-project.org/latest/usage/lockfile/) ·
+  [Pipenv indexes](https://pipenv.pypa.io/en/stable/indexes.html#specifying-package-index) ·
+  [pip requirements file format](https://pip.pypa.io/en/stable/reference/requirements-file-format/)
 
 - Six static readers check ten fixtures for Conan, renv, Pub, Shards, Hackage
   and WordPress. They use Conan v1 node IDs for dependency edges and preserve
