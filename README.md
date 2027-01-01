@@ -141,7 +141,8 @@ URLs for recorded origins.
 
 CI also uses Go, Ruby with Bundler, Node 22.19.0 (npm 10.9.3 with Arborist,
 including shrinkwrap support), Rust, the .NET 10.0.1xx SDK, PHP with Composer 2,
-a JDK with Maven 3 and the Debian `dpkg` tools. To repeat the full cross-check,
+a JDK with Maven 3, the Debian `dpkg` tools and the system RPM bindings
+(`python3-rpm` on Ubuntu). To repeat the full cross-check,
 activate the virtual environment, set `MAVEN_HOME` to the Maven installation
 shown by `mvn -v` and run
 
@@ -152,6 +153,7 @@ cargo build --locked --manifest-path tools/cargo-reader/Cargo.toml
 (cd tools/nuget-reader && dotnet build)
 details="$(mktemp)"
 python3 tools/verify_native.py --details --rattler --debian --pnpm --yarn-berry \
+  --rpm-python /usr/bin/python3 \
   --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks \
   --nuget-reader tools/nuget-reader/bin/Debug/net10.0/NuGetReader.dll \
   --composer-phar "$(command -v composer)" \
@@ -164,6 +166,15 @@ NuGet uses the SDK's bundled assemblies. Pass a trusted Composer PHAR directly
 if `composer` is a wrapper script. Omit any reader flag to skip that reader.
 The `--debian` flag uses `dpkg-query`, `dpkg` and `dpkg-deb` to check three
 installed status fixtures and one empty-payload `.deb` offline.
+The `--rpm-python` flag selects a Python with native RPM bindings. It checks one
+binary archive and a temporary copy of one SQLite RPM database. It reads
+coordinates from the headers, retains nonzero epochs and matches
+versioned capabilities with RPM's dependency comparison. A requirement with
+its provider outside the archive population adds no edge. The filename hint
+is checked as an exclusion, and the reader checks the absence of explicit
+distribution or VCS locators in these headers.
+See the [RPM header tags](https://rpm.org/docs/4.20.x/manual/tags.html)
+and [RPM database backends](https://rpm.org/user_doc/db_recovery.html).
 Build from `tools/nuget-reader` so its `global.json` selects the tested SDK
 feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)

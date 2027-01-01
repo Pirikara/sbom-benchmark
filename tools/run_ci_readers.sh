@@ -3,6 +3,7 @@
 set -euo pipefail
 
 reader_python="$1"
+rpm_python="${2:-/usr/bin/python3}"
 maven_bin="$(readlink -f "$(command -v mvn)")"
 composer_phar="$(command -v composer)"
 
@@ -13,6 +14,7 @@ composer_phar="$(command -v composer)"
   php --version
   composer --no-plugins --no-scripts --version
   dpkg-query --version
+  "$rpm_python" -I -c 'import rpm; print("librpm", rpm.__version__)'
   java -version
   mvn -B --version
   node --version
@@ -29,6 +31,7 @@ composer_phar="$(command -v composer)"
 } >&2
 
 exec "$reader_python" tools/verify_native.py --details --rattler --debian --pnpm --yarn-berry \
+  --rpm-python "$rpm_python" \
   --cargo-reader tools/cargo-reader/target/debug/read-corpus-locks \
   --nuget-reader tools/nuget-reader/bin/Debug/net10.0/NuGetReader.dll \
   --composer-phar "$composer_phar" \

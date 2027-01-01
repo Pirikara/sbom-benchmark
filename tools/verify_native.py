@@ -363,6 +363,26 @@ def verify_deb_archives():
                     forbidden=forbidden - coordinates)
 
 
+def verify_rpm(rpm_python):
+    patterns = (('artifact', 'input/*.rpm'), ('installed-metadata', 'input/var/lib/rpm/rpmdb.sqlite'))
+    for lifecycle, suffix in patterns:
+        for path in sorted(CASES.glob('rpm-*-contract/' + suffix)):
+            home = CASES/path.relative_to(CASES).parts[0]
+            graph = json.loads(command(rpm_python, '-I', ROOT/'tools/read_rpm.py', path))
+            coordinates = {tuple(coord) for coord in graph['coordinates']}
+            edges = {(tuple(source), tuple(target)) for source, target in graph['edges']}
+            forbidden = None
+            if lifecycle == 'artifact':
+                # The fixture filename has a name and a version but omits the RPM release.
+                hint = re.fullmatch(r'([A-Za-z0-9_.+-]+)-([0-9]+\.[0-9]+\.[0-9]+)\.[A-Za-z0-9_]+\.rpm',
+                                    path.name)
+                if not hint:
+                    raise ValueError(f'{path}: unsupported RPM archive filename hint')
+                forbidden = {hint.groups()} - coordinates
+            yield check(home, 'rpm', coordinates, direct=None, edges=edges, origins=set(),
+                        forbidden=forbidden, lifecycle=lifecycle)
+
+
 def go_checksum_history(file):
     if not file.is_file():
         return set()
@@ -1874,6 +1894,7 @@ if __name__ == '__main__':
     parser.add_argument('--maven-home', type=Path, help='Maven 3 installation containing lib/ for the model reader')
     parser.add_argument('--rattler', action='store_true', help='check Pixi, conda-lock and installed Conda with py-rattler')
     parser.add_argument('--debian', action='store_true', help='check Debian status and archives with dpkg tools')
+    parser.add_argument('--rpm-python', type=Path, help='Python executable with system RPM bindings')
     parser.add_argument('--pnpm', action='store_true', help='check v6 and v9 locks with the pnpm reader')
     parser.add_argument('--yarn-berry', action='store_true', help='check Berry locks with Yarn core')
     args = parser.parse_args()
@@ -1900,6 +1921,8 @@ if __name__ == '__main__':
         readers.append(('rattler', verify_rattler))
     if args.debian:
         readers.extend([('dpkg-status', verify_dpkg_status), ('deb-archives', verify_deb_archives)])
+    if args.rpm_python:
+        readers.append(('rpm', lambda: verify_rpm(args.rpm_python.absolute())))
     if args.pnpm:
         readers.append(('pnpm', verify_pnpm))
     if args.yarn_berry:
