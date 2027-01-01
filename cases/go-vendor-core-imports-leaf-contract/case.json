@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "go-vendor-core-imports-leaf-contract",
+  "title": "Go vendor package imports a sibling module without changing the lock inventory",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/go.mod",
+        "sha256": "a0fde16966a7e922b5512634222205676bdf122d60fa7360e808730dd9615c7b"
+      },
+      {
+        "path": "input/go.sum",
+        "sha256": "d12e4737c08566883abdff631ac2ef2ce10820a33e005b6b627adf3df436d9c3"
+      },
+      {
+        "path": "input/vendor/modules.example.invalid/benchmark-core/package.go",
+        "sha256": "4e484a5317156554990066596de6355cce46e3a4932967b4fb73c3aa7c7434a3"
+      },
+      {
+        "path": "input/vendor/modules.example.invalid/benchmark-leaf/package.go",
+        "sha256": "7cc5f5a0b54944cf25e8a5e23aed281164612235dba8b05d5b524fa0d88f796f"
+      },
+      {
+        "path": "input/vendor/modules.txt",
+        "sha256": "6021118c1027b8697438a9331e01dd2e7a3003cba65d0c37ae922423652090a3"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "05aad9550a9f9e121c1df7652bcb74ba97a85450df1f8c7c476eb1cb9098c0b7"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "First-party contrast derived from go-vendor-none-contract with Python 3.12.13. The core package gains one literal blank import. The module manifest, checksum history, vendor index and leaf source were copied byte-for-byte.",
+    "specifications": [
+      "https://go.dev/ref/mod#vendoring",
+      "https://go.dev/ref/spec#Import_declarations"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/go.mod",
+      "sha256": "a0fde16966a7e922b5512634222205676bdf122d60fa7360e808730dd9615c7b",
+      "method": "authored literal metadata",
+      "claim": "Byte-identical to the go-vendor-none-contract control."
+    },
+    {
+      "path": "input/go.sum",
+      "sha256": "d12e4737c08566883abdff631ac2ef2ce10820a33e005b6b627adf3df436d9c3",
+      "method": "authored literal metadata",
+      "claim": "Byte-identical to the go-vendor-none-contract control."
+    },
+    {
+      "path": "input/vendor/modules.example.invalid/benchmark-core/package.go",
+      "sha256": "4e484a5317156554990066596de6355cce46e3a4932967b4fb73c3aa7c7434a3",
+      "method": "authored literal metadata",
+      "claim": "The literal blank import points from the vendored core package to the vendored leaf package."
+    },
+    {
+      "path": "input/vendor/modules.example.invalid/benchmark-leaf/package.go",
+      "sha256": "7cc5f5a0b54944cf25e8a5e23aed281164612235dba8b05d5b524fa0d88f796f",
+      "method": "authored literal metadata",
+      "claim": "Byte-identical to the go-vendor-none-contract control."
+    },
+    {
+      "path": "input/vendor/modules.txt",
+      "sha256": "6021118c1027b8697438a9331e01dd2e7a3003cba65d0c37ae922423652090a3",
+      "method": "authored literal metadata",
+      "claim": "Byte-identical to the go-vendor-none-contract control."
+    }
+  ],
+  "limitations": [
+    "The module-level edge represents a direct import between the supplied vendored packages.",
+    "Listed package ownership, module requirements, replacement declarations and checksum history are interpreted statically. Runtime use, build evaluation and acquisition provenance are outside this case."
+  ]
+}

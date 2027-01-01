@@ -187,6 +187,11 @@
       "sha256": "3f80c215cc95ed6ae8e06ed4c240bbe4d08cda9789b2ca6c0049a89623e1db2e"
     },
     {
+      "id": "nuget-cache-recorded-origins-contract",
+      "path": "cases/nuget-cache-recorded-origins-contract/case.json",
+      "sha256": "5cda861068b1bc5b8b841b743b1dae014dbcbb58415807231260ca2a28e77e5e"
+    },
+    {
       "id": "pdm-declared-origins-contract",
       "path": "cases/pdm-declared-origins-contract/case.json",
       "sha256": "fbe9683dcdc2406a0efc17cd366151aefa7b14272e79823f0283ebaac630caba"
@@ -2140,6 +2145,11 @@
       "id": "go-vendor-none-contract",
       "path": "cases/go-vendor-none-contract/case.json",
       "sha256": "2a2d59d981cbac905cf527ea5b52050415ae29fe11516f70d31072e2ba12ca9c"
+    },
+    {
+      "id": "go-vendor-core-imports-leaf-contract",
+      "path": "cases/go-vendor-core-imports-leaf-contract/case.json",
+      "sha256": "c0ba677300afc69c09f1855e878cee28e457c88969911796813d9b46990a423e"
     },
     {
       "id": "go-vendor-module-contract",

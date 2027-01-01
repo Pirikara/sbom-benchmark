@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "id": "nuget-cache-recorded-origins-contract",
+  "title": "NuGet global package cache recorded feed origins",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "installed-prefix",
+    "files": [
+      {
+        "path": "input/.nuget/packages/benchmark.alpha/1.2.3/.nupkg.metadata",
+        "sha256": "deb16ef7dc8041ed4d673c9c24fbbeca156aab8e5dc9ae9679ca0d1cdd7be4e1"
+      },
+      {
+        "path": "input/.nuget/packages/benchmark.alpha/1.2.3/benchmark.alpha.nuspec",
+        "sha256": "bcb983e5c5201ec984e85a356096ed5d9010ebad7bc9caadcd5783476e8d35f2"
+      },
+      {
+        "path": "input/.nuget/packages/benchmark.beta/2.4.0/.nupkg.metadata",
+        "sha256": "eaf6b98db9b3665bd7b124edc4d6501196c0ac3a56048672f819b565627f916e"
+      },
+      {
+        "path": "input/.nuget/packages/benchmark.beta/2.4.0/benchmark.beta.nuspec",
+        "sha256": "7f7b9a238caaa2fbb8d77bf843b179d67b6dd92a4915f9465d720f605a42a95e"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "3384ab37ae50e9084abac5336fdb9b22fd1c938ef6d832bec336f61362a051d7"
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "A pinned NuGet restore of two first-party synthetic packages into an empty cache generated the four input files. The packages were served from two fixed loopback service indexes. The exact cache bytes, capture context and install observations are frozen for offline interpretation.",
+    "specifications": [
+      "https://learn.microsoft.com/en-us/nuget/concepts/troubleshooting-installed-packages#nupkgmetadata-file-in-global-packages-folder",
+      "https://learn.microsoft.com/en-us/nuget/concepts/package-installation-directories",
+      "https://learn.microsoft.com/en-us/nuget/api/package-base-address-resource"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/.nuget/packages/benchmark.alpha/1.2.3/.nupkg.metadata",
+      "sha256": "deb16ef7dc8041ed4d673c9c24fbbeca156aab8e5dc9ae9679ca0d1cdd7be4e1",
+      "method": {
+        "entrypoint": "sandbox-exec",
+        "arguments": [
+          "-f",
+          "loopback.sb",
+          "dotnet",
+          "restore",
+          "App.csproj",
+          "--configfile",
+          "NuGet.Config",
+          "--packages",
+          ".nuget/packages",
+          "--no-http-cache",
+          "--verbosity",
+          "normal",
+          "-p:NuGetAudit=false"
+        ]
+      },
+      "claim": "NuGet wrote this cache marker and recorded the alpha service index for Benchmark.Alpha 1.2.3."
+    },
+    {
+      "path": "input/.nuget/packages/benchmark.alpha/1.2.3/benchmark.alpha.nuspec",
+      "sha256": "bcb983e5c5201ec984e85a356096ed5d9010ebad7bc9caadcd5783476e8d35f2",
+      "method": {
+        "entrypoint": "sandbox-exec",
+        "arguments": [
+          "-f",
+          "loopback.sb",
+          "dotnet",
+          "restore",
+          "App.csproj",
+          "--configfile",
+          "NuGet.Config",
+          "--packages",
+          ".nuget/packages",
+          "--no-http-cache",
+          "--verbosity",
+          "normal",
+          "-p:NuGetAudit=false"
+        ]
+      },
+      "claim": "NuGet extracted the synthetic package manifest, retaining the literal ID Benchmark.Alpha and version 1.2.3."
+    },
+    {
+      "path": "input/.nuget/packages/benchmark.beta/2.4.0/.nupkg.metadata",
+      "sha256": "eaf6b98db9b3665bd7b124edc4d6501196c0ac3a56048672f819b565627f916e",
+      "method": {
+        "entrypoint": "sandbox-exec",
+        "arguments": [
+          "-f",
+          "loopback.sb",
+          "dotnet",
+          "restore",
+          "App.csproj",
+          "--configfile",
+          "NuGet.Config",
+          "--packages",
+          ".nuget/packages",
+          "--no-http-cache",
+          "--verbosity",
+          "normal",
+          "-p:NuGetAudit=false"
+        ]
+      },
+      "claim": "NuGet wrote this cache marker and recorded the beta service index for Benchmark.Beta 2.4.0."
+    },
+    {
+      "path": "input/.nuget/packages/benchmark.beta/2.4.0/benchmark.beta.nuspec",
+      "sha256": "7f7b9a238caaa2fbb8d77bf843b179d67b6dd92a4915f9465d720f605a42a95e",
+      "method": {
+        "entrypoint": "sandbox-exec",
+        "arguments": [
+          "-f",
+          "loopback.sb",
+          "dotnet",
+          "restore",
+          "App.csproj",
+          "--configfile",
+          "NuGet.Config",
+          "--packages",
+          ".nuget/packages",
+          "--no-http-cache",
+          "--verbosity",
+          "normal",
+          "-p:NuGetAudit=false"
+        ]
+      },
+      "claim": "NuGet extracted the synthetic package manifest, retaining the literal ID Benchmark.Beta and version 2.4.0."
+    },
+    {
+      "path": "evidence/App.csproj",
+      "sha256": "8a81ae1c9a872535f016f08e3c4d90f679a88bcd3b3ab32c2a7fdfcfbbe2a2dc",
+      "method": "authored restore input",
+      "claim": "The synthetic project references exactly two PackageReference packages at fixed versions."
+    },
+    {
+      "path": "evidence/NuGet.Config",
+      "sha256": "d74185273345320ed7f53931046049da673f8d99e85f5d54e30baf340a03277f",
+      "method": "authored restore input",
+      "claim": "Exact source maps and local-only service indexes constrain the capture restore. Per-package source attribution comes from the extracted cache markers."
+    },
+    {
+      "path": "evidence/restore.json",
+      "sha256": "ff01c24f2791a717ed83f87181969f4ce9d4808cd6aa830154b6bd634b5a53fa",
+      "method": {
+        "entrypoint": "sandbox-exec",
+        "arguments": [
+          "-f",
+          "loopback.sb",
+          "dotnet",
+          "restore",
+          "App.csproj",
+          "--configfile",
+          "NuGet.Config",
+          "--packages",
+          ".nuget/packages",
+          "--no-http-cache",
+          "--verbosity",
+          "normal",
+          "-p:NuGetAudit=false"
+        ]
+      },
+      "claim": "The recorded environment, feed requests and NuGet install observations corroborate the two cache markers."
+    }
+  ],
+  "limitations": [
+    "The installed-metadata population covers only the supplied cache records and their adjacent package manifests.",
+    "Recorded origins compare the feed service-index URL in each marker at cache population time. The assertion is limited to that feed and the supplied record.",
+    "Only the listed metrics are scored. Feed reachability, upstream publishing identity, archive authentication, dependency edges and runtime installation are outside the case scope."
+  ]
+}

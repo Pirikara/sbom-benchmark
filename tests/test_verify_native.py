@@ -297,26 +297,53 @@ class PythonInstalledMetadata(unittest.TestCase):
 
 
 class GoVendor(unittest.TestCase):
+    def package_rows(self, inputs, requirements):
+        return [
+            dict(ImportPath=name, Dir=str(inputs/'vendor'/name), GoFiles=['package.go'],
+                 Module=dict(Path=name, Version=version))
+            for name, version in sorted(requirements)
+        ]
+
     def test_vendor_manifest_and_source_directories_must_agree(self):
         original = verify_native.CASES/'go-vendor-none-contract'
         requirements = {(package['name'], package['version'])
                         for package in verify_native.population(original, 'golang')['packages']}
         package = 'modules.example.invalid/benchmark-leaf'
-        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'command', return_value=''):
+        with tempfile.TemporaryDirectory() as tmp:
             inputs = Path(tmp)/'input'
             shutil.copytree(original/'input', inputs)
             manifest = inputs/'vendor/modules.txt'
             baseline = manifest.read_text()
-            verify_native.check_go_vendor(inputs, requirements)
+            output = '\n'.join(map(json.dumps, self.package_rows(inputs, requirements)))
+            with patch.object(verify_native, 'command', side_effect=['', output]):
+                self.assertEqual(verify_native.check_go_vendor(inputs, requirements), set())
 
             manifest.write_text(baseline.replace(f'\n{package}\n', '\n'))
-            with self.assertRaisesRegex(ValueError, 'files-only.*benchmark-leaf'):
+            with patch.object(verify_native, 'command', return_value=''), \
+                    self.assertRaisesRegex(ValueError, 'files-only.*benchmark-leaf'):
                 verify_native.check_go_vendor(inputs, requirements)
 
             manifest.write_text(baseline)
             (inputs/'vendor'/package/'package.go').unlink()
-            with self.assertRaisesRegex(ValueError, 'listed-only.*benchmark-leaf'):
+            with patch.object(verify_native, 'command', return_value=''), \
+                    self.assertRaisesRegex(ValueError, 'listed-only.*benchmark-leaf'):
                 verify_native.check_go_vendor(inputs, requirements)
+
+    def test_vendor_imports_use_original_reported_module_ownership(self):
+        inputs = verify_native.CASES/'go-vendor-core-imports-leaf-contract/input'
+        core = 'modules.example.invalid/benchmark-core', 'v1.2.3'
+        leaf = 'modules.example.invalid/benchmark-leaf', 'v1.4.0'
+        requirements = {core, leaf}
+        rows = self.package_rows(inputs, requirements)
+        rows[0]['Imports'] = [leaf[0]]
+        output = '\n'.join(map(json.dumps, rows))
+        with patch.object(verify_native, 'command', side_effect=['', output]):
+            self.assertEqual(verify_native.check_go_vendor(inputs, requirements), {(core, leaf)})
+        rows[0]['Imports'] = ['modules.example.invalid/unlisted']
+        output = '\n'.join(map(json.dumps, rows))
+        with patch.object(verify_native, 'command', side_effect=['', output]), \
+                self.assertRaisesRegex(ValueError, 'unexpected import'):
+            verify_native.check_go_vendor(inputs, requirements)
 
 
 class DenoV2V3(unittest.TestCase):
@@ -1075,6 +1102,30 @@ def target(framework, version, rid=None):
             dict(type='package', name='Tools', version='5.0.0', dependencies=[]),
         ],
     }
+
+
+class NuGetCache(unittest.TestCase):
+    def test_swapped_recorded_origins_change_the_result_with_the_same_coordinates(self):
+        original = verify_native.CASES/'nuget-cache-recorded-origins-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
+            shutil.copytree(original, home)
+            inputs = home/'input'
+            row, = verify_native.verify_nuget_cache()
+            self.assertEqual(row['checked'], ['coordinates', 'recorded_origins'])
+            coordinates, origins = verify_native.read_nuget_cache.nuget_cache_graph(inputs)
+            first, second = sorted(inputs.rglob('.nupkg.metadata'))
+            left, right = (verify_native.read(path) for path in (first, second))
+            self.assertNotEqual(left['source'], right['source'])
+            left['source'], right['source'] = right['source'], left['source']
+            first.write_text(json.dumps(left))
+            second.write_text(json.dumps(right))
+
+            swapped_coordinates, swapped_origins = verify_native.read_nuget_cache.nuget_cache_graph(inputs)
+            self.assertEqual(swapped_coordinates, coordinates)
+            self.assertEqual({locator for _, locator in swapped_origins}, {locator for _, locator in origins})
+            with self.assertRaisesRegex(ValueError, 'recorded origins'):
+                list(verify_native.verify_nuget_cache())
 
 
 class NuGetGraph(unittest.TestCase):

@@ -26,12 +26,14 @@ from packaging.utils import canonicalize_name
 if __name__ == '__main__' and not __package__:
     import read_conan, read_hackage, read_pub, read_renv, read_shards, read_wordpress
     import read_maven_declarations, read_maven_exclusions, read_maven_local
-    import read_mix, read_npm_installed, read_nuget_packages_config, read_pnpm_runtime, read_uv_static
+    import read_mix, read_npm_installed, read_nuget_cache, read_nuget_packages_config
+    import read_pnpm_runtime, read_uv_static
     import read_pdm, read_pear, read_pipenv, read_pyproject, read_rebar, read_requirements
 else:
     from tools import read_conan, read_hackage, read_pub, read_renv, read_shards, read_wordpress
     from tools import read_maven_declarations, read_maven_exclusions, read_maven_local
-    from tools import read_mix, read_npm_installed, read_nuget_packages_config, read_pnpm_runtime, read_uv_static
+    from tools import read_mix, read_npm_installed, read_nuget_cache, read_nuget_packages_config
+    from tools import read_pnpm_runtime, read_uv_static
     from tools import read_pdm, read_pear, read_pipenv, read_pyproject, read_rebar, read_requirements
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -409,12 +411,14 @@ def check_go_vendor(input_root, requirements, **env):
     vendor = input_root/'vendor'
     manifest = vendor/'modules.txt'
     lines = manifest.read_text().splitlines()
+    env = {**env, 'GOPROXY': 'off', 'GOWORK': 'off', 'GOTOOLCHAIN': 'local',
+           'GOFLAGS': '', 'GOENV': 'off', 'GONOPROXY': 'none', 'GOSUMDB': 'off',
+           'GOVCS': '*:off', 'GOOS': 'linux', 'GOARCH': 'amd64', 'CGO_ENABLED': '0'}
     # Module listing checks Go's own requirement and replacement consistency.
-    command('go', '-C', input_root, 'list', '-mod=vendor', '-m',
-            GOFLAGS='', GOENV='off', GONOPROXY='none', GOSUMDB='off', **env)
+    command('go', '-C', input_root, 'list', '-mod=vendor', '-m', **env)
 
     module = None
-    listed, vendored_modules = set(), set()
+    listed = {}
     for line in lines:
         if line.startswith('# '):
             module = tuple(line[2:].partition(' => ')[0].split())
@@ -423,15 +427,44 @@ def check_go_vendor(input_root, requirements, **env):
                 raise ValueError(f'{manifest}: package {line} does not belong to a required module header')
             if line in listed:
                 raise ValueError(f'{manifest}: duplicate listed package {line}')
-            listed.add(line)
-            vendored_modules.add(module)
+            listed[line] = module
 
-    sources = {file.parent.relative_to(vendor).as_posix() for file in vendor.rglob('*.go') if file.is_file()}
-    if listed != sources:
+    sources = {}
+    for file in vendor.rglob('*.go'):
+        if file.is_file():
+            package = file.parent.relative_to(vendor).as_posix()
+            sources.setdefault(package, set()).add(file.name)
+    if listed.keys() != sources.keys():
         raise ValueError(f'{manifest}: listed packages and vendor source directories differ: '
-                         f'listed-only {sorted(listed - sources)}, files-only {sorted(sources - listed)}')
-    if vendored_modules != requirements:
+                         f'listed-only {sorted(listed.keys() - sources.keys())}, '
+                         f'files-only {sorted(sources.keys() - listed.keys())}')
+    if set(listed.values()) != requirements:
         raise ValueError(f'{manifest}: each required module in this fixture must supply a listed package')
+
+    output = command('go', '-C', input_root, 'list', '-mod=vendor',
+                     '-json=ImportPath,Dir,GoFiles,Module,Imports', *sorted(listed), **env)
+    decoder = json.JSONDecoder()
+    seen, edges = set(), set()
+    output = output.lstrip()
+    while output:
+        record, end = decoder.raw_decode(output)
+        output = output[end:].lstrip()
+        package, owner = record['ImportPath'], record.get('Module', {})
+        coord = owner.get('Path'), owner.get('Version')
+        if package in seen or listed.get(package) != coord:
+            raise ValueError(f'{manifest}: unexpected package or module ownership for {package}')
+        if (Path(record['Dir']).resolve() != vendor.resolve()/package
+                or set(record.get('GoFiles', [])) != sources[package]):
+            raise ValueError(f'{manifest}: Go source files differ for package {package}')
+        seen.add(package)
+        for target in record.get('Imports', []):
+            if target not in listed:
+                raise ValueError(f'{manifest}: unexpected import {target!r} from {package}')
+            if listed[target] != coord:
+                edges.add((coord, listed[target]))
+    if seen != listed.keys():
+        raise ValueError(f'{manifest}: Go did not report every listed package')
+    return edges
 
 
 def verify_go():
@@ -462,15 +495,17 @@ def verify_go():
                 new = by_version.get(coord) or by_version.get((coord[0], None))
                 if new:
                     replacements.add((coord, new['Path'], new.get('Version')))
+        edges = None
         if home.name.startswith('go-vendor-'):
             module, = modules
-            check_go_vendor(module.parent, coordinates, **env)
+            edges = check_go_vendor(module.parent, coordinates, **env)
         forbidden = None
         # Both metadata sources are present in the contracts with literal exclusion evidence.
         if excluded and history:
             replacement_targets = {(target, version) for _, target, version in replacements if version is not None}
             forbidden = (excluded | history | replacement_targets) - coordinates
-        yield check(home, 'golang', coordinates, direct=direct, replacements=replacements, forbidden=forbidden)
+        yield check(home, 'golang', coordinates, direct=direct, edges=edges,
+                    replacements=replacements, forbidden=forbidden)
 
 
 def verify_bundler():
@@ -781,6 +816,13 @@ def verify_nuget_archives():
         row = check(home, 'nuget', coordinates, direct=None, edges=set(), origins=set(),
                     forbidden=forbidden - coordinates)
         yield check_archive_fields(home, 'nuget', row, observed)
+
+
+def verify_nuget_cache():
+    for inputs in CASES.glob('nuget-cache-*-contract/input'):
+        coordinates, origins = read_nuget_cache.nuget_cache_graph(inputs)
+        yield check(inputs.parent, 'nuget', coordinates, direct=None, recorded_origins=origins,
+                    lifecycle='installed-metadata')
 
 
 def npm_archive(path):
@@ -2381,7 +2423,8 @@ if __name__ == '__main__':
                    'mixed-same-name-origins-contract/input/uv.lock')),
                ('pnpm-runtime', verify_pnpm_runtime),
                ('poetry', verify_poetry), ('gradle', verify_gradle), ('jvm-archives', verify_jvm_archives),
-               ('nuget-archives', verify_nuget_archives), ('npm-archives', verify_npm_archives),
+               ('nuget-archives', verify_nuget_archives), ('nuget-cache', verify_nuget_cache),
+               ('npm-archives', verify_npm_archives),
                ('python-zip-archives', verify_python_zip_archives), ('python-sdist-archives', verify_python_sdist_archives),
                ('python-origins', verify_python_origins), ('python-installed', verify_python_installed),
                ('deno-v2', lambda: verify_deno('2')), ('deno-v3', lambda: verify_deno('3')),

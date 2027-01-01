@@ -1,0 +1,97 @@
+{
+  "observed_at": "2027-01-01T07:20:04+00:00",
+  "host_platform": "Darwin 26.6.2 arm64",
+  "sdk_selection": {
+    "sdk": {
+      "version": "10.0.100",
+      "rollForward": "latestPatch"
+    }
+  },
+  "dotnet_sdk_version": "10.0.107",
+  "nuget_version": "7.0.3.0",
+  "command": {
+    "entrypoint": "sandbox-exec",
+    "arguments": [
+      "-f",
+      "loopback.sb",
+      "dotnet",
+      "restore",
+      "App.csproj",
+      "--configfile",
+      "NuGet.Config",
+      "--packages",
+      ".nuget/packages",
+      "--no-http-cache",
+      "--verbosity",
+      "normal",
+      "-p:NuGetAudit=false"
+    ]
+  },
+  "environment": {
+    "DOTNET_CLI_HOME": "<capture-root>/dotnet-home",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE": "true",
+    "DOTNET_NOLOGO": "1",
+    "DOTNET_SYSTEM_NET_DISABLEIPV6": "1",
+    "DOTNET_CLI_UI_LANGUAGE": "en-US",
+    "NUGET_HTTP_CACHE_PATH": "<capture-root>/http-cache",
+    "NUGET_PACKAGES": "<capture-root>/.nuget/packages",
+    "NO_PROXY": "127.0.0.1",
+    "no_proxy": "127.0.0.1"
+  },
+  "isolation": "Fresh capture directory and NuGet caches. The only configured HTTP sources were the two loopback feeds in NuGet.Config. The macOS process sandbox limited outbound sockets to the loopback fixture port.",
+  "loopback_policy": "(version 1) (allow default) (deny network*) (allow network-outbound (remote ip \"localhost:48765\"))",
+  "loopback_service_indexes": [
+    "http://127.0.0.1:48765/alpha/index.json",
+    "http://127.0.0.1:48765/beta/index.json"
+  ],
+  "http_requests": [
+    {
+      "method": "GET",
+      "path": "/alpha/index.json",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/beta/index.json",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/beta/flat/benchmark.beta/index.json",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/alpha/flat/benchmark.alpha/index.json",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/alpha/flat/benchmark.alpha/1.2.3/benchmark.alpha.1.2.3.nupkg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/beta/flat/benchmark.beta/2.4.0/benchmark.beta.2.4.0.nupkg",
+      "status": 200
+    }
+  ],
+  "restore_exit_code": 0,
+  "synthetic_inputs": "Each first-party ZIP contained its nuspec, OPC metadata and a lib/net10.0/_._ placeholder. Only extracted manifest and marker bytes enter the benchmark input.",
+  "restore_output_excerpt": [
+    {
+      "package": "Benchmark.Alpha",
+      "version": "1.2.3",
+      "synthetic_archive_sha256": "063812cde08964f022cf8cca1e0f60b6ff978b7de44fb31dd73a3288869183d7",
+      "stdout_install_line": "Installed Benchmark.Alpha 1.2.3 from http://127.0.0.1:48765/alpha/index.json to <capture-root>/.nuget/packages/benchmark.alpha/1.2.3 with content hash VZr3yG6ncxOJesa+NS82WQZYncbvGzuaDdugMk8zyGc4spVS6l42yyMllcCMONW4n7W1bnRVCQJE7iyvpeE6rg==."
+    },
+    {
+      "package": "Benchmark.Beta",
+      "version": "2.4.0",
+      "synthetic_archive_sha256": "f2e02f0288792ac4c184893dcbf7e748c0ee8334d8bda3c69edfa2ec9af33eec",
+      "stdout_install_line": "Installed Benchmark.Beta 2.4.0 from http://127.0.0.1:48765/beta/index.json to <capture-root>/.nuget/packages/benchmark.beta/2.4.0 with content hash YHPam+IKt9ihnOx7BAfFp75kcJmZ+zLJlQ/HwBZlSpeEqYFO1GTz2RVaWvnoUgE+klzR0NpqQb6PlUZBaC5lpA==."
+    }
+  ],
+  "excerpt_normalization": "The scratch directory in the two installation lines is replaced by <capture-root>."
+}
