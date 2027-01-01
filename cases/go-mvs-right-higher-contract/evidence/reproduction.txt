@@ -1,0 +1,27 @@
+Use Go 1.27.4 in a disposable scratch directory with a new project and proxy.
+Copy root.mod to project/go.mod. Populate the following paths in the file proxy.
+
+modules.example.invalid/benchmark-left/@v/v1.0.0.mod   <- left.mod
+modules.example.invalid/benchmark-right/@v/v1.0.0.mod  <- right.mod
+modules.example.invalid/benchmark-core/@v/v1.1.0.mod   <- core.mod
+modules.example.invalid/benchmark-core/@v/v1.2.0.mod   <- core.mod
+
+For each .mod write the matching .info file containing a JSON object
+with the corresponding Version and Time "2020-01-01T00:00:00Z".
+No .zip, source package or version list files are needed.
+
+From the scratch directory, set these environment variables before running Go.
+
+export GOENV=off GOFLAGS='' GOWORK=off GOTOOLCHAIN=local
+export GOSUMDB=off GOPRIVATE='' GONOPROXY=none
+export GOPROXY="file://$PWD/proxy" GOMODCACHE="$PWD/modcache" GOCACHE="$PWD/gocache"
+
+cd project
+go mod graph > ../module-graph.txt
+go list -mod=mod -m -json=Path,Version,Main,Indirect,GoVersion all > ../native.json
+
+Keep module-graph.txt byte-for-byte. Decode native.json as a sequence of
+JSON objects and put them in a single "modules" array in the same order.
+Serialize the resulting object with two-space indentation and a final newline
+as selected-modules.json.
+The two native commands leave the scratch project manifest intact.

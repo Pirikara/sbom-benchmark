@@ -1,0 +1,25 @@
+{
+  "modules": [
+    {
+      "Path": "modules.example.invalid/benchmark-app",
+      "Main": true,
+      "GoVersion": "1.16"
+    },
+    {
+      "Path": "modules.example.invalid/benchmark-core",
+      "Version": "v1.2.0",
+      "Indirect": true,
+      "GoVersion": "1.16"
+    },
+    {
+      "Path": "modules.example.invalid/benchmark-left",
+      "Version": "v1.0.0",
+      "GoVersion": "1.16"
+    },
+    {
+      "Path": "modules.example.invalid/benchmark-right",
+      "Version": "v1.0.0",
+      "GoVersion": "1.16"
+    }
+  ]
+}

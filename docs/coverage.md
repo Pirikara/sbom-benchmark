@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 781 cases are minimized first-party metadata fixtures, not real projects.
+These 783 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -562,6 +562,8 @@ unscored unless a population explicitly defines them.
 | cargo | cargo interaction: git, split, workspace, renamed, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-48-contract](../cases/cargo-interactions-48-contract/case.json) |
 | go-vendor | go vendor metadata: none, single, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-vendor-none-contract](../cases/go-vendor-none-contract/case.json) |
 | go-vendor | A vendored core package imports leaf while the module inventory and vendor index stay fixed. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-vendor-core-imports-leaf-contract](../cases/go-vendor-core-imports-leaf-contract/case.json) |
+| go-mvs | The left parent requires the selected higher core version in the exact requirement graph. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, forbidden_packages | [go-mvs-left-higher-contract](../cases/go-mvs-left-higher-contract/case.json) |
+| go-mvs | The right parent requires the selected higher core version in the exact requirement graph. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies, forbidden_packages | [go-mvs-right-higher-contract](../cases/go-mvs-right-higher-contract/case.json) |
 | go-vendor | go vendor metadata: module, single, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-vendor-module-contract](../cases/go-vendor-module-contract/case.json) |
 | go-vendor | go vendor metadata: local, single, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-vendor-local-contract](../cases/go-vendor-local-contract/case.json) |
 
@@ -855,7 +857,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | deb | 8 | 4 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | gem | 30 | 25 | 17 | 21 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| golang | 83 | 79 | 81 | 79 | 0 | 0 | 0 | 79 | 0 | 0 | 0 |
+| golang | 85 | 81 | 83 | 79 | 0 | 0 | 0 | 79 | 0 | 0 | 0 |
 | hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | helm | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

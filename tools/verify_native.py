@@ -24,13 +24,13 @@ from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
 
 if __name__ == '__main__' and not __package__:
-    import read_conan, read_gradle_module, read_hackage, read_pub, read_renv, read_shards, read_wordpress
+    import read_conan, read_go_mvs, read_gradle_module, read_hackage, read_pub, read_renv, read_shards, read_wordpress
     import read_lock_exclusions, read_maven_declarations, read_maven_exclusions, read_maven_local
     import read_mix, read_npm_installed, read_nuget_cache, read_nuget_packages_config
     import read_pnpm_runtime, read_uv_static
     import read_pdm, read_pear, read_pipenv, read_pyproject, read_rebar, read_requirements
 else:
-    from tools import read_conan, read_gradle_module, read_hackage, read_pub, read_renv, read_shards, read_wordpress
+    from tools import read_conan, read_go_mvs, read_gradle_module, read_hackage, read_pub, read_renv, read_shards, read_wordpress
     from tools import read_lock_exclusions, read_maven_declarations, read_maven_exclusions, read_maven_local
     from tools import read_mix, read_npm_installed, read_nuget_cache, read_nuget_packages_config
     from tools import read_pnpm_runtime, read_uv_static
@@ -508,6 +508,11 @@ def verify_go():
     # Check literal requirements. Vendor contracts also assert agreement with go.mod.
     env = dict(GOPROXY='off', GOWORK='off', GOTOOLCHAIN='local')
     for home in sorted(CASES.glob('go-*-contract')):
+        if home.name.startswith('go-mvs-'):
+            coordinates, edges, scopes, forbidden = read_go_mvs.go_mvs_graph(home / 'input')
+            yield check(home, 'golang', coordinates, direct={coord for coord, _, _ in scopes},
+                        edges=edges, scopes=scopes, forbidden=forbidden, lifecycle='resolved-declaration')
+            continue
         coordinates, direct, replacements = set(), set(), set()
         excluded, history = set(), set()
         modules = sorted((home / 'input').rglob('go.mod'))

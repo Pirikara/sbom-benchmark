@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 781 independently authored, minimized metadata
-contracts. There are 797 cases in total. Package inventories cover 60 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 783 independently authored, minimized metadata
+contracts. There are 799 cases in total. Package inventories cover 61 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -75,7 +75,9 @@ and expectations. This exhausts the selected models, not each format's entire
 specification. Additional contracts cover Workspace links, equal-coordinate
 source records, mixed ecosystems, pinned root scopes and empty inventories.
 Go contracts separate requirement identities from local/module replacements,
-checksum-only history and unused exclusions. Cargo contracts check explicit
+checksum-only history and unused exclusions. The Go MVS pair uses a captured
+module build list and exact versioned requirements to check which parent requires
+the selected version. Cargo contracts check explicit
 Workspace members, renamed dependencies and potential optional/target scopes.
 See the coverage inventory for exact boundaries.
 

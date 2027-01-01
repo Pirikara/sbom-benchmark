@@ -1,0 +1,5 @@
+modules.example.invalid/benchmark-app go@1.16
+modules.example.invalid/benchmark-app modules.example.invalid/benchmark-left@v1.0.0
+modules.example.invalid/benchmark-app modules.example.invalid/benchmark-right@v1.0.0
+modules.example.invalid/benchmark-left@v1.0.0 modules.example.invalid/benchmark-core@v1.2.0
+modules.example.invalid/benchmark-right@v1.0.0 modules.example.invalid/benchmark-core@v1.1.0
