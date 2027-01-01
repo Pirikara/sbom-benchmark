@@ -1,0 +1,15 @@
+Gradle 9.4.1
+Launcher JVM:  17.0.19 (Homebrew 17.0.19+0)
+OS:            Mac OS X 26.6.2 aarch64
+OBSERVED baseline compileClasspath consumer -> invalid.example:benchmark-library:1.0.0 [dependency, apiElements]
+OBSERVED baseline compileClasspath invalid.example:benchmark-library:1.0.0 -> invalid.example:benchmark-api:1.2.3 [dependency, apiElements]
+OBSERVED baseline runtimeClasspath consumer -> invalid.example:benchmark-library:1.0.0 [dependency, runtimeElements]
+OBSERVED baseline runtimeClasspath invalid.example:benchmark-library:1.0.0 -> invalid.example:benchmark-api:1.2.3 [dependency, runtimeElements]
+OBSERVED baseline runtimeClasspath invalid.example:benchmark-library:1.0.0 -> invalid.example:benchmark-runtime:2.3.4 [dependency, runtimeElements]
+OBSERVED control compileClasspath consumer -> invalid.example:benchmark-library:1.0.0 [dependency, apiElements]
+OBSERVED control compileClasspath invalid.example:benchmark-library:1.0.0 -> invalid.example:benchmark-api:1.2.3 [dependency, apiElements]
+OBSERVED control runtimeClasspath consumer -> invalid.example:benchmark-constraint:3.4.5 [dependency, runtimeElements]
+OBSERVED control runtimeClasspath consumer -> invalid.example:benchmark-library:1.0.0 [dependency, runtimeElements]
+OBSERVED control runtimeClasspath invalid.example:benchmark-library:1.0.0 -> invalid.example:benchmark-api:1.2.3 [dependency, runtimeElements]
+OBSERVED control runtimeClasspath invalid.example:benchmark-library:1.0.0 -> invalid.example:benchmark-constraint:3.4.5 [constraint, runtimeElements]
+OBSERVED control runtimeClasspath invalid.example:benchmark-library:1.0.0 -> invalid.example:benchmark-runtime:2.3.4 [dependency, runtimeElements]

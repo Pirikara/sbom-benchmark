@@ -326,7 +326,7 @@ def validate(root):
                 if fp.name.endswith(('.toml', '.py.lock', '.pyw.lock')) or fp.name in {'Cargo.lock','uv.lock','poetry.lock'}:
                     try: tomllib.loads(fp.read_text())
                     except (ValueError,UnicodeError) as error: raise InvalidCorpus('invalid TOML fixture: '+str(fp)) from error
-                elif (fp.name.endswith('.sbt.lock') or fp.suffix == '.json'
+                elif (fp.name.endswith('.sbt.lock') or fp.suffix in {'.json', '.module'}
                       or fp.name in {'Pipfile.lock', 'bun.lock', 'deno.lock', 'renv.lock',
                                      'Package.resolved', 'conan.lock', '.nupkg.metadata'}):
                     load(fp)

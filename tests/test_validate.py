@@ -485,6 +485,14 @@ class CorpusTests(unittest.TestCase):
                 with self.assertRaisesRegex(corpus.InvalidCorpus, error):
                     corpus.validate(self.root)
 
+    def test_gradle_module_metadata_rejects_duplicate_json_keys_after_rehash(self):
+        self.reset_case('gradle-module-metadata-contract')
+        path, = (self.home/'input').glob('*.module')
+        self.change_input(path.relative_to(self.home).as_posix(),
+                          '{"formatVersion":"1.1","formatVersion":"1.1"}')
+        with self.assertRaisesRegex(corpus.InvalidCorpus, 'duplicate JSON key'):
+            corpus.validate(self.root)
+
     def test_invalid_bom_pom_with_updated_hashes_fails(self):
         self.reset_case('maven-local-bom-default-contract')
         self.change_input('input/repo/org/benchmark/benchmark-bom/1.0.0/benchmark-bom-1.0.0.pom', '<project>')

@@ -367,6 +367,11 @@
       "sha256": "ee5e3ea2b86e79c7e39e04cb6661e1c7786e7b661d51d41c023aca5560a13dea"
     },
     {
+      "id": "gradle-module-metadata-contract",
+      "path": "cases/gradle-module-metadata-contract/case.json",
+      "sha256": "2931c46f3c87c2b3ec7c2d3e74d6a51cc1931df627a703f6c2c282cdf2a69e70"
+    },
+    {
       "id": "pub-hosted-git-path-contract",
       "path": "cases/pub-hosted-git-path-contract/case.json",
       "sha256": "35d8337c5bce09db0b6747efb2ac3d2787048c64593e17f2d43f8a1f1496642b"
