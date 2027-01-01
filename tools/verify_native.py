@@ -1724,6 +1724,49 @@ def verify_maven(maven_home):
         yield check(home, 'maven', coords, direct=coords, scopes={(c, 'maven', s) for c, s in scopes})
 
 
+def maven_tree(path):
+    coordinates, edges, scopes = set(), set(), set()
+    node_fields = {'groupId', 'artifactId', 'version', 'type', 'classifier', 'scope', 'optional', 'children'}
+
+    def visit(node, parent=None, *, project=False):
+        if not isinstance(node, dict) or node.keys() - node_fields:
+            raise ValueError(f'{path}: unsupported Maven tree node')
+        group, artifact, version = (node[key] for key in ('groupId', 'artifactId', 'version'))
+        if not all(isinstance(value, str) and value for value in (group, artifact, version)):
+            raise ValueError(f'{path}: incomplete Maven tree coordinate')
+        coordinate = f'{group}:{artifact}', version
+        scope = node['scope']
+        if project:
+            if scope != '':
+                raise ValueError(f'{path}: expected a Maven project node')
+        else:
+            if scope not in ('compile', 'runtime', 'test', 'provided', 'system'):
+                raise ValueError(f'{path}: unsupported Maven scope {scope!r}')
+            coordinates.add(coordinate)
+            if parent is None:
+                scopes.add((coordinate, 'maven', scope))
+            else:
+                edges.add((parent, coordinate))
+        children = node.get('children', [])
+        if not isinstance(children, list):
+            raise ValueError(f'{path}: invalid Maven tree children')
+        for child in children:
+            visit(child, None if project else coordinate)
+
+    visit(read(path), project=True)
+    return coordinates, edges, scopes
+
+
+def verify_maven_tree():
+    for path in sorted(CASES.glob('maven-tree-*-contract/input/dependency-tree.json')):
+        if any(other.is_file() and other != path for other in path.parent.rglob('*')):
+            raise ValueError(f'{path}: expected a standalone Maven tree')
+        coordinates, edges, scopes = maven_tree(path)
+        # The supported tree fields contain no declared package origins.
+        yield check(path.parents[1], 'maven', coordinates, direct={coord for coord, _, _ in scopes},
+                    edges=edges, scopes=scopes, origins=set(), lifecycle='resolved-declaration')
+
+
 def gradle_coordinate(value):
     group, artifact, version = value.split(':')
     if not all((group, artifact, version)):
@@ -1843,7 +1886,7 @@ if __name__ == '__main__':
                ('deno-v2', lambda: verify_deno('2')), ('deno-v3', lambda: verify_deno('3')),
                ('deno-v4', lambda: verify_deno('4')), ('deno-v5', lambda: verify_deno('5')),
                ('bun-v2', verify_bun_v2), ('swiftpm', verify_swiftpm), ('apk-installed', verify_apk_installed),
-               ('helm', verify_helm)]
+               ('helm', verify_helm), ('maven-tree', verify_maven_tree)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:
