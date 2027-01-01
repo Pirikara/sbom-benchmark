@@ -1092,8 +1092,17 @@ projects the outer root references when lock metadata does not say. Input-record
 project identities and physical graph placement are not asserted. Feed mappings
 only restrict eligible endpoints: no per-package acquisition records are supplied.
 Therefore the origin assertions are negative, not positive feed provenance.
-Four single-framework cases check nearest-file selection, overrides, local
-properties and opting out of central package management. Two more exchange
+The optional `nuget-central` reader checks coordinates and framework-scoped
+roots in four single-framework cases. Its XML projection uses the closest
+supplied `Directory.Packages.props` and `Directory.Build.props` within the
+fixture. It handles literal properties, per-project version overrides,
+central opt-out and global package references. Unused central version entries
+do not supply roots. NuGet.Versioning identifies exact version requirements
+and leaves the release unknown for a range. See the input conventions in
+[Central Package Management](https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management)
+and [version ranges](https://learn.microsoft.com/en-us/nuget/concepts/package-versioning#version-ranges).
+
+Separate conditional test fixtures exchange
 the exact central versions assigned to net8.0 and net9.0. A further pair
 combines `Or` and `And` with a literal property. Changing that property
 switches the net9.0 pin while net8.0 and net10.0 keep their versions.

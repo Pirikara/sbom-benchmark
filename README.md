@@ -278,6 +278,12 @@ by framework and runtime identifier where scored. Roots come from framework
 groups in assets or `Direct` entries in locks, plus recorded project-to-package
 links. Feed origins remain outside this check.
 
+The same `--nuget-reader` option runs `nuget-central` on four single-framework
+cases. It reads central package versions, local build properties and project
+references from fixture XML and checks coordinates and framework-scoped roots.
+NuGet.Versioning identifies exact pins and ranges. The reader inspects the XML
+offline.
+
 Composer's package loader and dependency pool check both sections of
 `composer.lock`, including exact virtual matches and unsatisfied constraints.
 The reader compares ZIP URLs, Git URLs and revisions, and production/development

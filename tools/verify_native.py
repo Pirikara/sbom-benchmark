@@ -1339,6 +1339,21 @@ def verify_nuget(reader):
                     edges=edges, scopes={(c, 'nuget', s) for c, s in scopes})
 
 
+def verify_nuget_central(reader):
+    projects = {}
+    for home in sorted(CASES.glob('nuget-central-*-contract')):
+        project, = (path for path in (home/'input').rglob('*')
+                    if path.suffix in {'.csproj', '.vbproj'} and path.is_file())
+        projects[project] = home
+    paths = [path for project, home in projects.items() for path in (home/'input', project)]
+    declarations = json.loads(command('dotnet', reader, '--central', *paths))
+    for project, home in projects.items():
+        model = declarations[str(project)]
+        coordinates = {(row['name'], row['version']) for row in model['packages']}
+        scopes = {(coordinate, 'nuget', model['framework']) for coordinate in coordinates}
+        yield check(home, 'nuget', coordinates, direct=coordinates, scopes=scopes)
+
+
 def maven_scopes(projects, output):
     scopes = {path: set() for path in projects}
     for line in output.splitlines():
@@ -1475,7 +1490,7 @@ LIMITS = {
     'source_records': 'The reader does not verify each source location and its origins together.',
     'declared_origins': 'Origin checks cover Bundler, Cargo, npm v3, pnpm v6/v9, Yarn Berry, uv, Poetry, Composer and Rattler locks with supported sources.',
     'declared_distribution_urls': 'Standalone URL checks require supported lock records with explicit URLs.',
-    'dependency_edges': 'Go and Maven declarations, Gradle locks and Rattler PyPI records are checked without package edges.',
+    'dependency_edges': 'Go, Maven and NuGet declarations, Gradle locks and Rattler PyPI records are checked without package edges.',
     'forbidden_packages': 'The reader checks the inventory, not the basis for each exclusion.',
 }
 
@@ -1504,6 +1519,7 @@ if __name__ == '__main__':
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:
         readers.append(('nuget', lambda: verify_nuget(args.nuget_reader.resolve())))
+        readers.append(('nuget-central', lambda: verify_nuget_central(args.nuget_reader.resolve())))
     if args.composer_phar:
         readers.append(('composer', lambda: verify_composer(args.composer_phar.resolve())))
     if args.maven_home:

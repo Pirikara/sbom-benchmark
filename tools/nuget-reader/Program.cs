@@ -1,14 +1,23 @@
 using System.Text.Json;
 using NuGet.ProjectModel;
 
-// Read existing restore metadata only. Never load the project or invoke a restore.
-var results = args.ToDictionary(path => path, path => Path.GetFileName(path) switch
-{
-    "project.assets.json" => ReadAssets(path),
-    "packages.lock.json" => ReadPackagesLock(path),
-    _ => throw new InvalidDataException($"Unsupported NuGet input: {path}")
-});
+// Read restore metadata or literal central declarations without evaluating a project.
+var results = args.FirstOrDefault() == "--central"
+    ? ReadCentral(args[1..])
+    : args.ToDictionary(path => path, path => Path.GetFileName(path) switch
+    {
+        "project.assets.json" => ReadAssets(path),
+        "packages.lock.json" => ReadPackagesLock(path),
+        _ => throw new InvalidDataException($"Unsupported NuGet input: {path}")
+    });
 Console.Write(JsonSerializer.Serialize(results));
+
+static Dictionary<string, object> ReadCentral(string[] paths)
+{
+    if (paths.Length == 0 || paths.Length % 2 != 0)
+        throw new ArgumentException("Expected pairs of input directories and project paths.");
+    return paths.Chunk(2).ToDictionary(pair => pair[1], pair => CentralDeclarations.Read(pair[0], pair[1]));
+}
 
 static object ReadAssets(string path)
 {
