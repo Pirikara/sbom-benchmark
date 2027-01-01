@@ -807,6 +807,17 @@ Rattler's `PackageRecord` supplies installed coordinates, and its `MatchSpec`
 matches dependency targets within that prefix. Literal `url` values from
 `conda-meta` supply recorded archive origins.
 
+With `--debian`, `dpkg-query` reads the supplied status databases. The reader
+preserves version epochs, checks the exclusion of configuration-only records,
+and uses `dpkg --compare-versions` to find a unique installed target for each
+checked dependency. Versioned `Provides` entries supply comparison versions
+and point to the installed provider's coordinate. [Debian policy on relationships](https://www.debian.org/doc/debian-policy/ch-relationships.html)
+
+The same flag uses `dpkg-deb` to check the empty-payload archive. Its control
+member supplies the package coordinate and the explicit external dependency.
+The payload stream establishes the absence of additional contained packages.
+[dpkg-deb manual](https://manpages.debian.org/bookworm/dpkg/dpkg-deb.1.en.html)
+
 ## Scored fields by ecosystem
 
 Counts are scoped populations, not independent project samples or accuracy

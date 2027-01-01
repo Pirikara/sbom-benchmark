@@ -30,8 +30,8 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def command(*args, **env):
-    return subprocess.check_output(args, cwd=ROOT, text=True, timeout=60, env={**os.environ, **env})
+def command(*args, text=True, **env):
+    return subprocess.check_output(args, cwd=ROOT, text=text, timeout=60, env={**os.environ, **env})
 
 
 def population(home, ecosystem, *, lifecycle=None):
@@ -195,6 +195,93 @@ def verify_conda_installed():
                 edges.add((coordinate(record), coordinate(matches[0])))
         yield check(home, 'conda', {coordinate(record) for record in records}, direct=None, edges=edges,
                     recorded_origins=origins, lifecycle='installed-metadata')
+
+
+def dpkg_relationships(value):
+    if not value.strip():
+        return
+    for part in value.split(','):
+        match = re.fullmatch(
+            r'([a-z0-9][a-z0-9+.-]*)(?:\s*\((<<|<=|=|>=|>>)\s*([0-9][A-Za-z0-9.+:~-]*)\))?',
+            part.strip(),
+        )
+        if not match:
+            raise ValueError(f'unsupported Debian relationship: {part}')
+        yield match.groups()
+
+
+def dpkg_satisfies(version, operator, required):
+    if operator is None:
+        return True
+    if version is None:
+        return False
+    try:
+        command('dpkg', '--compare-versions', version, operator, required, LC_ALL='C')
+    except subprocess.CalledProcessError as error:
+        if error.returncode == 1:
+            return False
+        raise
+    return True
+
+
+def verify_dpkg_status():
+    fields = r'-f=${Package}\t${Version}\t${Status}\t${Depends}\t${Pre-Depends}\t${Provides}\n'
+    for home in sorted(CASES.glob('dpkg-*-contract')):
+        database = home/'input/var/lib/dpkg'
+        rows = command('dpkg-query', f'--admindir={database}', '--no-pager', '-W', fields, LC_ALL='C')
+        installed, forbidden = {}, set()
+        for row in rows.splitlines():
+            name, version, status, depends, pre_depends, provides = row.split('\t')
+            state = status.split()[-1]
+            if state == 'installed':
+                coordinate = name, version
+                if coordinate in installed:
+                    raise ValueError(f'{home.name}: duplicate installed record for {coordinate}')
+                installed[coordinate] = depends, pre_depends, provides
+            elif state == 'config-files':
+                forbidden.add((name, version))
+
+        candidates = {}
+        for coordinate, (_, _, provides) in installed.items():
+            name, version = coordinate
+            candidates.setdefault(name, set()).add((version, coordinate))
+            for capability, operator, provided in dpkg_relationships(provides):
+                if operator not in {None, '='}:
+                    raise ValueError(f'{home.name}: unsupported Provides relation for {capability}')
+                candidates.setdefault(capability, set()).add((provided, coordinate))
+                if provided is not None:
+                    forbidden.add((capability, provided))
+
+        edges = set()
+        for coordinate, (depends, pre_depends, _) in installed.items():
+            for value in (depends, pre_depends):
+                for name, operator, required in dpkg_relationships(value):
+                    targets = {target for version, target in candidates.get(name, ())
+                               if dpkg_satisfies(version, operator, required)}
+                    if len(targets) != 1:
+                        raise ValueError(f'{home.name}: expected one installed target for {name}')
+                    edges.add((coordinate, next(iter(targets))))
+        coordinates = set(installed)
+        yield check(home, 'deb', coordinates, direct=None, edges=edges, forbidden=forbidden - coordinates)
+
+
+def verify_deb_archives():
+    fields = {'package', 'version', 'architecture', 'maintainer', 'description', 'depends', 'pre-depends'}
+    for path in sorted(CASES.glob('deb-*-contract/input/*.deb')):
+        control = BytesHeaderParser().parsebytes(command('dpkg-deb', '--field', path, text=False, LC_ALL='C'))
+        if control.defects or {field.lower() for field in control.keys()} - fields:
+            raise ValueError(f'{path}: unsupported Debian control fields')
+        name, = control.get_all('Package', [])
+        version, = control.get_all('Version', [])
+        coordinates = {(name, version)}
+        payload = command('dpkg-deb', '--fsys-tarfile', path, text=False, LC_ALL='C')
+        with tarfile.open(fileobj=BytesIO(payload), mode='r:') as archive:
+            if any(not member.isdir() or member.name.rstrip('/') != '.' for member in archive):
+                raise ValueError(f'{path}: expected an empty Debian archive payload')
+        forbidden = {(name, version) for field in ('Depends', 'Pre-Depends')
+                     for name, _, version in dpkg_relationships(control.get(field, '')) if version is not None}
+        yield check(path.parents[1], 'deb', coordinates, direct=None, edges=set(), origins=set(),
+                    forbidden=forbidden - coordinates)
 
 
 def go_checksum_history(file):
@@ -1503,6 +1590,7 @@ if __name__ == '__main__':
     parser.add_argument('--composer-phar', type=Path, help='path to a trusted Composer 2 PHAR')
     parser.add_argument('--maven-home', type=Path, help='Maven 3 installation containing lib/ for the model reader')
     parser.add_argument('--rattler', action='store_true', help='check Pixi, conda-lock and installed Conda with py-rattler')
+    parser.add_argument('--debian', action='store_true', help='check Debian status and archives with dpkg tools')
     parser.add_argument('--pnpm', action='store_true', help='check v6 and v9 locks with the pnpm reader')
     parser.add_argument('--yarn-berry', action='store_true', help='check Berry locks with Yarn core')
     args = parser.parse_args()
@@ -1526,6 +1614,8 @@ if __name__ == '__main__':
         readers.append(('maven', lambda: verify_maven(args.maven_home.resolve())))
     if args.rattler:
         readers.append(('rattler', verify_rattler))
+    if args.debian:
+        readers.extend([('dpkg-status', verify_dpkg_status), ('deb-archives', verify_deb_archives)])
     if args.pnpm:
         readers.append(('pnpm', verify_pnpm))
     if args.yarn_berry:
