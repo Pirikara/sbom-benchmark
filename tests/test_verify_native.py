@@ -50,6 +50,41 @@ class OfflineReaderEvidence(unittest.TestCase):
                 verify_native.check(home, 'wordpress', coordinates, direct=None, edges=edges, origins=origins)
 
 
+class PyPIDeclarationEvidence(unittest.TestCase):
+    def test_pdm_compares_dependency_targets_with_the_same_inventory(self):
+        home = verify_native.CASES/'pdm-locked-groups-contract'
+        original = home/'input/pdm.lock'
+        inventory, _, _ = verify_native.read_pdm.pdm_graph(original)
+        with tempfile.TemporaryDirectory() as tmp:
+            changed = Path(tmp)/'pdm.lock'
+            changed.write_text(original.read_text().replace('benchmark-leaf>=2', 'benchmark-tools>=3'))
+            coordinates, edges, origins = verify_native.read_pdm.pdm_graph(changed)
+        self.assertEqual(coordinates, inventory)
+        with self.assertRaisesRegex(ValueError, 'edges'):
+            verify_native.check(home, 'pypi', coordinates, direct=None, edges=edges, origins=origins)
+
+    def test_pipenv_uses_the_url_of_the_explicitly_named_index(self):
+        home = verify_native.CASES/'pipenv-declared-origins-contract'
+        original = verify_native.read(home/'input/Pipfile.lock')
+        original['_meta']['sources'][0]['url'] = 'https://other.example.invalid/simple'
+        with tempfile.TemporaryDirectory() as tmp:
+            changed = Path(tmp)/'Pipfile.lock'
+            changed.write_text(json.dumps(original))
+            coordinates, edges, origins = verify_native.read_pipenv.pipenv_graph(changed)
+        with self.assertRaisesRegex(ValueError, 'declared origins'):
+            verify_native.check(home, 'pypi', coordinates, direct=None, edges=edges, origins=origins)
+
+    def test_requirements_include_and_constraint_have_different_inventory_effects(self):
+        original = verify_native.CASES/'requirements-includes-constraints-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
+            shutil.copytree(original, home)
+            requirements = home/'input/requirements.txt'
+            requirements.write_text(requirements.read_text().replace('-c constraints.txt', '-r constraints.txt'))
+            with self.assertRaisesRegex(ValueError, 'coordinates'):
+                list(verify_native.verify_requirements())
+
+
 class RubyGemsArchives(unittest.TestCase):
     def test_an_exact_runtime_pin_is_excludable_only_when_absent(self):
         cases = verify_native.CASES
