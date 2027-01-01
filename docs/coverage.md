@@ -805,6 +805,8 @@ package records lacked the Conda locator. The corrected cases retain the
 original expected files byte for byte. The validation suite now reads both
 locks and the unified conda-lock fixture through Rattler and checks the
 selected packages, distribution URLs and locked Conda edges offline.
+For the two PyPI populations, the raw lock records and Rattler's decoded
+requirements establish the empty dependency edge sets.
 The same `--rattler` option checks the
 [installed Conda prefix](../cases/conda-installed-prefix-contract/case.json).
 Rattler's `PackageRecord` supplies installed coordinates, and its `MatchSpec`
