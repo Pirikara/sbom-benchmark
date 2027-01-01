@@ -26,12 +26,12 @@ from packaging.utils import canonicalize_name
 if __name__ == '__main__' and not __package__:
     import read_conan, read_hackage, read_pub, read_renv, read_shards, read_wordpress
     import read_maven_declarations, read_maven_exclusions, read_maven_local
-    import read_mix, read_npm_installed, read_nuget_packages_config
+    import read_mix, read_npm_installed, read_nuget_packages_config, read_pnpm_runtime, read_uv_static
     import read_pdm, read_pear, read_pipenv, read_pyproject, read_rebar, read_requirements
 else:
     from tools import read_conan, read_hackage, read_pub, read_renv, read_shards, read_wordpress
     from tools import read_maven_declarations, read_maven_exclusions, read_maven_local
-    from tools import read_mix, read_npm_installed, read_nuget_packages_config
+    from tools import read_mix, read_npm_installed, read_nuget_packages_config, read_pnpm_runtime, read_uv_static
     from tools import read_pdm, read_pear, read_pipenv, read_pyproject, read_rebar, read_requirements
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1334,6 +1334,12 @@ def verify_python_installed():
                     lifecycle='installed-metadata')
 
 
+    for home in CASES.glob('python-legacy-egg-info-contract'):
+        path, = (home/'input').rglob('site-packages/*.egg-info')
+        coordinate, _ = python_metadata(path.read_bytes(), path)
+        yield check(home, 'pypi', {coordinate}, direct=None, lifecycle='installed-metadata')
+
+
 def npm_origin(entry, node):
     # Arborist can infer a source. Only the original lock can establish presence.
     if 'resolved' not in entry:
@@ -1365,6 +1371,32 @@ def npm_locks(directory):
                   or p.with_name('npm-shrinkwrap.json') not in locks)
 
 
+def npm_legacy_origin(lock, node):
+    location, name = node['location'], node['name']
+    if lock['lockfileVersion'] == 1:
+        entry = lock['dependencies'].get(name)
+        if location != f'node_modules/{name}' or entry is None:
+            raise ValueError(f'{location}: expected a top-level npm v1 dependency record')
+        version = entry.get('version')
+        if isinstance(version, str) and version.startswith('git+'):
+            # v1 records a Git locator in version without establishing a release.
+            if entry.get('resolved', version) != version:
+                raise ValueError(f'{location}: conflicting npm v1 Git locators')
+            entry = {'resolved': version}
+        return npm_origin(entry, node)
+
+    packages = lock['packages']
+    member = PurePosixPath(location)
+    entry = packages.get(location, {})
+    link = packages.get(f'node_modules/{name}', {})
+    if (not member.parts or member.is_absolute() or '..' in member.parts or str(member) != location
+            or link.get('link') is not True or link.get('resolved') != location
+            or entry.get('name') != name or entry.get('version') != node['version']):
+        raise ValueError(f'{location}: unsupported npm v2 local link')
+    # The link's resolved field is a member path, not the package's locator.
+    return npm_origin(entry, node)
+
+
 def verify_npm():
     files = {}
     for home in sorted(CASES.iterdir()):
@@ -1380,6 +1412,10 @@ def verify_npm():
         metrics = population(home, 'npm')['metrics']
         locks = {path: read(path) for path in paths}
         records = None
+        legacy_version = {'npm-v1-git-origins-contract': 1, 'npm-v2-local-link-contract': 2}.get(home.name)
+        origins = set() if legacy_version is not None else None
+        if legacy_version is not None and any(lock.get('lockfileVersion') != legacy_version for lock in locks.values()):
+            raise ValueError(f'{home.name}: expected npm lock version {legacy_version}')
         if {'declared_origins', 'declared_distribution_urls', 'source_records'}.intersection(metrics) and all(
                 lock.get('lockfileVersion') == 3 for lock in locks.values()):
             records = set()
@@ -1405,9 +1441,21 @@ def verify_npm():
                     pointer = '/packages/' + location.replace('~', '~0').replace('/', '~1')
                     records.add((path.relative_to(home).as_posix(), pointer, packages[location],
                                  npm_origin(entries[location], node)))
+                if origins is not None:
+                    origin = npm_legacy_origin(lock, node)
+                    if origin is not None:
+                        origins.add((packages[location], origin))
+        forbidden = missing - locked_versions if missing else None
+        if home.name == 'npm-readme-noise-contract':
+            readme = home/'input/README.md'
+            example = re.compile(rf'An example for another project uses `({read_npm_installed.NAME})@'
+                                 rf'({read_npm_installed.VERSION})`\.')
+            candidates = {match.groups() for line in readme.read_text().splitlines()
+                          if (match := example.fullmatch(line.strip()))}
+            forbidden = (forbidden or set()) | (candidates - coords - locked_versions)
         yield check(home, 'npm', coords, direct={coord for coord, _ in scopes},
-                    edges=edges, scopes={(c, 'node', s) for c, s in scopes}, records=records,
-                    forbidden=missing - locked_versions if missing else None)
+                    edges=edges, scopes={(c, 'node', s) for c, s in scopes}, records=records, origins=origins,
+                    forbidden=forbidden)
 
 
 BUN_PACKAGE_NAME = r'(?:@[^@/\s]+/)?[^@/\s]+'
@@ -1601,6 +1649,12 @@ def verify_node_locks(pattern, reader):
 
 def verify_pnpm():
     return verify_node_locks('pnpm-*-contract/input/pnpm-lock.yaml', 'pnpm-reader')
+
+
+def verify_pnpm_runtime():
+    for path in CASES.glob('runtime-pnpm-runtime-protocol-contract/input/pnpm-lock.yaml'):
+        coordinates = read_pnpm_runtime.pnpm_runtime_coordinates(path)
+        yield check(path.parents[1], 'npm', coordinates, direct=None, lifecycle='resolved-declaration')
 
 
 def verify_yarn_berry():
@@ -2298,7 +2352,7 @@ LIMITS = {
     'root_scopes': 'Direct targets are compared without reconstructing their scopes.',
     'root_dependencies': 'The reader lacks a matching project manifest.',
     'source_records': 'The reader does not verify each source location and its origins together.',
-    'declared_origins': 'Origin checks cover Bundler, Cargo, npm v3, pnpm v6/v9, Yarn Berry, uv, Poetry, Composer and Rattler locks with supported sources.',
+    'declared_origins': 'Origin checks require supported source fields in the input.',
     'declared_distribution_urls': 'Standalone URL checks require supported lock records with explicit URLs.',
     'dependency_edges': 'Go, Maven and NuGet declarations, Gradle locks and Rattler PyPI records are checked without package edges.',
     'forbidden_packages': 'The reader checks the inventory, not the basis for each exclusion.',
@@ -2320,6 +2374,12 @@ if __name__ == '__main__':
     args = parser.parse_args()
     readers = [('go', verify_go), ('bundler', verify_bundler), ('rubygems', verify_rubygems),
                ('npm', verify_npm), ('uv', verify_uv),
+               ('uv-static', lambda: verify_static_cases(
+                   'pypi', read_uv_static.uv_static_graph,
+                   'uv-registry-dependency-contract/input/uv.lock',
+                   'uv-environment-forks-contract/input/uv.lock',
+                   'mixed-same-name-origins-contract/input/uv.lock')),
+               ('pnpm-runtime', verify_pnpm_runtime),
                ('poetry', verify_poetry), ('gradle', verify_gradle), ('jvm-archives', verify_jvm_archives),
                ('nuget-archives', verify_nuget_archives), ('npm-archives', verify_npm_archives),
                ('python-zip-archives', verify_python_zip_archives), ('python-sdist-archives', verify_python_sdist_archives),
