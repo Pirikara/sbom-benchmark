@@ -1121,14 +1121,14 @@ and leaves the release unknown for a range. See the input conventions in
 [Central Package Management](https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management)
 and [version ranges](https://learn.microsoft.com/en-us/nuget/concepts/package-versioning#version-ranges).
 
-Separate conditional test fixtures exchange
-the exact central versions assigned to net8.0 and net9.0. A further pair
-combines `Or` and `And` with a literal property. Changing that property
-switches the net9.0 pin while net8.0 and net10.0 keep their versions.
-Only the root targets by framework distinguish the answers in each pair.
-Tests check these exact conditions. General MSBuild evaluation, restore,
-private-assets flow, framework activation and installed package-cache sources
-remain outside its scope.
+The reader also checks the four conditional fixtures. It takes the framework
+list from the project and selects central versions for each entry. The
+supported `PackageVersion` conditions compare literal properties for
+equality and combine comparisons through `And`, `Or`, and parentheses.
+Changing the fixture's flag switches the net9.0 pin while net8.0 and net10.0
+keep their versions. The root scopes retain these assignments across equal
+coordinate sets. The reader uses an offline XML projection of these cases.
+[Conditional central versions](https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management#using-different-versions-for-different-target-frameworks) · [MSBuild conditions](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-conditions)
 
 
 ## Finite-model coverage and statistical limits

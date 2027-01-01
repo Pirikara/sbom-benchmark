@@ -1502,16 +1502,17 @@ def verify_nuget(reader):
 
 def verify_nuget_central(reader):
     projects = {}
-    for home in sorted(CASES.glob('nuget-central-*-contract')):
+    patterns = ('nuget-central-*-contract', 'nuget-conditional-*-contract', 'nuget-compound-*-contract')
+    for home in sorted(home for pattern in patterns for home in CASES.glob(pattern)):
         project, = (path for path in (home/'input').rglob('*')
                     if path.suffix in {'.csproj', '.vbproj'} and path.is_file())
         projects[project] = home
     paths = [path for project, home in projects.items() for path in (home/'input', project)]
     declarations = json.loads(command('dotnet', reader, '--central', *paths))
     for project, home in projects.items():
-        model = declarations[str(project)]
-        coordinates = {(row['name'], row['version']) for row in model['packages']}
-        scopes = {(coordinate, 'nuget', model['framework']) for coordinate in coordinates}
+        scopes = {((row['name'], row['version']), 'nuget', target['framework'])
+                  for target in declarations[str(project)]['targets'] for row in target['packages']}
+        coordinates = {coordinate for coordinate, _, _ in scopes}
         yield check(home, 'nuget', coordinates, direct=coordinates, scopes=scopes)
 
 

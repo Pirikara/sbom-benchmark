@@ -33,14 +33,35 @@ internal static class CentralDeclarations
             properties[property.Name.LocalName] = value;
         }
 
-        if (!properties.TryGetValue("TargetFramework", out var framework) ||
-            !Regex.IsMatch(framework, @"\Anet[0-9]+\.[0-9]+\z") || properties.ContainsKey("TargetFrameworks"))
-            throw new InvalidDataException("Expected a single literal .NET target framework.");
         if (!properties.TryGetValue("ManagePackageVersionsCentrally", out var centralProperty) ||
             !bool.TryParse(centralProperty, out var enabled))
             throw new InvalidDataException("Expected a literal central version management setting.");
 
+        var hasSingleTarget = properties.TryGetValue("TargetFramework", out var singleTarget);
+        var hasMultipleTargets = properties.TryGetValue("TargetFrameworks", out var multiTarget);
+        if (hasSingleTarget == hasMultipleTargets)
+            throw new InvalidDataException("Expected either TargetFramework or TargetFrameworks.");
+        var frameworks = hasSingleTarget
+            ? new[] { singleTarget }
+            : multiTarget.Split(';', StringSplitOptions.TrimEntries);
+        if (frameworks.Any(tfm => !Regex.IsMatch(tfm, @"\Anet[0-9]+\.[0-9]+\z")) ||
+            frameworks.Distinct().Count() != frameworks.Length)
+            throw new InvalidDataException("Expected distinct literal .NET target frameworks.");
+
+        var targets = new List<object>();
+        foreach (var framework in frameworks)
+        {
+            properties["TargetFramework"] = framework;
+            targets.Add(ReadTarget(framework, central, project, properties, enabled));
+        }
+        return new { targets };
+    }
+
+    private static object ReadTarget(string framework, XElement central, XElement project,
+        IReadOnlyDictionary<string, string> properties, bool enabled)
+    {
         var centralVersions = central.Elements("ItemGroup").Elements("PackageVersion")
+            .Where(item => MatchesCondition(item, properties))
             .ToDictionary(item => PackageName(item), item => Metadata(item, "Version"),
                 StringComparer.OrdinalIgnoreCase);
         var references = project.Elements("ItemGroup").Elements("PackageReference");
@@ -84,6 +105,71 @@ internal static class CentralDeclarations
         return null;
     }
 
+    private static readonly Regex ConditionToken = new(
+        @"\G\s*(?:(?<operator>And\b|Or\b|[()])|'\$\((?<property>[A-Za-z_][A-Za-z0-9_.-]*)\)'\s*==\s*'(?<value>[A-Za-z0-9_.-]*)')",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+    private static bool MatchesCondition(XElement item, IReadOnlyDictionary<string, string> properties)
+    {
+        var condition = (string)item.Attribute("Condition");
+        if (condition == null)
+            return true;
+
+        var expression = condition.Trim();
+        var tokens = ConditionToken.Matches(expression);
+        if (tokens.Count == 0 || tokens[^1].Index + tokens[^1].Length != expression.Length)
+            throw new InvalidDataException($"Unsupported central version condition: {condition}.");
+
+        var position = 0;
+        var matches = ReadOr();
+        if (position != tokens.Count)
+            throw new InvalidDataException($"Unexpected token in central version condition: {condition}.");
+        return matches;
+
+        bool Take(string op)
+        {
+            if (position == tokens.Count ||
+                !string.Equals(tokens[position].Groups["operator"].Value, op, StringComparison.OrdinalIgnoreCase))
+                return false;
+            position++;
+            return true;
+        }
+
+        bool ReadOr()
+        {
+            var value = ReadAnd();
+            while (Take("Or"))
+                value |= ReadAnd();
+            return value;
+        }
+
+        bool ReadAnd()
+        {
+            var value = ReadTerm();
+            while (Take("And"))
+                value &= ReadTerm();
+            return value;
+        }
+
+        bool ReadTerm()
+        {
+            if (Take("("))
+            {
+                var grouped = ReadOr();
+                if (!Take(")"))
+                    throw new InvalidDataException($"Unclosed group in central version condition: {condition}.");
+                return grouped;
+            }
+            if (position == tokens.Count || !tokens[position].Groups["property"].Success)
+                throw new InvalidDataException($"Expected a property comparison in condition: {condition}.");
+            var token = tokens[position++];
+            var name = token.Groups["property"].Value;
+            if (!properties.TryGetValue(name, out var value))
+                throw new InvalidDataException($"Unknown property {name} in condition: {condition}.");
+            return string.Equals(value, token.Groups["value"].Value, StringComparison.OrdinalIgnoreCase);
+        }
+    }
+
     private static XElement ReadLayer(string path, bool project, params string[] itemNames)
     {
         using var reader = XmlReader.Create(path,
@@ -103,8 +189,10 @@ internal static class CentralDeclarations
                 var metadata = item.Name == "PackageReference"
                     ? new XName[] { "Version", "VersionOverride", "PrivateAssets" }
                     : new XName[] { "Version" };
+                var allowCondition = item.Name == "PackageVersion";
                 if (item.Name.Namespace != XNamespace.None || !itemNames.Contains(item.Name.LocalName) ||
-                    item.Attributes().Any(a => a.Name != "Include" && !metadata.Contains(a.Name)) ||
+                    item.Attributes().Any(a => a.Name != "Include" &&
+                        !(allowCondition && a.Name == "Condition") && !metadata.Contains(a.Name)) ||
                     item.Elements().Any(e => !metadata.Contains(e.Name) || e.HasElements || e.HasAttributes))
                     throw new InvalidDataException($"Unsupported package declaration {item.Name} in {path}.");
             }
