@@ -33,9 +33,10 @@ requires the selected core version.
 4. Record the corpus commit, case ID, producer version and configuration, and
    results in the producer repository.
 
-The producer repository owns scanner execution, output adapters, and scores.
-The [data contract](docs/data-contract.md) and [schemas](schema/) define the
-input and expected result formats.
+Follow the [reference scoring walkthrough](docs/reference-scoring.md) to run a
+producer and compare its CycloneDX output on selected cases. The
+[data contract](docs/data-contract.md) and [schemas](schema/) define the input
+and expected result formats. Keep full evaluations in the producer repository.
 
 ## Contribute and maintain
 

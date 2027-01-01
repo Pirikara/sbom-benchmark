@@ -238,10 +238,10 @@ keeping the original case ID.
 ## Consumer ownership
 
 Producer repositories own fetching/materialization, scanner commands, output
-normalization, scoring implementations, configuration, and result retention.
-The benchmark owns the input/evidence contract and its review history. No
-producer-specific flags, scanner dependencies, adapters, results, or rankings are
-maintained here.
+normalization, scoring implementations, configuration, and result retention
+for full evaluations. The benchmark owns the input and evidence contract and
+its review history. The [reference scoring walkthrough](reference-scoring.md)
+illustrates the contract on selected cases with a small CycloneDX example.
 
 The optional `declared_origins`, `recorded_origins`, `source_records` and
 `empty_inventory` and `root_dependencies` metrics extend the version-1 data contract.

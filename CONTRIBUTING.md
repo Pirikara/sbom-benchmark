@@ -57,6 +57,7 @@ See the [maintenance guide](docs/maintenance.md) for CI and dependency updates.
 
 Repository CI validates the corpus and hashes. Keep scanner invocation, adapters,
 metric implementation, dependency installation for targets, generated SBOMs,
-performance measurements, and scoreboards in consumer repositories. Consumers
-can link their reproducible evaluations in an issue without making those results
-part of the expectations.
+performance measurements, and scoreboards for full evaluations in consumer
+repositories. The [reference scoring walkthrough](docs/reference-scoring.md)
+illustrates the contract on selected cases. Consumers can link their reproducible
+evaluations in an issue without making those results part of the expectations.
