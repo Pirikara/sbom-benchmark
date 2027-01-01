@@ -180,7 +180,7 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Forty-six reader entries run by default.
+Forty-eight reader entries run by default.
 
 - The Hex readers compare one Mix lock and two Rebar locks as literal data.
   They use the recorded package name for aliased packages and keep Git refs
@@ -263,10 +263,10 @@ Forty-six reader entries run by default.
 - The static Helm reader checks an authored manifest and a separate lock.
   It uses dependency names, retains the declared repository for the version
   range, and reads the exact dependency version recorded in the lock.
-- The static Python installed metadata reader checks two cases using
-  distribution `METADATA` and unmarked `Requires-Dist` declarations. It
-  checks cyclic dependency edges and exclusions for an unmatched requirement
-  and a README example.
+- The static Python installed metadata reader checks cyclic dependency edges
+  and exclusions in two cases using distribution `METADATA` and unmarked
+  `Requires-Dist` declarations. A third case reads the name and version from a
+  single-file `.egg-info` in `site-packages`.
 - The static apk reader checks four installed database cases. It preserves
   package revisions, matches dependency requirements to installed records
   or their virtual capabilities, and compares numeric fuzzy requests at
@@ -352,15 +352,18 @@ Forty-six reader entries run by default.
 - npm checks virtual trees. For v3 locks, Arborist and npm-package-arg
   distinguish download URLs, Git URLs with revisions and omitted sources at
   each scored location. Only a `resolved` value in the lock counts as explicit.
-  For missing ordinary dependencies, the reader checks literal exact version
-  requests against the locked versions across the case.
+  The v1 Git and v2 local-link cases also check explicit origins against
+  their lock entries. Exclusions use exact missing ordinary dependency
+  requests and the labeled pin in the README example, where scored.
 - The pinned uv CLI reads frozen universal project and script trees using
   its preview JSON output. Direct dependencies of the script and the base
   project have base scope. Project extras and groups retain their labels.
   The reader matches each external node to one TOML entry by name, version
   and source. It checks the entry's position and explicit registry, direct
-  URL or Git URL with a full revision. Standalone project locks without a
-  manifest are outside this check.
+  URL or Git URL with a full revision. The separate static uv reader checks
+  three standalone locks, comparing explicit registry or archive URLs and
+  uniquely identified dependency edges where scored. It keeps both versions
+  in an environment fork and reads the PyPI URL in the mixed npm/PyPI case.
 - Poetry's `Locker` reads package entries in file order, including standalone
   locks. The reader checks explicit registry and archive URLs and resolved
   Git revisions. It adds an edge for a matching locked dependency, omits
@@ -376,7 +379,9 @@ slash-prefixed `packages` keys in v6 and `snapshots` keys in v9. In the
 link-only workspace, referenced members supply names and versions from their
 own manifests. For v9 override exclusions, the reader compares the exact
 name and version in the workspace and lock, and checks for absence in both
-the package and snapshot tables.
+the package and snapshot tables. A separate static check compares the
+registry `node` package in the runtime-protocol fixture with its importer and
+snapshot records. Interpreter binary variations remain runtime declarations.
 
 The Yarn Berry reader uses `@yarnpkg/core` and `@yarnpkg/parsers` for the
 v8 and v10 locks and requires Node.js 22 or newer. It preserves grouped keys

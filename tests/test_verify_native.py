@@ -261,6 +261,23 @@ class PythonOriginPopulations(unittest.TestCase):
 
 
 class PythonInstalledMetadata(unittest.TestCase):
+    def test_single_file_egg_info_identity_comes_from_metadata(self):
+        original = verify_native.CASES/'python-legacy-egg-info-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
+            shutil.copytree(original, home)
+            path, = (home/'input').rglob('*.egg-info')
+            misleading = path.with_name('unrelated-9.9.9.egg-info')
+            path.rename(misleading)
+            row, = verify_native.verify_python_installed()
+            self.assertEqual(row['checked'], ['coordinates'])
+
+            contents = misleading.read_text()
+            self.assertIn('Version: 1.2.3', contents)
+            misleading.write_text(contents.replace('Version: 1.2.3', 'Version: 9.9.9'))
+            with self.assertRaisesRegex(ValueError, 'coordinates'):
+                list(verify_native.verify_python_installed())
+
     def test_missing_requirement_supports_exclusion_only_inside_its_range(self):
         original = verify_native.CASES/'python-installed-cycle-missing-contract'
         with tempfile.TemporaryDirectory() as tmp:
@@ -659,6 +676,21 @@ class GitHubActionsUses(unittest.TestCase):
 
 
 class UvRecords(unittest.TestCase):
+    def test_static_lock_edge_changes_while_coordinates_and_origins_remain(self):
+        home = verify_native.CASES/'uv-registry-dependency-contract'
+        path = home/'input/uv.lock'
+        coordinates, original_edges, origins = verify_native.read_uv_static.uv_static_graph(path)
+        with tempfile.TemporaryDirectory() as tmp:
+            changed = Path(tmp)/'uv.lock'
+            declaration = 'dependencies = [{ name = "benchmark-leaf" }]'
+            self.assertIn(declaration, path.read_text())
+            changed.write_text(path.read_text().replace(declaration, 'dependencies = []'))
+            actual, edges, actual_origins = verify_native.read_uv_static.uv_static_graph(changed)
+        self.assertTrue(original_edges)
+        self.assertEqual((actual, edges, actual_origins), (coordinates, set(), origins))
+        with self.assertRaisesRegex(ValueError, 'edges'):
+            verify_native.check(home, 'pypi', actual, direct=None, edges=edges, origins=actual_origins)
+
     def test_lock_positions_follow_sources_even_when_uv_sorts_equal_releases(self):
         home = verify_native.CASES/'uv-windows-index-beta-contract'
         path = home/'input/uv.lock'
@@ -956,6 +988,31 @@ class PnpmGraph(unittest.TestCase):
             verify_native.check(home, 'npm', coords, edges=edges, direct=None, record_edges=wrong)
 
 
+class PnpmRuntime(unittest.TestCase):
+    def test_runtime_version_change_keeps_registry_inventory(self):
+        original = verify_native.CASES/'runtime-pnpm-runtime-protocol-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
+            shutil.copytree(original, home)
+            lock = home/'input/pnpm-lock.yaml'
+            root = home/'input/package.json'
+            expected = {('node', '18.19.1')}
+            self.assertEqual(verify_native.read_pnpm_runtime.pnpm_runtime_coordinates(lock), expected)
+            for file in (lock, root):
+                original_text = file.read_text()
+                self.assertIn('22.14.0', original_text)
+                file.write_text(original_text.replace('22.14.0', '22.14.1'))
+            row, = verify_native.verify_pnpm_runtime()
+            self.assertEqual(row['checked'], ['coordinates'])
+            self.assertEqual(verify_native.read_pnpm_runtime.pnpm_runtime_coordinates(lock), expected)
+
+            workspace = home/'input/packages/legacy/package.json'
+            for file in (lock, workspace):
+                file.write_text(file.read_text().replace('18.19.1', '18.19.2'))
+            with self.assertRaisesRegex(ValueError, 'coordinates'):
+                list(verify_native.verify_pnpm_runtime())
+
+
 class NpmGraph(unittest.TestCase):
     def test_peer_constraints_do_not_create_dependencies(self):
         plugin, host = ('plugin', '1.0.0'), ('host', '1.0.0')
@@ -978,6 +1035,26 @@ class NpmGraph(unittest.TestCase):
 
 
 class NpmOrigin(unittest.TestCase):
+    def test_legacy_lock_distinguishes_git_revision_and_local_member_path(self):
+        cases = verify_native.CASES
+        v1 = verify_native.read(cases/'npm-v1-git-origins-contract/input/package-lock.json')
+        locator = v1['dependencies']['benchmark-core']['version']
+        url, revision = locator.removeprefix('git+').split('#')
+        git = dict(location='node_modules/benchmark-core', name='benchmark-core', version=None,
+                   resolved=locator, origin=['vcs', url, revision])
+        self.assertEqual(verify_native.npm_legacy_origin(v1, git), ('vcs', url, revision))
+        v1['dependencies']['benchmark-core']['resolved'] = 'https://mirror.example.invalid/core.tgz'
+        with self.assertRaisesRegex(ValueError, 'conflicting npm v1 Git locators'):
+            verify_native.npm_legacy_origin(v1, git)
+
+        v2 = verify_native.read(cases/'npm-v2-local-link-contract/input/package-lock.json')
+        member = dict(location='leaf', name='benchmark-local', version='2.0.0',
+                      resolved=None, origin=None)
+        self.assertIsNone(verify_native.npm_legacy_origin(v2, member))
+        v2['packages']['node_modules/benchmark-local']['resolved'] = 'https://mirror.example.invalid/leaf.tgz'
+        with self.assertRaisesRegex(ValueError, 'unsupported npm v2 local link'):
+            verify_native.npm_legacy_origin(v2, member)
+
     def test_only_literal_resolved_values_count_as_explicit_origins(self):
         url = 'https://mirror.example.invalid/leaf.tgz'
         node = dict(location='node_modules/leaf', resolved=url, origin=['download_url', url, None])
