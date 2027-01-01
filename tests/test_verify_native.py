@@ -12,6 +12,44 @@ from zipfile import ZipFile
 from tools import verify_native
 
 
+class OfflineReaderEvidence(unittest.TestCase):
+    def test_conan_node_reference_changes_the_edge_without_changing_the_inventory(self):
+        home = verify_native.CASES/'conan-v1-host-build-contract'
+        original = home/'input/conan.lock'
+        coordinates, _, _ = verify_native.read_conan.conan_graph(original)
+        data = verify_native.read(original)
+        data['graph_lock']['nodes']['1']['requires'] = ['3']
+        with tempfile.TemporaryDirectory() as tmp:
+            changed = Path(tmp)/'conan.lock'
+            changed.write_text(json.dumps(data))
+            actual, edges, origins = verify_native.read_conan.conan_graph(changed)
+        self.assertEqual(actual, coordinates)
+        with self.assertRaisesRegex(ValueError, 'edges'):
+            verify_native.check(home, 'conan', actual, direct=None, edges=edges, origins=origins)
+
+    def test_pub_git_subdirectory_is_compared_separately_from_its_repository_and_revision(self):
+        home = verify_native.CASES/'pub-hosted-git-path-contract'
+        contents = (home/'input/pubspec.lock').read_text()
+        self.assertEqual(contents.count('path: packages/git'), 1)
+        with tempfile.TemporaryDirectory() as tmp:
+            changed = Path(tmp)/'pubspec.lock'
+            changed.write_text(contents.replace('path: packages/git', 'path: packages/other'))
+            coordinates, edges, origins = verify_native.read_pub.pub_graph(changed)
+            with self.assertRaisesRegex(ValueError, 'declared origins'):
+                verify_native.check(home, 'pub', coordinates, direct=None, edges=edges, origins=origins)
+
+    def test_wordpress_dependency_header_determines_the_edge(self):
+        home = verify_native.CASES/'wordpress-plugin-headers-contract'
+        with tempfile.TemporaryDirectory() as tmp:
+            inputs = Path(tmp)/'input'
+            shutil.copytree(home/'input', inputs)
+            plugin = inputs/'wp-content/plugins/bench-tool/main.php'
+            plugin.write_text(plugin.read_text().replace('Requires Plugins: bench-base\n', ''))
+            coordinates, edges, origins = verify_native.read_wordpress.wordpress_graph(inputs)
+            with self.assertRaisesRegex(ValueError, 'edges'):
+                verify_native.check(home, 'wordpress', coordinates, direct=None, edges=edges, origins=origins)
+
+
 class RubyGemsArchives(unittest.TestCase):
     def test_an_exact_runtime_pin_is_excludable_only_when_absent(self):
         cases = verify_native.CASES

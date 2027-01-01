@@ -180,7 +180,18 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Twenty-eight reader entries run by default.
+Thirty-four reader entries run by default.
+
+- Six static readers check ten fixtures for Conan, renv, Pub, Shards, Hackage
+  and WordPress. They use Conan v1 node IDs for dependency edges and preserve
+  the entries in v2 candidate lists. The renv, Pub and Shards readers compare
+  explicit repository and Git locators where recorded, including a Git
+  package subdirectory in Pub. The Hackage reader uses Cabal's exact freeze
+  versions and Stack's completed package versions. The WordPress reader
+  reads plugin headers and matches dependency slugs to the included plugins.
+  [Conan lockfiles](https://docs.conan.io/2/tutorial/versioning/lockfiles.html) ·
+  [Pub Git dependencies](https://dart.dev/tools/pub/dependencies#git-packages) ·
+  [WordPress plugin headers](https://developer.wordpress.org/plugins/plugin-basics/header-requirements/)
 
 - The static CocoaPods reader checks one `Podfile.lock` fixture. It compares
   root-pod and subspec coordinates, exact dependency links and declared
