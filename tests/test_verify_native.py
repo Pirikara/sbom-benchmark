@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import shutil
 import tempfile
+import tomllib
 import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -369,6 +370,23 @@ class HelmDeclarations(unittest.TestCase):
                         answer.write_text(json.dumps(expected))
                         with self.assertRaisesRegex(ValueError, 'coordinates'):
                             list(verify_native.verify_helm())
+
+
+class JuliaManifest(unittest.TestCase):
+    def test_retargeting_a_uuid_changes_the_edge_when_both_versions_are_locked(self):
+        original = verify_native.CASES/'julia-v2-uuid-dependencies-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
+            shutil.copytree(original, home)
+            row, = verify_native.verify_julia()
+            self.assertEqual(row['outside_reader_scope'], [])
+            manifest = home/'input/Manifest.toml'
+            text = manifest.read_text()
+            older, newer = tomllib.loads(text)['deps']['BenchmarkLeaf']
+            manifest.write_text(text.replace(f'BenchmarkLeaf = "{newer["uuid"]}"',
+                                             f'BenchmarkLeaf = "{older["uuid"]}"'))
+            with self.assertRaisesRegex(ValueError, 'edges'):
+                list(verify_native.verify_julia())
 
 
 class JvmArchiveInventory(unittest.TestCase):

@@ -180,7 +180,13 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Twenty-six reader entries run by default.
+Twenty-seven reader entries run by default.
+
+- The static Julia reader checks one Manifest v1 and one format 2.0 fixture.
+  It matches an unambiguous dependency name or an explicit name and UUID,
+  preserves unversioned local packages, and reads Git origins from the
+  manifest's repository URL and revision fields.
+  [Pkg 1.10 manifest format](https://pkgdocs.julialang.org/v1.10/toml-files/#Manifest.toml)
 
 - The static GitHub Actions reader checks one repository workflow. It
   compares the repository and subpath in each remote step action and reusable
