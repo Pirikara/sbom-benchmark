@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 777 independently authored, minimized metadata
-contracts. There are 793 cases in total. Package inventories cover 58 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 779 independently authored, minimized metadata
+contracts. There are 795 cases in total. Package inventories cover 59 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -180,7 +180,7 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Forty-eight reader entries run by default.
+Forty-nine reader entries run by default.
 
 - The Hex readers compare one Mix lock and two Rebar locks as literal data.
   They use the recorded package name for aliased packages and keep Git refs
@@ -314,6 +314,10 @@ Forty-eight reader entries run by default.
   and checks nested `.nupkg` containment. The identity case checks an exact
   requirement absent from the archive inventory. Embedded JAR records retain
   paths, SHA-256 digests and identities when Maven descriptors supply them.
+- The static NuGet cache reader uses the extracted nuspec and versioned
+  cache directory for identity. It compares the installation source recorded
+  in each v2 `.nupkg.metadata` file. Package source settings describe which
+  feeds were eligible during restore.
 - The JAR/WAR reader identifies the host archive and nested JARs from Maven
   descriptors. Three cases compare physical containment and literal archive
   references. Two metadata-only inventory cases compare declared POM versions
@@ -327,9 +331,10 @@ Forty-eight reader entries run by default.
   legacy fallback separately for each configuration, project, and build context.
 - Go checks requirements and replacements before build list selection.
   For workspace cases it compares the member list with the input modules.
-  For three vendor cases, Go checks agreement between `go.mod` and
-  `vendor/modules.txt`, and the reader matches listed packages to the
-  supplied Go source directories.
+  For four vendor cases, Go checks `go.mod` against `vendor/modules.txt`,
+  matches listed packages to the supplied Go source directories and reads
+  their direct imports for Linux/amd64 with CGO disabled. The reader compares
+  edges across distinct vendored modules using each package's module and version.
   When both an `exclude` directive and checksum history are present, it checks
   exclusions against explicit excluded versions, `go.sum` entries and versioned
   replacement destinations that are absent from the requirements.

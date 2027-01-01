@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Benchmark.Beta</id>
+    <version>2.4.0</version>
+    <authors>SBOM Benchmark</authors>
+    <description>First-party synthetic cache-source fixture.</description>
+  </metadata>
+</package>

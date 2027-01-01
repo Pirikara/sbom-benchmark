@@ -473,6 +473,18 @@ class CorpusTests(unittest.TestCase):
         with self.assertRaisesRegex(corpus.InvalidCorpus, 'invalid XML'):
             corpus.validate(self.root)
 
+    def test_nuget_cache_rejects_malformed_records_even_with_updated_hashes(self):
+        for pattern, contents, error in (
+            ('.nupkg.metadata', '{"version":2,"source":', 'Expecting value'),
+            ('*.nuspec', '<package>', 'invalid XML'),
+        ):
+            with self.subTest(pattern=pattern):
+                self.reset_case('nuget-cache-recorded-origins-contract')
+                path = next((self.home/'input').rglob(pattern))
+                self.change_input(path.relative_to(self.home).as_posix(), contents)
+                with self.assertRaisesRegex(corpus.InvalidCorpus, error):
+                    corpus.validate(self.root)
+
     def test_invalid_bom_pom_with_updated_hashes_fails(self):
         self.reset_case('maven-local-bom-default-contract')
         self.change_input('input/repo/org/benchmark/benchmark-bom/1.0.0/benchmark-bom-1.0.0.pom', '<project>')

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "go-records",
+      "ecosystem": "golang",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "dependency_edges",
+        "declared_origins",
+        "root_dependencies",
+        "go_replacements",
+        "forbidden_packages"
+      ],
+      "coverage": "Direct imports between the listed vendored packages are projected onto their original module coordinates. The declarations, package inventory and excluded coordinates match the no-import control.",
+      "packages": [
+        {
+          "id": "core",
+          "name": "modules.example.invalid/benchmark-core",
+          "version": "v1.2.3",
+          "declared_origins": []
+        },
+        {
+          "id": "leaf",
+          "name": "modules.example.invalid/benchmark-leaf",
+          "version": "v1.4.0",
+          "declared_origins": []
+        }
+      ],
+      "dependencies": [
+        {
+          "from": "core",
+          "to": "leaf",
+          "relationship": "depends_on"
+        }
+      ],
+      "root_dependencies": [
+        {
+          "to": "core",
+          "scope": "go",
+          "name": "direct"
+        }
+      ],
+      "replacements": [],
+      "forbidden_packages": [
+        {
+          "name": "modules.example.invalid/benchmark-unused",
+          "version": "v1.8.0"
+        },
+        {
+          "name": "modules.example.invalid/benchmark-core",
+          "version": "v1.0.0"
+        }
+      ],
+      "evidence": [
+        "input/go.mod",
+        "input/go.sum",
+        "input/vendor/modules.example.invalid/benchmark-core/package.go",
+        "input/vendor/modules.example.invalid/benchmark-leaf/package.go",
+        "input/vendor/modules.txt"
+      ]
+    }
+  ]
+}

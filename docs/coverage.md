@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 777 cases are minimized first-party metadata fixtures, not real projects.
+These 779 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -186,6 +186,7 @@ unscored unless a population explicitly defines them.
 | nuget | Core depends on a direct leaf package. | coordinate_recall, coordinate_precision, dependency_edges, root_dependencies | [nuget-leaf-direct-contract](../cases/nuget-leaf-direct-contract/case.json) |
 | nuget | restored package edges stay separate from feed configuration | coordinate_recall, coordinate_precision, declared_origins, dependency_edges | [nuget-assets-origins-edges-contract](../cases/nuget-assets-origins-edges-contract/case.json) |
 | nuget | flat records do not identify feeds or package edges | coordinate_recall, coordinate_precision, declared_origins | [nuget-packages-config-origins-contract](../cases/nuget-packages-config-origins-contract/case.json) |
+| nuget-cache | Each cache entry records the feed used to populate that package and version. | coordinate_recall, coordinate_precision, recorded_origins | [nuget-cache-recorded-origins-contract](../cases/nuget-cache-recorded-origins-contract/case.json) |
 | swift | release and branch pins preserve separate version and revision | coordinate_recall, coordinate_precision, declared_origins | [swift-v1-declared-origins-contract](../cases/swift-v1-declared-origins-contract/case.json) |
 | swift | semantic release and revision-only pins preserve their locators | coordinate_recall, coordinate_precision, declared_origins | [swift-v2-declared-origins-contract](../cases/swift-v2-declared-origins-contract/case.json) |
 | swift | mixed-case repository names and trailing slashes on Git locations | coordinate_recall, coordinate_precision, declared_origins | [swift-v2-git-trailing-slash-contract](../cases/swift-v2-git-trailing-slash-contract/case.json) |
@@ -559,6 +560,7 @@ unscored unless a population explicitly defines them.
 | cargo | cargo interaction: git, split, workspace, renamed, optional | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-47-contract](../cases/cargo-interactions-47-contract/case.json) |
 | cargo | cargo interaction: git, split, workspace, renamed, target | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, source_records | [cargo-interactions-48-contract](../cases/cargo-interactions-48-contract/case.json) |
 | go-vendor | go vendor metadata: none, single, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-vendor-none-contract](../cases/go-vendor-none-contract/case.json) |
+| go-vendor | A vendored core package imports leaf while the module inventory and vendor index stay fixed. | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-vendor-core-imports-leaf-contract](../cases/go-vendor-core-imports-leaf-contract/case.json) |
 | go-vendor | go vendor metadata: module, single, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-vendor-module-contract](../cases/go-vendor-module-contract/case.json) |
 | go-vendor | go vendor metadata: local, single, direct, extra, unused | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, root_dependencies, go_replacements, forbidden_packages | [go-vendor-local-contract](../cases/go-vendor-local-contract/case.json) |
 
@@ -849,7 +851,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | deb | 8 | 4 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | gem | 30 | 25 | 17 | 21 | 0 | 2 | 1 | 0 | 2 | 0 | 1 |
 | github-actions | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| golang | 82 | 78 | 80 | 78 | 0 | 0 | 0 | 78 | 0 | 0 | 0 |
+| golang | 83 | 79 | 81 | 79 | 0 | 0 | 0 | 79 | 0 | 0 | 0 |
 | hackage | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | helm | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -857,7 +859,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 108 | 101 | 82 | 103 | 0 | 0 | 2 | 0 | 0 | 17 | 0 |
 | npm | 243 | 229 | 166 | 218 | 0 | 143 | 4 | 0 | 91 | 0 | 1 |
-| nuget | 69 | 64 | 60 | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| nuget | 70 | 64 | 60 | 62 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pypi | 102 | 79 | 66 | 75 | 1 | 56 | 1 | 0 | 0 | 0 | 4 |
@@ -867,9 +869,9 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | swift | 5 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | wordpress | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-NuGet origin assertions currently reject unsupported feed attribution; they do
-not test positive installation provenance. SwiftPM pins do not establish
-package dependency edges. A zero means no assertion for that field, rather than
+The NuGet cache case compares the feed recorded for each package when the
+cache entry was populated. NuGet restore-graph cases check whether the inputs
+declare a package origin. SwiftPM pins do not establish package dependency edges. A zero means no assertion for that field, rather than
 a producer failure. Counts include explicit empty edge/origin sets: for example,
 Gradle and Conan 2 check that an inventory is not turned into a package graph.
 Mix Git revisions are compared as source refs, not distribution versions.

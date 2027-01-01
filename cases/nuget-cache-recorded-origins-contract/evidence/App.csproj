@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Benchmark.Alpha" Version="[1.2.3]" />
+    <PackageReference Include="Benchmark.Beta" Version="[2.4.0]" />
+  </ItemGroup>
+</Project>

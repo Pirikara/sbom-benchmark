@@ -104,7 +104,27 @@ class GoCargoInteractions(unittest.TestCase):
 
     def test_all_go_rows_and_vendor_inputs_match_claims(self):
         for home in (ROOT/'cases').glob('go-interactions-*-contract'):self.check_go(home)
-        for home in (ROOT/'cases').glob('go-vendor-*-contract'):self.check_go(home,True)
+        for home in (ROOT/'cases').glob('go-vendor-*-contract'):
+            if (home/'evidence/conditions.json').is_file():
+                self.check_go(home,True)
+
+    def test_go_vendor_source_import_changes_only_the_edge(self):
+        control = ROOT/'cases/go-vendor-none-contract'
+        changed = ROOT/'cases/go-vendor-core-imports-leaf-contract'
+        core = Path('vendor/modules.example.invalid/benchmark-core/package.go')
+        files = {p.relative_to(control/'input') for p in (control/'input').rglob('*') if p.is_file()}
+        self.assertEqual(files, {p.relative_to(changed/'input') for p in (changed/'input').rglob('*') if p.is_file()})
+        for path in files:
+            baseline = (control/'input'/path).read_bytes()
+            if path == core:
+                baseline += b'\nimport _ "modules.example.invalid/benchmark-leaf"\n'
+            self.assertEqual((changed/'input'/path).read_bytes(), baseline)
+
+        before, after = (read(home/'expected.json')['populations'][0] for home in (control, changed))
+        self.assertEqual(before['dependencies'], [])
+        self.assertEqual(after['dependencies'], [{'from': 'core', 'to': 'leaf', 'relationship': 'depends_on'}])
+        self.assertEqual({k: v for k, v in before.items() if k not in {'dependencies', 'coverage', 'evidence'}},
+                         {k: v for k, v in after.items() if k not in {'dependencies', 'coverage', 'evidence'}})
 
     def test_all_cargo_rows_match_claims(self):
         for home in (ROOT/'cases').glob('cargo-interactions-*-contract'):self.check_cargo(home)

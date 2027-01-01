@@ -326,14 +326,16 @@ def validate(root):
                 if fp.name.endswith(('.toml', '.py.lock', '.pyw.lock')) or fp.name in {'Cargo.lock','uv.lock','poetry.lock'}:
                     try: tomllib.loads(fp.read_text())
                     except (ValueError,UnicodeError) as error: raise InvalidCorpus('invalid TOML fixture: '+str(fp)) from error
-                elif fp.name.endswith('.sbt.lock') or fp.suffix == '.json' or fp.name in {'Pipfile.lock','bun.lock','deno.lock','renv.lock','Package.resolved','conan.lock'}:
+                elif (fp.name.endswith('.sbt.lock') or fp.suffix == '.json'
+                      or fp.name in {'Pipfile.lock', 'bun.lock', 'deno.lock', 'renv.lock',
+                                     'Package.resolved', 'conan.lock', '.nupkg.metadata'}):
                     load(fp)
                 elif fp.suffix in {'.yaml','.yml'} or fp.name in {'pixi.lock', 'shard.lock', 'pubspec.lock', 'Podfile.lock', 'stack.yaml.lock'} or (fp.name == 'yarn.lock' and fp.read_text().lstrip().startswith('__metadata:')):
                     try:
                         docs = list(yaml.safe_load_all(fp.read_text()))
                         require(docs and all(isinstance(d,dict) for d in docs), 'invalid YAML document type: '+str(fp))
                     except yaml.YAMLError as error: raise InvalidCorpus('invalid YAML fixture: '+str(fp)) from error
-                elif fp.suffix in {'.xml', '.pom'}:
+                elif fp.suffix in {'.xml', '.pom', '.nuspec'}:
                     try: ET.fromstring(fp.read_bytes())
                     except ET.ParseError as error: raise InvalidCorpus('invalid XML fixture: '+str(fp)) from error
                 declared.add(fp)
