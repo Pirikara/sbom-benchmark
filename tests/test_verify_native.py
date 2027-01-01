@@ -74,6 +74,25 @@ class PythonOriginPopulations(unittest.TestCase):
         )
 
 
+class PythonInstalledMetadata(unittest.TestCase):
+    def test_missing_requirement_supports_exclusion_only_inside_its_range(self):
+        original = verify_native.CASES/'python-installed-cycle-missing-contract'
+        with tempfile.TemporaryDirectory() as tmp:
+            cases = Path(tmp)
+            home = cases/original.name
+            shutil.copytree(original, home)
+            answer = home/'expected.json'
+            with patch.object(verify_native, 'CASES', cases):
+                row, = verify_native.verify_python_installed()
+                self.assertIn('forbidden_packages', row['checked'])
+                expected = verify_native.read(answer)
+                excluded, = expected['populations'][0]['forbidden_packages']
+                excluded['version'] = '8.0.0'
+                answer.write_text(json.dumps(expected))
+                with self.assertRaisesRegex(ValueError, 'forbidden_packages'):
+                    list(verify_native.verify_python_installed())
+
+
 class GoVendor(unittest.TestCase):
     def test_vendor_manifest_and_source_directories_must_agree(self):
         original = verify_native.CASES/'go-vendor-none-contract'

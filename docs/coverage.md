@@ -1004,6 +1004,14 @@ and distribution URL. Each independent project directory chooses its own lock.
 
 ## Python interaction design
 
+The `python-installed` reader checks two installed-metadata contracts. It
+reads distribution coordinates from a single supplied `site-packages` tree
+and compares unmarked `Requires-Dist` requirements against those records.
+It preserves both directions of a cycle and checks exclusions for candidate
+versions that match an unsatisfied requirement. A literal README example can
+also supply a negative coordinate while inventory comes from `METADATA`.
+[Python package metadata](https://packaging.python.org/en/latest/specifications/core-metadata/#requires-dist-multiple-use)
+
 The 18 split-version contracts use new IDs ending in `-qualified-contract`.
 Each reference to an ambiguous name includes the exact target source and
 version. CI reads all 36 frozen locks offline with `uv tree --universal`
