@@ -5,8 +5,8 @@ Consumers own scanner invocation, output adapters, scoring, and CI integration.
 This repository contains **no scanner runners, generated SBOMs, or tool rankings**.
 
 The corpus contains sixteen immutable public container images with observed
-package inventories or executable versions, plus 780 independently authored, minimized metadata
-contracts. There are 796 cases in total. Package inventories cover 59 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
+package inventories or executable versions, plus 781 independently authored, minimized metadata
+contracts. There are 797 cases in total. Package inventories cover 60 input families (distinct labels in the [coverage table](docs/coverage.md), counting mixed inputs separately by family).
 The [repository runtime contracts](docs/coverage.md#repository-runtime-declarations) score 130 static declarations across 36 runtime and SDK names, including their source locations and scopes.
 The contracts are regression examples; they are not additional real-world projects.
 No real-project source trees or copied project lockfiles are included. The
@@ -331,6 +331,10 @@ Forty-nine reader entries run by default.
 - Gradle's static reader checks coordinates, per-file configuration memberships,
   and explicit empty inventories in unified and legacy lockfiles. It applies
   legacy fallback separately for each configuration, project, and build context.
+  For the standalone Gradle Module Metadata case, the reader compares the
+  published component, the union of its declared dependency edges, and the
+  constraint-only coordinate as an exclusion. The fixture uses strict version
+  declarations and was checked against local API and runtime resolution.
 - Go checks requirements and replacements before build list selection.
   For workspace cases it compares the member list with the input modules.
   For four vendor cases, Go checks `go.mod` against `vendor/modules.txt`,

@@ -24,13 +24,13 @@ from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
 
 if __name__ == '__main__' and not __package__:
-    import read_conan, read_hackage, read_pub, read_renv, read_shards, read_wordpress
+    import read_conan, read_gradle_module, read_hackage, read_pub, read_renv, read_shards, read_wordpress
     import read_maven_declarations, read_maven_exclusions, read_maven_local
     import read_mix, read_npm_installed, read_nuget_cache, read_nuget_packages_config
     import read_pnpm_runtime, read_uv_static
     import read_pdm, read_pear, read_pipenv, read_pyproject, read_rebar, read_requirements
 else:
-    from tools import read_conan, read_hackage, read_pub, read_renv, read_shards, read_wordpress
+    from tools import read_conan, read_gradle_module, read_hackage, read_pub, read_renv, read_shards, read_wordpress
     from tools import read_maven_declarations, read_maven_exclusions, read_maven_local
     from tools import read_mix, read_npm_installed, read_nuget_cache, read_nuget_packages_config
     from tools import read_pnpm_runtime, read_uv_static
@@ -2362,7 +2362,16 @@ def check_gradle(home, locks):
 
 def verify_gradle():
     for home in sorted(CASES.glob('gradle-*-contract')):
-        yield check_gradle(home, gradle_locks(home))
+        inputs = home/'input'
+        modules = list(inputs.glob('*.module'))
+        if not modules:
+            yield check_gradle(home, gradle_locks(home))
+            continue
+        if len(modules) != 1 or any(p.is_file() and p not in modules for p in inputs.rglob('*')):
+            raise ValueError(f'{home.name}: expected standalone Gradle Module Metadata')
+        coordinates, edges, forbidden = read_gradle_module.gradle_module_graph(modules[0])
+        yield check(home, 'maven', coordinates, direct=None, edges=edges, forbidden=forbidden,
+                    lifecycle='declared')
 
 
 def verify_cargo(reader):

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "gradle-module-metadata-contract",
+  "title": "Gradle Module Metadata variant dependencies and constraints",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/benchmark-library-1.0.0.module",
+        "sha256": "c4a747f473869177f527235cf8bc3c37352214e002b19763d856b59352e45de3"
+      }
+    ]
+  },
+  "provenance": {
+    "authored_by": "Pirikara",
+    "basis": "Gradle 9.4.1 published this module metadata for a synthetic Java library. An offline Gradle consumer using the local metadata demonstrated the API and runtime dependency sets and the effect of the constraint-only record.",
+    "specifications": [
+      "https://github.com/gradle/gradle/blob/v9.4.1/platforms/documentation/docs/src/docs/design/gradle-module-metadata-latest-specification.md",
+      "https://docs.gradle.org/current/userguide/dependency_constraints.html"
+    ]
+  },
+  "limitations": [
+    "Edges are compared across both published variants. Variant-specific assignment and selection are outside the scored scope.",
+    "The input is a declaration. The case scores neither artifact files nor installed or resolved inventories."
+  ],
+  "evidence": [
+    {
+      "path": "input/benchmark-library-1.0.0.module",
+      "sha256": "c4a747f473869177f527235cf8bc3c37352214e002b19763d856b59352e45de3",
+      "method": {
+        "entrypoint": "gradle",
+        "arguments": [
+          "--gradle-user-home",
+          "producer-home",
+          "--offline",
+          "--no-daemon",
+          "--console=plain",
+          "--project-dir",
+          "producer",
+          "publish"
+        ]
+      },
+      "claim": "The published module records the component, two strict dependency coordinates, and one strict constraint-only coordinate."
+    },
+    {
+      "path": "evidence/gradle-resolution.txt",
+      "sha256": "bbba1c0003c727afdacc91f9f887b778d75d0f97020f848663564d5acebca7f0",
+      "method": "Gradle ResolutionResult observations for separate offline baseline and control consumer runs",
+      "claim": "The baseline selects the API dependency on the compile classpath and both declared dependencies at runtime. The constraint target appears only in the control that explicitly requests it."
+    },
+    {
+      "path": "evidence/reproduce.sh.txt",
+      "sha256": "4eb8ead66ac7e63cc091271df6b77b7cacb000750f77db84b03840abef0a6386",
+      "method": "frozen producer and consumer build sources and capture commands",
+      "claim": "The replay builds four synthetic publications and consumes the local Gradle metadata with separate user homes."
+    },
+    {
+      "path": "evidence/reproduction.md",
+      "sha256": "2cb5c710ea70f44cfd794ddffffd525b15dd9767f71318a612ed358ab002c74b",
+      "method": "capture context and verification procedure",
+      "claim": "The verified Gradle distribution, JDK, local repository boundary, baseline, and control are recorded."
+    }
+  ],
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "f7b505ec2c942089ffc123d636b55141d1eadb5dd43baa495f89f41dea3197cb"
+  }
+}

@@ -1,0 +1,110 @@
+#!/bin/sh
+set -eu
+
+# Pass an absolute path to Gradle 9.4.1 and an existing empty scratch directory.
+gradle=$1
+work=$2
+
+mkdir "$work/producer" "$work/consumer"
+mkdir "$work/producer/benchmark-library" "$work/producer/benchmark-api" \
+    "$work/producer/benchmark-runtime" "$work/producer/benchmark-constraint"
+cat > "$work/producer/settings.gradle" <<'GRADLE'
+rootProject.name = 'fixture-producer'
+include 'benchmark-library', 'benchmark-api', 'benchmark-runtime', 'benchmark-constraint'
+GRADLE
+
+cat > "$work/producer/build.gradle" <<'GRADLE'
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'maven-publish'
+
+    group = 'invalid.example'
+    version = [
+        'benchmark-library': '1.0.0',
+        'benchmark-api': '1.2.3',
+        'benchmark-runtime': '2.3.4',
+        'benchmark-constraint': '3.4.5',
+    ][name]
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    publishing {
+        publications {
+            fixture(MavenPublication) { from components.java }
+        }
+        repositories {
+            maven { url = rootProject.layout.projectDirectory.dir('../repository') }
+        }
+    }
+}
+
+project(':benchmark-library') {
+    dependencies {
+        api('invalid.example:benchmark-api') { version { strictly '1.2.3' } }
+        runtimeOnly('invalid.example:benchmark-runtime') { version { strictly '2.3.4' } }
+        constraints {
+            api('invalid.example:benchmark-constraint') { version { strictly '3.4.5' } }
+        }
+    }
+}
+GRADLE
+
+cat > "$work/consumer/settings.gradle" <<'GRADLE'
+rootProject.name = 'fixture-consumer'
+GRADLE
+
+cat > "$work/consumer/build.gradle" <<'GRADLE'
+import org.gradle.api.artifacts.result.ResolvedDependencyResult
+
+plugins {
+    id 'java'
+}
+
+repositories {
+    maven {
+        url = layout.projectDirectory.dir('../repository')
+        metadataSources { gradleMetadata() }
+    }
+}
+
+dependencies {
+    implementation 'invalid.example:benchmark-library:1.0.0'
+    if (providers.gradleProperty('includeConstraint').isPresent()) {
+        runtimeOnly 'invalid.example:benchmark-constraint'
+    }
+}
+
+tasks.register('reportEdges') {
+    doLast {
+        String probe = providers.gradleProperty('includeConstraint').isPresent() ? 'control' : 'baseline'
+        ['compileClasspath', 'runtimeClasspath'].each { name ->
+            def dependencies = configurations[name].incoming.resolutionResult.allDependencies
+            def edges = dependencies.collect { dependency ->
+                assert dependency instanceof ResolvedDependencyResult
+                def from = dependency.from.moduleVersion
+                def target = dependency.selected.moduleVersion
+                String origin = from.group == 'invalid.example' ? from.toString() : 'consumer'
+                String kind = dependency.constraint ? 'constraint' : 'dependency'
+                "$origin -> $target [$kind, ${dependency.resolvedVariant.displayName}]".toString()
+            }.sort()
+            edges.each { edge -> println "OBSERVED $probe $name $edge" }
+        }
+    }
+}
+GRADLE
+
+"$gradle" --gradle-user-home "$work/consumer-home" --version > "$work/toolchain.txt"
+"$gradle" --gradle-user-home "$work/producer-home" --offline --no-daemon --console=plain \
+    --project-dir "$work/producer" publish > "$work/producer.log"
+"$gradle" --gradle-user-home "$work/consumer-home" --offline --no-daemon --console=plain \
+    --project-dir "$work/consumer" reportEdges > "$work/consumer.log"
+"$gradle" --gradle-user-home "$work/consumer-home" --offline --no-daemon --console=plain \
+    --project-dir "$work/consumer" reportEdges -PincludeConstraint > "$work/control.log"
+
+{
+    grep -E '^(Gradle |Launcher JVM:|OS:)' "$work/toolchain.txt"
+    grep '^OBSERVED ' "$work/consumer.log"
+    grep '^OBSERVED ' "$work/control.log"
+} > "$work/gradle-resolution.txt"

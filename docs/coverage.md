@@ -1,6 +1,6 @@
 # Authored contract coverage
 
-These 780 cases are minimized first-party metadata fixtures, not real projects.
+These 781 cases are minimized first-party metadata fixtures, not real projects.
 The sixteen observed images remain a separate population. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -198,6 +198,7 @@ unscored unless a population explicitly defines them.
 | gradle | legacy annotation processor fallback after removing a unified empty record | coordinate_recall, coordinate_precision, dependency_edges, declared_origins, configuration_memberships | [gradle-annotation-processor-legacy-contract](../cases/gradle-annotation-processor-legacy-contract/case.json) |
 | gradle | explicit empty lock state overrides stale records | empty_inventory | [gradle-migrated-empty-contract](../cases/gradle-migrated-empty-contract/case.json) |
 | gradle | configuration-specific module versions and empty configurations | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [gradle-configurations-contract](../cases/gradle-configurations-contract/case.json) |
+| gradle-module | A published library has distinct API and runtime declarations and a constraint-only coordinate. | coordinate_recall, coordinate_precision, dependency_edges, forbidden_packages | [gradle-module-metadata-contract](../cases/gradle-module-metadata-contract/case.json) |
 | pub | hosted, Git subdirectory and local locked records | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [pub-hosted-git-path-contract](../cases/pub-hosted-git-path-contract/case.json) |
 | pub | a legacy scalar hosted description has no explicit locator | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [pub-legacy-hosted-contract](../cases/pub-legacy-hosted-contract/case.json) |
 | julia | registry, Git and local records | coordinate_recall, coordinate_precision, dependency_edges, declared_origins | [julia-v1-sources-contract](../cases/julia-v1-sources-contract/case.json) |
@@ -858,7 +859,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | hex | 3 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| maven | 109 | 102 | 83 | 104 | 0 | 0 | 2 | 0 | 0 | 17 | 0 |
+| maven | 110 | 103 | 83 | 104 | 0 | 0 | 2 | 0 | 0 | 17 | 0 |
 | npm | 243 | 229 | 166 | 218 | 0 | 143 | 4 | 0 | 91 | 0 | 1 |
 | nuget | 70 | 64 | 60 | 62 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

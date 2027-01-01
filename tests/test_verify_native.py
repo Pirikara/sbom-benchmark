@@ -808,6 +808,50 @@ class PoetryGraph(unittest.TestCase):
                 verify_native.poetry_graph(lock)
 
 
+class GradleModuleMetadata(unittest.TestCase):
+    def test_constraint_coordinate_enters_inventory_when_declared_as_a_dependency(self):
+        home = verify_native.CASES/'gradle-module-metadata-contract'
+        original, = (home/'input').glob('*.module')
+        coordinates, edges, forbidden = verify_native.read_gradle_module.gradle_module_graph(original)
+        publisher = ('invalid.example:benchmark-library', '1.0.0')
+        constraint = ('invalid.example:benchmark-constraint', '3.4.5')
+        self.assertEqual(forbidden, {constraint})
+
+        document = verify_native.read(original)
+        runtime = next(variant for variant in document['variants'] if variant['name'] == 'runtimeElements')
+        conflict = next(entry for entry in runtime['dependencyConstraints']
+                        if entry['module'] == 'benchmark-constraint')
+        runtime['dependencies'].append(conflict)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/original.name
+            path.write_text(json.dumps(document))
+            now_coordinates, now_edges, now_forbidden = verify_native.read_gradle_module.gradle_module_graph(path)
+
+        self.assertEqual(now_coordinates, coordinates | {constraint})
+        self.assertEqual(now_edges, edges | {(publisher, constraint)})
+        self.assertEqual(now_forbidden, set())
+
+    def test_constraint_version_is_checked_even_when_inventory_and_edges_match(self):
+        original = verify_native.CASES/'gradle-module-metadata-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
+            shutil.copytree(original, home)
+            path, = (home/'input').glob('*.module')
+            row, = verify_native.verify_gradle()
+            self.assertEqual(row['checked'], ['coordinates', 'dependency_edges', 'forbidden_packages'])
+            document = verify_native.read(path)
+            updated = False
+            for variant in document['variants']:
+                for entry in variant.get('dependencyConstraints', []):
+                    if entry['module'] == 'benchmark-constraint':
+                        entry['version'] = {'strictly': '3.4.6', 'requires': '3.4.6'}
+                        updated = True
+            self.assertTrue(updated)
+            path.write_text(json.dumps(document))
+            with self.assertRaisesRegex(ValueError, 'forbidden_packages'):
+                list(verify_native.verify_gradle())
+
+
 class MavenTree(unittest.TestCase):
     def test_transitive_parent_changes_with_the_same_coordinates_and_direct_scopes(self):
         control = verify_native.CASES/'maven-tree-resolved-contract'
