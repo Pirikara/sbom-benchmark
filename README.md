@@ -169,8 +169,11 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Eighteen reader entries run by default.
+Nineteen reader entries run by default.
 
+- The static SwiftPM reader checks `Package.resolved` v1 through v3. It
+  preserves literal Git URLs and revisions, including trailing slashes in
+  URLs, and reads release versions only when the pin supplies one.
 - The static Bun v2 reader checks nine text locks. It compares exact registry
   pins and root scopes, explicit Git and archive URL origins, and an empty
   package table. When present, `package.json` corroborates the lock's root
