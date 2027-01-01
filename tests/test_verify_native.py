@@ -235,6 +235,28 @@ class DenoV5(unittest.TestCase):
 
 
 class BunTextLocks(unittest.TestCase):
+    def test_workspace_dependency_uses_its_nearest_slot_even_if_the_root_version_matches(self):
+        original = verify_native.CASES/'bun-workspace-nested-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
+            shutil.copytree(original, home)
+            row, = verify_native.verify_bun(1)
+            self.assertEqual(row['outside_reader_scope'], [])
+
+            lock_path = home/'input/bun.lock'
+            lock = verify_native.read(lock_path)
+            lock['workspaces']['packages/core']['dependencies']['benchmark-leaf'] = '1.0.0'
+            lock_path.write_text(json.dumps(lock))
+            with self.assertRaisesRegex(ValueError, 'workspace fields differ'):
+                list(verify_native.verify_bun(1))
+
+            manifest_path = home/'input/packages/core/package.json'
+            manifest = verify_native.read(manifest_path)
+            manifest['dependencies']['benchmark-leaf'] = '1.0.0'
+            manifest_path.write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, 'Bun request benchmark-leaf=.*locked record'):
+                list(verify_native.verify_bun(1))
+
     def test_a_renamed_requirement_keeps_the_locked_package_and_optional_scope(self):
         for version, number in [(0, '06'), (1, '12'), (2, '18')]:
             original = verify_native.CASES/f'bun-interactions-{number}-contract'

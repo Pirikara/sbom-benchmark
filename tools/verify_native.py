@@ -1362,9 +1362,49 @@ def verify_npm():
 
 
 BUN_PACKAGE_NAME = r'(?:@[^@/\s]+/)?[^@/\s]+'
+BUN_ROOT_SCOPES = {'dependencies': 'prod', 'devDependencies': 'dev', 'optionalDependencies': 'optional'}
 
 
-def bun_text_record(path, slot, entry, lock_version):
+def bun_workspaces(path, workspaces, version):
+    if not isinstance(workspaces, dict) or '' not in workspaces:
+        raise ValueError(f'{path}: expected a Bun root workspace')
+    root = workspaces['']
+    if not isinstance(root, dict) or root.keys() - {'name', *BUN_ROOT_SCOPES}:
+        raise ValueError(f'{path}: unsupported Bun root workspace fields')
+    manifest_path = path.with_name('package.json')
+    manifest = read(manifest_path) if manifest_path.is_file() else {}
+    if manifest_path.is_file() and any(manifest.get(field, {}) != root.get(field, {}) for field in BUN_ROOT_SCOPES):
+        raise ValueError(f'{path}: Bun root dependencies differ from package.json')
+
+    patterns = manifest.get('workspaces', [])
+    members = set(workspaces) - {''}
+    if not members and (version != 1 or not patterns):
+        return root
+    if version != 1 or not isinstance(patterns, list) or not patterns or manifest.get('name') != root.get('name'):
+        raise ValueError(f'{path}: expected a Bun v1 workspace with a matching root manifest')
+    manifests = {}
+    directory = path.parent.resolve()
+    for pattern in patterns:
+        if (not isinstance(pattern, str) or not re.fullmatch(r'(?:[A-Za-z0-9_.-]+/)*(?:[A-Za-z0-9_.-]+|\*)', pattern)
+                or {'.', '..'}.intersection(pattern.split('/'))):
+            raise ValueError(f'{path}: unsupported Bun workspace pattern {pattern!r}')
+        for file in path.parent.glob(pattern + '/package.json'):
+            if not file.is_file() or not file.resolve().is_relative_to(directory):
+                raise ValueError(f'{path}: expected a local Bun workspace manifest for {file}')
+            manifests[file.parent.relative_to(path.parent).as_posix()] = read(file)
+    if manifests.keys() != members:
+        raise ValueError(f'{path}: Bun workspace paths differ from package.json')
+    for location, manifest in manifests.items():
+        member = workspaces[location]
+        fields = {'name', 'version', *BUN_ROOT_SCOPES}
+        if (not isinstance(member, dict) or member.keys() - fields
+                or any(member.get(field, {}) != manifest.get(field, {}) for field in fields)
+                or not all(isinstance(member.get(field), str) and member[field] for field in ('name', 'version'))):
+            raise ValueError(f'{path}: Bun workspace fields differ from {location}/package.json')
+    return root
+
+
+def bun_text_record(path, slot, entry, lock_version, workspaces):
     if not isinstance(entry, list) or not entry or not isinstance(entry[0], str):
         raise ValueError(f'{path}: invalid Bun package record for {slot}')
     match = re.fullmatch(rf'({BUN_PACKAGE_NAME})@(.+)', entry[0])
@@ -1372,6 +1412,12 @@ def bun_text_record(path, slot, entry, lock_version):
         raise ValueError(f'{path}: invalid Bun package identifier {entry[0]}')
     name, resolution = match.groups()
     version, origin = None, None
+    if lock_version == 1 and len(entry) == 1 and resolution.startswith('workspace:'):
+        location = resolution.removeprefix('workspace:')
+        member = workspaces.get(location)
+        if not location or member is None or member['name'] != name:
+            raise ValueError(f'{path}: Bun workspace link for {slot} does not match {location!r}')
+        return (name, member['version']), None, member
     if (len(entry) == 4 and entry[1] == '' and isinstance(entry[3], str)
             and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', resolution)):
         version, metadata = resolution, entry[2]
@@ -1386,14 +1432,22 @@ def bun_text_record(path, slot, entry, lock_version):
         origin = 'download_url', resolution, None
     else:
         raise ValueError(f'{path}: unsupported Bun package resolution for {slot}')
-    if not isinstance(metadata, dict) or metadata.keys() - {'dependencies'}:
+    fields = {'dependencies', 'optionalDependencies', 'os', 'cpu', 'libc'} if lock_version == 1 else {'dependencies'}
+    if not isinstance(metadata, dict) or metadata.keys() - fields:
         raise ValueError(f'{path}: unsupported Bun package metadata for {slot}')
-    return (name, version), origin, metadata.get('dependencies', {})
+    return (name, version), origin, metadata
+
+
+def bun_dependency_slot(entries, source, name):
+    for depth in range(len(source), -1, -1):
+        candidate = (*source[:depth], name)
+        if candidate in entries:
+            return candidate
+    return None
 
 
 def verify_bun(version):
-    root_scopes = {'dependencies': 'prod', 'devDependencies': 'dev', 'optionalDependencies': 'optional'}
-    pattern = 'bun-*-contract' if version == 2 else 'bun-interactions-*-contract'
+    pattern = 'bun-interactions-*-contract' if version == 0 else 'bun-*-contract'
     for path in sorted(CASES.glob(pattern + '/input/bun.lock')):
         lock = read(path)
         lock_version = lock['lockfileVersion']
@@ -1404,38 +1458,40 @@ def verify_bun(version):
         if lock.keys() - {'lockfileVersion', 'configVersion', 'workspaces', 'packages'}:
             raise ValueError(f'{path}: unsupported Bun v{version} lock fields')
         workspaces = lock['workspaces']
-        if workspaces.keys() != {''} or workspaces[''].keys() - {'name', *root_scopes}:
-            raise ValueError(f'{path}: expected one Bun root workspace with supported dependency declarations')
-        root = workspaces['']
-        manifest_path = path.with_name('package.json')
-        if manifest_path.is_file():
-            manifest = read(manifest_path)
-            if any(manifest.get(field, {}) != root.get(field, {}) for field in root_scopes):
-                raise ValueError(f'{path}: Bun root dependencies differ from package.json')
-
-        entries = lock['packages']
-        if not isinstance(entries, dict) or any(not re.fullmatch(BUN_PACKAGE_NAME, slot) for slot in entries):
-            raise ValueError(f'{path}: expected a Bun package table with flat slots')
-        coordinates, origins, dependencies = {}, set(), {}
-        for slot, entry in entries.items():
-            coordinate, origin, requires = bun_text_record(path, slot, entry, version)
-            coordinates[slot] = coordinate
-            dependencies[slot] = requires
+        root = bun_workspaces(path, workspaces, version)
+        if not isinstance(lock['packages'], dict):
+            raise ValueError(f'{path}: expected a Bun package table')
+        entries, coordinates, origins, declarations = {}, {}, set(), {}
+        for slot, entry in lock['packages'].items():
+            names = tuple(re.findall(BUN_PACKAGE_NAME, slot))
+            if not names or '/'.join(names) != slot or (version != 1 and len(names) != 1):
+                raise ValueError(f'{path}: unsupported Bun package slot {slot!r}')
+            coordinate, origin, metadata = bun_text_record(path, slot, entry, version, workspaces)
+            entries[names] = entry[0]
+            coordinates[names] = coordinate
+            declarations[names] = metadata
             if origin is not None:
                 origins.add((coordinate, origin))
 
-        def targets(requests):
+        def targets(source, requests):
             if not isinstance(requests, dict) or any(not isinstance(spec, str) for spec in requests.values()):
                 raise ValueError(f'{path}: expected a Bun dependency map')
-            for slot, request in requests.items():
-                target = request.removeprefix('npm:') if request.startswith('npm:') else f'{slot}@{request}'
-                if slot not in entries or entries[slot][0] != target:
-                    raise ValueError(f'{path}: Bun request {slot}={request} does not match its locked record')
+            for name, request in requests.items():
+                slot = bun_dependency_slot(entries, source, name)
+                locked = entries.get(slot, '')
+                if request == 'workspace:*':
+                    matches = locked.startswith(f'{name}@workspace:')
+                else:
+                    target = request.removeprefix('npm:') if request.startswith('npm:') else f'{name}@{request}'
+                    matches = locked == target
+                if not matches:
+                    raise ValueError(f'{path}: Bun request {name}={request} does not match its locked record')
                 yield coordinates[slot]
 
-        edges = {(coordinates[slot], target) for slot, requests in dependencies.items() for target in targets(requests)}
-        scopes = {(target, 'node', scope) for field, scope in root_scopes.items()
-                  for target in targets(root.get(field, {}))}
+        edges = {(coordinates[slot], target) for slot, metadata in declarations.items() for field in BUN_ROOT_SCOPES
+                 for target in targets(slot, metadata.get(field, {}))}
+        scopes = {(target, 'node', scope) for field, scope in BUN_ROOT_SCOPES.items()
+                  for target in targets((), root.get(field, {}))}
         yield check(path.parents[1], 'npm', set(coordinates.values()), direct={coord for coord, _, _ in scopes},
                     edges=edges, scopes=scopes, origins=origins)
 
