@@ -369,6 +369,20 @@ class HelmDeclarations(unittest.TestCase):
                             list(verify_native.verify_helm())
 
 
+class GitHubActionsUses(unittest.TestCase):
+    def test_only_a_matching_run_example_supports_the_exclusion(self):
+        original = verify_native.CASES/'github-actions-uses-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
+            shutil.copytree(original, home)
+            row, = verify_native.verify_github_actions()
+            self.assertEqual(row['outside_reader_scope'], [])
+            workflow = home/'input/.github/workflows/build.yml'
+            workflow.write_text(workflow.read_text().replace('bench-lab/ignored@v9', 'bench-lab/another@v9'))
+            with self.assertRaisesRegex(ValueError, 'forbidden_packages'):
+                list(verify_native.verify_github_actions())
+
+
 class UvRecords(unittest.TestCase):
     def test_lock_positions_follow_sources_even_when_uv_sorts_equal_releases(self):
         home = verify_native.CASES/'uv-windows-index-beta-contract'

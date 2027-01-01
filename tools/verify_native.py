@@ -1640,6 +1640,66 @@ def verify_helm():
                         lifecycle=lifecycle)
 
 
+GITHUB_REPOSITORY_USE = re.compile(
+    r'(?P<name>(?P<repo>[A-Za-z0-9-]+/[A-Za-z0-9_.-]+)(?P<path>(?:/[A-Za-z0-9_.-]+)*))'
+    r'@(?P<ref>[A-Za-z0-9_.+/-]+)'
+)
+
+
+def github_workflow_uses(path):
+    workflow = yaml.safe_load(path.read_text())
+    if not isinstance(workflow, dict) or not isinstance(workflow.get('jobs'), dict):
+        raise ValueError(f'{path}: expected a GitHub Actions job map')
+    origins, mentions = set(), set()
+
+    def observe(reference, *, reusable=False):
+        if not isinstance(reference, str):
+            raise ValueError(f'{path}: expected a literal GitHub Actions uses value')
+        if reference.startswith(('./', '$/')) or (not reusable and reference.startswith('docker://')):
+            return
+        target = GITHUB_REPOSITORY_USE.fullmatch(reference)
+        if not target or (reusable and not re.fullmatch(r'/\.github/workflows/[^/]+\.ya?ml', target['path'])):
+            raise ValueError(f'{path}: unsupported GitHub Actions uses value {reference!r}')
+        coordinate = target['name'], target['ref']
+        origins.add((coordinate, ('vcs', f"https://github.com/{target['repo']}", None)))
+
+    for job in workflow['jobs'].values():
+        if not isinstance(job, dict) or not isinstance(job.get('steps', []), list):
+            raise ValueError(f'{path}: expected GitHub Actions job and step declarations')
+        if 'uses' in job:
+            observe(job['uses'], reusable=True)
+        for step in job.get('steps', []):
+            if not isinstance(step, dict):
+                raise ValueError(f'{path}: expected a GitHub Actions step map')
+            if 'uses' in step:
+                observe(step['uses'])
+            run = step.get('run')
+            if isinstance(run, str):
+                for line in run.splitlines():
+                    echoed = re.fullmatch(r"""echo\s+(['"])uses:\s+(.+)\1""", line.strip())
+                    target = GITHUB_REPOSITORY_USE.fullmatch(echoed[2]) if echoed else None
+                    if target:
+                        mentions.add((target['name'], target['ref']))
+    return origins, mentions
+
+
+def verify_github_actions():
+    for home in sorted(CASES.glob('github-actions-*-contract')):
+        workflows = sorted(path for path in (home/'input/.github/workflows').glob('*')
+                           if path.is_file() and path.suffix in {'.yml', '.yaml'})
+        if not workflows:
+            raise ValueError(f'{home.name}: expected a GitHub Actions workflow')
+        origins, mentions = set(), set()
+        for path in workflows:
+            declared, echoed = github_workflow_uses(path)
+            origins.update(declared)
+            mentions.update(echoed)
+        coordinates = {coordinate for coordinate, _ in origins}
+        # Each uses belongs to the project workflow. The inputs provide no dependency between them.
+        yield check(home, 'github-actions', coordinates, direct=None, edges=set(), origins=origins,
+                    forbidden=mentions - coordinates, lifecycle='declared')
+
+
 def nuget_graph(graph):
     coordinates, edges, scopes = set(), set(), set()
     for target in graph['targets']:
@@ -1913,7 +1973,7 @@ if __name__ == '__main__':
                ('deno-v4', lambda: verify_deno('4')), ('deno-v5', lambda: verify_deno('5')),
                ('bun-v0', lambda: verify_bun(0)), ('bun-v1', lambda: verify_bun(1)),
                ('bun-v2', lambda: verify_bun(2)), ('swiftpm', verify_swiftpm), ('apk-installed', verify_apk_installed),
-               ('helm', verify_helm), ('maven-tree', verify_maven_tree)]
+               ('helm', verify_helm), ('maven-tree', verify_maven_tree), ('github-actions', verify_github_actions)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:
