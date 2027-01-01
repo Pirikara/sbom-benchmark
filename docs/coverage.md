@@ -1,10 +1,10 @@
-# Authored contract coverage
+# Corpus coverage
 
 These 783 cases are minimized first-party metadata fixtures, not real projects.
-The sixteen observed images remain a separate population. No scanner has been used
+See [observed container images](#observed-container-images) for image inputs. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
-The [independent reader summary](../README.md#independent-reader-coverage)
+The [independent reader summary](validation.md#independent-reader-coverage)
 reports which package assertions the validation job cross-checks.
 
 Two more archive populations check six embedded JAR occurrences by owner, path, digest and identity.
@@ -1563,3 +1563,28 @@ Four images additionally supply six tool inventory groups for Java compilers,
 These cases exercise specific installation layouts and deployment declarations.
 Live clusters, admission-time mutations, managed cloud inventories and other CPU
 architectures are outside these observations.
+
+## Observed container images
+
+The catalog pins each image by its platform-specific manifest digest. Use the
+digest and platform in its case file when preparing inputs. Image layers
+remain at their upstream registries.
+
+| Image | Platform | Known observations |
+| --- | --- | --- |
+| [Alpine 3.23](../cases/alpine-3.23-arm64/case.json) | linux/arm64 | APK installed records |
+| [Debian Bookworm slim](../cases/debian-bookworm-arm64/case.json) | linux/arm64 | dpkg installed records |
+| [Python 3.13 slim](../cases/python-3.13-arm64/case.json) | linux/arm64 | dpkg, Python distributions, and executable version |
+| [Ruby 3.3 slim](../cases/ruby-3.3-arm64/case.json) | linux/arm64 | dpkg, installed and default RubyGems, and executable version |
+| [Node 24 Alpine](../cases/node-24-arm64/case.json) | linux/arm64 | APK, npm's global installation tree, and Node version |
+| [Composer 2.8](../cases/composer-2.8-arm64/case.json) | linux/arm64 | APK and Composer PHAR runtime packages |
+| [pggb 0.7.4](../cases/pggb-0.7.4-amd64/case.json) | linux/amd64 | dpkg, system and virtual environment Python, and R libraries |
+| [Deno 2.2.2](../cases/deno-2.2.2-arm64/case.json) | linux/arm64 | Deno executable version |
+| [Go 1.26.11 Alpine](../cases/go-1.26.11-arm64/case.json) | linux/arm64 | Go command version |
+| [Rust 1.91.1 Alpine](../cases/rustc-1.91.1-arm64/case.json) | linux/arm64 | rustc executable version |
+| [Wolfi Python](../cases/wolfi-python-arm64/case.json) | linux/arm64 | Merged-/usr APK records and Python interpreter version |
+| [Distroless Node](../cases/distroless-node22-arm64/case.json) | linux/arm64 | Node executable version |
+| [Chiseled ASP.NET](../cases/dotnet8-chiseled-arm64/case.json) | linux/arm64 | Shared frameworks and an empty SDK list |
+| [Alpine .NET SDK](../cases/dotnet8-sdk-amd64/case.json) | linux/amd64 | Shared frameworks and installed SDK |
+| [Temurin JRE](../cases/temurin-jre-arm64/case.json) | linux/arm64 | Java runtime build and absent compiler on PATH |
+| [Maven JDK](../cases/maven-jdk17-arm64/case.json) | linux/arm64 | Java runtime build and installed compiler |
