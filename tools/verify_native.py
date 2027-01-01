@@ -24,15 +24,17 @@ from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
 
 if __name__ == '__main__' and not __package__:
-    import read_conan, read_go_mvs, read_gradle_module, read_hackage, read_pub, read_renv, read_shards, read_wordpress
+    import read_conan, read_go_declarations, read_go_mvs, read_gradle_locks, read_gradle_module
+    import read_hackage, read_pub, read_renv, read_shards, read_wordpress
     import read_lock_exclusions, read_maven_declarations, read_maven_exclusions, read_maven_local
-    import read_mix, read_npm_installed, read_nuget_cache, read_nuget_packages_config
+    import read_mix, read_npm_installed, read_nuget_cache, read_nuget_lock_origins, read_nuget_packages_config
     import read_pnpm_runtime, read_uv_static
     import read_pdm, read_pear, read_pipenv, read_pyproject, read_rebar, read_requirements
 else:
-    from tools import read_conan, read_go_mvs, read_gradle_module, read_hackage, read_pub, read_renv, read_shards, read_wordpress
+    from tools import read_conan, read_go_declarations, read_go_mvs, read_gradle_locks, read_gradle_module
+    from tools import read_hackage, read_pub, read_renv, read_shards, read_wordpress
     from tools import read_lock_exclusions, read_maven_declarations, read_maven_exclusions, read_maven_local
-    from tools import read_mix, read_npm_installed, read_nuget_cache, read_nuget_packages_config
+    from tools import read_mix, read_npm_installed, read_nuget_cache, read_nuget_lock_origins, read_nuget_packages_config
     from tools import read_pnpm_runtime, read_uv_static
     from tools import read_pdm, read_pear, read_pipenv, read_pyproject, read_rebar, read_requirements
 
@@ -513,41 +515,44 @@ def verify_go():
             yield check(home, 'golang', coordinates, direct={coord for coord, _, _ in scopes},
                         edges=edges, scopes=scopes, forbidden=forbidden, lifecycle='resolved-declaration')
             continue
-        coordinates, direct, replacements = set(), set(), set()
-        excluded, history = set(), set()
-        modules = sorted((home / 'input').rglob('go.mod'))
-        work = home / 'input/go.work'
-        if work.is_file():
-            workspace = json.loads(command('go', 'work', 'edit', '-json', work, **env))
-            members = [work.parent / use['DiskPath'] / 'go.mod' for use in workspace.get('Use') or []]
-            if sorted(members) != modules:
-                raise ValueError(f'{home.name}: workspace members differ from the input modules')
-        for file in modules:
-            doc = json.loads(command('go', 'mod', 'edit', '-json', file, **env))
+        inputs = home / 'input'
+        work = inputs / 'go.work'
+        workspace = json.loads(command('go', 'work', 'edit', '-json', work, **env)) if work.is_file() else None
+        documents = {file: json.loads(command('go', 'mod', 'edit', '-json', file, **env))
+                     for file in sorted(inputs.rglob('go.mod'))}
+        coordinates, scopes = read_go_declarations.go_declarations(inputs, documents, workspace)
+        replacements, excluded, history = set(), set(), set()
+        for file, doc in documents.items():
             excluded.update((e['Path'], e['Version']) for e in doc.get('Exclude') or [])
             history.update(go_checksum_history(file.with_name('go.sum')))
             by_version = {(r['Old']['Path'], r['Old'].get('Version')): r['New']
                           for r in doc.get('Replace') or []}
             for req in doc.get('Require') or []:
                 coord = req['Path'], req['Version']
-                coordinates.add(coord)
-                if not req.get('Indirect'):
-                    direct.add(coord)
                 # An exact replacement takes priority over a path-only fallback.
                 new = by_version.get(coord) or by_version.get((coord[0], None))
                 if new:
                     replacements.add((coord, new['Path'], new.get('Version')))
-        edges = None
+        pop = population(home, 'golang')
         if home.name.startswith('go-vendor-'):
-            module, = modules
+            module, = documents
             edges = check_go_vendor(module.parent, coordinates, **env)
+        else:
+            # Root manifests record requirements from the project, outside this package population.
+            if pop['lifecycle'] != 'declared' or (inputs / 'vendor').is_dir():
+                raise ValueError(f'{home.name}: Go root manifests establish only declared requirements')
+            edges = set()
         forbidden = None
-        # Both metadata sources are present in the contracts with literal exclusion evidence.
         if excluded and history:
             replacement_targets = {(target, version) for _, target, version in replacements if version is not None}
             forbidden = (excluded | history | replacement_targets) - coordinates
-        yield check(home, 'golang', coordinates, direct=direct, edges=edges,
-                    replacements=replacements, forbidden=forbidden)
+        elif 'forbidden_packages' in pop['metrics']:
+            if not pop['closed_world'] or pop['lifecycle'] != 'declared':
+                raise ValueError(f'{home.name}: Go inventory exclusions require closed declarations')
+            queries = {(item['name'], item['version']) for item in pop['forbidden_packages']}
+            forbidden = queries - coordinates
+        yield check(home, 'golang', coordinates, direct={coord for coord, _, _ in scopes},
+                    scopes=scopes, edges=edges, origins=set(), replacements=replacements, forbidden=forbidden)
 
 
 def verify_bundler():
@@ -2247,8 +2252,9 @@ def verify_nuget(reader):
     for path in paths:
         home = CASES / path.relative_to(CASES).parts[0]
         coordinates, edges, scopes = nuget_graph(parsed[str(path)])
+        origins = read_nuget_lock_origins.nuget_lock_origins(path)
         yield check(home, 'nuget', coordinates, direct={coord for coord, _ in scopes},
-                    edges=edges, scopes={(c, 'nuget', s) for c, s in scopes})
+                    edges=edges, scopes={(c, 'nuget', s) for c, s in scopes}, origins=origins)
 
 
 def verify_nuget_central(reader):
@@ -2261,10 +2267,12 @@ def verify_nuget_central(reader):
     paths = [path for project, home in projects.items() for path in (home/'input', project)]
     declarations = json.loads(command('dotnet', reader, '--central', *paths))
     for project, home in projects.items():
+        graph = declarations[str(project)]
         scopes = {((row['name'], row['version']), 'nuget', target['framework'])
-                  for target in declarations[str(project)]['targets'] for row in target['packages']}
+                  for target in graph['targets'] for row in target['packages']}
         coordinates = {coordinate for coordinate, _, _ in scopes}
-        yield check(home, 'nuget', coordinates, direct=coordinates, scopes=scopes)
+        yield check(home, 'nuget', coordinates, direct=coordinates, scopes=scopes,
+                    edges=set(graph['edges']), origins=set(graph['origins']))
 
 
 def maven_scopes(projects, output):
@@ -2311,6 +2319,15 @@ def maven_projects():
     return sorted(projects)
 
 
+def check_maven_declarations(home, projects, *, forbidden=None):
+    targets = {path: {coord for coord, _, _ in scopes} for path, scopes in projects.items()}
+    scopes = set().union(*projects.values())
+    coordinates = set().union(*targets.values())
+    edges, origins = read_maven_declarations.maven_declared_graph(home/'input', targets)
+    return check(home, 'maven', coordinates, direct=coordinates, scopes=scopes, edges=edges,
+                 origins=origins, forbidden=forbidden, lifecycle='declared')
+
+
 def verify_maven(maven_home):
     projects = maven_projects()
     output = command('java', '--class-path', maven_home/'lib/*', ROOT/'tools/ReadMaven.java', *projects)
@@ -2326,10 +2343,9 @@ def verify_maven(maven_home):
         if path in local_models:
             exclusions[home] = read_maven_exclusions.maven_local_exclusions(
                 path, {coord for coord, _, _ in roots})
-        by_case.setdefault(home, set()).update(roots)
-    for home, scopes in by_case.items():
-        coords = {coord for coord, _, _ in scopes}
-        yield check(home, 'maven', coords, direct=coords, scopes=scopes, forbidden=exclusions.get(home))
+        by_case.setdefault(home, {})[path] = roots
+    for home, scoped_projects in by_case.items():
+        yield check_maven_declarations(home, scoped_projects, forbidden=exclusions.get(home))
 
 
 def verify_maven_local_declarations():
@@ -2337,12 +2353,10 @@ def verify_maven_local_declarations():
         # Complete interaction cases keep their existing ModelBuilder results.
         if all(standalone_maven_pom(path) for path in paths):
             continue
-        models = [read_maven_local.maven_local_declarations(path) for path in paths]
-        if not any(incomplete for incomplete, _ in models):
+        models = {path: read_maven_local.maven_local_declarations(path) for path in paths}
+        if not any(incomplete for incomplete, _ in models.values()):
             raise ValueError(f'{home.name}: expected an unavailable parent or BOM')
-        scopes = {scope for _, roots in models for scope in roots}
-        coordinates = {coord for coord, _, _ in scopes}
-        yield check(home, 'maven', coordinates, direct=coordinates, scopes=scopes, lifecycle='declared')
+        yield check_maven_declarations(home, {path: roots for path, (_, roots) in models.items()})
 
 
 def verify_maven_requirements():
@@ -2394,61 +2408,13 @@ def verify_maven_tree():
                     edges=edges, scopes=scopes, origins=set(), lifecycle='resolved-declaration')
 
 
-def gradle_coordinate(value):
-    group, artifact, version = value.split(':')
-    if not all((group, artifact, version)):
-        raise ValueError(f'incomplete Gradle coordinate {value!r}')
-    return f'{group}:{artifact}', version
-
-
-def gradle_locks(home):
-    inputs = home / 'input'
-    legacy = set(inputs.rglob('gradle/dependency-locks/*.lockfile'))
-    claimed, records = {}, {}
-    for name in ('gradle.lockfile', 'buildscript-gradle.lockfile'):
-        for file in sorted(set(inputs.rglob(name)) - legacy):
-            source = file.relative_to(home).as_posix()
-            rows, empty = {}, set()
-            for line in file.read_text().splitlines():
-                if not line or line.startswith('#'):
-                    continue
-                module, names = line.split('=')
-                configurations = set(names.split(',')) if names else set()
-                if module == 'empty':
-                    empty.update(configurations)
-                    continue
-                coord = gradle_coordinate(module)
-                if coord in rows or not configurations or '' in configurations:
-                    raise ValueError(f'{file}: invalid or duplicate module record')
-                rows[coord] = configurations
-            populated = set().union(*rows.values())
-            if empty & populated or '' in empty:
-                raise ValueError(f'{file}: invalid empty configurations')
-            records[source] = rows
-            claimed[file] = empty | populated
-    for file in sorted(legacy):
-        config = file.stem
-        name = 'gradle.lockfile'
-        if config.startswith('buildscript-'):
-            name = 'buildscript-gradle.lockfile'
-            config = config.removeprefix('buildscript-')
-        unified = file.parents[2] / name
-        # An explicit empty configuration also owns its lock state.
-        if config not in claimed.get(unified, ()):
-            records[file.relative_to(home).as_posix()] = {
-                gradle_coordinate(line): {config} for line in file.read_text().splitlines()
-                if line.strip() and not line.lstrip().startswith('#')
-            }
-    if not legacy and not any(claimed.values()):
-        raise ValueError(f'{home.name}: no Gradle configuration lock state')
-    return records
-
-
-def check_gradle(home, locks):
+def check_gradle(home):
+    locks, edges, origins = read_gradle_locks.gradle_lock_graph(home)
     coordinates = {coord for records in locks.values() for coord in records}
     memberships = {(coord, source, config) for source, records in locks.items()
                    for coord, configurations in records.items() for config in configurations}
-    return check(home, 'maven', coordinates, direct=None, memberships=memberships)
+    return check(home, 'maven', coordinates, direct=None, edges=edges, origins=origins,
+                 memberships=memberships, lifecycle='resolved-declaration')
 
 
 def verify_gradle():
@@ -2456,7 +2422,7 @@ def verify_gradle():
         inputs = home/'input'
         modules = list(inputs.glob('*.module'))
         if not modules:
-            yield check_gradle(home, gradle_locks(home))
+            yield check_gradle(home)
             continue
         if len(modules) != 1 or any(p.is_file() and p not in modules for p in inputs.rglob('*')):
             raise ValueError(f'{home.name}: expected standalone Gradle Module Metadata')

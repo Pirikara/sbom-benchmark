@@ -255,7 +255,7 @@ Fifty reader entries run by default.
   unavailable parent model or BOM. It compares direct dependency coordinates,
   root targets and scopes using the supplied POMs and their local properties
   and management defaults. Versions requiring the missing model remain
-  unknown. Artifact origins and transitive edges require other evidence.
+  unknown. The edge and origin checks cover declarations in the supplied POMs.
 - The static Maven requirements reader compares pins in a standalone POM
   and preserves unknown versions for ranges and unresolved properties. The
   sbt lock reader uses recorded Scala-suffixed module names and versions.
@@ -337,19 +337,24 @@ Fifty reader entries run by default.
 - Gradle's static reader checks coordinates, per-file configuration memberships,
   and explicit empty inventories in unified and legacy lockfiles. It applies
   legacy fallback separately for each configuration, project, and build context.
-  For the standalone Gradle Module Metadata case, the reader compares the
-  published component, the union of its declared dependency edges, and the
+  For standalone locks, their coordinate and membership fields establish the empty
+  sets of recorded package edges and origins. For the Gradle Module Metadata
+  case, the reader compares the published component, its declared edges, and the
   constraint-only coordinate as an exclusion. The fixture uses strict version
   declarations and was checked against local API and runtime resolution.
-- Go checks requirements and replacements before build list selection.
-  For workspace cases it compares the member list with the input modules.
+- Go checks requirements, direct root scopes, and replacements before build
+  list selection. It matches workspace members to the supplied modules. Root
+  manifests supply project-to-package requirements without package-to-package
+  declarations or package origin URLs.
   For four vendor cases, Go checks `go.mod` against `vendor/modules.txt`,
   matches listed packages to the supplied Go source directories and reads
   their direct imports for Linux/amd64 with CGO disabled. The reader compares
   edges across distinct vendored modules using each package's module and version.
   When both an `exclude` directive and checksum history are present, it checks
   exclusions against explicit excluded versions, `go.sum` entries and versioned
-  replacement destinations that are absent from the requirements.
+  replacement destinations that are absent from the requirements. In the other
+  closed declaration cases, exclusions are compared with the complete list of
+  requirements.
 - Bundler checks lock entries, satisfiable links and each gem's single
   registry remote or Git URL and revision. Local paths contribute no remote.
   Each entry in `DEPENDENCIES` is compared with its matching locked versions
@@ -429,12 +434,16 @@ NuGet.ProjectModel reads `project.assets.json` v3 and `packages.lock.json` v1/v2
 It checks package coordinates, dependencies within each target and root packages
 by framework and runtime identifier where scored. Roots come from framework
 groups in assets or `Direct` entries in locks, plus recorded project-to-package
-links. Feed origins remain outside this check.
+links. The raw lock audit confirms that package-specific origins are empty in
+the supported restore metadata. Feed configuration and source mappings describe
+restore candidates. [Package Source Mapping](https://learn.microsoft.com/en-us/nuget/consume-packages/package-source-mapping)
 
 The same `--nuget-reader` option runs `nuget-central` on eight central package
 management cases. It reads local build properties and project references from
-fixture XML and checks coordinates and framework-scoped roots. Four fixtures
-use conditional central versions, which the reader checks individually for each
+fixture XML and checks coordinates and framework-scoped roots. The supported
+declaration files record project-level dependencies and version constraints,
+with empty sets of package-to-package edges and package origin locators. Four
+fixtures use conditional central versions, which the reader checks for each
 declared framework. NuGet.Versioning identifies exact pins and ranges.
 
 Composer's package loader and dependency pool check both sections of
@@ -457,9 +466,11 @@ local parents and BOMs, dependency management, local POM properties, and
 standalone or nested interaction projects whose effective model can be built
 from their own POMs. For 24 interaction cases, the static POM reader and
 ModelBuilder must agree for each project. Nested projects contribute to the
-same case inventory. The resolver reads fixture POMs with plugin processing
-disabled. Six local parent and BOM cases also compare excluded parent and
-BOM coordinates and unused managed versions with the model's direct inventory.
+same case inventory. The declared graph uses the owner and direct requirements
+of each POM. Repository lists describe project-level candidates. The resolver
+reads fixture POMs with plugin processing disabled. Six local parent and BOM
+cases also compare excluded parent and BOM coordinates and unused managed
+versions with the model's direct inventory.
 
 ### Independent reader coverage
 

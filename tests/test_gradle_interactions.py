@@ -5,13 +5,19 @@ import shutil
 import tempfile
 import unittest
 
-from tools.verify_native import check_gradle, gradle_locks
+from tools.read_gradle_locks import gradle_lock_graph
+from tools.verify_native import check_gradle
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def read(path):
     return json.loads(path.read_text())
+
+
+def gradle_locks(home):
+    locks, _, _ = gradle_lock_graph(home)
+    return locks
 
 
 class GradleInteractions(unittest.TestCase):
@@ -29,7 +35,9 @@ class GradleInteractions(unittest.TestCase):
             self.assertEqual(set().union(*records.values()), configurations)
             core = records['invalid.example:benchmark-core','1.2.3']
             self.assertEqual(core, {sorted(configurations)[1]} if '/tools/cli/' in source else configurations)
-        self.assertEqual(check_gradle(home, actual)['checked'], ['configuration_memberships', 'coordinates'])
+        self.assertEqual(check_gradle(home)['checked'], [
+            'configuration_memberships', 'coordinates', 'declared_origins', 'dependency_edges',
+        ])
         population = read(home/'expected.json')['populations'][0]
         self.assertEqual(population['dependencies'], [])
         self.assertTrue(all(p['declared_origins'] == [] for p in population['packages']))
@@ -93,9 +101,9 @@ class GradleMigration(unittest.TestCase):
         for slug in ('legacy-configurations', 'partial-migration', 'migrated-empty', 'annotation-processor-legacy'):
             with self.subTest(case=slug):
                 home = ROOT / 'cases' / f'gradle-{slug}-contract'
-                checked = check_gradle(home, gradle_locks(home))['checked']
+                checked = check_gradle(home)['checked']
                 expected = ['empty_inventory'] if slug == 'migrated-empty' else [
-                    'configuration_memberships', 'coordinates']
+                    'configuration_memberships', 'coordinates', 'declared_origins', 'dependency_edges']
                 self.assertEqual(checked, expected)
 
     def test_removing_explicit_empty_annotation_processor_restores_one_legacy_pin(self):
