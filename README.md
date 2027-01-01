@@ -180,7 +180,17 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Thirty-seven reader entries run by default.
+Forty reader entries run by default.
+
+- The Hex readers compare one Mix lock and two Rebar locks as literal data.
+  They use the recorded package name for aliased packages and keep Git refs
+  and subdirectories separate from release versions. Mix's recorded
+  dependency targets supply edges. The PEAR reader compares releases in the
+  supplied PEAR and PECL registries and uses backup, API-version and
+  requirement records as evidence for exclusions.
+  [Mix dependencies](https://hexdocs.pm/mix/Mix.Tasks.Deps.html) ·
+  [Rebar3 dependencies](https://rebar3.org/docs/configuration/dependencies/) ·
+  [PEAR 1.10.18 registry](https://github.com/pear/pear-core/blob/v1.10.18/PEAR/Registry.php#L1140-L1185)
 
 - The static PyPI readers check two PDM locks, two Pipenv locks and three
   requirements cases. PDM checks dependency targets and explicit origins
