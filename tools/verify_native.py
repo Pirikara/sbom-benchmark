@@ -25,10 +25,10 @@ from packaging.utils import canonicalize_name
 
 if __name__ == '__main__' and not __package__:
     import read_conan, read_hackage, read_pub, read_renv, read_shards, read_wordpress
-    import read_pdm, read_pipenv, read_requirements
+    import read_mix, read_pdm, read_pear, read_pipenv, read_rebar, read_requirements
 else:
     from tools import read_conan, read_hackage, read_pub, read_renv, read_shards, read_wordpress
-    from tools import read_pdm, read_pipenv, read_requirements
+    from tools import read_mix, read_pdm, read_pear, read_pipenv, read_rebar, read_requirements
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / 'cases'
@@ -1852,6 +1852,13 @@ def verify_requirements():
                     forbidden=forbidden, lifecycle='declared')
 
 
+def verify_pear():
+    for inputs in sorted(CASES.glob('pear-*-contract/input')):
+        coordinates, edges, origins, forbidden = read_pear.pear_graph(inputs)
+        yield check(inputs.parent, 'pear', coordinates, direct=None, edges=edges, origins=origins,
+                    forbidden=forbidden, lifecycle='installed-metadata')
+
+
 def verify_cocoapods():
     for path in CASES.glob('cocoapods-subspec-sources-contract/input/Podfile.lock'):
         coordinates, edges, origins = cocoapods_graph(path)
@@ -2236,7 +2243,10 @@ if __name__ == '__main__':
                                                           'wordpress-*-contract/input')),
                ('pdm', lambda: verify_static_cases('pypi', read_pdm.pdm_graph, 'pdm-*-contract/input/pdm.lock')),
                ('pipenv', lambda: verify_static_cases('pypi', read_pipenv.pipenv_graph, 'pipenv-*-contract/input/Pipfile.lock')),
-               ('requirements', verify_requirements)]
+               ('requirements', verify_requirements),
+               ('mix', lambda: verify_static_cases('hex', read_mix.mix_graph, 'mix-*-contract/input/mix.lock')),
+               ('rebar', lambda: verify_static_cases('hex', read_rebar.rebar_graph, 'rebar-*-contract/input/rebar.lock')),
+               ('pear', verify_pear)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:

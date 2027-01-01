@@ -50,6 +50,47 @@ class OfflineReaderEvidence(unittest.TestCase):
                 verify_native.check(home, 'wordpress', coordinates, direct=None, edges=edges, origins=origins)
 
 
+class HexAndPearEvidence(unittest.TestCase):
+    def test_mix_dependency_can_change_without_changing_the_inventory(self):
+        home = verify_native.CASES/'mix-hex-git-contract'
+        original = home/'input/mix.lock'
+        coordinates, _, _ = verify_native.read_mix.mix_graph(original)
+        previous = '{:benchmark_leaf, "~> 2.0", [hex: :benchmark_leaf, repo: "hexpm", optional: false]}'
+        replacement = '{:benchmark_private, "~> 3.0", [hex: :benchmark_private, repo: "private", optional: false]}'
+        contents = original.read_text()
+        self.assertIn(previous, contents)
+        with tempfile.TemporaryDirectory() as tmp:
+            changed = Path(tmp)/'mix.lock'
+            changed.write_text(contents.replace(previous, replacement))
+            actual, edges, origins = verify_native.read_mix.mix_graph(changed)
+        self.assertEqual(actual, coordinates)
+        with self.assertRaisesRegex(ValueError, 'edges'):
+            verify_native.check(home, 'hex', actual, direct=None, edges=edges, origins=origins)
+
+    def test_rebar_subdirectory_is_compared_separately_from_repository_and_revision(self):
+        home = verify_native.CASES/'rebar-v1.2-git-subdir-contract'
+        contents = (home/'input/rebar.lock').read_text()
+        self.assertIn('apps/git', contents)
+        with tempfile.TemporaryDirectory() as tmp:
+            changed = Path(tmp)/'rebar.lock'
+            changed.write_text(contents.replace('apps/git', 'apps/other'))
+            coordinates, edges, origins = verify_native.read_rebar.rebar_graph(changed)
+        with self.assertRaisesRegex(ValueError, 'declared origins'):
+            verify_native.check(home, 'hex', coordinates, direct=None, edges=edges, origins=origins)
+
+    def test_pear_backup_release_supplies_exclusion_evidence(self):
+        original = verify_native.CASES/'pear-installed-channels-contract'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify_native, 'CASES', Path(tmp)):
+            home = Path(tmp)/original.name
+            shutil.copytree(original, home)
+            backup = home/'input/opt/php/.registry/retired.reg.bak'
+            contents = backup.read_bytes()
+            self.assertIn(b's:5:"0.9.0";', contents)
+            backup.write_bytes(contents.replace(b's:5:"0.9.0";', b's:5:"0.9.1";'))
+            with self.assertRaisesRegex(ValueError, 'forbidden_packages'):
+                list(verify_native.verify_pear())
+
+
 class PyPIDeclarationEvidence(unittest.TestCase):
     def test_pdm_compares_dependency_targets_with_the_same_inventory(self):
         home = verify_native.CASES/'pdm-locked-groups-contract'
