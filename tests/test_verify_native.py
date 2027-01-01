@@ -252,6 +252,26 @@ class BunV2(unittest.TestCase):
                     list(verify_native.verify_bun_v2())
 
 
+class ApkInstalled(unittest.TestCase):
+    def test_fuzzy_requirement_matches_a_version_component_prefix(self):
+        original = verify_native.CASES/'apk-fuzzy-boundary-contract'
+        with tempfile.TemporaryDirectory() as tmp:
+            cases = Path(tmp)
+            home = cases/original.name
+            shutil.copytree(original, home)
+            answer = home/'expected.json'
+            with patch.object(verify_native, 'CASES', cases):
+                row, = verify_native.verify_apk_installed()
+                self.assertIn('dependency_edges', row['checked'])
+                expected = verify_native.read(answer)
+                edges = expected['populations'][0]['dependencies']
+                edge, = edges
+                edges.append(dict(edge, to='other'))
+                answer.write_text(json.dumps(expected))
+                with self.assertRaisesRegex(ValueError, 'edges'):
+                    list(verify_native.verify_apk_installed())
+
+
 class SwiftPMOrigins(unittest.TestCase):
     def test_git_location_preserves_trailing_slash(self):
         original = verify_native.CASES/'swift-v2-git-trailing-slash-contract'

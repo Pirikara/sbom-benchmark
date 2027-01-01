@@ -169,8 +169,12 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Nineteen reader entries run by default.
+Twenty reader entries run by default.
 
+- The static apk reader checks four installed database cases. It preserves
+  package revisions, matches dependency requirements to installed records
+  or their virtual capabilities, and compares numeric fuzzy requests at
+  version component boundaries.
 - The static SwiftPM reader checks `Package.resolved` v1 through v3. It
   preserves literal Git URLs and revisions, including trailing slashes in
   URLs, and reads release versions only when the pin supplies one.

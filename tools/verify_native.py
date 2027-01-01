@@ -197,6 +197,85 @@ def verify_conda_installed():
                     recorded_origins=origins, lifecycle='installed-metadata')
 
 
+APK_NUMBER = r'(?:0|[1-9][0-9]*)'
+APK_NUMERIC_VERSION = rf'{APK_NUMBER}(?:\.{APK_NUMBER})*(?:-r{APK_NUMBER})?'
+APK_NAME = r'[A-Za-z0-9][A-Za-z0-9+._:-]*'
+
+
+def apk_relationships(value):
+    for item in value.split():
+        match = re.fullmatch(rf'({APK_NAME})(?:(>=|=|~)({APK_NUMERIC_VERSION}))?', item)
+        if not match or (match[2] == '~' and '-r' in match[3]):
+            raise ValueError(f'unsupported apk relationship: {item}')
+        yield match.groups()
+
+
+def apk_version_key(version):
+    release, _, revision = version.partition('-r')
+    # The absence of a revision sorts before an explicit -r0.
+    return tuple(map(int, release.split('.'))), int(revision) if revision else -1
+
+
+def apk_satisfies(version, operator, required):
+    if operator is None:
+        return True
+    if version is None:
+        return False
+    actual, bound = apk_version_key(version), apk_version_key(required)
+    if operator == '~':
+        components = bound[0]
+        return actual[0][:len(components)] == components
+    return actual >= bound if operator == '>=' else actual == bound
+
+
+def apk_installed_records(path):
+    records = {}
+    for paragraph in path.read_text().strip().split('\n\n'):
+        fields = {}
+        for line in paragraph.splitlines():
+            key, separator, value = line.partition(':')
+            if not separator or len(key) != 1:
+                raise ValueError(f'{path}: invalid apk record field {line!r}')
+            if key in {'P', 'V', 'D', 'p'}:
+                if key in fields:
+                    raise ValueError(f'{path}: duplicate apk field {key}')
+                fields[key] = value
+        coordinate = fields.get('P', ''), fields.get('V', '')
+        if not re.fullmatch(APK_NAME, coordinate[0]) or not re.fullmatch(APK_NUMERIC_VERSION, coordinate[1]):
+            raise ValueError(f'{path}: expected a package name and numeric apk version')
+        if coordinate in records:
+            raise ValueError(f'{path}: duplicate installed record for {coordinate}')
+        records[coordinate] = fields
+    return records
+
+
+def verify_apk_installed():
+    for home in sorted(CASES.glob('apk-*-contract')):
+        path = home/'input/lib/apk/db/installed'
+        records = apk_installed_records(path)
+        candidates, forbidden = {}, set()
+        for coordinate, fields in records.items():
+            name, version = coordinate
+            candidates.setdefault(name, set()).add((version, coordinate))
+            for capability, operator, provided in apk_relationships(fields.get('p', '')):
+                if operator not in (None, '='):
+                    raise ValueError(f'{path}: unsupported provided version for {capability}')
+                candidates.setdefault(capability, set()).add((provided, coordinate))
+                if provided is not None:
+                    forbidden.add((capability, provided))
+
+        edges = set()
+        for coordinate, fields in records.items():
+            for name, operator, required in apk_relationships(fields.get('D', '')):
+                targets = {target for version, target in candidates.get(name, ())
+                           if apk_satisfies(version, operator, required)}
+                if len(targets) > 1:
+                    raise ValueError(f'{path}: ambiguous installed target for {name}')
+                edges.update((coordinate, target) for target in targets)
+        coordinates = set(records)
+        yield check(home, 'apk', coordinates, direct=None, edges=edges, forbidden=forbidden - coordinates)
+
+
 def dpkg_relationships(value):
     if not value.strip():
         return
@@ -1677,7 +1756,7 @@ if __name__ == '__main__':
                ('python-origins', verify_python_origins),
                ('deno-v2', lambda: verify_deno('2')), ('deno-v3', lambda: verify_deno('3')),
                ('deno-v4', lambda: verify_deno('4')), ('deno-v5', lambda: verify_deno('5')),
-               ('bun-v2', verify_bun_v2), ('swiftpm', verify_swiftpm)]
+               ('bun-v2', verify_bun_v2), ('swiftpm', verify_swiftpm), ('apk-installed', verify_apk_installed)]
     if args.cargo_reader:
         readers.append(('cargo', lambda: verify_cargo(args.cargo_reader.resolve())))
     if args.nuget_reader:

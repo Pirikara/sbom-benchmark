@@ -807,6 +807,13 @@ Rattler's `PackageRecord` supplies installed coordinates, and its `MatchSpec`
 matches dependency targets within that prefix. Literal `url` values from
 `conda-meta` supply recorded archive origins.
 
+The default `apk-installed` reader uses the `P` and `V` fields in the four
+supplied installed databases for package coordinates. It checks numeric
+`=` and `>=` requirements and numeric `~` prefixes at version component
+boundaries. Versioned `p` records supply the capability version for the
+comparison, and the installed provider supplies the edge endpoint.
+[apk-tools version comparison](https://github.com/alpinelinux/apk-tools/blob/v2.14.6/src/version.c)
+
 With `--debian`, `dpkg-query` reads the supplied status databases. The reader
 preserves version epochs, checks the exclusion of configuration-only records,
 and uses `dpkg --compare-versions` to find a unique installed target for each
