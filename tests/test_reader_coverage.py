@@ -42,8 +42,41 @@ class ReaderCoverage(unittest.TestCase):
         self.assertEqual(cases, {'All': (4, 3, 1), 'conda': (1, 1, 1), 'pypi': (2, 2, 0), 'npm': (2, 1, 1)})
         self.assertEqual(fields, {'coordinates': (5, 3), 'dependency_edges': (2, 1), 'empty_inventory': (1, 1)})
         lines = list(report.markdown(cases, fields))
-        self.assertIn('| All | 4 | 3 (75.0%) | 1 (25.0%) | 1 |', lines)
+        self.assertIn('**1/4 authored package cases fully checked (25.0%)**', lines)
+        self.assertIn('| npm | 2 | 1 (50.0%) | 0 | 1 |', lines)
+        self.assertIn('| pypi | 2 | 0 (0.0%) | 2 | 0 |', lines)
         self.assertIn('| `coordinates` | 5 | 3 (60.0%) |', lines)
+
+    def test_standalone_summary_splits_partial_from_full_before_the_tables(self):
+        lines = list(report.markdown(
+            {'All': (8, 6, 3), 'npm': (8, 6, 3)}, {'coordinates': (8, 6)},
+        ))
+        self.assertEqual(lines[0], '## Independent reader coverage')
+        self.assertIn('**3/8 authored package cases fully checked (37.5%)**', lines)
+        split = next(i for i, line in enumerate(lines) if '3 partially checked · 2 unchecked' in line)
+        details = [i for i, line in enumerate(lines) if line == '<details>']
+        self.assertEqual(len(details), 2)
+        self.assertLess(split, details[0])
+        self.assertIn('<summary>Coverage by ecosystem</summary>', lines[details[0]:details[1]])
+        self.assertIn('<summary>Coverage by scored field</summary>', lines[details[1]:])
+        self.assertNotIn('PR regression check', '\n'.join(lines))
+
+    def test_pr_regression_result_and_loss_are_visible_before_collapsed_details(self):
+        cases = {'All': (8, 7, 5)}
+        baseline = (8, 7, 3)
+        passed = list(report.markdown(cases, {}, baseline_totals=baseline))
+        self.assertLess(passed.index('**PR regression check passed.**'), passed.index('<details>'))
+
+        # Another case improving the totals cannot hide a lost scored field.
+        failed = list(report.markdown(
+            cases, {}, baseline_totals=baseline,
+            losses=[('example-case', 'runtime', 'dependency_edges')],
+        ))
+        failure = failed.index('**PR regression check failed.**')
+        visible = failed[failure + 1:failed.index('<details>')]
+        self.assertTrue(any(line.startswith('- ') and all(term in line for term in (
+            '`example-case`', '`runtime`', '`dependency_edges`',
+        )) for line in visible), visible)
 
     def test_target_only_and_pointer_only_checks_do_not_complete_a_population(self):
         required = report.fields(['coordinate_recall', 'coordinate_precision', 'root_dependencies', 'source_records'])
