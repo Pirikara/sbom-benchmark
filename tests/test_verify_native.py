@@ -443,6 +443,31 @@ class PoetryGraph(unittest.TestCase):
                 verify_native.poetry_graph(lock)
 
 
+class MavenTree(unittest.TestCase):
+    def test_reparenting_the_runtime_leaf_changes_edges_and_direct_scopes(self):
+        original = verify_native.CASES/'maven-tree-resolved-contract'
+        with tempfile.TemporaryDirectory() as tmp:
+            cases = Path(tmp)
+            home = cases/original.name
+            shutil.copytree(original, home)
+            path = home/'input/dependency-tree.json'
+            coordinates, edges, scopes = verify_native.maven_tree(path)
+            leaf = ('invalid.example:benchmark-leaf', '3.1.0')
+            self.assertNotIn((leaf, 'maven', 'runtime'), scopes)
+            tree = verify_native.read(path)
+            mid, tests = tree['children']
+            tree['children'] = [mid, tests, *mid.pop('children')]
+            path.write_text(json.dumps(tree))
+            moved_coordinates, moved_edges, moved_scopes = verify_native.maven_tree(path)
+            self.assertEqual(moved_coordinates, coordinates)
+            self.assertEqual(moved_edges, set())
+            self.assertEqual(len(edges), 1)
+            self.assertEqual(moved_scopes - scopes, {(leaf, 'maven', 'runtime')})
+            with patch.object(verify_native, 'CASES', cases):
+                with self.assertRaisesRegex(ValueError, 'edges'):
+                    list(verify_native.verify_maven_tree())
+
+
 class MavenModels(unittest.TestCase):
     def test_maven_uses_only_interaction_projects_with_local_models(self):
         cases = verify_native.CASES

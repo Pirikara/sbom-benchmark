@@ -169,8 +169,13 @@ feature band. In local checks the reader bundled with 10.0.300 rejected the
 [reordered assets case](cases/nuget-assets-reordered-contract/case.json)
 when `version` appeared last. The reader in 10.0.107 read both orders.
 
-Twenty-two reader entries run by default.
+Twenty-three reader entries run by default.
 
+- The static Maven tree reader checks two standalone JSON fixtures offline.
+  It compares dependency coordinates, nested edges, and the targets and
+  recorded scopes of project children. The accepted tree fields do not carry
+  declared package origins. The fixtures are authored examples of the
+  [Maven Dependency Plugin JSON format](https://maven.apache.org/components/plugins-archives/maven-dependency-plugin-3.9.0/examples/tree-mojo.html).
 - The static Helm reader checks an authored manifest and a separate lock.
   It uses dependency names, retains the declared repository for the version
   range, and reads the exact dependency version recorded in the lock.
