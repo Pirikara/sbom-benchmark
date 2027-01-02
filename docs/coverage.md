@@ -1,6 +1,6 @@
 # Corpus coverage
 
-These 783 cases are minimized first-party metadata fixtures, not real projects.
+These 786 cases are minimized first-party metadata fixtures, not real projects.
 See [observed container images](#observed-container-images) for image inputs. No scanner has been used
 to choose these expected answers. Format references and exact assertions are
 recorded in each case descriptor and expectations document.
@@ -69,6 +69,9 @@ unscored unless a population explicitly defines them.
 | npm | locked dev and platform-optional records remain visible | coordinate_recall, coordinate_precision | [npm-dev-optional-records-contract](../cases/npm-dev-optional-records-contract/case.json) |
 | npm | shrinkwrap records carry declared distribution URLs | coordinate_recall, coordinate_precision, declared_distribution_urls | [npm-shrinkwrap-contract](../cases/npm-shrinkwrap-contract/case.json) |
 | npm | The shrinkwrap takes precedence over a conflicting sibling package lock. | coordinate_recall, coordinate_precision, declared_distribution_urls | [npm-shrinkwrap-precedence-contract](../cases/npm-shrinkwrap-precedence-contract/case.json) |
+| npm | The conflicting package lock remains usable on its own. | coordinate_recall, coordinate_precision, declared_distribution_urls | [npm-package-lock-only-precedence-control-contract](../cases/npm-package-lock-only-precedence-control-contract/case.json) |
+| npm | Equal sibling locks preserve the selected coordinates and origin. | coordinate_recall, coordinate_precision, declared_distribution_urls | [npm-shrinkwrap-agreeing-lock-contract](../cases/npm-shrinkwrap-agreeing-lock-contract/case.json) |
+| npm | A project manifest agrees with both candidate releases and shrinkwrap selects the first. | coordinate_recall, coordinate_precision, declared_distribution_urls, root_dependencies | [npm-shrinkwrap-manifest-precedence-contract](../cases/npm-shrinkwrap-manifest-precedence-contract/case.json) |
 | npm | installed scoped metadata is independent of ordinary README text | coordinate_recall, coordinate_precision, forbidden_packages | [npm-installed-scoped-package-contract](../cases/npm-installed-scoped-package-contract/case.json) |
 | pnpm | linked importer aliases and unused membership | coordinate_recall, coordinate_precision, declared_origins, dependency_edges, root_dependencies | [pnpm-linked-members-contract](../cases/pnpm-linked-members-contract/case.json) |
 | yarn | A prerelease on a different version tuple cannot displace the matching external pin. | coordinate_precision, coordinate_recall, declared_origins, dependency_edges, root_dependencies | [yarn-classic-prerelease-workspace-contract](../cases/yarn-classic-prerelease-workspace-contract/case.json) |
@@ -864,7 +867,7 @@ scores. Coordinates counts populations with coordinate recall. Empty-only contra
 | jsr | 3 | 2 | 2 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | julia | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | maven | 110 | 103 | 83 | 104 | 0 | 0 | 2 | 0 | 0 | 17 | 0 |
-| npm | 243 | 229 | 166 | 218 | 0 | 143 | 4 | 0 | 91 | 0 | 1 |
+| npm | 246 | 229 | 167 | 218 | 0 | 143 | 4 | 0 | 91 | 0 | 1 |
 | nuget | 70 | 64 | 60 | 62 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pub | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pear | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -1014,8 +1017,13 @@ metadata and metadata-looking prose alongside a recognized empty project;
 README-only rejection is not reinterpreted as a successful empty scan.
 
 A separate control keeps the shrinkwrap fixed and adds a conflicting
-`package-lock.json` beside it. Only the shrinkwrap supplies the version
-and distribution URL. Each independent project directory chooses its own lock.
+`package-lock.json` beside it. A package-lock-only control uses the exact
+competing bytes. An agreeing pair checks the source filename even when
+coordinates are indistinguishable. A manifest-backed pair lets both locks
+satisfy the same version range while selecting different versions. Arborist
+checks the chosen filename and reads the virtual lock tree. These cases
+assert static lock selection and do not execute an install. Each independent
+project directory chooses its own lock.
 
 
 ## Python interaction design
@@ -1301,6 +1309,12 @@ The 48 pnpm v9 rows exhaust project layout (single/workspace), peer context
 the older package-record layout. Snapshot links preserve distinct peer contexts
 when coordinates coincide. Overrides are already reflected in locked versions;
 unused override rules do not introduce packages. No resolver is executed.
+
+A v9 control test reuses four of the existing rows with fixed layout, group
+and override settings. It checks all four alias/peer combinations and rejects
+an alias used as the canonical name, a collapsed snapshot, a reference to the
+wrong same-coordinate snapshot, and a missing record edge. The v9 bridge pair
+continues to test swapping the selected snapshot with the same coordinate set.
 
 The pnpm reader checks override exclusions when both the workspace and the
 v9 lock contain the matching exact pin. A separate case preserves the

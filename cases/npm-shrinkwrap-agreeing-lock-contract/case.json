@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "npm-shrinkwrap-agreeing-lock-contract",
+  "title": "Equal sibling locks preserve the selected coordinates and origin.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/npm-shrinkwrap.json",
+        "sha256": "a06a1269c0ac243e01ab2ca5f0b42d64951231b1115ce9030bd6ad91a2cacaf4"
+      },
+      {
+        "path": "input/package-lock.json",
+        "sha256": "a06a1269c0ac243e01ab2ca5f0b42d64951231b1115ce9030bd6ad91a2cacaf4"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "67a275bef4b49e96f683123afc3e6ca5ea2913db3eb870b9bd4d339bb194da7d"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Both lock files contain the exact same bytes. Arbitration is observable through the chosen filename.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json/",
+      "https://docs.npmjs.com/cli/v10/configuring-npm/npm-shrinkwrap-json/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/npm-shrinkwrap.json",
+      "sha256": "a06a1269c0ac243e01ab2ca5f0b42d64951231b1115ce9030bd6ad91a2cacaf4",
+      "method": "authored literal metadata",
+      "claim": "Both lock files contain the exact same bytes. Arbitration is observable through the chosen filename."
+    },
+    {
+      "path": "input/package-lock.json",
+      "sha256": "a06a1269c0ac243e01ab2ca5f0b42d64951231b1115ce9030bd6ad91a2cacaf4",
+      "method": "authored literal metadata",
+      "claim": "Both lock files contain the exact same bytes. Arbitration is observable through the chosen filename."
+    }
+  ],
+  "limitations": [
+    "Static npm lock selection and declaration evidence. Registry URLs are fictional. No installation, registry lookup or runtime activation is asserted."
+  ]
+}

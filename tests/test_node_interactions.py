@@ -127,6 +127,50 @@ class NodeInteractions(unittest.TestCase):
             p.write_text(json.dumps(data))
             with self.assertRaises(AssertionError):self.check(home)
 
+    def test_pnpm_v9_controls_reject_different_faults(self):
+        cases = ROOT/'cases'
+        controls = [cases/f'pnpm-interactions-{index:02}-contract' for index in (1, 3, 13, 15)]
+        cells = set()
+        for home in controls:
+            with self.subTest(case=home.name):
+                self.check(home)
+                row = read(home/'evidence/conditions.json')
+                self.assertEqual((row['layout'], row['scope'], row['override']), ('single', 'prod', 'absent'))
+                cells.add((row['peers'], row['alias']))
+        self.assertEqual(cells, {(peers, alias) for peers in ('single', 'split')
+                                 for alias in ('canonical', 'renamed')})
+
+        data = read(controls[-1]/'expected.json')
+        for fault in ('alias name', 'merged snapshots', 'wrong snapshot', 'missing edge'):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as td:
+                home = Path(td)/'pnpm-contract'
+                shutil.copytree(controls[-1], home)
+                changed = read(home/'expected.json')
+                pop = changed['populations'][0]
+                snapshots = [record for record in pop['source_records']
+                             if '/benchmark-core@' in record['pointer']]
+                self.assertEqual(len(snapshots), 2)
+                first, second = (record['pointer'] for record in snapshots)
+                edges = pop['record_dependencies']
+                if fault == 'alias name':
+                    package = next(p for p in pop['packages'] if p['name'] == 'benchmark-core')
+                    package['name'] = 'chosen-core'
+                elif fault == 'merged snapshots':
+                    pop['source_records'].remove(snapshots[1])
+                elif fault == 'wrong snapshot':
+                    edge = next(e for e in edges if e['to']['pointer'] == first)
+                    edge['to']['pointer'] = second
+                else:
+                    edge = next(e for e in edges if e['from']['pointer'] == first
+                                and '/benchmark-leaf@' in e['to']['pointer'])
+                    edges.remove(edge)
+                if fault != 'alias name':
+                    self.assertEqual(pop['packages'], data['populations'][0]['packages'])
+                    self.assertEqual(pop['dependencies'], data['populations'][0]['dependencies'])
+                (home/'expected.json').write_text(json.dumps(changed))
+                with self.assertRaises(AssertionError):
+                    self.check(home)
+
     def test_wrong_scope_label_fails(self):
         with tempfile.TemporaryDirectory() as td:
             home=Path(td)/'yarn-classic-contract';shutil.copytree(ROOT/'cases/yarn-classic-interactions-01-contract',home)

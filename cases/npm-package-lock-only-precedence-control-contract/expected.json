@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "populations": [
+    {
+      "id": "fixture-records",
+      "ecosystem": "npm",
+      "lifecycle": "resolved-declaration",
+      "identity_fields": [
+        "name",
+        "version"
+      ],
+      "comparison": "distinct-coordinates",
+      "closed_world": true,
+      "metrics": [
+        "coordinate_recall",
+        "coordinate_precision",
+        "declared_distribution_urls"
+      ],
+      "coverage": "Separates ordinary package-lock recognition from shrinkwrap recognition and precedence.",
+      "evidence": [
+        "input/package-lock.json"
+      ],
+      "packages": [
+        {
+          "id": "p1",
+          "name": "benchmark-core",
+          "version": "2.0.0",
+          "declared_distribution_url": "https://packages.example.invalid/benchmark-core-2.0.0.tgz"
+        }
+      ]
+    }
+  ]
+}

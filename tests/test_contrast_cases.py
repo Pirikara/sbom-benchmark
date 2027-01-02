@@ -304,6 +304,31 @@ class ContrastCases(unittest.TestCase):
         original = population(control)
         self.assertEqual(dict(pop, coverage=original['coverage'], evidence=original['evidence']), original)
 
+    def test_npm_lock_selection_controls_change_only_the_named_factors(self):
+        def inputs(case):
+            return CASES/case/'input'
+
+        conflicting = inputs('npm-shrinkwrap-precedence-contract')
+        baseline = inputs('npm-package-lock-only-precedence-control-contract')
+        same = inputs('npm-shrinkwrap-agreeing-lock-contract')
+        coherent = inputs('npm-shrinkwrap-manifest-precedence-contract')
+        ordinary = conflicting/'package-lock.json'
+        shrinkwrap = conflicting/'npm-shrinkwrap.json'
+        self.assertEqual((baseline/ordinary.name).read_bytes(), ordinary.read_bytes())
+        self.assertEqual(verify_native.npm_locks(baseline), [baseline/ordinary.name])
+        for filename in (ordinary.name, shrinkwrap.name):
+            self.assertEqual((same/filename).read_bytes(), shrinkwrap.read_bytes())
+        self.assertEqual(verify_native.npm_locks(same), [same/shrinkwrap.name])
+        manifest = read(coherent/'package.json')
+        versions = []
+        for filename in (shrinkwrap.name, ordinary.name):
+            lock = read(coherent/filename)
+            self.assertEqual(lock['packages']['']['dependencies'], manifest['dependencies'])
+            versions.append(lock['packages']['node_modules/benchmark-core']['version'])
+        self.assertEqual(manifest['dependencies'], {'benchmark-core': '^1.0.0'})
+        self.assertEqual(versions, ['1.2.3', '1.3.0'])
+        self.assertEqual(verify_native.npm_locks(coherent), [coherent/shrinkwrap.name])
+
     def test_apk_versioned_provide_preserves_the_physical_edge(self):
         controls = []
         for variant in ('direct', 'virtual'):
