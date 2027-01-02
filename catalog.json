@@ -3995,6 +3995,21 @@
       "id": "egg-vendored-payload-present-contract",
       "path": "cases/egg-vendored-payload-present-contract/case.json",
       "sha256": "5f024931b0a46cd0d400b801f7cfa8b61251744a66bf2ea903925027a4f21261"
+    },
+    {
+      "id": "npm-package-lock-only-precedence-control-contract",
+      "path": "cases/npm-package-lock-only-precedence-control-contract/case.json",
+      "sha256": "9f65fe5d98a78f3334c706b0889cd70811366c183603a4365d6274a305049c76"
+    },
+    {
+      "id": "npm-shrinkwrap-agreeing-lock-contract",
+      "path": "cases/npm-shrinkwrap-agreeing-lock-contract/case.json",
+      "sha256": "a98e1bd1783230759481c970bd036b55d3cc3fd57cb00abd05e8c4705ef197b0"
+    },
+    {
+      "id": "npm-shrinkwrap-manifest-precedence-contract",
+      "path": "cases/npm-shrinkwrap-manifest-precedence-contract/case.json",
+      "sha256": "c027228297d2d641c1e2d60f19ef0f77a5f5239a36353e459568d947e0414c49"
     }
   ]
 }

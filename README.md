@@ -7,7 +7,7 @@ scoped expected results and the evidence that supports them.
 
 ## Coverage and scoring
 
-There are **799 cases in total** across 783 authored fixtures and 16 observed OCI
+There are **802 cases in total** across 786 authored fixtures and 16 observed OCI
 images. Package inventories cover 61 input families.
 
 | Input | What you can evaluate |

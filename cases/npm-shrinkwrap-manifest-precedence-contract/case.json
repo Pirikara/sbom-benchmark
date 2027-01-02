@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "npm-shrinkwrap-manifest-precedence-contract",
+  "title": "A project manifest agrees with both candidate releases and shrinkwrap selects the first.",
+  "category": "authored-contract",
+  "target": {
+    "kind": "files",
+    "directory": "input",
+    "layout": "project",
+    "files": [
+      {
+        "path": "input/npm-shrinkwrap.json",
+        "sha256": "5319c40d2c4f2cc887ec3e61b02f5cefff798e910eb3a57857e3a5d0786c3b2c"
+      },
+      {
+        "path": "input/package-lock.json",
+        "sha256": "776c6892e31f18c469c4baca6a4160a36a79265f2acfdd6d853fe4e38189cd80"
+      },
+      {
+        "path": "input/package.json",
+        "sha256": "5a0b08c0446ab4dca5c640433c995331e8d70b4c78644bf1bfb0d3c0173b6083"
+      }
+    ]
+  },
+  "expectations": {
+    "path": "expected.json",
+    "sha256": "61940dee1684ebd16b2ccaa6aeb26fb4bb778056b036ce70f8f500d3b6e13492"
+  },
+  "provenance": {
+    "authored_by": "OpenAI Codex",
+    "basis": "Both locks satisfy the same manifest range, so lock precedence alone selects between their versions.",
+    "specifications": [
+      "https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json/",
+      "https://docs.npmjs.com/cli/v10/configuring-npm/npm-shrinkwrap-json/"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "input/npm-shrinkwrap.json",
+      "sha256": "5319c40d2c4f2cc887ec3e61b02f5cefff798e910eb3a57857e3a5d0786c3b2c",
+      "method": "authored literal metadata",
+      "claim": "Both locks satisfy the same manifest range, so lock precedence alone selects between their versions."
+    },
+    {
+      "path": "input/package-lock.json",
+      "sha256": "776c6892e31f18c469c4baca6a4160a36a79265f2acfdd6d853fe4e38189cd80",
+      "method": "authored literal metadata",
+      "claim": "Both locks satisfy the same manifest range, so lock precedence alone selects between their versions."
+    },
+    {
+      "path": "input/package.json",
+      "sha256": "5a0b08c0446ab4dca5c640433c995331e8d70b4c78644bf1bfb0d3c0173b6083",
+      "method": "authored literal metadata",
+      "claim": "Both locks satisfy the same manifest range, so lock precedence alone selects between their versions."
+    }
+  ],
+  "limitations": [
+    "Static npm lock selection and declaration evidence. Registry URLs are fictional. No installation, registry lookup or runtime activation is asserted."
+  ]
+}
